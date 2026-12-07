@@ -216,3 +216,8 @@ CI currently runs on main pushes and pull requests targeting main, not a direct 
 ## Remaining Phase 2 repair
 
 Existing routes retained. New local preview harnesses for invoices, refunds, duplicate review and onboarding expose a `mount...Harness(container)` bootstrap under `tests/harness/bootstrap.ts`; invoke in a compatible test host with installed framework libraries and the documented `@/` alias. These are not a verified standalone production build. Onboarding cancel is injected into the preview; Next.js wrapper resolves source-backed route. No actual server endpoint invented. See current repair ledger for remaining host and contract gaps. All tests unexecuted in current environment.
+
+
+## Batch 6 cumulative static checkpoint — 2026-12-07
+
+See [PHASE_2_BATCH_6_FINAL_STATIC_AUDIT.md](./PHASE_2_BATCH_6_FINAL_STATIC_AUDIT.md). Source checkpoint `9c33be7a5e7d6e3fc07c44df58763bb0aca5dcd5`. Four source commits, 24 changed paths, 22 TS/TSX files read back, 67 resolved literal repository imports, no deleted paths. 26/26 physical routes, capability counts (5–14), documentation trios, URL configs, host-stub files, preview harnesses and tests present; all 26 API maps empty pending verified contracts. 585 tracked role paths at source checkpoint. Unsafe legacy browser-wide backup/restore and plaintext password mutation contained; demo session shape validated; ten workspace tab inputs normalized. No main write or runtime execution. Batches 1–6 bounded checkpoints delivered; full Phase 2 acceptance still not certified: P0 storage/auth/tenant findings, G2/G4/G5, full source compliance and Definition of Done remain open. This is the current disposition; historical measurements remain evidence at their own commits.
