@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-import { settingsApi } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/api/SuperadminSettings';
+import { settingsApi } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/api/superadmin_settings_configuration.api';
 
 export function useSuperadminSettingsConfigurationDataSync() {
   const [isImporting, setIsImporting] = useState(false);
