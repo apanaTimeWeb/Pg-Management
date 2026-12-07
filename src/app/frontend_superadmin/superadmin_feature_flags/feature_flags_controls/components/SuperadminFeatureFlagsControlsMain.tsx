@@ -4,13 +4,14 @@ import React, { useState, useEffect } from 'react';
 import type { SuperadminFeatureFlagsControlsHostInput } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/contracts/host-stubs';
 import { ToggleLeft, Zap, MessageSquare, CreditCard, Bot, Server, ShieldCheck, DownloadCloud, RotateCw, GitBranch, ArrowUpCircle } from 'lucide-react';
 
-export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: SuperadminFeatureFlagsControlsHostInput = {}) {
+export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery, onViewChange }: SuperadminFeatureFlagsControlsHostInput = {}) {
   const tabs = [
     { id: 'flags', label: 'Feature Flags', icon: ToggleLeft, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'system', label: 'System Version', icon: Server, color: 'text-success', bg: 'bg-success-bg' },
   ];
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'flags';
-  const [activeTab, setActiveTab] = useState(resolvedTab);
+  const [localActiveTab, setActiveTab] = useState(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(resolvedTab);
@@ -66,7 +67,7 @@ export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: Superadmin
             <button
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-text-primary shadow-sm' 

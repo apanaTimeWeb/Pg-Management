@@ -10,7 +10,7 @@ import { SuperadminSettingsConfigurationNotificationsPreview } from '@/app/front
 import { SuperadminSettingsConfigurationSecurityPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationSecurityPreview';
 import { SuperadminSettingsConfigurationStoragePreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationStoragePreview';
 
-export function SuperadminSettingsConfigurationMain({ tab: tabQuery }: SuperadminSettingsConfigurationHostInput = {}) {
+export function SuperadminSettingsConfigurationMain({ tab: tabQuery, onViewChange }: SuperadminSettingsConfigurationHostInput = {}) {
   const tabs = [
     { id: 'platform', label: 'Platform Settings', icon: Globe, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'pg', label: 'Default PG Settings', icon: Building, color: 'text-success', bg: 'bg-success-bg' },
@@ -19,7 +19,8 @@ export function SuperadminSettingsConfigurationMain({ tab: tabQuery }: Superadmi
     { id: 'storage', label: 'File & Storage', icon: HardDrive, color: 'text-purple', bg: 'bg-purple-bg' },
   ];
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'platform';
-  const [activeTab, setActiveTab] = useState(resolvedTab);
+  const [localActiveTab, setActiveTab] = useState(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(resolvedTab);
@@ -59,7 +60,8 @@ export function SuperadminSettingsConfigurationMain({ tab: tabQuery }: Superadmi
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              type="button" aria-pressed={activeTab === tab.id}
+              onClick={() => onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 

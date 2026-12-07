@@ -9,7 +9,7 @@ import { SuperadminInfrastructureHealthLogsPanel } from '@/app/frontend_superadm
 import { SuperadminInfrastructureHealthJobsPanel } from '@/app/frontend_superadmin/superadmin_infrastructure/infrastructure_health/components/SuperadminInfrastructureHealthJobsPanel';
 import { SuperadminInfrastructureHealthMaintenancePanel } from '@/app/frontend_superadmin/superadmin_infrastructure/infrastructure_health/components/SuperadminInfrastructureHealthMaintenancePanel';
 
-export function SuperadminInfrastructureHealthMain({ tab: tabQuery }: SuperadminInfrastructureHealthHostInput = {}) {
+export function SuperadminInfrastructureHealthMain({ tab: tabQuery, onViewChange }: SuperadminInfrastructureHealthHostInput = {}) {
   const tabs = [
     { id: 'health', label: 'System Health', icon: Activity, color: 'text-success', bg: 'bg-success-bg' },
     { id: 'logs', label: 'Error Logs', icon: Bug, color: 'text-danger', bg: 'bg-danger-bg' },
@@ -17,7 +17,8 @@ export function SuperadminInfrastructureHealthMain({ tab: tabQuery }: Superadmin
     { id: 'maintenance', label: 'Maintenance Mode', icon: Power, color: 'text-warning', bg: 'bg-warning-bg' },
   ];
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'health';
-  const [activeTab, setActiveTab] = useState(resolvedTab);
+  const [localActiveTab, setActiveTab] = useState(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(resolvedTab);
@@ -63,7 +64,7 @@ export function SuperadminInfrastructureHealthMain({ tab: tabQuery }: Superadmin
             <button
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 

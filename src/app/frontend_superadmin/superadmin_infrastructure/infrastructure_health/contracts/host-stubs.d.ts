@@ -2,4 +2,5 @@
 // Framework and package declarations come from their installed packages, not invented ambient modules.
 export interface SuperadminInfrastructureHealthHostInput {
   tab?: string;
+  onViewChange?: (tab: string) => void;
 }
