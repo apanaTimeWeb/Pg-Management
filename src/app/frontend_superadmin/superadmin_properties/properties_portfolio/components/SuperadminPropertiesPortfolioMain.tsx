@@ -7,8 +7,8 @@ import { SuperadminPropertiesPortfolioList } from '@/app/frontend_superadmin/sup
 import { SuperadminPropertiesPortfolioSelected } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/components/SuperadminPropertiesPortfolioSelected';
 
 import type { SuperadminPropertiesPortfolioHostInput } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/contracts/host-stubs';
-export function SuperadminPropertiesPortfolioMain({ navigation, tab, onNavigate }: SuperadminPropertiesPortfolioHostInput) {
-  const {activeTab,setActiveTab,selectedPG,setSelectedPG,search,setSearch,filteredPGs}=useSuperadminPropertiesPortfolioSelection(tab);
+export function SuperadminPropertiesPortfolioMain({ navigation, tab, onNavigate, onViewChange }: SuperadminPropertiesPortfolioHostInput) {
+  const {activeTab,setActiveTab,selectedPG,setSelectedPG,search,setSearch,filteredPGs}=useSuperadminPropertiesPortfolioSelection(tab, onViewChange);
 
 
 

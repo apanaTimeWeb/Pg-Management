@@ -17,6 +17,7 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              type="button" aria-pressed={activeTab === tab.id}
               onClick={() => tab.id === 'add' ? openOnboarding() : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
@@ -58,8 +59,8 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/30">
-                  {filteredPGs.map((pg, i) => (
-                    <tr key={i} className="hover:bg-bg-page/50 transition-colors">
+                  {filteredPGs.map((pg) => (
+                    <tr key={pg.id} className="hover:bg-bg-page/50 transition-colors">
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-3">
                           <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm ${
