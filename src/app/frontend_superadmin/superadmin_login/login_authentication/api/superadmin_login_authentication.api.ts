@@ -1,6 +1,6 @@
-// @ts-nocheck
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
+import { getSession, setSession, clearSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminLoginAuthenticationSession';
 
 import type { SessionUser, Role, User } from '@/lib/types/models';
 
@@ -19,35 +19,22 @@ export const authApi = {
       email: user.email,
       propertyId: user.propertyId,
       ownerId: user.ownerId,
-      // // // assignedPropertyIds: user.assignedPropertyIds,
+      assignedPropertyIds: user.assignedPropertyIds,
+      linkedStudentId: user.linkedStudentId,
       mustChangePassword: user.mustChangePassword
     };
 
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(STORAGE_KEYS.CURRENT_SESSION, JSON.stringify(sessionUser));
-    }
+    setSession(sessionUser);
     
     return sessionUser;
   },
 
-  logout() {
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem(STORAGE_KEYS.CURRENT_SESSION);
-    }
-  },
+  logout() { clearSession(); },
 
-  currentUser(): SessionUser | null {
-    if (typeof window === 'undefined') return null;
-    const data = localStorage.getItem(STORAGE_KEYS.CURRENT_SESSION);
-    return data ? JSON.parse(data) : null;
-  },
+  currentUser(): SessionUser | null { return getSession(); },
 
-  changePassword(userId: string, newPassword: string) {
-    const user = db.getById<User>(STORAGE_KEYS.USERS, userId);
-    if (!user) throw new Error('User not found');
-    db.update<User>(STORAGE_KEYS.USERS, userId, { 
-      password: newPassword, 
-      // // mustChangePassword: false 
-    });
+  changePassword(_userId: string, _newPassword: string): never {
+    // Never update plaintext credentials through an unauthenticated browser adapter.
+    throw new Error('Password change requires a verified server service.');
   }
 };

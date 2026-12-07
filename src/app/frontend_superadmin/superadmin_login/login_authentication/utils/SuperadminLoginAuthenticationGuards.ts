@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { getSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminLoginAuthenticationSession';
 
 import type { Role } from '@/lib/types/models';
