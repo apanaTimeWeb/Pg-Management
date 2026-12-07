@@ -133,3 +133,8 @@ Existing email/password demonstration form migrated to RHF/Zod, field labels/err
 ## Residual Batch 12
 
 The role host and guard now observe the same validated demonstration session snapshot via subscription, including same-adapter writes, relevant storage events and focus. No stale route-only visibility decision is retained. This remains client-controlled identity and does not establish server authentication or query-cache isolation. Regression source added and expanded, not executed.
+
+
+## Residual Batch 13
+
+Demonstration login adapter only selects active non-deleted Superadmin identities and refuses foreign expectedRole; currentUser filters to this role. Role host uses a separate query cache lifetime keyed by parsed session snapshot. Plaintext shared browser credentials and client claims remain P0, not trusted authentication. External consumers and actual host lifecycle remain unverified. Regression source updated, not executed.

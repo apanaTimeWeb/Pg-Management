@@ -157,3 +157,8 @@ Legacy settings form uses RHF/Zod and passes only validated draft fields; action
 ## Residual Batch 11
 
 Legacy settings adapter rejects empty, undefined, invalid and unknown update fields before storage reads or writes using existing draft schema. Existing local persistence is not platform policy enforcement. Regression source authored, not executed.
+
+
+## Residual Batch 13
+
+Legacy settings adapter selects non-deleted record, refuses deleted-only data rather than recreating the singleton, retains original key and empty-store defaults. Existing local storage and audit remain non-authoritative. Regression source expanded, not executed.

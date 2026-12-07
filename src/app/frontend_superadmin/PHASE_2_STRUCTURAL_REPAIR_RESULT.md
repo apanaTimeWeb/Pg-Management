@@ -155,3 +155,8 @@ Source commit `2ef2f50aa920ab1b3421e9ae3fe17300b5e355e2`. See PHASE_2_BATCH_REPA
 ## Residual Batch 12 checkpoint
 
 Source checkpoint `a6b8510a3f219454b91423acaf4afd4d352e4c5c`. See PHASE_2_BATCH_REPAIR_LEDGER.md for demonstration-session subscription and role visibility repair, legacy owner request/ticket deletion guards, pricing draft validation, 13 source readbacks and 41 resolved literal repository import occurrences. 615 tracked role files, 464 TS/TSX/declaration paths, 62 test source files; measured G3 range 5–15 across 26 capabilities. No server authorization or tenant-isolation claim, no runtime execution; Phase 2 remains partial.
+
+
+## Residual Batch 13 checkpoint
+
+Source checkpoint `3323c303057e1ce4ea957c046c65834dc2624270`. See PHASE_2_BATCH_REPAIR_LEDGER.md for identity-keyed role query cache lifetime, demo login role restriction, plan/settings soft-deletion and local audit metadata integrity; 11 source readbacks, 37 resolved literal repository import occurrences. 618 tracked role files, 467 TS/TSX/declaration paths, 64 test source files; 26 measured capability groups, G3 range 5–15. No server authorization or tenant isolation claim. Runtime/build excluded, full Phase 2 acceptance remains open.

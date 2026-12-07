@@ -125,3 +125,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_audit/audit_logs`; regis
 ## 22. Deliverables & Version History
 
 2026-12-07: source-preserving directory migration. Portability score: NOT_VERIFIED / 8. No release or final ZIP claim.
+
+
+## Residual Batch 13
+
+Legacy audit adapter projects existing known input fields explicitly; generated identity is not caller-overridable and unknown top-level fields are omitted. Local read excludes soft-deleted records. This does not establish actor authenticity, metadata redaction, retention or authoritative audit policy. Regression source authored, not executed.

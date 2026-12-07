@@ -151,3 +151,8 @@ Active create-plan preview extracted to a local native modal, existing fields an
 ## Residual Batch 11
 
 Legacy update adapter validates nonempty defined partial price/limit patches against existing form schema before writing. Rejects unknown fields including metadata and fields not exposed by this edit form; external callers of broad legacy signature require review. Local storage/audit remains non-authoritative. Regression source expanded, not executed.
+
+
+## Residual Batch 13
+
+Legacy plan adapter uses existing shared key, excludes deleted plan records and rejects missing/deleted update targets. Existing empty-store seed retained; no reseeding deleted-only records. Local audit write is nontransactional and not authoritative. Regression source expanded, not executed.
