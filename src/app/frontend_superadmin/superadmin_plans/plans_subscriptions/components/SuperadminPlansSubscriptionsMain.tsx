@@ -2,14 +2,12 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import type { SuperadminPlansSubscriptionsHostInput } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/contracts/host-stubs';
 import { Package, Check, X, Shield, Users, Building, Activity, Copy, Edit, Archive, Play, Pause, ChevronRight, Clock, ShieldCheck, CheckCircle, RefreshCcw, Bell, AlertCircle } from 'lucide-react';
 
 import { SuperadminPlansSubscriptionsRenewalPreview } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsRenewalPreview';
 
-export function SuperadminPlansSubscriptionsMain() {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams?.get('tab');
+export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPlansSubscriptionsHostInput = {}) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'plans');
 
   useEffect(() => {

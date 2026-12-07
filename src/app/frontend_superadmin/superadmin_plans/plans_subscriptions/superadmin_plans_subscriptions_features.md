@@ -15,6 +15,11 @@ portability_score: "NOT_VERIFIED/8"
 
 Subscription plans is part of the Superadmin role. Existing UI evidence: Pricing plans; active subscriptions; feature access; renewal workflows. Existing local plan adapter; entitlements and billing contracts not verified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Next.js page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; the first tab value is passed as an optional string. `SuperadminPlansSubscriptionsHostInput` in `contracts/host-stubs.d.ts` is consumed by the workspace and preview. Existing default, local tab state, feature access notice and archive selection remain unchanged.
+- Route presentation contract only. Retained legacy pricing adapter and its cross-role Owner consumer remain a dependency and persistence finding; verified subscription, renewal, pricing, authorization and tenant contracts remain CONTRACT_MISSING. Theme tokens are supplied by host CSS. No API or authentication ambient declaration is fabricated.
+
 ### Physical source inventory
 - `api/superadmin_plans_subscriptions.api.ts`
 - `components/SuperadminPlansSubscriptionsCard.tsx`
@@ -114,7 +119,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminPlansSubscriptionsPreviewHarness.tsx`. Regression test: `tests/SuperadminPlansSubscriptionsPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_plans/plans_subscriptions/tests/SuperadminPlansSubscriptionsPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; Next.js navigation is supplied by a test-only route shim. Existing legacy local-storage service remains a host dependency. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminPlansSubscriptionsPreviewHarness.tsx`. Regression test: `tests/SuperadminPlansSubscriptionsPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_plans/plans_subscriptions/tests/SuperadminPlansSubscriptionsPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; Route input is explicit; the preview test no longer mocks Next navigation. Existing legacy local-storage service remains a host dependency. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
