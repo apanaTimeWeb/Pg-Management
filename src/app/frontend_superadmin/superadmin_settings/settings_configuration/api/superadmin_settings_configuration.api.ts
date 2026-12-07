@@ -65,47 +65,14 @@ export const settingsApi = {
     return updated;
   },
 
+  // A browser-wide export can expose credentials, session data and other tenants.
+  // Until a server-authorized, scoped and redacted backup contract exists, fail closed.
   exportDatabase(): string {
-    if (typeof window === 'undefined') return '{}';
-    const data: Record<string, unknown> = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key && key.startsWith('spg_')) {
-        try {
-          data[key] = JSON.parse(localStorage.getItem(key) || '[]');
-        } catch {
-          data[key] = localStorage.getItem(key);
-        }
-      }
-    }
-    return JSON.stringify(data, null, 2);
+    throw new Error('Database export is unavailable: verified backup authorization is required.');
   },
 
-  importDatabase(jsonData: string): boolean {
-    if (typeof window === 'undefined') return false;
-    try {
-      const data = JSON.parse(jsonData);
-      // Clear existing spg_ keys
-      const keysToRemove = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key && key.startsWith('spg_')) {
-          keysToRemove.push(key);
-        }
-      }
-      keysToRemove.forEach(k => localStorage.removeItem(k));
-
-      // Import new data
-      for (const [key, value] of Object.entries(data)) {
-        if (key.startsWith('spg_')) {
-          localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
-        }
-      }
-      return true;
-    } catch (err: any) {
-      console.error('Import failed', err);
-      return false;
-    }
+  importDatabase(_jsonData: string): boolean {
+    // Never parse, delete or overwrite browser business/session data here.
+    return false;
   }
 };
-

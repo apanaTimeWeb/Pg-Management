@@ -1,50 +1,22 @@
-// @ts-nocheck
-// RESPONSIBILITY: Renders the SuperadminSettingsConfigurationDataSync component.
-import React from 'react';
+'use client';
 import { Database, Download, Upload, AlertTriangle } from 'lucide-react';
-
 import type { SuperadminSettingsConfigurationDataSyncProps } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
 
-export const SuperadminSettingsConfigurationDataSync: React.FC<SuperadminSettingsConfigurationDataSyncProps> = ({ handleExport, handleImport, isImporting }) => {
+export function SuperadminSettingsConfigurationDataSync(_props: SuperadminSettingsConfigurationDataSyncProps) {
   return (
-    <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm mt-8">
-      <div className="bg-page border-b border p-4 flex items-center gap-2">
-        <Database className="w-5 h-5 text-primary" />
-        <h2 className="font-bold text-primary">Data Management</h2>
+    <section className="bg-card border border-border rounded-xl overflow-hidden mt-8" aria-label="Data Management">
+      <div className="bg-bg-page border-b border-border p-4 flex items-center gap-2">
+        <Database className="w-5 h-5 text-primary" aria-hidden="true"/>
+        <h2 className="font-bold text-text-primary">Data Management</h2>
       </div>
-      <div className="p-6">
-        <p className="text-sm text-secondary mb-6">
-          Export the entire LocalStorage database to a JSON file, or import an existing backup. Useful for demos, migrations, or backend mapping.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 mb-6">
-          <button 
-            onClick={handleExport}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-input hover:bg-primary-subtle hover:text-primary border border hover:border-primary rounded-[var(--radius-md,8px)] motion-safe:transition-all font-medium text-primary"
-          >
-            <Download className="w-5 h-5" />
-            Export JSON Backup
-          </button>
-          
-          <label className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-danger-bg text-danger hover:bg-red-900/40 border border-danger rounded-[var(--radius-md,8px)] motion-safe:transition-all font-medium cursor-pointer ${isImporting ? 'opacity-50 cursor-not-allowed' : ''}`}>
-            <Upload className="w-5 h-5" />
-            {isImporting ? 'Importing...' : 'Import & Replace DB'}
-            <input 
-              type="file" 
-              accept=".json" 
-              className="hidden" 
-              onChange={handleImport}
-              disabled={isImporting}
-            />
-          </label>
+      <div className="p-6 space-y-4">
+        <p role="status" className="text-sm text-text-secondary">Backup and restore require verified server authorization, tenant scope, redaction and restore validation. Browser-wide export and replacement are unavailable.</p>
+        <div className="flex flex-col sm:flex-row gap-4">
+          <button type="button" disabled className="flex-1 min-h-11 flex items-center justify-center gap-2 border border-border rounded-lg px-4 py-3 text-text-secondary disabled:opacity-60"><Download className="w-5 h-5" aria-hidden="true"/> Export JSON Backup</button>
+          <button type="button" disabled className="flex-1 min-h-11 flex items-center justify-center gap-2 border border-border rounded-lg px-4 py-3 text-text-secondary disabled:opacity-60"><Upload className="w-5 h-5" aria-hidden="true"/> Import &amp; Replace DB</button>
         </div>
-
-        <div className="bg-warning-bg border border-warning text-warning p-4 rounded-[var(--radius-md,8px)] flex gap-3 text-sm">
-          <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
-          <div>
-            <strong>Warning:</strong> Importing a JSON backup will completely wipe the current state of the application and replace it with the uploaded data. Please ensure you have exported a recent backup before importing.
-          </div>
-        </div>
+        <p className="bg-warning-bg border border-warning rounded-lg p-4 flex gap-3 text-sm text-text-primary"><AlertTriangle className="w-5 h-5 shrink-0 text-warning" aria-hidden="true"/> No local data is read, exported, deleted or replaced by these controls.</p>
       </div>
-    </div>
+    </section>
   );
-};
+}

@@ -137,3 +137,8 @@ Source checkpoint `d8e14a87ee14ba7841a75f3412777c62c826a0f4`: 14 executable busi
 - `components/SuperadminSettingsConfigurationStoragePreview.tsx`
 
 This user-approved static-only continuation does not execute runtime tests or build. The local preview harness remains, while complete standalone host contracts, canonical MSW transport coverage and backend lifecycle alignment are not established. See role-level PHASE_2_STATIC_HANDOFF.md for measured evidence and outstanding source findings.
+
+
+## Batch 6 security containment
+
+The legacy whole-browser backup/restore surface exposed all `spg_` storage entries, including session and potentially credentials or other tenant records. Export now throws an explicit unavailable-service error and import returns false without parsing or modifying storage. Legacy handler signatures remain for existing callers, but no file access, raw confirmation or download is performed. Both controls are visible and disabled. This intentionally disables unsafe legacy behavior, not a replacement backup service; verified server-scoped backup/restore remains CONTRACT_MISSING. The existing settings read/write adapter remains a separate P0 persistence finding. Regression tests authored, not executed.
