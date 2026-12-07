@@ -11,9 +11,9 @@ export interface SuperAdminAuditLog {
   createdAt: string;
 }
 
-export interface SuperAdminAuditLogsHeaderProps {}
+export interface SuperadminAuditLogsHeaderProps {}
 
-export interface SuperAdminAuditLogsFiltersProps {
+export interface SuperadminAuditLogsFiltersProps {
   search: string;
   setSearch: (val: string) => void;
   roleFilter: string;
@@ -21,7 +21,7 @@ export interface SuperAdminAuditLogsFiltersProps {
   filters: string[];
 }
 
-export interface SuperAdminAuditLogsTimelineProps {
+export interface SuperadminAuditLogsTimelineProps {
   logs: SuperAdminAuditLog[];
   currentPage: number;
   totalPages: number;

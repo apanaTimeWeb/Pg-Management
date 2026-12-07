@@ -4,9 +4,9 @@
 
 import { useState, useEffect } from 'react';
 import { MOCK_AUDIT_LOGS } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/mocks/superadmin_audit_logs_mock_audit_logs';
-import type { SuperAdminAuditLog } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperAdminAuditLogs.types';
+import type { SuperAdminAuditLog } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperadminAuditLogs.types';
 
-export function SuperadminUseSuperAdminAuditLogsData() {
+export function useSuperadminAuditLogsData() {
   const [logs] = useState<SuperAdminAuditLog[]>(MOCK_AUDIT_LOGS as SuperAdminAuditLog[]);
   const [loading] = useState(false);
 

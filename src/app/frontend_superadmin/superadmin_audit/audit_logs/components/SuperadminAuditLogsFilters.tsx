@@ -1,11 +1,11 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminAuditLogsFilters component.
+// RESPONSIBILITY: Renders the SuperadminAuditLogsFilters component.
 import React from 'react';
 import { Search } from 'lucide-react';
 
-import type { SuperAdminAuditLogsFiltersProps } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperAdminAuditLogs.types';
+import type { SuperadminAuditLogsFiltersProps } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperadminAuditLogs.types';
 
-export const SuperAdminAuditLogsFilters: React.FC<SuperAdminAuditLogsFiltersProps> = ({ search, setSearch, roleFilter, setRoleFilter, filters }) => {
+export const SuperadminAuditLogsFilters: React.FC<SuperadminAuditLogsFiltersProps> = ({ search, setSearch, roleFilter, setRoleFilter, filters }) => {
   return (
     <div className="p-4 border-b border flex flex-col sm:flex-row gap-4 justify-between items-center bg-card rounded-t-[var(--radius-lg,12px)]">
       <div className="flex gap-2">

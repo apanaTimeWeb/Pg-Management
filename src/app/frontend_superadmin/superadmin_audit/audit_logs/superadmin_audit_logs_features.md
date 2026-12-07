@@ -17,17 +17,17 @@ Platform audit and security is part of the Superadmin role. Existing UI evidence
 
 ### Physical source inventory
 - `api/SuperadminAudit.ts`
-- `components/SuperAdminAuditLogsFilters.tsx`
-- `components/SuperAdminAuditLogsHeader.tsx`
-- `components/SuperAdminAuditLogsTimeline.tsx`
-- `components/SuperadminAuditSecurityMain.tsx`
+- `components/SuperadminAuditLogsFilters.tsx`
+- `components/SuperadminAuditLogsHeader.tsx`
+- `components/SuperadminAuditLogsTimeline.tsx`
+- `components/SuperadminAuditLogsMain.tsx`
 - `config/superadmin_audit_logs.url_config.ts`
 - `error.tsx`
-- `hooks/SuperadminUseSuperAdminAuditLogsData.ts`
+- `hooks/useSuperadminAuditLogsData.ts`
 - `loading.tsx`
 - `mocks/superadmin_audit_logs_mock_audit_logs.ts`
 - `page.tsx`
-- `types/SuperAdminAuditLogs.types.ts`
+- `types/SuperadminAuditLogs.types.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -35,10 +35,10 @@ Route: `/frontend_superadmin/superadmin_audit/audit_logs`.
 
 Observed capabilities: Audit logs; login activity; active sessions; security alerts
 
-- `components/SuperAdminAuditLogsFilters.tsx`
-- `components/SuperAdminAuditLogsHeader.tsx`
-- `components/SuperAdminAuditLogsTimeline.tsx`
-- `components/SuperadminAuditSecurityMain.tsx`
+- `components/SuperadminAuditLogsFilters.tsx`
+- `components/SuperadminAuditLogsHeader.tsx`
+- `components/SuperadminAuditLogsTimeline.tsx`
+- `components/SuperadminAuditLogsMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
@@ -51,7 +51,7 @@ Canonical route contract: `config/superadmin_audit_logs.url_config.ts`. Existing
 
 ## 5. Query Key Registry & Server State
 
-Existing hooks: `hooks/SuperadminUseSuperAdminAuditLogsData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
+Existing hooks: `hooks/useSuperadminAuditLogsData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
 
 ## 6. Mutation Inventory & Lifecycle Operations
 

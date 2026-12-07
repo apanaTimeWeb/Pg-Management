@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ShieldCheck, History, LogIn, Monitor, ShieldAlert, Search, Filter, Eye, AlertTriangle, UserX, CheckCircle, MapPin, MonitorSmartphone } from 'lucide-react';
 
-export function SuperadminAuditSecurityMain() {
+export function SuperadminAuditLogsMain() {
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'auditLogs');

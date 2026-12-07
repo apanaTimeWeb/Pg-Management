@@ -1,13 +1,13 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminAuditLogsTimeline component.
+// RESPONSIBILITY: Renders the SuperadminAuditLogsTimeline component.
 import React from 'react';
 import { Shield, Clock } from 'lucide-react';
 
 import { Pagination } from '@/components/ui/Pagination';
 
-import type { SuperAdminAuditLogsTimelineProps } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperAdminAuditLogs.types';
+import type { SuperadminAuditLogsTimelineProps } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperadminAuditLogs.types';
 
-export const SuperAdminAuditLogsTimeline: React.FC<SuperAdminAuditLogsTimelineProps> = ({ logs, currentPage, totalPages, setCurrentPage }) => {
+export const SuperadminAuditLogsTimeline: React.FC<SuperadminAuditLogsTimelineProps> = ({ logs, currentPage, totalPages, setCurrentPage }) => {
   return (
     <>
       <div className="overflow-x-auto p-4 sm:p-6">
