@@ -38,7 +38,7 @@ export function SuperadminBackupsRecoveryMain({ tab: tabQuery, onViewChange }: S
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
         <div className="relative z-10">
-          <h1 className="text-3xl font-black mb-2 flex items-center gap-3">
+          <h1 className="text-2xl sm:text-3xl font-black mb-2 flex flex-wrap items-center gap-3 text-text-primary">
             <Server className="w-8 h-8" /> System Backups & Recovery
           </h1>
           <p className="text-text-secondary font-medium max-w-xl">
@@ -48,7 +48,7 @@ export function SuperadminBackupsRecoveryMain({ tab: tabQuery, onViewChange }: S
             <div className="inline-flex items-center gap-2 bg-bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
               <Cloud className="w-4 h-4" /> Storage: 45.2 GB Used (85% Free)
             </div>
-            <div className="inline-flex items-center gap-2 bg-success-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-success/30">
+            <div className="inline-flex items-center gap-2 bg-success-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-success">
               <ShieldCheck className="w-4 h-4" /> Last Backup: 2 hrs ago
             </div>
           </div>
@@ -58,7 +58,7 @@ export function SuperadminBackupsRecoveryMain({ tab: tabQuery, onViewChange }: S
       <div className="flex flex-col space-y-6">
         
         {/* Top Navigation Tabs */}
-        <div className="bg-card border border-border/50 rounded-3xl p-2 shadow-sm flex items-center overflow-x-auto scrollbar-hide">
+        <div className="bg-card border border-border rounded-3xl p-2 shadow-sm flex items-center overflow-x-auto scrollbar-hide">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -66,12 +66,12 @@ export function SuperadminBackupsRecoveryMain({ tab: tabQuery, onViewChange }: S
               onClick={() => onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
-                  ? 'bg-primary-subtle text-theme-primary shadow-sm' 
-                  : 'text-secondary hover:bg-bg-page hover:text-primary'
+                  ? 'bg-primary-subtle text-text-primary shadow-sm' 
+                  : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'
               }`}
             >
               <div className={`p-1.5 rounded-lg ${activeTab === tab.id ? 'bg-primary-subtle' : 'bg-transparent'}`}>
-                <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-theme-primary' : tab.color}`} />
+                <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-text-primary' : tab.color}`} />
               </div>
               {tab.label}
             </button>

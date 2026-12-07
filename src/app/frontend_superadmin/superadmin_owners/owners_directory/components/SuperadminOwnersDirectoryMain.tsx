@@ -57,7 +57,7 @@ export function SuperadminOwnersDirectoryMain({ tab: tabQuery, onViewChange }: S
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <h1 className="text-3xl font-black mb-2 flex items-center gap-3">
+            <h1 className="text-2xl sm:text-3xl font-black mb-2 flex flex-wrap items-center gap-3 text-text-primary">
               <Shield className="w-8 h-8" /> Admin / Owner Management
             </h1>
             <p className="text-text-secondary font-medium">

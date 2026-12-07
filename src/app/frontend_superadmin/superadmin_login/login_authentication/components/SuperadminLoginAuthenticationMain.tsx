@@ -36,14 +36,14 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
         
         <div className="absolute top-8 right-8 lg:hidden">{themeToggle}</div>
         <div className="absolute top-8 left-8 lg:left-16">
-          {homeLink ?? <a href="/" className="font-bold text-2xl tracking-tight text-text-primary"><span className="text-theme-primary">Smart</span>PG</a>}
+          {homeLink ?? <a href="/" className="font-bold text-2xl tracking-tight text-text-primary"><span className="text-text-primary">Smart</span>PG</a>}
         </div>
 
         <div className="w-full max-w-md mx-auto mt-16">
           <div className="inline-flex items-center justify-center p-3 bg-danger-bg rounded-xl mb-6 border border-danger shadow-sm">
             <Shield className="w-8 h-8 text-danger" />
           </div>
-          <h1 className="text-3xl font-extrabold text-text-primary tracking-tight mb-2">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-text-primary tracking-tight mb-2">
             Platform Admin
           </h1>
           <p className="text-sm text-text-secondary mb-8">
@@ -64,7 +64,7 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
                 aria-invalid={!!errors.email}
                 aria-describedby={errors.email ? "superadmin-login-email-error" : undefined}
                 {...register("email")}
-                className="w-full px-4 py-3 border border-border bg-input rounded-[var(--radius-sm)] shadow-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-text-primary motion-safe:transition-all"
+                className="w-full px-4 py-3 border border-border bg-input rounded-[var(--radius-sm)] shadow-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus focus:border-transparent text-text-primary motion-safe:transition-all"
                 placeholder="admin@smartpg.com"
               />
               {errors.email && <p id="superadmin-login-email-error" role="alert" className="text-sm text-danger">{errors.email.message}</p>}
@@ -84,7 +84,7 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
                   aria-invalid={!!errors.password}
                   aria-describedby={errors.password ? "superadmin-login-password-error" : undefined}
                   {...register("password")}
-                  className="w-full px-4 py-3 pr-12 border border-border bg-input rounded-[var(--radius-sm)] shadow-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-text-primary motion-safe:transition-all"
+                  className="w-full px-4 py-3 pr-12 border border-border bg-input rounded-[var(--radius-sm)] shadow-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus focus:border-transparent text-text-primary motion-safe:transition-all"
                   placeholder="••••••••"
                 />
                 <button
@@ -92,7 +92,7 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 min-w-11 px-3 flex items-center justify-center text-text-secondary hover:text-text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                  className="absolute inset-y-0 right-0 min-w-11 px-3 flex items-center justify-center text-text-secondary hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus"
                 >
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
@@ -109,7 +109,7 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 px-4 rounded-[var(--radius-sm)] shadow-lg text-sm font-bold text-text-primary bg-primary-subtle border border-border hover:bg-overlay focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-70 motion-safe:transition-all motion-safe:hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2"
+              className="w-full py-3 px-4 rounded-[var(--radius-sm)] shadow-lg text-sm font-bold text-text-primary bg-primary-subtle border border-border hover:bg-overlay focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-border-focus disabled:opacity-70 motion-safe:transition-all motion-safe:hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2"
             >
               {isSubmitting ? 'Authenticating...' : 'Access Console'}
             </button>

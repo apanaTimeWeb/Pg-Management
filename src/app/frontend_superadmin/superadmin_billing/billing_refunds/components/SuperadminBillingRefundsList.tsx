@@ -11,28 +11,28 @@ export function SuperadminBillingRefundsList({ records, onSelect }: { records: r
       </div>
     </div>
 
-    <div className="flex-1 overflow-auto p-4">
-      <table className="w-full text-left border-collapse whitespace-nowrap">
+    <div role="region" aria-label="Refund Requests table scroll area" tabIndex={0} className="flex-1 min-w-0 overflow-auto p-4 focus-visible:ring-2 focus-visible:ring-border-focus">
+      <table aria-label="Refund Requests" className="w-full text-left border-collapse whitespace-nowrap">
         <thead>
           <tr className="bg-bg-page border-b border-border">
-            <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Refund ID</th>
-            <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Invoice / PG</th>
-            <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Reason</th>
-            <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-right">Amount</th>
-            <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-center">Status</th>
-            <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-right">Action</th>
+            <th scope="col" className="sticky start-0 z-10 bg-bg-page py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">Refund ID</th>
+            <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">Invoice / PG</th>
+            <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">Reason</th>
+            <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider text-right">Amount</th>
+            <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider text-center">Status</th>
+            <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider text-right">Action</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
           {records.length===0 && <tr><td colSpan={6} className="p-6 text-center text-text-secondary">No refund sample records available.</td></tr>}
           {records.map(ref => (
             <tr key={ref.id} className="hover:bg-bg-page motion-safe:transition-colors">
-              <td className="py-4 px-4 font-bold text-text-primary">{ref.id}</td>
+              <td className="sticky start-0 z-10 bg-card py-4 px-4 font-bold text-text-primary">{ref.id}</td>
               <td className="py-4 px-4">
                 <div className="font-bold text-text-primary">{ref.invoiceId}</div>
-                <div className="text-xs text-secondary font-medium">{ref.pg}</div>
+                <div className="text-xs text-text-secondary font-medium">{ref.pg}</div>
               </td>
-              <td className="py-4 px-4 text-sm text-secondary font-medium truncate max-w-48" title={ref.reason}>{ref.reason}</td>
+              <td className="py-4 px-4 text-sm text-text-secondary font-medium truncate max-w-48" title={ref.reason}>{ref.reason}</td>
               <td className="py-4 px-4 text-right text-sm font-black text-danger">{ref.amount}</td>
               <td className="py-4 px-4 text-center">
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold ${

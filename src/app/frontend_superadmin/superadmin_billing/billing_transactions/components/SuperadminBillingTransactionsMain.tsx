@@ -19,7 +19,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
   const tabs = [
     { id: 'transactions', label: 'All Transactions', icon: Activity, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'subscriptions', label: 'Subscription Payments', icon: RefreshCcw, color: 'text-success', bg: 'bg-success-bg' },
-    { id: 'invoices', label: 'Invoices', icon: Receipt, color: 'text-theme-primary', bg: 'bg-primary-subtle' },
+    { id: 'invoices', label: 'Invoices', icon: Receipt, color: 'text-text-primary', bg: 'bg-primary-subtle' },
     { id: 'refunds', label: 'Refunds Management', icon: AlertCircle, color: 'text-warning', bg: 'bg-warning-bg' },
     { id: 'failed', label: 'Failed Payments', icon: XCircle, color: 'text-danger', bg: 'bg-danger-bg' },
     { id: 'outstanding', label: 'Outstanding Dues', icon: Landmark, color: 'text-purple', bg: 'bg-purple-bg' },
@@ -43,7 +43,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <h1 className="text-3xl font-black mb-2 flex items-center gap-3">
+            <h1 className="text-2xl sm:text-3xl font-black mb-2 flex flex-wrap items-center gap-3 text-text-primary">
               <CreditCard className="w-8 h-8" /> Billing & Payments
             </h1>
             <p className="text-text-secondary font-medium max-w-xl">
@@ -64,7 +64,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
       <div className="flex flex-col space-y-6">
         
         {/* Top Navigation Tabs */}
-        <div className="bg-card border border-border/50 rounded-3xl p-2 shadow-sm flex items-center overflow-x-auto scrollbar-hide">
+        <div className="bg-card border border-border rounded-3xl p-2 shadow-sm flex items-center overflow-x-auto scrollbar-hide">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -72,12 +72,12 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
               onClick={() => { if (tab.id === 'invoices') onNavigate(navigation.invoiceHref); else if (tab.id === 'refunds') onNavigate(navigation.refundHref); else if (onViewChange) onViewChange(tab.id); else setActiveTab(tab.id); }}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
-                  ? 'bg-primary-subtle text-theme-primary shadow-sm' 
-                  : 'text-secondary hover:bg-bg-page hover:text-primary'
+                  ? 'bg-primary-subtle text-text-primary shadow-sm' 
+                  : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'
               }`}
             >
               <div className={`p-1.5 rounded-lg ${activeTab === tab.id ? tab.bg : 'bg-transparent'}`}>
-                <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-theme-primary' : tab.color}`} />
+                <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-text-primary' : tab.color}`} />
               </div>
               {tab.label}
             </button>
@@ -85,7 +85,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
         </div>
 
         {/* Dynamic Content Area */}
-        <div className="w-full bg-card border border-border/50 rounded-3xl shadow-sm flex flex-col h-[800px] overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-8 motion-safe:duration-xslow relative">
+        <div className="w-full bg-card border border-border rounded-3xl shadow-sm flex flex-col h-[800px] overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-8 motion-safe:duration-xslow relative">
           
           {/* INVOICES SECTION */}
 
@@ -101,9 +101,9 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
 
           {/* FALLBACK FOR OTHER TABS */}
           {activeTab !== 'invoices' && activeTab !== 'refunds' && (
-             <div className="flex items-center justify-center h-full text-secondary font-medium flex-col gap-4">
+             <div className="flex items-center justify-center h-full text-text-secondary font-medium flex-col gap-4">
                 <PieChart className="w-16 h-16 opacity-20" />
-                <p role="status">No verified financial data service for <span className="font-bold text-primary uppercase">{activeTab}</span>.</p>
+                <p role="status">No verified financial data service for <span className="font-bold text-text-primary uppercase">{activeTab}</span>.</p>
              </div>
           )}
 
