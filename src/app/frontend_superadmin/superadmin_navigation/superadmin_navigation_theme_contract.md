@@ -1,0 +1,2 @@
+# Navigation theme contract
+Consumes host semantic classes: bg-page, bg-card, bg-sidebar, bg-header, bg-input, bg-overlay, bg-primary-subtle, border-border, text-text-primary, text-text-secondary; host radius and focus defaults. No raw color literals in shell JSX. Host canonical gold palette, @theme inline and accessibility token mapping are unresolved and require separately authorized global host migration. No final visual conformance claim.

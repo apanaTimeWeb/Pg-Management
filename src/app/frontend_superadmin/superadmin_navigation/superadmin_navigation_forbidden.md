@@ -1,0 +1,2 @@
+# Forbidden dependencies
+Navigation must not import feature business components, stores, hooks, data services, fixtures or schemas. Feature dependencies are typed route configuration only. Role provider and UI shell primitives are infrastructure. No invented routes or backend search/notification payloads. No raw browser confirmation, fake live data or direct business writes. Transitional host auth and theme defects are recorded in features.md.
