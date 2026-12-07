@@ -2,12 +2,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import type { SuperadminAuditLogsHostInput } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/contracts/host-stubs';
 import { ShieldCheck, History, LogIn, Monitor, ShieldAlert, Search, Filter, Eye, AlertTriangle, UserX, CheckCircle, MapPin, MonitorSmartphone } from 'lucide-react';
 
-export function SuperadminAuditLogsMain() {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams.get('tab');
+export function SuperadminAuditLogsMain({ tab: tabQuery }: SuperadminAuditLogsHostInput = {}) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'auditLogs');
 
   useEffect(() => {
