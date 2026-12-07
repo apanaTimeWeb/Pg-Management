@@ -27,6 +27,7 @@ describe('legacy ticket adapter validation', () => {
     } finally { insert.mockRestore(); update.mockRestore(); }
   });
   it('rejects malformed direct-call drafts before persistence and normalizes valid form input', () => {
+    const read = vi.spyOn(db, 'getAll').mockReturnValue([]);
     const insert = vi.spyOn(db, 'insert').mockImplementation((_key, item) => item);
     try {
       for (const invalid of [null, {}, {ownerId:42,title:'Demo',description:'Demo',priority:'Low'}, {ownerId:'demo',title:'  ',description:'Demo',priority:'Low'}]) {
@@ -36,7 +37,7 @@ describe('legacy ticket adapter validation', () => {
       const record = ticketsApi.createTicketOnBehalf({ownerId:' demo ',title:' Demo ',description:' Description ',priority:'Low'});
       expect(record).toMatchObject({ownerId:'demo',title:'Demo',description:'Description',priority:'Low',status:'Open',isDeleted:false});
       expect(insert).toHaveBeenCalledTimes(1);
-    } finally { insert.mockRestore(); }
+    } finally { read.mockRestore(); insert.mockRestore(); }
   });
 });
 
@@ -77,4 +78,17 @@ it('refuses ambiguous duplicate target identities before a local mutation', () =
   const update = vi.spyOn(db,'update');
   try { expect(() => ticketsApi.updateTicketStatus('demo','Resolved')).toThrow('Invalid or duplicate local demonstration records.'); expect(update).not.toHaveBeenCalled(); }
   finally { read.mockRestore(); update.mockRestore(); }
+});
+
+it('refuses to append to duplicate or malformed active collections', () => {
+  const draft = {ownerId:'demo',title:'Demo',description:'Description',priority:'Low'};
+  const row = {id:'existing',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false};
+  const read = vi.spyOn(db,'getAll').mockReturnValue([row,{...row}]);
+  const insert = vi.spyOn(db,'insert');
+  try {
+    expect(() => ticketsApi.createTicketOnBehalf(draft)).toThrow('Invalid or duplicate local demonstration records.');
+    read.mockReturnValue([row]);
+    expect(() => ticketsApi.createTicketOnBehalf(draft)).toThrow('Invalid local demonstration record.');
+    expect(insert).not.toHaveBeenCalled();
+  } finally { read.mockRestore(); insert.mockRestore(); }
 });

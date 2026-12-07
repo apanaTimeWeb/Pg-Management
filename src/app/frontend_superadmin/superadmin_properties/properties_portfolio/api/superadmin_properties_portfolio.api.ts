@@ -53,6 +53,10 @@ export const pricingApi = {
       updatedBy: actorId,
       isDeleted: false
     };
+    // Validate the existing collection before appending; this is not cross-tab atomicity.
+    const existing = readStoredRows(db.getAll<PricingRule>(STORAGE_KEYS.PRICING_RULES));
+    existing.filter(row => !row.isDeleted).forEach(readStoredRecord);
+    if (existing.some(row => row.id === newRule.id)) throw new Error('Duplicate local demonstration identity.');
     db.insert(STORAGE_KEYS.PRICING_RULES, newRule);
     return newRule;
   },

@@ -80,6 +80,10 @@ export const ownerRequestsApi = {
       updatedBy: 'public',
       isDeleted: false
     };
+    // Validate the existing collection before appending; this is not cross-tab atomicity.
+    const existing = readStoredRows(db.getAll<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS));
+    existing.filter(row => !row.isDeleted).forEach(readStoredRecord);
+    if (existing.some(row => row.id === req.id)) throw new Error('Duplicate local demonstration identity.');
     return db.insert(STORAGE_KEYS.OWNER_REQUESTS, req);
   },
   

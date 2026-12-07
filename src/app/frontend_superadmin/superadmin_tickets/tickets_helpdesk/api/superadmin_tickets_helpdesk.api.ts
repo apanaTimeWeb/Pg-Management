@@ -86,6 +86,10 @@ export const ticketsApi = {
       updatedBy: 'superadmin',
       isDeleted: false
     };
+    // Validate the existing collection before appending; this is not cross-tab atomicity.
+    const existing = readStoredRows(db.getAll<Ticket>(STORAGE_KEYS.TICKETS));
+    existing.filter(row => !row.isDeleted).forEach(readStoredRecord);
+    if (existing.some(row => row.id === ticket.id)) throw new Error('Duplicate local demonstration identity.');
     db.insert(STORAGE_KEYS.TICKETS, ticket);
     return ticket;
   },

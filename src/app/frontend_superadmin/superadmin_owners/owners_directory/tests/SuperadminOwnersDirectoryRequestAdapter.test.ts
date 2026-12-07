@@ -29,6 +29,7 @@ describe('legacy owner-request input preservation', () => {
     } finally { read.mockRestore(); update.mockRestore(); }
   });
   it('keeps submitted source fields and generates lifecycle metadata', () => {
+    const read = vi.spyOn(db, 'getAll').mockReturnValue([]);
     const insert = vi.spyOn(db, 'insert').mockImplementation((_key, item) => item);
     try {
       const input = {name:'Demo', businessName:'Demo PG', email:'demo@example.test', phone:'0000000000', city:'Demo city', pgCount:2, bedCount:40, planId:'p1', gst:'demo', message:'Demo request'};
@@ -36,7 +37,7 @@ describe('legacy owner-request input preservation', () => {
       expect(record).toMatchObject({...input, status:'Pending', isDeleted:false, createdBy:'public'});
       expect(record.id).toBeTruthy();
       expect(insert).toHaveBeenCalledWith(STORAGE_KEYS.OWNER_REQUESTS, record);
-    } finally { insert.mockRestore(); }
+    } finally { read.mockRestore(); insert.mockRestore(); }
   });
   it('rejects malformed request drafts without persistence', () => {
     const insert = vi.spyOn(db, 'insert');
@@ -100,4 +101,17 @@ it('refuses ambiguous duplicate target identities before a local mutation', () =
   const update = vi.spyOn(db,'update');
   try { expect(() => ownerRequestsApi.updateStatus('demo','Approved')).toThrow('Invalid or duplicate local demonstration records.'); expect(update).not.toHaveBeenCalled(); }
   finally { read.mockRestore(); update.mockRestore(); }
+});
+
+it('refuses to append to duplicate or malformed active collections', () => {
+  const draft = {name:'Demo',businessName:'Demo PG',email:'demo@example.test',phone:'0000000000',city:'Demo',pgCount:1,bedCount:20};
+  const row = {id:'existing',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false};
+  const read = vi.spyOn(db,'getAll').mockReturnValue([row,{...row}]);
+  const insert = vi.spyOn(db,'insert');
+  try {
+    expect(() => ownerRequestsApi.create(draft)).toThrow('Invalid or duplicate local demonstration records.');
+    read.mockReturnValue([row]);
+    expect(() => ownerRequestsApi.create(draft)).toThrow('Invalid local demonstration record.');
+    expect(insert).not.toHaveBeenCalled();
+  } finally { read.mockRestore(); insert.mockRestore(); }
 });
