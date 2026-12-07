@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Identity management is part of the Superadmin role. Existing UI evidence: Residents; managers; cooks; verification queue; restricted accounts; user profile. Existing user status/role filters; authoritative identity and permission API unverified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `components/SuperadminUserManagementMain.tsx`
+- `components/SuperadminUsersDirectoryMain.tsx`
 - `config/superadmin_users_directory.url_config.ts`
 - `page.tsx`
 
@@ -26,7 +26,7 @@ Route: `/frontend_superadmin/superadmin_users/users_directory`.
 
 Observed capabilities: Residents; managers; cooks; verification queue; restricted accounts; user profile
 
-- `components/SuperadminUserManagementMain.tsx`
+- `components/SuperadminUsersDirectoryMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows

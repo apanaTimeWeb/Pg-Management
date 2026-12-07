@@ -3,7 +3,7 @@ import { Users, Download } from 'lucide-react';
 import {useSuperadminUsersDirectorySelection} from '@/app/frontend_superadmin/superadmin_users/users_directory/hooks/useSuperadminUsersDirectorySelection';
 import {SuperadminUsersDirectoryTable} from '@/app/frontend_superadmin/superadmin_users/users_directory/components/SuperadminUsersDirectoryTable';
 import {SuperadminUsersDirectoryDetail} from '@/app/frontend_superadmin/superadmin_users/users_directory/components/SuperadminUsersDirectoryDetail';
-export function SuperadminUserManagementMain(){const {view,selected,select,records,search,setSearch}=useSuperadminUsersDirectorySelection();
+export function SuperadminUsersDirectoryMain(){const {view,selected,select,records,search,setSearch}=useSuperadminUsersDirectorySelection();
   return (
     <div className="w-full h-full space-y-6 pb-20">
       
