@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { SuperAdminRequireSuperAdmin } from '@/app/frontend_superadmin/superadmin_login/login_authentication/components/SuperAdminRequireSuperAdmin';
+import { SuperadminLoginAuthenticationGuard } from '@/app/frontend_superadmin/superadmin_login/login_authentication/components/SuperadminLoginAuthenticationGuard';
 import { getSession, clearSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminSession';
 import { SuperadminI18nProvider } from '@/app/frontend_superadmin/SuperadminI18n';
 import { SuperadminNavigationShell } from '@/app/frontend_superadmin/superadmin_navigation/components/SuperadminNavigationShell';
@@ -19,12 +19,12 @@ export default function SuperAdminLayout({ children }: { children: ReactNode }) 
   const [identity, setIdentity] = useState<SuperadminProfileIdentity>(null);
   const [logoutOpen, setLogoutOpen] = useState(false);
   useEffect(() => { const session = getSession(); setIdentity(session?.role === 'superadmin' ? { name: session.name, email: session.email } : null); }, [pathname]);
-  return <SuperAdminRequireSuperAdmin dashboardHref={SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES.screen}>
+  return <SuperadminLoginAuthenticationGuard dashboardHref={SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES.screen}>
     <SuperadminI18nProvider>
       <SuperadminProfileIdentityProvider identity={identity}>
         <SuperadminNavigationShell adminName={identity?.name ?? ''} onLogout={() => setLogoutOpen(true)}>{children}</SuperadminNavigationShell>
       </SuperadminProfileIdentityProvider>
       <LogoutModal isOpen={logoutOpen} onClose={() => setLogoutOpen(false)} onConfirm={() => { clearSession(); queryClient.clear(); window.location.href = '/'; }} />
     </SuperadminI18nProvider>
-  </SuperAdminRequireSuperAdmin>;
+  </SuperadminLoginAuthenticationGuard>;
 }

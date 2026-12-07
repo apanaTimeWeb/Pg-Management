@@ -17,7 +17,7 @@ Superadmin authentication is part of the Superadmin role. Existing UI evidence: 
 
 ### Physical source inventory
 - `api/SuperadminAuth.ts`
-- `components/SuperAdminRequireSuperAdmin.tsx`
+- `components/SuperadminLoginAuthenticationGuard.tsx`
 - `config/superadmin_login_authentication.url_config.ts`
 - `error.tsx`
 - `loading.tsx`
@@ -31,7 +31,7 @@ Route: `/frontend_superadmin/superadmin_login/login_authentication`.
 
 Observed capabilities: Sign in; role visibility guard; session; logout coordination
 
-- `components/SuperAdminRequireSuperAdmin.tsx`
+- `components/SuperadminLoginAuthenticationGuard.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows

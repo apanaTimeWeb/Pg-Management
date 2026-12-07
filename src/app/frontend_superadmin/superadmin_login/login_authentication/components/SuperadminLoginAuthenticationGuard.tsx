@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { getSession, clearSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminSession';
 import { SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES } from '@/app/frontend_superadmin/superadmin_login/login_authentication/config/superadmin_login_authentication.url_config';
 
-export function SuperAdminRequireSuperAdmin({ children, dashboardHref }: { children: ReactNode; dashboardHref: string }) {
+export function SuperadminLoginAuthenticationGuard({ children, dashboardHref }: { children: ReactNode; dashboardHref: string }) {
   const pathname = usePathname();
   const router = useRouter();
   const [check, setCheck] = useState<{path: string; result: 'allowed' | 'password-change-required'} | null>(null);
