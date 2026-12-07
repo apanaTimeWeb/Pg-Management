@@ -1,28 +1,27 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminFeatureFlagsControlsTable component.
 import React from 'react';
 
 import type { SuperadminFeatureFlagsControlsTableProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperadminFeatureFlagsControls.types';
 
-export const SuperadminFeatureFlagsControlsTable: React.FC<SuperadminFeatureFlagsControlsTableProps> = ({ owners, availableFeatures, onToggle }) => {
+export const SuperadminFeatureFlagsControlsTable: React.FC<SuperadminFeatureFlagsControlsTableProps> = ({ owners, availableFeatures }) => {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm text-left">
+      <table aria-label="Owner feature entitlement preview" className="w-full text-sm text-left">
         <thead className="bg-card border-b border text-secondary text-[12px] uppercase">
           <tr>
-            <th className="px-6 py-4 font-semibold sticky left-0 bg-card z-10 shadow-[1px_0_0_0_var(--border)]">Owner</th>
-            <th className="px-6 py-4 font-semibold text-center">Plan</th>
+            <th scope="col" className="px-6 py-4 font-semibold sticky left-0 bg-card z-10 border-r border-border">Owner</th>
+            <th scope="col" className="px-6 py-4 font-semibold text-center">Plan</th>
             {availableFeatures.map(f => (
-              <th key={f} className="px-6 py-4 font-semibold text-center border-l border">
+              <th scope="col" key={f} className="px-6 py-4 font-semibold text-center border-l border">
                 {f.replace('_', ' ')}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-[var(--border)]">
+        <tbody className="divide-y divide-border">
           {owners.map(o => (
-            <tr key={o.id} className="hover:bg-[rgba(99,102,241,0.03)] motion-safe:transition-colors">
-              <td className="px-6 py-4 sticky left-0 bg-card z-10 shadow-[1px_0_0_var(--border)]">
+            <tr key={o.id} className="hover:bg-overlay motion-safe:transition-colors">
+              <td className="px-6 py-4 sticky left-0 bg-card z-10 border-r border-border">
                 <div className="font-bold text-primary line-clamp-1">{o.businessName}</div>
                 <div className="text-[11px] text-secondary">{o.id}</div>
               </td>
@@ -33,12 +32,7 @@ export const SuperadminFeatureFlagsControlsTable: React.FC<SuperadminFeatureFlag
               </td>
               {availableFeatures.map(f => (
                 <td key={f} className="px-6 py-4 text-center border-l border">
-                  <input 
-                    type="checkbox" 
-                    onChange={() => onToggle(o.id, f)}
-                    defaultChecked={Math.random() > 0.5} // Simulating random state for UI
-                    className="w-4 h-4 text-primary bg-input border rounded cursor-pointer focus:ring-primary"
-                  />
+                  <span className="text-xs text-text-secondary" aria-label={`${o.businessName}: ${f.replaceAll("_"," ")} entitlement unavailable`}>Unavailable</span>
                 </td>
               ))}
             </tr>

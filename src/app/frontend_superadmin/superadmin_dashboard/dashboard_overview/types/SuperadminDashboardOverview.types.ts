@@ -1,12 +1,26 @@
-// @ts-nocheck
-import type { BaseEntity } from '@/lib/storage/db';
+// Existing display shape only; no server authorization or transport contract.
 
-export interface AuditLog extends BaseEntity {
+
+export interface AuditLog {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string;
+  updatedBy: string;
+  isDeleted: boolean;
   action: string;
   module: string;
   actorId: string;
   actorRole: string;
   details: string;
+}
+
+export interface SuperadminDashboardOverviewRequestDisplay {
+  id: string;
+  name: string;
+  businessName: string;
+  city: string;
+  status: string;
 }
 
 export interface SuperadminDashboardOverviewData {
@@ -27,9 +41,9 @@ export interface SuperadminDashboardOverviewData {
   pendingRequestsCount: number;
   expiringPlansCount: number;
   recentActivity: AuditLog[];
-  recentOwners: any[];
-  recentProperties: any[];
-  pendingRequests: any[];
+  recentOwners: unknown[];
+  recentProperties: unknown[];
+  pendingRequests: SuperadminDashboardOverviewRequestDisplay[];
 }
 
 export interface SuperadminDashboardOverviewKpiGridProps {
@@ -37,7 +51,7 @@ export interface SuperadminDashboardOverviewKpiGridProps {
 }
 
 export interface SuperadminDashboardOverviewLatestRequestsTableProps {
-  requests: any[];
+  requests: SuperadminDashboardOverviewRequestDisplay[];
 }
 
 export interface SuperadminDashboardOverviewAcquisitionChartProps {

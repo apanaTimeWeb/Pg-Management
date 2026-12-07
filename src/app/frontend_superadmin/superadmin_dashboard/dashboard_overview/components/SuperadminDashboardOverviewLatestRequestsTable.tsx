@@ -1,7 +1,7 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminDashboardOverviewLatestRequestsTable component.
 import React from 'react';
 import Link from 'next/link';
+import { SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/config/superadmin_dashboard_overview.url_config';
 import { ArrowUpRight } from 'lucide-react';
 
 import type { SuperadminDashboardOverviewLatestRequestsTableProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperadminDashboardOverview.types';
@@ -11,7 +11,7 @@ export const SuperadminDashboardOverviewLatestRequestsTable: React.FC<Superadmin
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] shadow-sm overflow-hidden flex flex-col">
       <div className="p-4 border-b border flex justify-between items-center">
         <h3 className="font-semibold text-primary">Latest Owner Requests</h3>
-        <Link href="/frontend_superadmin/superadmin_owner_requests" className="text-sm text-primary hover:underline flex items-center">
+        <Link href={SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES.ownerRequests} className="text-sm text-primary hover:underline flex items-center">
           View All <ArrowUpRight className="w-4 h-4 ml-1"/>
         </Link>
       </div>
@@ -19,15 +19,15 @@ export const SuperadminDashboardOverviewLatestRequestsTable: React.FC<Superadmin
         <table className="w-full text-sm text-left">
           <thead className="bg-primary-subtle text-secondary uppercase text-xs">
             <tr>
-              <th className="px-4 py-3">Name</th>
-              <th className="px-4 py-3">Business</th>
-              <th className="px-4 py-3">City</th>
-              <th className="px-4 py-3">Status</th>
+              <th scope="col" className="px-4 py-3">Name</th>
+              <th scope="col" className="px-4 py-3">Business</th>
+              <th scope="col" className="px-4 py-3">City</th>
+              <th scope="col" className="px-4 py-3">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+          <tbody className="divide-y divide-border">
             {requests.map((r) => (
-              <tr key={r.id} className="h-12 even:bg-black/5 dark:even:bg-white/[0.02] hover:bg-primary-subtle motion-safe:transition-colors">
+              <tr key={r.id} className="h-12 even:bg-page hover:bg-primary-subtle motion-safe:transition-colors">
                 <td className="px-4 py-3 font-medium text-primary">{r.name}</td>
                 <td className="px-4 py-3 text-secondary">{r.businessName}</td>
                 <td className="px-4 py-3 text-secondary">{r.city}</td>
