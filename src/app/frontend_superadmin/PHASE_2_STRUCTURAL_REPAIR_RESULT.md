@@ -118,3 +118,25 @@ G4: 26/26 local preview harnesses present; test execution, isolated dependency i
 G5: targeted business-component dependency repair; no full firewall guarantee. Verified backend DTO/API, server authorization, tenant isolation, authentication, lifecycle and persistence contracts remain absent/unverified. P0 findings remain blocking.
 
 Phase 2 is not frozen; do not advance to Phase 3 or assert production readiness solely on this structural checkpoint.
+
+
+## CI-backed repair checkpoint — 2026-12-07
+
+Source commit: `fb070b46b7693e03c5c0bcf58d3cc0006893108f`. Initial CI [47784772978](https://github.com/apanaTimeWeb/Pg-Management/actions/runs/47784772978) completed with 74/76 tests passed; the two master-data tests failed due to absent Next search-param context. TypeScript, lint and build failed: six missing route closing braces, two stale migrated Superadmin adapter import paths in Owner consumers, and a missing Package icon import in Owner mess_food (lint). The repair adds the missing braces, supplies the test navigation context, updates the two consumer imports to their existing relocated adapters, imports the missing icon, and corrects the feature-map test instructions. No new endpoints, no change to server behavior. Existing cross-role legacy adapter dependencies remain a documented architecture/security issue, not an approved final dependency. Three minimal Owner files changed solely for the observed integration/build failures; eight Superadmin files changed. No deleted paths, 26 capability folders remain in the 5–10 observed count range.
+
+Reverification: [run 47785419257](https://github.com/apanaTimeWeb/Pg-Management/actions/runs/47785419257), exact source commit above. Observed step statuses at report write:
+
+| Step | State | Conclusion |
+|---|---|---|
+| Set up job | completed | success |
+| Run actions/checkout@v4 | completed | success |
+| Run actions/setup-node@v4 | completed | success |
+| Install locked dependencies | completed | success |
+| Superadmin tests | completed | success |
+| Type check | completed | success |
+| Lint | in_progress | NOT_VERIFIED |
+| Production build | pending | NOT_VERIFIED |
+| Post Run actions/setup-node@v4 | pending | NOT_VERIFIED |
+| Post Run actions/checkout@v4 | pending | NOT_VERIFIED |
+
+Do not claim a pending step passed. The source test suite and whole-project TypeScript check passed when recorded. Production backend contracts, server authorization, browser-storage replacement, complete isolation harnesses and MSW parity remain open. No phase freeze or release declaration.
