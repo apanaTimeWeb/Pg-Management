@@ -1,4 +1,4 @@
-import { superadminOwnersDirectoryStoredRowSchema, superadminOwnersDirectoryStoredRowsSchema, superadminOwnersDirectoryStoredRecordSchema } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/schemas/superadmin_owners_directory_stored_record.schemas';
+import { superadminOwnersDirectoryStoredRowsSchema, superadminOwnersDirectoryStoredRecordSchema } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/schemas/superadmin_owners_directory_stored_record.schemas';
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
@@ -48,11 +48,10 @@ function readStoredRows(value: unknown) {
   return parsed.data;
 }
 
-function readStoredTarget(value: unknown, id: string): OwnerRequest | null {
-  if (value === null) return null;
-  const parsed = superadminOwnersDirectoryStoredRowSchema.safeParse(value);
-  if (!parsed.success || parsed.data.id !== id) throw new Error('Invalid local demonstration record identity.');
-  return parsed.data.isDeleted ? null : readStoredRecord(parsed.data);
+function readStoredTarget(id: string): OwnerRequest | null {
+  // Resolve against the validated collection, never the first duplicate ID.
+  const row = readStoredRows(db.getAll<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS)).find(record => record.id === id);
+  return !row || row.isDeleted ? null : readStoredRecord(row);
 }
 
 export const ownerRequestsApi = {
@@ -93,7 +92,7 @@ export const ownerRequestsApi = {
   getById(id: string) {
     assertOwnerRequestDemoStorageAvailable();
     if (typeof id !== 'string' || !id.trim()) throw new Error('Invalid local request identity.');
-    return readStoredTarget(db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id), id);
+    return readStoredTarget(id);
   },
   
   updateStatus(id: string, status: 'Approved' | 'Rejected' | 'Hold', reason?: string) {
@@ -101,7 +100,7 @@ export const ownerRequestsApi = {
     if (status !== 'Approved' && status !== 'Rejected' && status !== 'Hold') throw new Error('Invalid owner request status.');
     if (reason !== undefined && typeof reason !== 'string') throw new Error('Invalid owner request reason.');
     if (typeof id !== 'string' || !id.trim()) throw new Error('Invalid local request identity.');
-    const current = readStoredTarget(db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id), id);
+    const current = readStoredTarget(id);
     if (!current) return null;
     const patch: Partial<OwnerRequest> = { status };
     if (reason) patch.message = reason; // Storing reject reason in message for now

@@ -18,11 +18,11 @@ describe('legacy pricing adapter boundary', () => {
     } finally { insert.mockRestore(); }
   });
   it('refuses to delete missing or already deleted records', () => {
-    const read = vi.spyOn(db, 'getById').mockReturnValue(null);
+    const read = vi.spyOn(db, 'getAll').mockReturnValue([]);
     const update = vi.spyOn(db, 'update');
     try {
       expect(() => pricingApi.delete('missing','demo')).toThrow('Pricing rule not found.');
-      read.mockReturnValue({id:'deleted',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:true});
+      read.mockReturnValue([{id:'deleted',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:true}]);
       expect(() => pricingApi.delete('deleted','demo')).toThrow('Pricing rule not found.');
       expect(update).not.toHaveBeenCalled();
     } finally { read.mockRestore(); update.mockRestore(); }
@@ -58,4 +58,12 @@ it('rejects malformed or duplicate local records rather than displaying or seedi
     expect(() => pricingApi.listByProperty('demo')).toThrow('Invalid local demonstration record.');
     expect(insert).not.toHaveBeenCalled();
   } finally { list.mockRestore(); insert.mockRestore(); }
+});
+
+it('refuses ambiguous duplicate target identities before a local mutation', () => {
+  const row = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false};
+  const read = vi.spyOn(db,'getAll').mockReturnValue([row,{...row}]);
+  const update = vi.spyOn(db,'update');
+  try { expect(() => pricingApi.delete('demo','demo')).toThrow('Invalid or duplicate local demonstration records.'); expect(update).not.toHaveBeenCalled(); }
+  finally { read.mockRestore(); update.mockRestore(); }
 });

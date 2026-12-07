@@ -7,15 +7,14 @@ describe('legacy ticket adapter validation', () => {
     const active = {id:'active', createdAt:'2026-01-01', updatedAt:'2026-01-01', isDeleted:false,createdBy:'system',updatedBy:'system',title:'Demo',description:'Description',status:'Open',priority:'Low'};
     const deleted = {...active, id:'deleted', isDeleted:true};
     const list = vi.spyOn(db, 'getAll').mockReturnValue([active, deleted]);
-    const read = vi.spyOn(db, 'getById').mockReturnValue(deleted);
     const update = vi.spyOn(db, 'update');
     try {
       expect(ticketsApi.listTickets().map(ticket => ticket.id)).toEqual(['active']);
       expect(() => ticketsApi.updateTicketStatus('deleted','Resolved')).toThrow('Ticket not found.');
-      read.mockReturnValue(null);
+      list.mockReturnValue([]);
       expect(() => ticketsApi.updateTicketStatus('missing','Resolved')).toThrow('Ticket not found.');
       expect(update).not.toHaveBeenCalled();
-    } finally { list.mockRestore(); read.mockRestore(); update.mockRestore(); }
+    } finally { list.mockRestore(); update.mockRestore(); }
   });
   it('rejects unsupported priority and status before persistence', () => {
     const insert = vi.spyOn(db, 'insert');
@@ -70,4 +69,12 @@ it('rejects malformed or duplicate local records rather than displaying or seedi
     expect(() => ticketsApi.listTickets()).toThrow('Invalid local demonstration record.');
     expect(insert).not.toHaveBeenCalled();
   } finally { list.mockRestore(); insert.mockRestore(); }
+});
+
+it('refuses ambiguous duplicate target identities before a local mutation', () => {
+  const row = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false};
+  const read = vi.spyOn(db,'getAll').mockReturnValue([row,{...row}]);
+  const update = vi.spyOn(db,'update');
+  try { expect(() => ticketsApi.updateTicketStatus('demo','Resolved')).toThrow('Invalid or duplicate local demonstration records.'); expect(update).not.toHaveBeenCalled(); }
+  finally { read.mockRestore(); update.mockRestore(); }
 });

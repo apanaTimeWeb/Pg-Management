@@ -1,4 +1,4 @@
-import { superadminTicketsHelpdeskStoredRowSchema, superadminTicketsHelpdeskStoredRowsSchema, superadminTicketsHelpdeskStoredRecordSchema } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/schemas/superadmin_tickets_helpdesk_stored_record.schemas';
+import { superadminTicketsHelpdeskStoredRowsSchema, superadminTicketsHelpdeskStoredRecordSchema } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/schemas/superadmin_tickets_helpdesk_stored_record.schemas';
 import { db } from '@/lib/storage/db';
 import { createId } from '@/lib/utils/id';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
@@ -39,11 +39,10 @@ function readStoredRows(value: unknown) {
   return parsed.data;
 }
 
-function readStoredTarget(value: unknown, id: string): Ticket | null {
-  if (value === null) return null;
-  const parsed = superadminTicketsHelpdeskStoredRowSchema.safeParse(value);
-  if (!parsed.success || parsed.data.id !== id) throw new Error('Invalid local demonstration record identity.');
-  return parsed.data.isDeleted ? null : readStoredRecord(parsed.data);
+function readStoredTarget(id: string): Ticket | null {
+  // Resolve against the validated collection, never the first duplicate ID.
+  const row = readStoredRows(db.getAll<Ticket>(STORAGE_KEYS.TICKETS)).find(record => record.id === id);
+  return !row || row.isDeleted ? null : readStoredRecord(row);
 }
 
 export const ticketsApi = {
@@ -95,7 +94,7 @@ export const ticketsApi = {
     assertTicketDemoStorageAvailable();
     if (status !== 'Open' && status !== 'In Progress' && status !== 'Resolved') throw new Error('Invalid ticket status.');
     if (typeof id !== 'string' || !id.trim()) throw new Error('Invalid local ticket identity.');
-    const current = readStoredTarget(db.getById<Ticket>(STORAGE_KEYS.TICKETS, id), id);
+    const current = readStoredTarget(id);
     if (!current) throw new Error('Ticket not found.');
     const updated = db.update<Ticket>(STORAGE_KEYS.TICKETS, id, { status });
     if (!updated) throw new Error('Ticket not found.');

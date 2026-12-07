@@ -1,4 +1,4 @@
-import { superadminPlansSubscriptionsStoredRowSchema, superadminPlansSubscriptionsStoredRowsSchema, superadminPlansSubscriptionsStoredRecordSchema } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/schemas/superadmin_plans_subscriptions_stored_record.schemas';
+import { superadminPlansSubscriptionsStoredRowsSchema, superadminPlansSubscriptionsStoredRecordSchema } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/schemas/superadmin_plans_subscriptions_stored_record.schemas';
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
@@ -54,11 +54,10 @@ function readStoredRows(value: unknown) {
   return parsed.data;
 }
 
-function readStoredTarget(value: unknown, id: string): Plan | null {
-  if (value === null) return null;
-  const parsed = superadminPlansSubscriptionsStoredRowSchema.safeParse(value);
-  if (!parsed.success || parsed.data.id !== id) throw new Error('Invalid local demonstration record identity.');
-  return parsed.data.isDeleted ? null : readStoredRecord(parsed.data);
+function readStoredTarget(id: string): Plan | null {
+  // Resolve against the validated collection, never the first duplicate ID.
+  const row = readStoredRows(db.getAll<Plan>(STORAGE_KEYS.PLANS)).find(record => record.id === id);
+  return !row || row.isDeleted ? null : readStoredRecord(row);
 }
 
 export const plansApi = {
@@ -81,7 +80,7 @@ export const plansApi = {
     const parsed = superadminPlansSubscriptionsLegacyDraftSchema.partial().strict().safeParse(data);
     if (!parsed.success || Object.keys(parsed.data).length === 0 || Object.values(parsed.data).some(value => value === undefined)) throw new Error('Invalid local plan update.');
     if (typeof id !== 'string' || !id.trim()) throw new Error('Invalid local plan identity.');
-    const current = readStoredTarget(db.getById<Plan>(STORAGE_KEYS.PLANS, id), id);
+    const current = readStoredTarget(id);
     if (!current) throw new Error('Plan not found.');
     const updated = db.update<Plan>(STORAGE_KEYS.PLANS, id, parsed.data);
     if (!updated) throw new Error('Plan not found.');

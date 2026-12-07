@@ -5,12 +5,12 @@ import { STORAGE_KEYS } from '@/lib/storage/keys';
 
 describe('legacy owner-request input preservation', () => {
   it('does not expose or mutate deleted requests and rejects unknown status values', () => {
-    const read = vi.spyOn(db, 'getById').mockReturnValue({ id:'deleted', createdAt:'2026-01-01', updatedAt:'2026-01-01', isDeleted:true });
+    const read = vi.spyOn(db, 'getAll').mockReturnValue([{ id:'deleted', createdAt:'2026-01-01', updatedAt:'2026-01-01', isDeleted:true }]);
     const update = vi.spyOn(db, 'update');
     try {
       expect(ownerRequestsApi.getById('deleted')).toBeNull();
       expect(ownerRequestsApi.updateStatus('deleted','Approved')).toBeNull();
-      read.mockReturnValue(null);
+      read.mockReturnValue([]);
       expect(ownerRequestsApi.updateStatus('missing','Hold')).toBeNull();
       // Deliberately exercise the runtime boundary with an invalid external input.
       expect(() => Reflect.apply(ownerRequestsApi.updateStatus, ownerRequestsApi, ['demo','invalid'])).toThrow('Invalid owner request status.');
@@ -18,7 +18,7 @@ describe('legacy owner-request input preservation', () => {
     } finally { read.mockRestore(); update.mockRestore(); }
   });
   it('rejects non-text lifecycle reasons before accessing persistence', () => {
-    const read = vi.spyOn(db, 'getById');
+    const read = vi.spyOn(db, 'getAll');
     const update = vi.spyOn(db, 'update');
     try {
       for (const reason of [null, 42, {message:'demo'}]) {
@@ -92,4 +92,12 @@ it('normalizes the source legacy beds alias without rewriting storage and reject
     list.mockReturnValue([{...record,bedCount:21}]);
     expect(() => ownerRequestsApi.list()).toThrow('Conflicting local owner request bed counts.');
   } finally { list.mockRestore(); update.mockRestore(); }
+});
+
+it('refuses ambiguous duplicate target identities before a local mutation', () => {
+  const row = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false};
+  const read = vi.spyOn(db,'getAll').mockReturnValue([row,{...row}]);
+  const update = vi.spyOn(db,'update');
+  try { expect(() => ownerRequestsApi.updateStatus('demo','Approved')).toThrow('Invalid or duplicate local demonstration records.'); expect(update).not.toHaveBeenCalled(); }
+  finally { read.mockRestore(); update.mockRestore(); }
 });
