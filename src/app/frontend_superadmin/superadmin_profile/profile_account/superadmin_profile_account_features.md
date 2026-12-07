@@ -117,3 +117,12 @@ Transfer folder `src/app/frontend_superadmin/superadmin_profile/profile_account`
 
 ## Phase 2 identity isolation
 The role host injects optional name/email via `contracts/SuperadminProfileIdentity.tsx`. This is a presentation-only contract, not a backend permission or authentication guarantee. The profile wrapper no longer imports login business/session utilities. The local identity test is authored; execution and standalone compilation remain NOT_VERIFIED. The mobile number sample is a placeholder, not a claimed account value.
+
+
+## Phase 4 Batch 3 — API, query and MSW contract readiness
+
+- Exact URL config blob `044cb91878ae7a129521f3023c215502b4da5ee6` at `2a5a8e4b3dc2e1bf0dde60f2de28c5a3af708862`: `SUPERADMIN_PROFILE_ACCOUNT_API` remains empty. No verified HTTP method/path, DTO envelope, permission or server mutation is asserted. Existing UI routes retained.
+- Retained adapter evidence: No owning HTTP/business API adapter found before this batch; source presentation only.. Needed authoritative evidence (requirements, not a proposed server schema): Verified profile identity, password/session and notification permissions.
+- Added `api/superadmin_profile_account.query_keys.ts`: reserved all/list/detail prefixes and resource identity, scoped by explicit tenant ID, user ID and nullable branch. No demo-derived scope, no request, no live useQuery/useMutation/invalidation; unbound until verified session and endpoint contracts. Scalar filters snapshot and reject nonfinite numbers. Source tests co-located; not executed.
+- Existing harness `SuperadminProfileAccountPreviewHarness.tsx`: local presentation preview; no complete HTTP scenario selector. MSW ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, NETWORK_TIMEOUT, UNAUTHORIZED_401, FORBIDDEN_403, exact envelope and dataset scale tiers remain CONTRACT_MISSING / NOT_IMPLEMENTED. Do not register a handler against an empty endpoint map.
+- Dedicated route error fallback (render failures only) now has non-disclosing message and reset callback; inline query error/permission/offline/loading behavior, actual idempotency and tenant-scoped cache invalidation await authoritative contracts. No runtime tests executed.

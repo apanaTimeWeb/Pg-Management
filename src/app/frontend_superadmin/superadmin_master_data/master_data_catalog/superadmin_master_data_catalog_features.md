@@ -134,3 +134,12 @@ Native dialog top layer, labelled form and destructive alertdialog, initial focu
 Reuses the existing capability-local delete dialog and the existing local catalog state (isDeleteOpen, deleteRecord, handleDelete) rather than importing the host useConfirm hook. Category changes cancel pending deletion, cancellation preserves the sample record, confirmation affects only the local preview. No server mutation.
 
 The preview's reachable literal repository import closure was statically inspected. No external repository source import remains in that closure. Tests authored, execution DEFERRED_TO_HOST_RUNTIME. Full folder portability, transport parity and host runtime integration remain unverified.
+
+
+## Phase 4 Batch 3 — API, query and MSW contract readiness
+
+- Exact URL config blob `1f3dd60b3f07b2be398e02e45cee3393176d1bde` at `2a5a8e4b3dc2e1bf0dde60f2de28c5a3af708862`: `SUPERADMIN_MASTER_DATA_CATALOG_API` remains empty. No verified HTTP method/path, DTO envelope, permission or server mutation is asserted. Existing UI routes retained.
+- Retained adapter evidence: No owning HTTP/business API adapter found before this batch; source presentation only.. Needed authoritative evidence (requirements, not a proposed server schema): Master-record identity, allowed fields, dependencies and deletion restrictions.
+- Added `api/superadmin_master_data_catalog.query_keys.ts`: reserved all/list/detail prefixes and resource identity, scoped by explicit tenant ID, user ID and nullable branch. No demo-derived scope, no request, no live useQuery/useMutation/invalidation; unbound until verified session and endpoint contracts. Scalar filters snapshot and reject nonfinite numbers. Source tests co-located; not executed.
+- Existing harness `SuperadminMasterDataCatalogPreviewHarness.tsx`: local presentation preview; no complete HTTP scenario selector. MSW ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, NETWORK_TIMEOUT, UNAUTHORIZED_401, FORBIDDEN_403, exact envelope and dataset scale tiers remain CONTRACT_MISSING / NOT_IMPLEMENTED. Do not register a handler against an empty endpoint map.
+- Dedicated route error fallback (render failures only) now has non-disclosing message and reset callback; inline query error/permission/offline/loading behavior, actual idempotency and tenant-scoped cache invalidation await authoritative contracts. No runtime tests executed.

@@ -91,3 +91,12 @@ Preview selection resolves against current supplied records by ID; replacement r
 ## Phase 3 Batch 4 — static UI repair
 
 Refund list uses stable record identity, scoped column headers, row-specific preview action names and preserved full reason in title. Detail uses existing semantic tokens and labels notes as unsaved local preview; approve/reject remain disabled. Regression source covers local note label and disabled actions; no gateway or server policy inferred.
+
+
+## Phase 4 Batch 3 — API, query and MSW contract readiness
+
+- Exact URL config blob `e341424904fda358eaa881242dc7a137e0fbd125` at `2a5a8e4b3dc2e1bf0dde60f2de28c5a3af708862`: `SUPERADMIN_BILLING_REFUNDS_API` remains empty. No verified HTTP method/path, DTO envelope, permission or server mutation is asserted. Existing UI routes retained.
+- Retained adapter evidence: No owning HTTP/business API adapter found before this batch; source presentation only.. Needed authoritative evidence (requirements, not a proposed server schema): Refund identity, source invoice, amount, payment gateway state and idempotent approval/rejection.
+- Added `api/superadmin_billing_refunds.query_keys.ts`: reserved all/list/detail prefixes and resource identity, scoped by explicit tenant ID, user ID and nullable branch. No demo-derived scope, no request, no live useQuery/useMutation/invalidation; unbound until verified session and endpoint contracts. Scalar filters snapshot and reject nonfinite numbers. Source tests co-located; not executed.
+- Existing harness `SuperadminBillingRefundsHarness.tsx`: local ACTIVE_RECORDS / EMPTY_DATA switch now uses capability-owned mocks/scenarios registry; NOT MSW. MSW ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, NETWORK_TIMEOUT, UNAUTHORIZED_401, FORBIDDEN_403, exact envelope and dataset scale tiers remain CONTRACT_MISSING / NOT_IMPLEMENTED. Do not register a handler against an empty endpoint map.
+- Dedicated route error fallback (render failures only) now has non-disclosing message and reset callback; inline query error/permission/offline/loading behavior, actual idempotency and tenant-scoped cache invalidation await authoritative contracts. No runtime tests executed.

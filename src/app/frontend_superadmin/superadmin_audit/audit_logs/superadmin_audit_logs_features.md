@@ -146,3 +146,12 @@ Regression source authored, not executed. The NODE_ENV restriction is build-mode
 ## Phase 4 Batch 2 — panel decomposition
 
 The existing four audit tab views now have four capability-owned components: EventsPanel, LoginActivityPanel, ActiveSessionsPanel and SecurityAlertsPanel. Main retains route/selection state and the search draft; events derives the same filtered local sample array; original fixture values and disabled security controls are preserved. Login activity table has its own accessible name and focusable scroll region. Existing tab tests retained and search-draft regression authored. Theme inventory is scoped; all new child dependencies remain within the capability. No runtime or verified service connected.
+
+
+## Phase 4 Batch 3 — API, query and MSW contract readiness
+
+- Exact URL config blob `ffff0b313f612daec92de2240238f82398c90181` at `2a5a8e4b3dc2e1bf0dde60f2de28c5a3af708862`: `SUPERADMIN_AUDIT_LOGS_API` remains empty. No verified HTTP method/path, DTO envelope, permission or server mutation is asserted. Existing UI routes retained; source views: Audit logs; Login activity; Active sessions; Security alerts.
+- Retained adapter evidence: auditApi.write/getAll — mixed historical audit records; read-format reconciliation and retention unverified. Needed authoritative evidence (requirements, not a proposed server schema): Audit actor/event identity, sensitive-field masking, immutable retention and session-revocation contract.
+- Added `api/superadmin_audit_logs.query_keys.ts`: reserved all/list/detail prefixes and resource identity, scoped by explicit tenant ID, user ID and nullable branch. No demo-derived scope, no request, no live useQuery/useMutation/invalidation; unbound until verified session and endpoint contracts. Scalar filters snapshot and reject nonfinite numbers. Source tests co-located; not executed.
+- Existing harness `SuperadminAuditLogsPreviewHarness.tsx`: local presentation preview; no complete HTTP scenario selector. MSW ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, NETWORK_TIMEOUT, UNAUTHORIZED_401, FORBIDDEN_403, exact envelope and dataset scale tiers remain CONTRACT_MISSING / NOT_IMPLEMENTED. Do not register a handler against an empty endpoint map.
+- Dedicated route error fallback (render failures only) now has non-disclosing message and reset callback; inline query error/permission/offline/loading behavior, actual idempotency and tenant-scoped cache invalidation await authoritative contracts. No runtime tests executed.

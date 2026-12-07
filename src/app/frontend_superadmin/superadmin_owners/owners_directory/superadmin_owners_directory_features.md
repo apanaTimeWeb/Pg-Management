@@ -163,3 +163,12 @@ Local request status adapter rejects non-text reasons before storage access. Leg
 
 Create/list/get/update status reject production and non-browser use before reading/writing storage. Existing development/test signatures and legacy reason/message semantics retained. Public inbound request adapter remains outside role scope; no verified persistence or tenant lifecycle.
 Regression source authored, not executed. The NODE_ENV restriction is build-mode containment, not authentication or tenant enforcement; development/test browser persistence remains an original-rule violation and must not contain real business data. The explicit restriction on production demo behavior is a security decision, not a server replacement.
+
+
+## Phase 4 Batch 3 — API, query and MSW contract readiness
+
+- Exact URL config blob `e3173cdbd2ffeadf3a4927e6498d0f28b18c417e` at `2a5a8e4b3dc2e1bf0dde60f2de28c5a3af708862`: `SUPERADMIN_OWNERS_DIRECTORY_API` remains empty. No verified HTTP method/path, DTO envelope, permission or server mutation is asserted. Existing UI routes retained; source views: All owners; Approval queue; Provision administrator; Permissions.
+- Retained adapter evidence: ownerRequestsApi.create/list/getById/updateStatus — local draft, record schema and legacy beds alias; state transitions not authoritative. Needed authoritative evidence (requirements, not a proposed server schema): Owner identity, request ownership and approval transitions, permissions and retention.
+- Added `api/superadmin_owners_directory.query_keys.ts`: reserved all/list/detail prefixes and resource identity, scoped by explicit tenant ID, user ID and nullable branch. No demo-derived scope, no request, no live useQuery/useMutation/invalidation; unbound until verified session and endpoint contracts. Scalar filters snapshot and reject nonfinite numbers. Source tests co-located; not executed.
+- Existing harness `SuperadminOwnersDirectoryPreviewHarness.tsx`: local presentation preview; no complete HTTP scenario selector. MSW ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, NETWORK_TIMEOUT, UNAUTHORIZED_401, FORBIDDEN_403, exact envelope and dataset scale tiers remain CONTRACT_MISSING / NOT_IMPLEMENTED. Do not register a handler against an empty endpoint map.
+- Dedicated route error fallback (render failures only) now has non-disclosing message and reset callback; inline query error/permission/offline/loading behavior, actual idempotency and tenant-scoped cache invalidation await authoritative contracts. No runtime tests executed.
