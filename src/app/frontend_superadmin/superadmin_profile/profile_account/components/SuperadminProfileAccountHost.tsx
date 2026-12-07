@@ -11,7 +11,7 @@ import { SuperadminProfileAccountSecurityPanel } from '@/app/frontend_superadmin
 import { SuperadminProfileAccountSessionsPanel } from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountSessionsPanel';
 import { SuperadminProfileAccountNotificationsPanel } from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountNotificationsPanel';
 
-export function SuperadminProfileMain({session}:{session:SuperadminProfileIdentity}) {
+export function SuperadminProfileAccountHost({session}:{session:SuperadminProfileIdentity}) {
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'personal');

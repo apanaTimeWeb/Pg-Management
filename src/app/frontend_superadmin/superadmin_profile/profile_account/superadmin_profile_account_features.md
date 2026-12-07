@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Personal profile is part of the Superadmin role. Existing UI evidence: Personal information; security and 2FA; personal sessions; notification preferences. Personal account and platform-wide audit sessions must remain separate. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `components/SuperadminProfileMain.tsx`
+- `components/SuperadminProfileAccountHost.tsx`
 - `config/superadmin_profile_account.url_config.ts`
 - `page.tsx`
 
@@ -26,7 +26,7 @@ Route: `/frontend_superadmin/superadmin_profile/profile_account`.
 
 Observed capabilities: Personal information; security and 2FA; personal sessions; notification preferences
 
-- `components/SuperadminProfileMain.tsx`
+- `components/SuperadminProfileAccountHost.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
