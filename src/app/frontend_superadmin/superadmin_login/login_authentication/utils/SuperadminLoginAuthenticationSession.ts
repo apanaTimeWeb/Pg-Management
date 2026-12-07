@@ -6,13 +6,19 @@ import { STORAGE_KEYS } from '@/lib/storage/keys';
 const SESSION_KEY = STORAGE_KEYS.CURRENT_SESSION;
 const SESSION_CHANGE_EVENT = 'spg:superadmin-demonstration-session-change';
 
+// Keep role-specific scope claims out of both old stored and new Superadmin snapshots.
+function minimizeSuperadminSession(session: SessionUser): SessionUser {
+  if (session.role !== 'superadmin') return session;
+  return { id: session.id, role: session.role, name: session.name, email: session.email, mustChangePassword: session.mustChangePassword };
+}
+
 /** Untrusted local demonstration identity; never a server authorization decision. */
 export function parseSuperadminLoginAuthenticationSession(raw: string | null): SessionUser | null {
   if (!raw) return null;
   try {
     const value: unknown = JSON.parse(raw);
     const parsed = superadminLoginAuthenticationSessionSchema.safeParse(value);
-    return parsed.success ? parsed.data : null;
+    return parsed.success ? minimizeSuperadminSession(parsed.data) : null;
   } catch { return null; }
 }
 
@@ -46,11 +52,7 @@ export function setSession(user: SessionUser) {
   if (typeof window === 'undefined') return;
   const parsed = superadminLoginAuthenticationSessionSchema.safeParse(user);
   if (!parsed.success) throw new Error('Invalid demonstration session.');
-  // Superadmin preview needs only display identity and forced-password-change state.
-  // Do not persist tenant assignments or other role-specific scope claims from this adapter.
-  const session = parsed.data.role === 'superadmin'
-    ? { id: parsed.data.id, role: parsed.data.role, name: parsed.data.name, email: parsed.data.email, mustChangePassword: parsed.data.mustChangePassword }
-    : parsed.data;
+  const session = minimizeSuperadminSession(parsed.data);
   window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
   window.dispatchEvent(new Event(SESSION_CHANGE_EVENT));
 }

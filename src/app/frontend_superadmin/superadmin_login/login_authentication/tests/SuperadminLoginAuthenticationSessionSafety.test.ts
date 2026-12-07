@@ -60,6 +60,11 @@ describe('untrusted demonstration identity', () => {
       else window.localStorage.setItem('spg_current_session', previous);
     }
   });
+  it('also projects historical stored Superadmin identities to display fields only', () => {
+    const session = parseSuperadminLoginAuthenticationSession(JSON.stringify({ id:'old', role:'superadmin', name:'Demo', email:'demo@example.test', ownerId:'owner', propertyId:'property', assignedPropertyIds:['property'], linkedStudentId:'student', password:'example' }));
+    expect(session).toMatchObject({id:'old',role:'superadmin'});
+    for (const field of ['ownerId','propertyId','assignedPropertyIds','linkedStudentId','password']) expect(session).not.toHaveProperty(field);
+  });
   it('rejects malformed and incomplete identities', () => {
     for (const raw of ['{', 'null', '[]', '{"role":"superadmin"}', '{"id":"1","name":"Demo","email":"demo@example.test","role":"superadmin","mustChangePassword":"false"}']) {
       expect(parseSuperadminLoginAuthenticationSession(raw)).toBeNull();

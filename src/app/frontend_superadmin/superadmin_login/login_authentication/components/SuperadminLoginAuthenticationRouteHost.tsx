@@ -2,7 +2,6 @@
 import { useRouter } from 'next/navigation';
 import { authApi } from '@/app/frontend_superadmin/superadmin_login/login_authentication/api/superadmin_login_authentication.api';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
-import '@/app/homepage.css';
 import { SuperadminLoginAuthenticationMain } from '@/app/frontend_superadmin/superadmin_login/login_authentication/components/SuperadminLoginAuthenticationMain';
 import type { SuperadminLoginAuthenticationNavigation } from '@/app/frontend_superadmin/superadmin_login/login_authentication/contracts/SuperadminLoginAuthenticationNavigation';
 
