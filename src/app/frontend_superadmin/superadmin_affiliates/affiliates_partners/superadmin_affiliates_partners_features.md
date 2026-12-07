@@ -15,8 +15,14 @@ portability_score: "NOT_VERIFIED/8"
 
 Affiliate program is part of the Superadmin role. Existing UI evidence: Active partners; commission payouts; program settings. Existing screen is a no-data-configured placeholder; partner/payout contracts absent. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Route host: Next.js page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; the page passes the first tab value (if repeated) as an explicit optional string to the workspace. Existing route/workspace selection remains unchanged.
+- Workspace and preview accept `SuperadminAffiliatesPartnersHostInput` from `contracts/host-stubs.d.ts`; unknown or omitted tab selects the first source view. No application-host service import or Next navigation hook is needed in the workspace/harness. React, lucide-react and Next.js (route wrapper only) are package dependencies. Host CSS tokens are listed in the theme contract.
+- No auth session, tenant, transport or persistence interface is consumed by this preview. Production authorization and backend contract remain CONTRACT_MISSING; no ambient declaration is fabricated.
+
 ### Physical source inventory
-- `components/SuperadminAffiliatesMain.tsx`
+- `components/SuperadminAffiliatesPartnersMain.tsx`
 - `config/superadmin_affiliates_partners.url_config.ts`
 - `page.tsx`
 
@@ -26,7 +32,7 @@ Route: `/frontend_superadmin/superadmin_affiliates/affiliates_partners`.
 
 Observed capabilities: Active partners; commission payouts; program settings
 
-- `components/SuperadminAffiliatesMain.tsx`
+- `components/SuperadminAffiliatesPartnersMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
@@ -99,7 +105,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminAffiliatesPartnersPreviewHarness.tsx`. Regression test: `tests/SuperadminAffiliatesPartnersPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_affiliates/affiliates_partners/tests/SuperadminAffiliatesPartnersPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Next.js navigation is supplied by a test-only route shim.  No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminAffiliatesPartnersPreviewHarness.tsx`. Regression test: `tests/SuperadminAffiliatesPartnersPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_affiliates/affiliates_partners/tests/SuperadminAffiliatesPartnersPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Route selection is injected through the typed host input; no navigation mock is needed.  No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
