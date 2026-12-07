@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -134,3 +134,29 @@ Invoice/refund compatibility links now use native anchors with the existing host
 
 - Moved types/SuperadminBillingTransactions.types.ts to types/superadmin_billing_transactions.types.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_billing_transactions.url_config.ts (blob 21ebf6ac13b60443b1961ccbd1cb9611926cf117). Literal route destinations: `/frontend_superadmin/superadmin_billing`, `/frontend_superadmin/superadmin_billing/billing_transactions`, `/frontend_superadmin/superadmin_billing?tab=transactions`, `/frontend_superadmin/superadmin_billing?tab=settlements`, `/frontend_superadmin/superadmin_billing?tab=gateways`.
+- Source tab selectors: no literal tab array in this config. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. No owning .api.ts adapter found; no backend behavior inferred.
+- Reserved cache registry: api/superadmin_billing_transactions.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 7; component files: 3; local mock sources: 1; schemas: 0. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminBillingTransactionsPreviewHarness.tsx (blob 96dd795424088e5c4a03eda0c682b33c97368c05); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (4, all NOT_RUN): tests/SuperadminBillingTransactionsFilter.test.ts, tests/SuperadminBillingTransactionsPreviewHarness.test.tsx, tests/superadmin_billing_transactions.query_keys.test.ts, tests/superadmin_billing_transactions.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminBillingTransactionsLegacyRecords.tsx`
+- `components/SuperadminBillingTransactionsMain.tsx`
+- `components/SuperadminBillingTransactionsRouteHost.tsx`
+
+### Local source boundaries
+- `api/superadmin_billing_transactions.query_keys.ts`
+- `hooks/useSuperadminBillingTransactionsSamples.ts`
+- `types/superadmin_billing_transactions.types.ts`
+- `utils/SuperadminBillingTransactionsFilter.ts`

@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -187,3 +187,44 @@ Extracted owning child components `SuperadminPlansSubscriptionsPricingPlansPanel
 
 - Moved types/SuperadminPlansSubscriptions.types.ts to types/superadmin_plans_subscriptions.types.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_plans_subscriptions.url_config.ts (blob 60efcd3fe8efd6105822685d9660096015165c79). Literal route destinations: `/frontend_superadmin/superadmin_plans`, `/frontend_superadmin/superadmin_plans/plans_subscriptions`, `/frontend_superadmin/superadmin_plans?tab=subscriptions`, `/frontend_superadmin/superadmin_plans?tab=workflow`, `/frontend_superadmin/superadmin_plans/plans_subscriptions?view=workspace&tab=plans`, `/frontend_superadmin/superadmin_plans/plans_subscriptions?view=workspace&tab=subscriptions`, `/frontend_superadmin/superadmin_plans/plans_subscriptions?view=workspace&tab=features`, `/frontend_superadmin/superadmin_plans/plans_subscriptions?view=workspace&tab=workflow`.
+- Source tab selectors: `plans`, `subscriptions`, `features`, `workflow`. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. Retained local adapter(s): api/superadmin_plans_subscriptions.api.ts. Not verified HTTP transport.
+- Reserved cache registry: api/superadmin_plans_subscriptions.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 18; component files: 11; local mock sources: 1; schemas: 2. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminPlansSubscriptionsPreviewHarness.tsx (blob 582c6559003f71e64e415b13a72881fb061a0bc3); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (6, all NOT_RUN): tests/SuperadminPlansSubscriptionsLegacyAdapter.test.ts, tests/SuperadminPlansSubscriptionsLegacyDraft.test.ts, tests/SuperadminPlansSubscriptionsLegacyModal.test.tsx, tests/SuperadminPlansSubscriptionsPreviewHarness.test.tsx, tests/superadmin_plans_subscriptions.query_keys.test.ts, tests/superadmin_plans_subscriptions.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminPlansSubscriptionsActiveSubscriptionsPanel.tsx`
+- `components/SuperadminPlansSubscriptionsCard.tsx`
+- `components/SuperadminPlansSubscriptionsCreatePreview.tsx`
+- `components/SuperadminPlansSubscriptionsEditModal.tsx`
+- `components/SuperadminPlansSubscriptionsGrid.tsx`
+- `components/SuperadminPlansSubscriptionsHeader.tsx`
+- `components/SuperadminPlansSubscriptionsLegacyRecords.tsx`
+- `components/SuperadminPlansSubscriptionsMain.tsx`
+- `components/SuperadminPlansSubscriptionsPricingPlansPanel.tsx`
+- `components/SuperadminPlansSubscriptionsRenewalPreview.tsx`
+- `components/SuperadminPlansSubscriptionsRouteHost.tsx`
+
+### Local source boundaries
+- `api/superadmin_plans_subscriptions.api.ts`
+- `api/superadmin_plans_subscriptions.query_keys.ts`
+- `hooks/useSuperadminPlansSubscriptionsActions.ts`
+- `hooks/useSuperadminPlansSubscriptionsData.ts`
+- `schemas/superadmin_plans_subscriptions_legacy_draft.schemas.ts`
+- `schemas/superadmin_plans_subscriptions_stored_record.schemas.ts`
+- `types/superadmin_plans_subscriptions.types.ts`
+
+### A3 targeted behavior and limitations
+
+Existing local validation, save, audit-failure and error notifications have stable capability-local IDs. Host toast wrapper and transactional service remain unavailable. Tests are NOT_RUN.

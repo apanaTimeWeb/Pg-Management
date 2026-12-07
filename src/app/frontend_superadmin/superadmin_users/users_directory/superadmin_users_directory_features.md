@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -141,3 +141,30 @@ The preview's reachable literal repository import closure was statically inspect
 
 - Moved types/SuperadminUsersDirectory.types.ts to types/superadmin_users_directory.types.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_users_directory.url_config.ts (blob 388e16f3d8b4f70ff8169eefa7620f826a1a058c). Literal route destinations: `/frontend_superadmin/superadmin_users`, `/frontend_superadmin/superadmin_users/users_directory`, `/frontend_superadmin/superadmin_users?tab=students`, `/frontend_superadmin/superadmin_users?tab=managers`, `/frontend_superadmin/superadmin_users?tab=cooks`, `/frontend_superadmin/superadmin_users?tab=pending`, `/frontend_superadmin/superadmin_users?tab=suspended`, `/frontend_superadmin/superadmin_users/users_directory?view=workspace&tab=all`, `/frontend_superadmin/superadmin_users/users_directory?view=workspace&tab=students`, `/frontend_superadmin/superadmin_users/users_directory?view=workspace&tab=managers`, `/frontend_superadmin/superadmin_users/users_directory?view=workspace&tab=cooks`, `/frontend_superadmin/superadmin_users/users_directory?view=workspace&tab=pending`, `/frontend_superadmin/superadmin_users/users_directory?view=workspace&tab=suspended`.
+- Source tab selectors: `all`, `students`, `managers`, `cooks`, `pending`, `suspended`. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. No owning .api.ts adapter found; no backend behavior inferred.
+- Reserved cache registry: api/superadmin_users_directory.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 8; component files: 4; local mock sources: 2; schemas: 0. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminUsersDirectoryPreviewHarness.tsx (blob 26ec0ee16e7ca601938d69aeda27167979d2517c); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (4, all NOT_RUN): tests/SuperadminUsersDirectoryFilter.test.ts, tests/SuperadminUsersDirectoryPreviewHarness.test.tsx, tests/superadmin_users_directory.query_keys.test.ts, tests/superadmin_users_directory.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminUsersDirectoryDetail.tsx`
+- `components/SuperadminUsersDirectoryLegacyRecords.tsx`
+- `components/SuperadminUsersDirectoryMain.tsx`
+- `components/SuperadminUsersDirectoryTable.tsx`
+
+### Local source boundaries
+- `api/superadmin_users_directory.query_keys.ts`
+- `hooks/useSuperadminUsersDirectorySelection.ts`
+- `types/superadmin_users_directory.types.ts`
+- `utils/SuperadminUsersDirectoryFilter.ts`

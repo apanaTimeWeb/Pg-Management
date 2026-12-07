@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -190,3 +190,42 @@ No compatibility re-export facade introduced. Exact role graph checked; external
 ## Closure A1 — local presentation dependency
 
 Replaced the host-wide business status registry with an owning legacy status badge retaining its exact existing mapping and markup. INR formatter moved into owning utility by exact source-backed duplication. Generic host Pagination remains an explicit dependency. Unknown status fallback and existing visual semantics preserved, including legacy In Progress neutral mapping where applicable; semantic redesign deferred to A2/authoritative contract. Regression source authored, not executed.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_owners_directory.url_config.ts (blob e3173cdbd2ffeadf3a4927e6498d0f28b18c417e). Literal route destinations: `/frontend_superadmin/superadmin_owners`, `/frontend_superadmin/superadmin_owners/owners_directory`, `/frontend_superadmin/superadmin_owners?tab=pending`, `/frontend_superadmin/superadmin_owners?tab=create`, `/frontend_superadmin/superadmin_owners?tab=permissions`, `/frontend_superadmin/superadmin_owners/owners_directory?view=workspace&tab=all`, `/frontend_superadmin/superadmin_owners/owners_directory?view=workspace&tab=pending`, `/frontend_superadmin/superadmin_owners/owners_directory?view=workspace&tab=create`, `/frontend_superadmin/superadmin_owners/owners_directory?view=workspace&tab=permissions`.
+- Source tab selectors: `all`, `pending`, `create`, `permissions`. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. Retained local adapter(s): api/superadmin_owners_directory.api.ts. Not verified HTTP transport.
+- Reserved cache registry: api/superadmin_owners_directory.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 20; component files: 11; local mock sources: 2; schemas: 2. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminOwnersDirectoryPreviewHarness.tsx (blob 70cfe4e2bb0f8ef5c7dfba5b39379eeb4e8c9dd3); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (6, all NOT_RUN): tests/SuperadminOwnersDirectoryArchiveSearch.test.tsx, tests/SuperadminOwnersDirectoryLegacyPresentation.test.tsx, tests/SuperadminOwnersDirectoryPreviewHarness.test.tsx, tests/SuperadminOwnersDirectoryRequestAdapter.test.ts, tests/superadmin_owners_directory.query_keys.test.ts, tests/superadmin_owners_directory.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminOwnersDirectoryCreatePreview.tsx`
+- `components/SuperadminOwnersDirectoryFilters.tsx`
+- `components/SuperadminOwnersDirectoryLegacyRecords.tsx`
+- `components/SuperadminOwnersDirectoryLegacyStatusBadge.tsx`
+- `components/SuperadminOwnersDirectoryList.tsx`
+- `components/SuperadminOwnersDirectoryMain.tsx`
+- `components/SuperadminOwnersDirectoryPendingList.tsx`
+- `components/SuperadminOwnersDirectoryPermissionsPreview.tsx`
+- `components/SuperadminOwnersDirectoryRouteHost.tsx`
+- `components/SuperadminOwnersDirectorySelected.tsx`
+- `components/SuperadminOwnersDirectoryTable.tsx`
+
+### Local source boundaries
+- `api/superadmin_owners_directory.api.ts`
+- `api/superadmin_owners_directory.query_keys.ts`
+- `constants/superadmin_owners_directory.constants.ts`
+- `hooks/useSuperadminOwnersDirectoryData.ts`
+- `schemas/superadmin_owners_directory_legacy_request.schemas.ts`
+- `schemas/superadmin_owners_directory_stored_record.schemas.ts`
+- `types/superadmin_owners_directory.types.ts`
+- `types/superadmin_owners_directory_preview.types.ts`
+- `utils/superadmin_owners_directory_currency.utils.ts`

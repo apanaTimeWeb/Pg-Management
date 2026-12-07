@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -169,3 +169,35 @@ Extracted owning child components `SuperadminDashboardOverviewHeader.tsx`, `Supe
 - Moved types/SuperadminDashboardOverview.types.ts to types/superadmin_dashboard_overview.types.ts; direct owning imports updated, exported names and data preserved.
 - Moved utils/SuperadminDashboardOverview.constants.ts to constants/superadmin_dashboard_overview.constants.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_dashboard_overview.url_config.ts (blob 7748f2357781200dbec1c3189548312c6fdf4b9b). Literal route destinations: `/frontend_superadmin/superadmin_dashboard`, `/frontend_superadmin/superadmin_dashboard/dashboard_overview`, `/frontend_superadmin/superadmin_owners/owners_directory`, `/frontend_superadmin/superadmin_owners/owners_directory?view=workspace&tab=pending`.
+- Source tab selectors: no literal tab array in this config. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. Retained local adapter(s): api/superadmin_dashboard_overview.api.ts. Not verified HTTP transport.
+- Reserved cache registry: api/superadmin_dashboard_overview.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 13; component files: 8; local mock sources: 4; schemas: 0. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminDashboardOverviewPreviewHarness.tsx (blob c7d32d33078aff61a909beb5685af6b0f862e210); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (5, all NOT_RUN): tests/SuperadminDashboardOverviewAggregateBoundary.test.ts, tests/SuperadminDashboardOverviewFixture.test.ts, tests/SuperadminDashboardOverviewPreviewHarness.test.tsx, tests/superadmin_dashboard_overview.query_keys.test.ts, tests/superadmin_dashboard_overview.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminDashboardOverviewAcquisitionChart.tsx`
+- `components/SuperadminDashboardOverviewAlertsHealthPanels.tsx`
+- `components/SuperadminDashboardOverviewHeader.tsx`
+- `components/SuperadminDashboardOverviewKpiGrid.tsx`
+- `components/SuperadminDashboardOverviewLatestRequestsTable.tsx`
+- `components/SuperadminDashboardOverviewMain.tsx`
+- `components/SuperadminDashboardOverviewPreviewKpiGrid.tsx`
+- `components/SuperadminDashboardOverviewSubscriptionFinancialPanels.tsx`
+
+### Local source boundaries
+- `api/superadmin_dashboard_overview.api.ts`
+- `api/superadmin_dashboard_overview.query_keys.ts`
+- `constants/superadmin_dashboard_overview.constants.ts`
+- `hooks/useSuperadminDashboardOverviewData.ts`
+- `types/superadmin_dashboard_overview.types.ts`

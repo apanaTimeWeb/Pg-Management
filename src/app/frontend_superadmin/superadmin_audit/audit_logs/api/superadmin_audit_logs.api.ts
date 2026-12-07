@@ -21,6 +21,16 @@ function assertAuditDemoStorageAvailable(): void {
   }
 }
 
+// Mixed legacy audit producers do not share an authoritative event DTO.
+// Validate only the common stored envelope, preserving historical event fields.
+function readAuditRows(): AuditLog[] {
+  const rows = db.getAll<AuditLog>(STORAGE_KEYS.AUDIT_LOGS);
+  if (!Array.isArray(rows) || rows.some(row => !row || typeof row !== 'object' || typeof row.id !== 'string' || !row.id.trim() || typeof row.createdAt !== 'string' || !Number.isFinite(Date.parse(row.createdAt)) || typeof row.updatedAt !== 'string' || !Number.isFinite(Date.parse(row.updatedAt)) || (row.isDeleted !== undefined && typeof row.isDeleted !== 'boolean')) || new Set(rows.map(row => row.id)).size !== rows.length) {
+    throw new Error('Invalid or duplicate local audit records.');
+  }
+  return rows;
+}
+
 export const auditApi = {
   write(input: Pick<AuditLog, 'actorId' | 'actorRole' | 'action' | 'entity' | 'entityId' | 'meta'>) {
     assertAuditDemoStorageAvailable();
@@ -42,11 +52,12 @@ export const auditApi = {
       updatedBy: params.actorId,
       isDeleted: false
     };
+    if (readAuditRows().some(row => row.id === log.id)) throw new Error('Duplicate local audit identity.');
     return db.insert(STORAGE_KEYS.AUDIT_LOGS, log);
   },
   
   getAll() {
     assertAuditDemoStorageAvailable();
-    return db.getAll<AuditLog>(STORAGE_KEYS.AUDIT_LOGS).filter(record => !record.isDeleted);
+    return readAuditRows().filter(record => !record.isDeleted);
   }
 };

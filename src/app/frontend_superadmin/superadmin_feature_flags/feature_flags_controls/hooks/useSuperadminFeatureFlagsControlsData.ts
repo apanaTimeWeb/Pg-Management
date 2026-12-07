@@ -18,7 +18,7 @@ export function useSuperadminFeatureFlagsControlsData() {
 
 
   const handleToggle = (_ownerId: string, _feature: string) => {
-    toast.error('Owner feature entitlements require a verified service. No changes were made.');
+    toast.error('Owner feature entitlements require a verified service. No changes were made.', { id: 'superadmin-feature_flags_controls-entitlements-unavailable' });
   };
 
   const filtered = owners.filter(o => {

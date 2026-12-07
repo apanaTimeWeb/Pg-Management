@@ -25,6 +25,12 @@ function snapshotFilters(filters: QueryKeyFilters): QueryKeyFilters {
   if ((prototype !== Object.prototype && prototype !== null) || Reflect.ownKeys(filters).length !== Object.keys(filters).length) {
     throw new Error('Invalid query key filter record.');
   }
+  // Accessors must not execute during key construction; __proto__ is unsafe in
+  // plain-object canonicalizers that copy sorted properties by assignment.
+  const names = Object.keys(filters);
+  if (names.some(name => name === '__proto__' || !Object.prototype.hasOwnProperty.call(Object.getOwnPropertyDescriptor(filters, name), 'value'))) {
+    throw new Error('Invalid query key filter record.');
+  }
   const entries = Object.entries(filters);
   if (entries.some(([, value]) => value !== null && typeof value !== 'string' && typeof value !== 'boolean' && !(typeof value === 'number' && Number.isFinite(value)))) {
     throw new Error('Invalid query key filter.');

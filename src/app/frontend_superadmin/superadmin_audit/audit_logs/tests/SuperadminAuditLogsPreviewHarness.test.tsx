@@ -1,6 +1,7 @@
+import { useSuperadminAuditLogsData } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/hooks/useSuperadminAuditLogsData';
 import { SuperadminAuditLogsMain } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/components/SuperadminAuditLogsMain';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { SuperadminAuditLogsPreviewHarness } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/tests/harness/SuperadminAuditLogsPreviewHarness';
 describe('audit/audit_logs source preview', () => {
   it('renders the existing domain workspace without a sibling business screen', () => {
@@ -47,4 +48,14 @@ it('preserves the audit search draft when switching between extracted panels', (
   expect(screen.getByRole('searchbox',{name:'Search sample audit logs'})).toHaveProperty('value','Sunshine');
   expect(screen.getByText('Deleted Tenant')).toBeTruthy();
   expect(screen.queryByText('Changed Plan')).toBeNull();
+});
+
+it('matches legacy fixture categories against existing action names', () => {
+  const {result} = renderHook(() => useSuperadminAuditLogsData());
+  act(() => result.current.setRoleFilter('Auth'));
+  expect(result.current.paginatedData.map(row => row.action)).toEqual(['ADMIN_LOGIN']);
+  act(() => result.current.setRoleFilter('Owners'));
+  expect(result.current.paginatedData.map(row => row.action)).toEqual(['OWNER_REQUEST_APPROVED','OWNER_STATUS_CHANGED','OWNER_REQUEST_HOLD']);
+  act(() => result.current.setSearch('  NEHA  '));
+  expect(result.current.paginatedData.map(row => row.id)).toEqual(['log1']);
 });

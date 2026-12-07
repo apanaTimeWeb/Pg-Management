@@ -25,11 +25,15 @@ export function useSuperadminAuditLogsData() {
   const filtered = logs.filter(l => {
     if (roleFilter !== 'All') {
       const actionText = l.action ? l.action.toLowerCase() : '';
-      if (!actionText.includes(roleFilter.toLowerCase())) return false;
+      // These categories describe the existing fixture action names, not actor roles.
+      const matchesCategory = roleFilter === 'Auth' ? actionText.includes('auth') || actionText === 'admin_login'
+        : roleFilter === 'Owners' ? actionText.startsWith('owner_')
+        : actionText.includes(roleFilter.toLowerCase());
+      if (!matchesCategory) return false;
     }
 
-    if (search) {
-      const q = search.toLowerCase();
+    if (search.trim()) {
+      const q = search.trim().toLowerCase();
       const actionText = l.action ? l.action.toLowerCase() : '';
       const detailsText = l.details ? l.details.toLowerCase() : (l.entity ? l.entity.toLowerCase() : '');
       return actionText.includes(q) || detailsText.includes(q);

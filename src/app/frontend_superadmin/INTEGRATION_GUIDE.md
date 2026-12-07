@@ -290,3 +290,42 @@ See `PHASE_4_FINAL_CUMULATIVE_COMPLIANCE_REPORT.md` for exact source candidate, 
 
 ## Closure A1 checkpoint
 See [CLOSURE_A1_ARCHITECTURE_REPORT.md](CLOSURE_A1_ARCHITECTURE_REPORT.md), [source coverage](CLOSURE_A1_SOURCE_COVERAGE.tsv) and [dependency edges](CLOSURE_A1_DEPENDENCY_EDGES.tsv). All 593 baseline source paths have hash-backed lexical evidence; 609 candidate source paths, 30 mapped moves, 152 changed/new source blobs read back. All 26 preview harnesses have owning literal repository closure. Full semantic compliance, runtime, external inbound coverage and backend contracts remain unverified. No release authorization.
+
+## Closure A3 — cumulative checkpoint (supersedes historical counts)
+
+Approved baseline: `7035324dd12f974e32452e3ad3aae80348fa9987`. See [CLOSURE_A3_FINAL_CUMULATIVE_REPORT.md](CLOSURE_A3_FINAL_CUMULATIVE_REPORT.md) and the associated A3 ledgers for current evidence. All 26 capability feature maps refreshed. No new route or configuration changes; historical alias mappings remain in force. All 610 TS/TSX source paths have cumulative hash-backed lexical or targeted evidence, including 329 freshly inspected previously inventory-only sources and 281 reconciled A2 UI/utility/new component sources. All 52 locale files retained, with a four-key paired addition for onboarding. No compiler, lint, build, runner or runtime validation executed.
+
+| Capability | Physical route | Business source files | Test source paths | API |
+|---|---|---:|---:|---|
+| `superadmin_affiliates/affiliates_partners` | `page.tsx` | 6 | 4 | CONTRACT_MISSING |
+| `superadmin_analytics/analytics_reports` | `page.tsx` | 16 | 4 | CONTRACT_MISSING |
+| `superadmin_audit/audit_logs` | `page.tsx` | 15 | 4 | CONTRACT_MISSING |
+| `superadmin_backups/backups_recovery` | `page.tsx` | 9 | 3 | CONTRACT_MISSING |
+| `superadmin_billing/billing_invoices` | `page.tsx` | 6 | 4 | CONTRACT_MISSING |
+| `superadmin_billing/billing_refunds` | `page.tsx` | 6 | 4 | CONTRACT_MISSING |
+| `superadmin_billing/billing_transactions` | `page.tsx` | 7 | 4 | CONTRACT_MISSING |
+| `superadmin_communication/communication_announcements` | `page.tsx` | 8 | 3 | CONTRACT_MISSING |
+| `superadmin_dashboard/dashboard_overview` | `page.tsx` | 13 | 5 | CONTRACT_MISSING |
+| `superadmin_data_governance/data_governance_duplicates` | `page.tsx` | 6 | 4 | CONTRACT_MISSING |
+| `superadmin_data_governance/data_governance_records` | `page.tsx` | 7 | 3 | CONTRACT_MISSING |
+| `superadmin_feature_flags/feature_flags_controls` | `page.tsx` | 12 | 4 | CONTRACT_MISSING |
+| `superadmin_infrastructure/infrastructure_health` | `page.tsx` | 8 | 3 | CONTRACT_MISSING |
+| `superadmin_integrations/integrations_providers` | `page.tsx` | 6 | 4 | CONTRACT_MISSING |
+| `superadmin_login/login_authentication` | `page.tsx` | 10 | 5 | CONTRACT_MISSING |
+| `superadmin_marketing/marketing_leads` | `page.tsx` | 6 | 4 | CONTRACT_MISSING |
+| `superadmin_master_data/master_data_catalog` | `page.tsx` | 10 | 3 | CONTRACT_MISSING |
+| `superadmin_owners/owners_detail` | `[id]/page.tsx` | 9 | 5 | CONTRACT_MISSING |
+| `superadmin_owners/owners_directory` | `page.tsx` | 20 | 6 | CONTRACT_MISSING |
+| `superadmin_plans/plans_subscriptions` | `page.tsx` | 18 | 6 | CONTRACT_MISSING |
+| `superadmin_profile/profile_account` | `page.tsx` | 7 | 4 | CONTRACT_MISSING |
+| `superadmin_properties/properties_onboarding` | `page.tsx` | 8 | 4 | CONTRACT_MISSING |
+| `superadmin_properties/properties_portfolio` | `page.tsx` | 13 | 5 | CONTRACT_MISSING |
+| `superadmin_settings/settings_configuration` | `page.tsx` | 18 | 7 | CONTRACT_MISSING |
+| `superadmin_tickets/tickets_helpdesk` | `page.tsx` | 16 | 8 | CONTRACT_MISSING |
+| `superadmin_users/users_directory` | `page.tsx` | 8 | 4 | CONTRACT_MISSING |
+
+The prior 18 entry-page style-only changes are preserved. All 26 API maps remain empty. Backend contracts, authorization, host theme and locale wiring, real transport/MSW, canonical host router dirty-state guard, shared storage, and mirrored Playwright tests remain unresolved. The required top-level playwright_E2E path is outside the approved write boundary; do not relocate system E2E into this role. No release approval.
+
+### Host verification handoff
+
+After explicit approval for host work and a configured environment, provide actual endpoint/DTO/auth/tenant/permission contracts, implement canonical shared theme, locale and toast/router infrastructure, eliminate production browser business persistence, reconcile inbound owner-role adapters, add mirrored critical Playwright tests, and run the repository's authorized typecheck, lint, unit/integration, E2E, responsive, accessibility and production build gates. These are future host responsibilities, not commands executed or passed in A3. Do not enable the blocked workflows based only on this checkpoint.

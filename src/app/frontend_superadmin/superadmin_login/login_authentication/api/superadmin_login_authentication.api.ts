@@ -16,6 +16,11 @@ export const authApi = {
     const credentials = superadminLoginAuthenticationCredentialsSchema.safeParse({ email: email.trim(), password });
     if (!credentials.success) throw new Error('Invalid demonstration credentials.');
     const users = db.getAll<User>(STORAGE_KEYS.USERS);
+    // Reject malformed collection envelopes and ambiguous local identity keys.
+    if (!Array.isArray(users) || users.some(user => !user || typeof user !== 'object' || typeof user.id !== 'string' || !user.id.trim() || (user.isDeleted !== undefined && typeof user.isDeleted !== 'boolean'))) {
+      throw new Error('Invalid local demonstration user collection.');
+    }
+    if (new Set(users.map(user => user.id)).size !== users.length) throw new Error('Ambiguous demonstration identity.');
     const matchingUsers = users.filter(u => u && u.role === 'superadmin' && typeof u.email === 'string' && u.email.toLowerCase().trim() === email.toLowerCase().trim() && !u.isDeleted && u.status === 'Active');
     if (matchingUsers.length > 1) throw new Error('Ambiguous demonstration identity.');
     const user = matchingUsers[0];

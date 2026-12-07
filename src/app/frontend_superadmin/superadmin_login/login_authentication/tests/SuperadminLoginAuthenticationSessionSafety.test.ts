@@ -133,3 +133,16 @@ it('exposes only the validated display snapshot rather than raw stored claims', 
     expect(JSON.parse(snapshot!)).toEqual({id:'demo',role:'superadmin',name:'Demo',email:'demo@example.test'});
   } finally { if (previous === null) window.localStorage.removeItem(key); else window.localStorage.setItem(key,previous); }
 });
+
+it('rejects malformed collection envelopes and duplicate identities before session writes', () => {
+  const record = {id:'demo',role:'superadmin',name:'Demo',email:'demo@example.test',password:'preview',status:'Active',createdAt:'2026-01-01',updatedAt:'2026-01-01'};
+  const read = vi.spyOn(db,'getAll');
+  const write = vi.spyOn(Storage.prototype,'setItem');
+  try {
+    read.mockReturnValue([{...record,isDeleted:'false'}] as unknown as Parameters<typeof read.mockReturnValue>[0]);
+    expect(() => authApi.login({email:'demo@example.test',password:'preview'})).toThrow('Invalid local demonstration user collection.');
+    read.mockReturnValue([record,{...record,email:'other@example.test'}]);
+    expect(() => authApi.login({email:'demo@example.test',password:'preview'})).toThrow('Ambiguous demonstration identity.');
+    expect(write).not.toHaveBeenCalled();
+  } finally { read.mockRestore(); write.mockRestore(); }
+});

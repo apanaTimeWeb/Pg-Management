@@ -72,7 +72,7 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
         </div>
 
         {/* Data Table */}
-        <div className="flex-1 w-full bg-card border border-border rounded-3xl shadow-sm flex flex-col h-[700px] overflow-hidden relative">
+        <div className="flex-1 w-full min-w-0 bg-card border border-border rounded-3xl shadow-sm flex flex-col max-h-[700px] overflow-hidden relative">
           <div className="p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-page z-10">
             <div className="flex items-center gap-3">
                <div className="p-2 rounded-xl bg-primary-subtle text-text-primary"><ActiveIcon className="w-6 h-6" /></div>
@@ -85,7 +85,7 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
                   type="text" 
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
-                  placeholder={`Search ${activeMasterDetails?.label}...`} 
+                  aria-label={`Search ${activeMasterDetails?.label ?? "catalog"}`} placeholder={`Search ${activeMasterDetails?.label}...`} 
                   className="pl-9 pr-4 py-2 w-48 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-border-focus font-medium focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" 
                 />
               </div>
@@ -119,7 +119,7 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
                     <td className="py-4 px-6 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <button type="button" onClick={() => { setEditRecord(row); setIsFormOpen(true); }} className="p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Edit Record" aria-label={`Edit ${row.name}`}><Edit className="w-4 h-4" /></button>
-                        <button onClick={() => toggleStatus(row)} className={`p-1.5 ${row.status === 'Active' ? 'text-warning hover:bg-warning-bg' : 'text-success hover:bg-success-bg'} rounded-lg motion-safe:transition-colors tooltip`} title={row.status === 'Active' ? 'Deactivate' : 'Activate'} aria-label={`${row.status === 'Active' ? 'Deactivate' : 'Activate'} ${row.name}`}>
+                        <button type="button" onClick={() => toggleStatus(row)} className={`min-h-[44px] min-w-[44px] p-1.5 focus-visible:ring-2 focus-visible:ring-border-focus ${row.status === 'Active' ? 'text-warning hover:bg-warning-bg' : 'text-success hover:bg-success-bg'} rounded-lg motion-safe:transition-colors tooltip`} title={row.status === 'Active' ? 'Deactivate' : 'Activate'} aria-label={`${row.status === 'Active' ? 'Deactivate' : 'Activate'} ${row.name}`}>
                            {row.status === 'Active' ? <PowerOff className="w-4 h-4" /> : <Power className="w-4 h-4" />}
                         </button>
                         <button type="button" aria-label={`Delete ${row.name}`} onClick={() => { if (isDeleteOpen) return; setDeleteRecord(row); setIsDeleteOpen(true); }} className="p-1.5 text-danger hover:bg-danger-bg rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Delete Permanently"><Trash2 className="w-4 h-4" /></button>

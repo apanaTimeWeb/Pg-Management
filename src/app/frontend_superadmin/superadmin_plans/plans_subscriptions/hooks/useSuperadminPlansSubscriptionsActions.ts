@@ -18,15 +18,15 @@ export function useSuperadminPlansSubscriptionsActions(refetch: () => void) {
     if (!editPlan) return;
     
     const parsed = superadminPlansSubscriptionsLegacyDraftSchema.safeParse(legacyEvent ? editPlan : input);
-    if (!parsed.success) { toast.error('Enter a valid price and positive whole-number limits.'); return; }
+    if (!parsed.success) { toast.error('Enter a valid price and positive whole-number limits.', { id: 'superadmin-plans_subscriptions-invalid-draft' }); return; }
     try {
       plansApi.updatePlan(editPlan.id, parsed.data);
       setEditPlan(null);
       refetch();
-      toast.success('Local demonstration plan updated.');
+      toast.success('Local demonstration plan updated.', { id: 'superadmin-plans_subscriptions-saved' });
     } catch (error) {
-      if (error instanceof SuperadminPlansLocalAuditWriteError) { setEditPlan(null); refetch(); toast.error(error.message); }
-      else toast.error('Local demonstration plan could not be updated.');
+      if (error instanceof SuperadminPlansLocalAuditWriteError) { setEditPlan(null); refetch(); toast.error(error.message, { id: 'superadmin-plans_subscriptions-audit-failed' }); }
+      else toast.error('Local demonstration plan could not be updated.', { id: 'superadmin-plans_subscriptions-save-failed' });
     }
   };
 

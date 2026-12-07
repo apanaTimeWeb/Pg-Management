@@ -17,7 +17,7 @@ export function useSuperadminSettingsConfigurationData() {
 
   useEffect(() => {
     try { setSettings(settingsApi.getSettings()); }
-    catch { toast.error('Local demonstration settings could not be loaded.'); }
+    catch { toast.error('Local demonstration settings could not be loaded.', { id: 'superadmin-settings_configuration-load-failed' }); }
     finally { setLoading(false); }
   }, []);
 
@@ -26,12 +26,12 @@ export function useSuperadminSettingsConfigurationData() {
     if (legacyEvent) input.preventDefault();
     if (!settings) return;
     const parsed = superadminSettingsConfigurationLegacyDraftSchema.safeParse(legacyEvent ? settings : input);
-    if (!parsed.success) { toast.error('Enter a valid time and non-negative whole-number notice period.'); return; }
+    if (!parsed.success) { toast.error('Enter a valid time and non-negative whole-number notice period.', { id: 'superadmin-settings_configuration-invalid-draft' }); return; }
     setSaving(true);
-    try { setSettings(settingsApi.updateSettings(parsed.data)); toast.success('Local demonstration settings saved.'); }
+    try { setSettings(settingsApi.updateSettings(parsed.data)); toast.success('Local demonstration settings saved.', { id: 'superadmin-settings_configuration-saved' }); }
     catch (error) {
-      if (error instanceof SuperadminSettingsLocalAuditWriteError) { setSettings(error.updated); toast.error(error.message); }
-      else toast.error('Local demonstration settings could not be saved.');
+      if (error instanceof SuperadminSettingsLocalAuditWriteError) { setSettings(error.updated); toast.error(error.message, { id: 'superadmin-settings_configuration-audit-failed' }); }
+      else toast.error('Local demonstration settings could not be saved.', { id: 'superadmin-settings_configuration-save-failed' });
     }
     finally { setSaving(false); }
   };

@@ -96,3 +96,28 @@ The screen accepts an optional initial stage from its existing local stage type,
 
 - Moved types/SuperadminDataGovernanceDuplicates.types.ts to types/superadmin_data_governance_duplicates.types.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_data_governance_duplicates.url_config.ts (blob 0491d5d853d39743831b2bbfa8b340c9233decb4). Literal route destinations: `/frontend_superadmin/superadmin_data_governance/data_governance_duplicates`.
+- Source tab selectors: no literal tab array in this config. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. No owning .api.ts adapter found; no backend behavior inferred.
+- Reserved cache registry: api/superadmin_data_governance_duplicates.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 6; component files: 3; local mock sources: 0; schemas: 0. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminDataGovernanceDuplicatesHarness.tsx (blob f10ab15ccc4d196ff0cdfae704d8f5c35553c1c3); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (4, all NOT_RUN): tests/SuperadminDataGovernanceDuplicatesHarness.test.tsx, tests/SuperadminDataGovernanceDuplicatesStage.test.tsx, tests/superadmin_data_governance_duplicates.query_keys.test.ts, tests/superadmin_data_governance_duplicates.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminDataGovernanceDuplicatesDetect.tsx`
+- `components/SuperadminDataGovernanceDuplicatesReview.tsx`
+- `components/SuperadminDataGovernanceDuplicatesScreen.tsx`
+
+### Local source boundaries
+- `api/superadmin_data_governance_duplicates.query_keys.ts`
+- `hooks/useSuperadminDataGovernanceDuplicatesStage.ts`
+- `types/superadmin_data_governance_duplicates.types.ts`

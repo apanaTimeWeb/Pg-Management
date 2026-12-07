@@ -28,6 +28,10 @@ describe('superadmin_plans_subscriptions reserved query keys', () => {
     for (const value of [null, [], new Date(), { [Symbol('hidden')]: 1 }, Object.defineProperty({}, 'hidden', { value: 1 })]) {
       expect(() => keys.list(scope, value as unknown as Filters)).toThrow('Invalid query key filter record.');
     }
+    const getter = Object.defineProperty({}, 'page', { enumerable: true, get: () => { throw new Error('getter must not execute'); } });
+    expect(() => keys.list(scope, getter as Filters)).toThrow('Invalid query key filter record.');
+    expect(() => keys.list(scope, JSON.parse('{"__proto__":1}') as Filters)).toThrow('Invalid query key filter record.');
+    expect(keys.list(scope, Object.assign(Object.create(null), { page: 1 }) as Filters)).toEqual([...keys.lists(scope), { page: 1 }]);
     expect(keys.list(scope, {})).toEqual([...keys.lists(scope), {}]);
   });
 });

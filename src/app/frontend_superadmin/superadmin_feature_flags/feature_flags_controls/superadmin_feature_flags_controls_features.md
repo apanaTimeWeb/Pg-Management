@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -154,3 +154,38 @@ Removed legacy file-wide `@ts-nocheck` from capability-owned fixture literals, p
 
 - Moved types/SuperadminFeatureFlagsControls.types.ts to types/superadmin_feature_flags_controls.types.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_feature_flags_controls.url_config.ts (blob 4e5979e0d69e6b7844aa7af2f7401fc9490fd069). Literal route destinations: `/frontend_superadmin/superadmin_feature_flags`, `/frontend_superadmin/superadmin_feature_flags/feature_flags_controls`, `/frontend_superadmin/superadmin_feature_flags/feature_flags_controls?view=workspace&tab=flags`, `/frontend_superadmin/superadmin_feature_flags/feature_flags_controls?view=workspace&tab=system`.
+- Source tab selectors: `flags`, `system`. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. No owning .api.ts adapter found; no backend behavior inferred.
+- Reserved cache registry: api/superadmin_feature_flags_controls.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 12; component files: 9; local mock sources: 1; schemas: 0. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminFeatureFlagsControlsPreviewHarness.tsx (blob c7d5f238b82c6651002aa43bdf531ae057d031d7); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (4, all NOT_RUN): tests/SuperadminFeatureFlagsControlsEntitlements.test.tsx, tests/SuperadminFeatureFlagsControlsPreviewHarness.test.tsx, tests/superadmin_feature_flags_controls.query_keys.test.ts, tests/superadmin_feature_flags_controls.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminFeatureFlagsControlsFlagsPanel.tsx`
+- `components/SuperadminFeatureFlagsControlsHeader.tsx`
+- `components/SuperadminFeatureFlagsControlsLegacyRecords.tsx`
+- `components/SuperadminFeatureFlagsControlsMain.tsx`
+- `components/SuperadminFeatureFlagsControlsPreviewHeader.tsx`
+- `components/SuperadminFeatureFlagsControlsRouteHost.tsx`
+- `components/SuperadminFeatureFlagsControlsSystemVersionPanel.tsx`
+- `components/SuperadminFeatureFlagsControlsTable.tsx`
+- `components/SuperadminFeatureFlagsControlsToolbar.tsx`
+
+### Local source boundaries
+- `api/superadmin_feature_flags_controls.query_keys.ts`
+- `hooks/useSuperadminFeatureFlagsControlsData.ts`
+- `types/superadmin_feature_flags_controls.types.ts`
+
+### A3 targeted behavior and limitations
+
+Existing unavailable-entitlement notification now carries a stable capability-local ID; no entitlement contract implemented. Tests are NOT_RUN.

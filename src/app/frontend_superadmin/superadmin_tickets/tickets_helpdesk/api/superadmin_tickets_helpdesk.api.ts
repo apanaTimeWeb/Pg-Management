@@ -56,6 +56,8 @@ export const ticketsApi = {
         { id: createId('tkt'), title: 'App not loading on mobile', description: 'Students are complaining app is stuck on white screen.', status: 'Open', priority: 'High', ownerId: 'own_1', createdBy: 'system', updatedBy: 'system', isDeleted: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
         { id: createId('tkt'), title: 'Need custom GST format', description: 'Can you change the invoice format for my state?', status: 'Resolved', priority: 'Low', ownerId: 'own_1', createdBy: 'system', updatedBy: 'system', isDeleted: false, createdAt: new Date(Date.now() - 86400000).toISOString(), updatedAt: new Date().toISOString() }
       ];
+      // Validate the entire seed batch before the first write, including generated IDs.
+      readStoredRows(dummy).forEach(readStoredRecord);
       dummy.forEach(d => db.insert(STORAGE_KEYS.TICKETS, d));
       SuperadminTickets = dummy;
     }

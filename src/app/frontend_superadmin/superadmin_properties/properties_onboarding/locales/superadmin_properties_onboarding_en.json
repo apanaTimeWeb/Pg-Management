@@ -15,6 +15,10 @@
     "STEP_DOCUMENTS": "Documents Upload",
     "STEP_REVIEW": "Final Review",
     "ONBOARDING_STEPS_LABEL": "Onboarding preview steps",
-    "RENDER_ERROR_TITLE": "Property onboarding unavailable"
+    "RENDER_ERROR_TITLE": "Property onboarding unavailable",
+    "DISCARD_DRAFT_TITLE": "Discard organization draft?",
+    "DISCARD_DRAFT_NOTICE": "You have unsaved changes. Leaving this preview will discard the organization draft.",
+    "KEEP_EDITING": "Keep editing",
+    "DISCARD_DRAFT": "Discard draft"
   }
 }

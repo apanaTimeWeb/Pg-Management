@@ -35,7 +35,7 @@ export function useSuperadminTicketsHelpdeskData() {
 
   const handleStatusChange = (id: string, newStatus: string) => {
     void id; void newStatus;
-    toast.error('Ticket status is read-only in this fixture view. No changes were made.');
+    toast.error('Ticket status is read-only in this fixture view. No changes were made.', { id: 'superadmin-tickets_helpdesk-status-read-only' });
   };
 
   return {

@@ -1,14 +1,38 @@
 'use client';
-import { useId } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Plus, ChevronRight, Package, ArrowRightLeft, AlertTriangle } from 'lucide-react';
 import {SuperadminPropertiesOnboardingStepper} from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/components/SuperadminPropertiesOnboardingStepper';
 import {SuperadminPropertiesOnboardingOrganizationForm} from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/components/SuperadminPropertiesOnboardingOrganizationForm';
 import {useSuperadminPropertiesOnboardingDraft} from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/hooks/useSuperadminPropertiesOnboardingDraft';
 import type { SuperadminPropertiesOnboardingHostInput } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/contracts/host-stubs';
-export function SuperadminPropertiesOnboardingScreen({onCancel}:SuperadminPropertiesOnboardingHostInput){const {step:formStep,draft,nameError,next,back,register,validating}=useSuperadminPropertiesOnboardingDraft();const formId=useId();return <section className="space-y-4"><p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Existing onboarding preview: only organization fields are implemented in source. Steps 2–5 and persistence are incomplete; activation and saving are unavailable.</p>   <div className="bg-card border border-border rounded-3xl shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden p-4 md:p-8 flex flex-col min-h-[480px]">
+export function SuperadminPropertiesOnboardingScreen({onCancel}:SuperadminPropertiesOnboardingHostInput){const {step:formStep,draft,nameError,next,back,register,validating,dirty}=useSuperadminPropertiesOnboardingDraft();const formId=useId();
+ const [discardOpen,setDiscardOpen]=useState(false);
+ const discardDialog=useRef<HTMLDialogElement>(null);
+ const keepEditing=useRef<HTMLButtonElement>(null);
+ const discardTitleId=useId();
+ const discardDescriptionId=useId();
+ useEffect(()=>{
+   if(!dirty)return;
+   const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};
+   window.addEventListener('beforeunload',warn);
+   return()=>window.removeEventListener('beforeunload',warn);
+ },[dirty]);
+ useEffect(()=>{
+   const dialog=discardDialog.current;
+   if(!discardOpen||!dialog)return;
+   const previous=document.activeElement;
+   if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
+   keepEditing.current?.focus();
+   return()=>{
+     if(dialog.open){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}
+     if(previous instanceof HTMLElement&&previous.isConnected)previous.focus();
+   };
+ },[discardOpen]);
+ const requestCancel=()=>{if(dirty)setDiscardOpen(true);else onCancel();};
+ return <section className="space-y-4"><p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Existing onboarding preview: only organization fields are implemented in source. Steps 2–5 and persistence are incomplete; activation and saving are unavailable.</p>   <div className="bg-card border border-border rounded-3xl shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden p-4 md:p-8 flex flex-col min-h-[480px]">
       <h2 className="text-xl font-black text-text-primary mb-8 border-b border-border pb-4 flex flex-wrap gap-3 items-center justify-between relative z-10">
          <span className="flex items-center gap-2"><Plus className="w-6 h-6 text-success" /> New PG Onboarding Form</span>
-         <button type="button" onClick={onCancel} className="text-sm text-text-secondary hover:text-text-primary motion-safe:transition-colors font-bold focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">Cancel</button>
+         <button type="button" onClick={requestCancel} disabled={validating} className="text-sm text-text-secondary hover:text-text-primary motion-safe:transition-colors font-bold focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">Cancel</button>
       </h2>
 
       <div className="flex-1 flex flex-col gap-8">
@@ -57,4 +81,13 @@ export function SuperadminPropertiesOnboardingScreen({onCancel}:SuperadminProper
             </div>
          </div>
       </div>
-   </div></section>;}
+   </div>
+      <dialog ref={discardDialog} aria-modal="true" aria-labelledby={discardTitleId} aria-describedby={discardDescriptionId} onCancel={event=>{event.preventDefault();setDiscardOpen(false);}} className="m-auto w-[90vw] max-w-md max-h-[90dvh] overflow-auto rounded-xl border border-border bg-card p-4 text-text-primary shadow-xl backdrop:bg-overlay backdrop:backdrop-blur-sm sm:p-6">
+        <h3 id={discardTitleId} className="text-lg font-semibold">Discard organization draft?</h3>
+        <p id={discardDescriptionId} className="mt-2 text-sm text-text-secondary">You have unsaved changes. Leaving this preview will discard the organization draft.</p>
+        <div className="mt-4 flex flex-wrap justify-end gap-3">
+          <button ref={keepEditing} type="button" onClick={()=>setDiscardOpen(false)} className="min-h-[44px] rounded-md border border-border px-4 focus-visible:ring-2 focus-visible:ring-border-focus">Keep editing</button>
+          <button type="button" onClick={()=>{setDiscardOpen(false);onCancel();}} className="min-h-[44px] rounded-md border border-danger bg-danger-bg px-4 text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus">Discard draft</button>
+        </div>
+      </dialog>
+   </section>;}

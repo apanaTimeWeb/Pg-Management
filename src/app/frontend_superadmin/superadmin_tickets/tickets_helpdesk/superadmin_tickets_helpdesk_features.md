@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -193,3 +193,42 @@ No compatibility re-export facade introduced. Exact role graph checked; external
 ## Closure A1 — local presentation dependency
 
 Replaced the host-wide business status registry with an owning legacy status badge retaining its exact existing mapping and markup. Generic host Pagination remains an explicit dependency. Unknown status fallback and existing visual semantics preserved, including legacy In Progress neutral mapping where applicable; semantic redesign deferred to A2/authoritative contract. Regression source authored, not executed.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_tickets_helpdesk.url_config.ts (blob 9b1b4525a1c4bba37ec65c70d442dd11f8de5029). Literal route destinations: `/frontend_superadmin/superadmin_tickets`, `/frontend_superadmin/superadmin_tickets/tickets_helpdesk`.
+- Source tab selectors: no literal tab array in this config. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. Retained local adapter(s): api/superadmin_tickets_helpdesk.api.ts. Not verified HTTP transport.
+- Reserved cache registry: api/superadmin_tickets_helpdesk.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 16; component files: 7; local mock sources: 3; schemas: 2. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminTicketsHelpdeskPreviewHarness.tsx (blob 317ea90f81208ba6e8a3f6f4bf53452f80d1632f); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (8, all NOT_RUN): tests/SuperadminHelpdeskPreview.test.tsx, tests/SuperadminTicketsHelpdeskLegacyAdapter.test.ts, tests/SuperadminTicketsHelpdeskLegacyDraft.test.ts, tests/SuperadminTicketsHelpdeskLegacyModal.test.tsx, tests/SuperadminTicketsHelpdeskLegacyPresentation.test.tsx, tests/SuperadminTicketsHelpdeskPreviewHarness.test.tsx, tests/superadmin_tickets_helpdesk.query_keys.test.ts, tests/superadmin_tickets_helpdesk.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminTicketsHelpdeskCreateModal.tsx`
+- `components/SuperadminTicketsHelpdeskHeader.tsx`
+- `components/SuperadminTicketsHelpdeskLegacyRecords.tsx`
+- `components/SuperadminTicketsHelpdeskLegacyStatusBadge.tsx`
+- `components/SuperadminTicketsHelpdeskMain.tsx`
+- `components/SuperadminTicketsHelpdeskPreviewDetail.tsx`
+- `components/SuperadminTicketsHelpdeskTable.tsx`
+
+### Local source boundaries
+- `api/superadmin_tickets_helpdesk.api.ts`
+- `api/superadmin_tickets_helpdesk.query_keys.ts`
+- `constants/superadmin_tickets_helpdesk.constants.ts`
+- `hooks/useSuperadminTicketsHelpdeskActions.ts`
+- `hooks/useSuperadminTicketsHelpdeskData.ts`
+- `schemas/superadmin_tickets_helpdesk_legacy_draft.schemas.ts`
+- `schemas/superadmin_tickets_helpdesk_stored_record.schemas.ts`
+- `types/superadmin_tickets_helpdesk.types.ts`
+- `types/superadmin_tickets_helpdesk_preview_detail.types.ts`
+
+### A3 targeted behavior and limitations
+
+Initial demo seed records are validated as a whole before first insert, including generated ID uniqueness. Local notifications have stable IDs. Added seed collision regression source; sequential writes and real lifecycle authority remain unresolved. Tests are NOT_RUN.

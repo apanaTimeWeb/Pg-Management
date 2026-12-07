@@ -5,6 +5,7 @@ import { auditApi } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/
 
 describe('legacy demonstration audit record integrity', () => {
   it('projects only known fields and generates its own record identity', () => {
+    const read = vi.spyOn(db, 'getAll').mockReturnValue([]);
     const insert = vi.spyOn(db, 'insert').mockImplementation((_key, item) => item);
     try {
       const input = { actorId:'demo', actorRole:'superadmin' as const, action:'demo', entity:'sample', entityId:'sample-1', meta:{example:true}, id:'caller-id', extra:'unknown', isDeleted:true };
@@ -13,7 +14,7 @@ describe('legacy demonstration audit record integrity', () => {
       expect(record).toMatchObject({actorId:'demo',actorRole:'superadmin',action:'demo',entity:'sample',entityId:'sample-1',meta:{example:true},isDeleted:false});
       expect(record).not.toHaveProperty('extra');
       expect(insert).toHaveBeenCalledWith(STORAGE_KEYS.AUDIT_LOGS,record);
-    } finally { insert.mockRestore(); }
+    } finally { read.mockRestore(); insert.mockRestore(); }
   });
   it('excludes deleted local audit records from display reads', () => {
     const active = {id:'active',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false};
@@ -46,4 +47,17 @@ it('blocks all legacy business storage operations in production before storage a
     expect(storageRead).not.toHaveBeenCalled();
     expect(write).not.toHaveBeenCalled();
   } finally { read.mockRestore(); storageRead.mockRestore(); write.mockRestore(); vi.unstubAllEnvs(); }
+});
+
+it('rejects malformed or duplicate audit envelopes before a local append', () => {
+  const row = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false};
+  const read = vi.spyOn(db,'getAll').mockReturnValue([row,{...row}]);
+  const insert = vi.spyOn(db,'insert');
+  try {
+    expect(() => auditApi.getAll()).toThrow('Invalid or duplicate local audit records.');
+    expect(() => auditApi.write({actorId:'demo',actorRole:'superadmin',action:'demo',entity:'demo',entityId:'demo'})).toThrow('Invalid or duplicate local audit records.');
+    read.mockReturnValue([{...row,createdAt:'bad-date'}]);
+    expect(() => auditApi.getAll()).toThrow('Invalid or duplicate local audit records.');
+    expect(insert).not.toHaveBeenCalled();
+  } finally { read.mockRestore(); insert.mockRestore(); }
 });

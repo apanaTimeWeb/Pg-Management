@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -151,3 +151,36 @@ The preview's reachable literal repository import closure was statically inspect
 - Moved types/SuperadminMasterDataCatalogFormModal.types.ts to types/superadmin_master_data_catalog_form_modal.types.ts; direct owning imports updated, exported names and data preserved.
 - Moved types/SuperadminMasterDataCatalog.types.ts to types/superadmin_master_data_catalog.types.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_master_data_catalog.url_config.ts (blob 1f3dd60b3f07b2be398e02e45cee3393176d1bde). Literal route destinations: `/frontend_superadmin/superadmin_master_data`, `/frontend_superadmin/superadmin_master_data/master_data_catalog`, `/frontend_superadmin/superadmin_master_data?tab=roomTypes`, `/frontend_superadmin/superadmin_master_data?tab=bedTypes`, `/frontend_superadmin/superadmin_master_data?tab=facilities`.
+- Source tab selectors: no literal tab array in this config. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. No owning .api.ts adapter found; no backend behavior inferred.
+- Reserved cache registry: api/superadmin_master_data_catalog.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 10; component files: 3; local mock sources: 1; schemas: 1. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminMasterDataCatalogPreviewHarness.tsx (blob 6cc2caa06f6432bc5fa3419ae4d36d2f670bb4cf); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (3, all NOT_RUN): tests/SuperadminMasterDataCatalogPreviewHarness.test.tsx, tests/superadmin_master_data_catalog.query_keys.test.ts, tests/superadmin_master_data_catalog.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminMasterDataCatalogDeleteModal.tsx`
+- `components/SuperadminMasterDataCatalogFormModal.tsx`
+- `components/SuperadminMasterDataCatalogMain.tsx`
+
+### Local source boundaries
+- `api/superadmin_master_data_catalog.query_keys.ts`
+- `constants/superadmin_master_data_catalog_categories.constants.ts`
+- `hooks/useSuperadminMasterDataCatalogDialog.ts`
+- `hooks/useSuperadminMasterDataCatalogState.ts`
+- `schemas/superadmin_master_data_catalog_draft.schemas.ts`
+- `types/superadmin_master_data_catalog.types.ts`
+- `types/superadmin_master_data_catalog_form_modal.types.ts`
+
+### A3 targeted behavior and limitations
+
+Added a named search field, explicit keyboard-accessible status action and responsive table height cap. Preview catalog operations remain local. Tests are NOT_RUN.

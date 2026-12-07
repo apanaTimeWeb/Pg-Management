@@ -33,5 +33,5 @@ export function useSuperadminPropertiesOnboardingDraft() {
     form.clearErrors();
     setStep(previous => Math.max(1, previous - 1) as SuperadminPropertiesOnboardingStep);
   }
-  return {step,draft,nameError,update,next,back,register:form.register,validating:form.formState.isSubmitting};
+  return {step,draft,nameError,update,next,back,register:form.register,validating:form.formState.isSubmitting,dirty:form.formState.isDirty};
 }

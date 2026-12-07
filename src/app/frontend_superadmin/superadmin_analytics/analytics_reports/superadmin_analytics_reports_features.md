@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -165,3 +165,38 @@ The three global report selectors have accessible labels and an explicit preview
 - Moved types/SuperadminAnalyticsReports.types.ts to types/superadmin_analytics_reports.types.ts; direct owning imports updated, exported names and data preserved.
 - Moved utils/SuperadminAnalyticsReports.constants.ts to constants/superadmin_analytics_reports.constants.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_analytics_reports.url_config.ts (blob d29634d84e5ea12474fe216d5ce1e1ec6603fd1e). Literal route destinations: `/frontend_superadmin/superadmin_analytics`, `/frontend_superadmin/superadmin_analytics/analytics_reports`, `/frontend_superadmin/superadmin_analytics/analytics_reports?view=workspace&tab=pg`, `/frontend_superadmin/superadmin_analytics/analytics_reports?view=workspace&tab=users`, `/frontend_superadmin/superadmin_analytics/analytics_reports?view=workspace&tab=subscriptions`, `/frontend_superadmin/superadmin_analytics/analytics_reports?view=workspace&tab=financial`, `/frontend_superadmin/superadmin_analytics/analytics_reports?view=workspace&tab=operational`.
+- Source tab selectors: `pg`, `users`, `subscriptions`, `financial`, `operational`. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. No owning .api.ts adapter found; no backend behavior inferred.
+- Reserved cache registry: api/superadmin_analytics_reports.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 16; component files: 12; local mock sources: 3; schemas: 0. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminAnalyticsReportsPreviewHarness.tsx (blob 6e9f5498460370ee79bc77bb452782a5168f6b8c); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (4, all NOT_RUN): tests/SuperadminAnalyticsReportsFixture.test.ts, tests/SuperadminAnalyticsReportsPreviewHarness.test.tsx, tests/superadmin_analytics_reports.query_keys.test.ts, tests/superadmin_analytics_reports.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminAnalyticsReportsCharts.tsx`
+- `components/SuperadminAnalyticsReportsFinancialPreview.tsx`
+- `components/SuperadminAnalyticsReportsHeader.tsx`
+- `components/SuperadminAnalyticsReportsKPIs.tsx`
+- `components/SuperadminAnalyticsReportsLegacyRecords.tsx`
+- `components/SuperadminAnalyticsReportsMain.tsx`
+- `components/SuperadminAnalyticsReportsOperationalPreview.tsx`
+- `components/SuperadminAnalyticsReportsPgPreview.tsx`
+- `components/SuperadminAnalyticsReportsRouteHost.tsx`
+- `components/SuperadminAnalyticsReportsSubscriptionPreview.tsx`
+- `components/SuperadminAnalyticsReportsTopProperties.tsx`
+- `components/SuperadminAnalyticsReportsUserPreview.tsx`
+
+### Local source boundaries
+- `api/superadmin_analytics_reports.query_keys.ts`
+- `constants/superadmin_analytics_reports.constants.ts`
+- `hooks/useSuperadminAnalyticsReportsData.ts`
+- `types/superadmin_analytics_reports.types.ts`

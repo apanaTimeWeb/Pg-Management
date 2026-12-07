@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -156,3 +156,35 @@ Removed legacy file-wide `@ts-nocheck` from capability-owned fixture literals, p
 
 - Moved types/SuperadminOwnersDetail.types.ts to types/superadmin_owners_detail.types.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: [id]/page.tsx; error fallback: [id]/error.tsx; config: config/superadmin_owners_detail.url_config.ts (blob 3abb18c6696a81185d58f9727b9917765009fc3b). Literal route destinations: `/frontend_superadmin/superadmin_owners/owners_detail/[id]`, `/frontend_superadmin/superadmin_owners`.
+- Source tab selectors: no literal tab array in this config. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. No owning .api.ts adapter found; no backend behavior inferred.
+- Reserved cache registry: api/superadmin_owners_detail.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 9; component files: 5; local mock sources: 6; schemas: 0. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminOwnersDetailPreviewHarness.tsx (blob f6f3f4a759cf98c3914860f54b093690bdd11fd1); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (5, all NOT_RUN): tests/SuperadminOwnersDetailArchivedDashboardFixture.test.ts, tests/SuperadminOwnersDetailIdentity.test.tsx, tests/SuperadminOwnersDetailPreviewHarness.test.tsx, tests/superadmin_owners_detail.query_keys.test.ts, tests/superadmin_owners_detail.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminOwnersDetailHeader.tsx`
+- `components/SuperadminOwnersDetailMain.tsx`
+- `components/SuperadminOwnersDetailResetPreviewDialog.tsx`
+- `components/SuperadminOwnersDetailSidebar.tsx`
+- `components/SuperadminOwnersDetailWorkspace.tsx`
+
+### Local source boundaries
+- `api/superadmin_owners_detail.query_keys.ts`
+- `hooks/useSuperadminOwnersDetailActions.ts`
+- `hooks/useSuperadminOwnersDetailData.ts`
+- `types/superadmin_owners_detail.types.ts`
+
+### A3 targeted behavior and limitations
+
+Added interaction regression source covering the A2 native password-reset preview dialog, cancellation, focus restoration and unavailable confirmation. No credentials collected or actual password reset enabled. Tests are NOT_RUN.

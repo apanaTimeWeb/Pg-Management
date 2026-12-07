@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -161,3 +161,41 @@ The existing four audit tab views now have four capability-owned components: Eve
 
 - Moved types/SuperadminAuditLogs.types.ts to types/superadmin_audit_logs.types.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_audit_logs.url_config.ts (blob ffff0b313f612daec92de2240238f82398c90181). Literal route destinations: `/frontend_superadmin/superadmin_audit`, `/frontend_superadmin/superadmin_audit/audit_logs`, `/frontend_superadmin/superadmin_audit/audit_logs?view=workspace&tab=auditLogs`, `/frontend_superadmin/superadmin_audit/audit_logs?view=workspace&tab=loginActivity`, `/frontend_superadmin/superadmin_audit/audit_logs?view=workspace&tab=activeSessions`, `/frontend_superadmin/superadmin_audit/audit_logs?view=workspace&tab=securityAlerts`.
+- Source tab selectors: `auditLogs`, `loginActivity`, `activeSessions`, `securityAlerts`. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. Retained local adapter(s): api/superadmin_audit_logs.api.ts. Not verified HTTP transport.
+- Reserved cache registry: api/superadmin_audit_logs.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 15; component files: 10; local mock sources: 1; schemas: 1. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminAuditLogsPreviewHarness.tsx (blob b7120d20bec6cde82a5d183d88f46d0debd084ac); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (4, all NOT_RUN): tests/SuperadminAuditLogsLegacyAdapter.test.ts, tests/SuperadminAuditLogsPreviewHarness.test.tsx, tests/superadmin_audit_logs.query_keys.test.ts, tests/superadmin_audit_logs.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminAuditLogsActiveSessionsPanel.tsx`
+- `components/SuperadminAuditLogsEventsPanel.tsx`
+- `components/SuperadminAuditLogsFilters.tsx`
+- `components/SuperadminAuditLogsHeader.tsx`
+- `components/SuperadminAuditLogsLegacyRecords.tsx`
+- `components/SuperadminAuditLogsLoginActivityPanel.tsx`
+- `components/SuperadminAuditLogsMain.tsx`
+- `components/SuperadminAuditLogsRouteHost.tsx`
+- `components/SuperadminAuditLogsSecurityAlertsPanel.tsx`
+- `components/SuperadminAuditLogsTimeline.tsx`
+
+### Local source boundaries
+- `api/superadmin_audit_logs.api.ts`
+- `api/superadmin_audit_logs.query_keys.ts`
+- `hooks/useSuperadminAuditLogsData.ts`
+- `schemas/superadmin_audit_logs_legacy_write.schemas.ts`
+- `types/superadmin_audit_logs.types.ts`
+
+### A3 targeted behavior and limitations
+
+Mixed legacy audit envelopes and duplicate IDs are now checked before list/append; generated identity collisions are rejected. Legacy Auth/Owners filters match actual ADMIN_LOGIN/OWNER_* fixture actions, and trimmed search is supported. Added two regression cases. Mixed producer event fields and real audit authority remain CONTRACT_MISSING. Tests are NOT_RUN.

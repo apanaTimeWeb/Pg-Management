@@ -106,3 +106,28 @@ Invoice list action names now identify the selected record, column headers have 
 
 - Moved types/SuperadminBillingInvoices.types.ts to types/superadmin_billing_invoices.types.ts; direct owning imports updated, exported names and data preserved.
 No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_billing_invoices.url_config.ts (blob 3742a648edef2ec2ef634a381a6d548ef0146fc0). Literal route destinations: `/frontend_superadmin/superadmin_billing/billing_invoices`.
+- Source tab selectors: no literal tab array in this config. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. No owning .api.ts adapter found; no backend behavior inferred.
+- Reserved cache registry: api/superadmin_billing_invoices.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 6; component files: 3; local mock sources: 2; schemas: 0. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminBillingInvoicesHarness.tsx (blob f47c0fc75f1c7fcea4f3fe92d0a991c7e1d7df88); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (4, all NOT_RUN): tests/SuperadminBillingInvoicesFixture.test.ts, tests/SuperadminBillingInvoicesHarness.test.tsx, tests/superadmin_billing_invoices.query_keys.test.ts, tests/superadmin_billing_invoices.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminBillingInvoicesDetail.tsx`
+- `components/SuperadminBillingInvoicesList.tsx`
+- `components/SuperadminBillingInvoicesScreen.tsx`
+
+### Local source boundaries
+- `api/superadmin_billing_invoices.query_keys.ts`
+- `hooks/useSuperadminBillingInvoicesSelection.ts`
+- `types/superadmin_billing_invoices.types.ts`

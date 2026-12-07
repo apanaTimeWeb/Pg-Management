@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ticketsApi } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/api/superadmin_tickets_helpdesk.api';
 import { db } from '@/lib/storage/db';
+import * as identity from '@/lib/utils/id';
 
 describe('legacy ticket adapter validation', () => {
   it('excludes deleted tickets from local lists and refuses status writes to deleted or missing records', () => {
@@ -91,4 +92,14 @@ it('refuses to append to duplicate or malformed active collections', () => {
     expect(() => ticketsApi.createTicketOnBehalf(draft)).toThrow('Invalid local demonstration record.');
     expect(insert).not.toHaveBeenCalled();
   } finally { read.mockRestore(); insert.mockRestore(); }
+});
+
+it('does not insert any initial ticket if generated seed IDs collide', () => {
+  const read = vi.spyOn(db,'getAll').mockReturnValue([]);
+  const insert = vi.spyOn(db,'insert');
+  const createId = vi.spyOn(identity,'createId').mockReturnValue('duplicate');
+  try {
+    expect(() => ticketsApi.listTickets()).toThrow('Invalid or duplicate local demonstration records.');
+    expect(insert).not.toHaveBeenCalled();
+  } finally { read.mockRestore(); insert.mockRestore(); createId.mockRestore(); }
 });

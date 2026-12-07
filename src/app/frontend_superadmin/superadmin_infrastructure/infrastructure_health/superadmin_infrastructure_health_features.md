@@ -4,8 +4,8 @@ owner_role: "superadmin"
 module_version: 1
 api_contract_source: "existing-source; external-contract-not-verified"
 last_verified_date: "2026-12-07"
-last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
-documentation_status: "partial-structural-inventory"
+last_verified_commit: "7035324dd12f974e32452e3ad3aae80348fa9987"
+documentation_status: "bounded-static-inventory; contract-missing"
 portability_score: "NOT_VERIFIED/8"
 ---
 
@@ -123,3 +123,30 @@ Transfer folder `src/app/frontend_superadmin/superadmin_infrastructure/infrastru
 - Added `api/superadmin_infrastructure_health.query_keys.ts`: reserved all/list/detail prefixes and resource identity, scoped by explicit tenant ID, user ID and nullable branch. No demo-derived scope, no request, no live useQuery/useMutation/invalidation; unbound until verified session and endpoint contracts. Scalar filters snapshot and reject nonfinite numbers. Source tests co-located; not executed.
 - Existing harness `SuperadminInfrastructureHealthPreviewHarness.tsx`: local presentation preview; no complete HTTP scenario selector. MSW ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, NETWORK_TIMEOUT, UNAUTHORIZED_401, FORBIDDEN_403, exact envelope and dataset scale tiers remain CONTRACT_MISSING / NOT_IMPLEMENTED. Do not register a handler against an empty endpoint map.
 - Dedicated route error fallback (render failures only) now has non-disclosing message and reset callback; inline query error/permission/offline/loading behavior, actual idempotency and tenant-scoped cache invalidation await authoritative contracts. No runtime tests executed.
+
+## Closure A3 — current static inventory and contract handoff
+
+This dated checkpoint supersedes earlier physical counts, paths and readiness descriptions in this map; historical sections remain as migration evidence. It does not certify semantic compliance.
+
+- Approved review baseline: 7035324dd12f974e32452e3ad3aae80348fa9987. A3 registry tests are authored, not executed; source and report hashes are in role-level CLOSURE_A3_SOURCE_COVERAGE.tsv.
+- Entry: page.tsx; error fallback: error.tsx; config: config/superadmin_infrastructure_health.url_config.ts (blob 4e67aca8cc1d54ad1d675e7c793225f2db503a40). Literal route destinations: `/frontend_superadmin/superadmin_infrastructure`, `/frontend_superadmin/superadmin_infrastructure/infrastructure_health`, `/frontend_superadmin/superadmin_infrastructure/infrastructure_health?view=workspace&tab=health`, `/frontend_superadmin/superadmin_infrastructure/infrastructure_health?view=workspace&tab=logs`, `/frontend_superadmin/superadmin_infrastructure/infrastructure_health?view=workspace&tab=jobs`, `/frontend_superadmin/superadmin_infrastructure/infrastructure_health?view=workspace&tab=maintenance`.
+- Source tab selectors: `health`, `logs`, `jobs`, `maintenance`. Route selectors and route expressions remain unchanged in A3.
+- API export is physically empty; CONTRACT_MISSING. No owning .api.ts adapter found; no backend behavior inferred.
+- Reserved cache registry: api/superadmin_infrastructure_health.query_keys.ts; explicit tenant/user and nullable branch, finite scalar filters, accessor and prototype-key rejection. No live endpoint or invalidation semantics asserted.
+- Owning business source files: 8; component files: 7; local mock sources: 0; schemas: 0. This is a physical inventory, not qualification of all five gates.
+- Standalone preview: tests/harness/SuperadminInfrastructureHealthPreviewHarness.tsx (blob c5463ee5398ec8e077f471f7de68296d620647b5); direct literal alias imports outside owning capability: 0. Host package resolution, transitive runtime and MSW parity remain unverified.
+- Local test source paths (3, all NOT_RUN): tests/SuperadminInfrastructureHealthPreviewHarness.test.tsx, tests/superadmin_infrastructure_health.query_keys.test.ts, tests/superadmin_infrastructure_health.route_error.test.tsx.
+- Canonical numbered feature-map sections physically present: 22/22. Section presence is not proof that contract-dependent content is complete.
+- A2 locale pairs remain catalog-only; next-intl, actual locale provider, canonical host theme and runtime checks blocked. Required mirrored Playwright suite belongs outside the approved role write scope; no in-role replacement is represented as E2E.
+
+### Current component inventory
+- `components/SuperadminInfrastructureHealthHealthPanel.tsx`
+- `components/SuperadminInfrastructureHealthJobsPanel.tsx`
+- `components/SuperadminInfrastructureHealthLegacyRecords.tsx`
+- `components/SuperadminInfrastructureHealthLogsPanel.tsx`
+- `components/SuperadminInfrastructureHealthMain.tsx`
+- `components/SuperadminInfrastructureHealthMaintenancePanel.tsx`
+- `components/SuperadminInfrastructureHealthRouteHost.tsx`
+
+### Local source boundaries
+- `api/superadmin_infrastructure_health.query_keys.ts`
