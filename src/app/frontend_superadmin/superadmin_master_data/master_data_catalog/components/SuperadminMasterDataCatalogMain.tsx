@@ -2,12 +2,12 @@
 'use client';
 
 import { Database, Plus, Search, Filter, Download, Edit, Trash2, Eye, Power, PowerOff, Building2, LayoutGrid, Bed, Wifi, GraduationCap, FileText, FileBadge, Receipt, CreditCard, AlertTriangle, Wrench, CalendarOff, UserPlus, Utensils, IndianRupee, Bell } from 'lucide-react';
-import { SuperadminMasterDataFormModal } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataFormModal';
-import { SuperadminMasterDataDeleteModal } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataDeleteModal';
+import { SuperadminMasterDataCatalogFormModal } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataCatalogFormModal';
+import { SuperadminMasterDataCatalogDeleteModal } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataCatalogDeleteModal';
 
 import {useSuperadminMasterDataCatalogState} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/hooks/useSuperadminMasterDataCatalogState';
 import {SuperadminMasterDataCatalogCategories} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/constants/SuperadminMasterDataCatalogCategories';
-export function SuperadminMasterDataMain(){
+export function SuperadminMasterDataCatalogMain(){
  const {activeMaster,setActiveMaster,searchTerm,setSearchTerm,isFormOpen,setIsFormOpen,isDeleteOpen,setIsDeleteOpen,editRecord,setEditRecord,deleteRecord,setDeleteRecord,currentData,handleSave,handleDelete,toggleStatus}=useSuperadminMasterDataCatalogState();
  const masterList=SuperadminMasterDataCatalogCategories;
  const activeMasterDetails=masterList.find(m=>m.id===activeMaster);
@@ -15,14 +15,14 @@ export function SuperadminMasterDataMain(){
   return (
     <div className="w-full h-full space-y-6 pb-20">
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Local catalog demonstration. Edits, additions, status changes and deletions affect this preview only; no server data changes.</p>
-      <SuperadminMasterDataFormModal 
+      <SuperadminMasterDataCatalogFormModal 
         isOpen={isFormOpen} 
         onClose={() => setIsFormOpen(false)} 
         onSave={handleSave} 
         editData={editRecord} 
         activeMasterLabel={activeMasterDetails?.label || ''} 
       />
-      <SuperadminMasterDataDeleteModal 
+      <SuperadminMasterDataCatalogDeleteModal 
         isOpen={isDeleteOpen} 
         onClose={() => setIsDeleteOpen(false)} 
         onConfirm={handleDelete} 

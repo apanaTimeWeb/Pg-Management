@@ -16,9 +16,9 @@ portability_score: "NOT_VERIFIED/8"
 Master data is part of the Superadmin role. Existing UI evidence: PG types; room types; bed types; facilities; student categories; document types; ID proof types; fee types; payment modes; complaint categories; maintenance categories; leave types; visitor types; meal types; expenses; notification types. Existing category editor and create/delete dialogs; category lifecycle contracts not verified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `components/SuperadminMasterDataDeleteModal.tsx`
-- `components/SuperadminMasterDataFormModal.tsx`
-- `components/SuperadminMasterDataMain.tsx`
+- `components/SuperadminMasterDataCatalogDeleteModal.tsx`
+- `components/SuperadminMasterDataCatalogFormModal.tsx`
+- `components/SuperadminMasterDataCatalogMain.tsx`
 - `config/superadmin_master_data_catalog.url_config.ts`
 - `page.tsx`
 
@@ -28,9 +28,9 @@ Route: `/frontend_superadmin/superadmin_master_data/master_data_catalog`.
 
 Observed capabilities: PG types; room types; bed types; facilities; student categories; document types; ID proof types; fee types; payment modes; complaint categories; maintenance categories; leave types; visitor types; meal types; expenses; notification types
 
-- `components/SuperadminMasterDataDeleteModal.tsx`
-- `components/SuperadminMasterDataFormModal.tsx`
-- `components/SuperadminMasterDataMain.tsx`
+- `components/SuperadminMasterDataCatalogDeleteModal.tsx`
+- `components/SuperadminMasterDataCatalogFormModal.tsx`
+- `components/SuperadminMasterDataCatalogMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows

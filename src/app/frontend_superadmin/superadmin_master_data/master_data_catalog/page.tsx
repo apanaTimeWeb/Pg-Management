@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { Suspense } from 'react';
-import { SuperadminMasterDataMain } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataMain';
+import { SuperadminMasterDataCatalogMain } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataCatalogMain';
 
 export const metadata = {
   title: 'Master Data | SuperAdmin',
@@ -9,7 +9,7 @@ export const metadata = {
 export default function SuperadminMasterDataPage() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <SuperadminMasterDataMain />
+      <SuperadminMasterDataCatalogMain />
     </Suspense>
   );
 }

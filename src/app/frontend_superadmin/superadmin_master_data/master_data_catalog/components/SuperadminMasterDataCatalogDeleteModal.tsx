@@ -2,14 +2,14 @@
 import React from 'react';
 import { AlertTriangle, Trash2, X } from 'lucide-react';
 
-interface SuperadminMasterDataDeleteModalProps {
+interface SuperadminMasterDataCatalogDeleteModalProps {
   isOpen: boolean;
   onClose: () => void;
   onConfirm: () => void;
   recordName: string;
 }
 
-export function SuperadminMasterDataDeleteModal({ isOpen, onClose, onConfirm, recordName }: SuperadminMasterDataDeleteModalProps) {
+export function SuperadminMasterDataCatalogDeleteModal({ isOpen, onClose, onConfirm, recordName }: SuperadminMasterDataCatalogDeleteModalProps) {
   if (!isOpen) return null;
 
   return (
