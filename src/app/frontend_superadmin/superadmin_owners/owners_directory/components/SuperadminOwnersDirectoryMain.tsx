@@ -10,7 +10,7 @@ import { SuperadminOwnersDirectoryPendingList } from '@/app/frontend_superadmin/
 import { SuperadminOwnersDirectoryCreatePreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryCreatePreview';
 import { SuperadminOwnersDirectoryPermissionsPreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryPermissionsPreview';
 
-export function SuperadminOwnersDirectoryMain({ tab: tabQuery }: SuperadminOwnersDirectoryHostInput = {}) {
+export function SuperadminOwnersDirectoryMain({ tab: tabQuery, onViewChange }: SuperadminOwnersDirectoryHostInput = {}) {
   const tabs = [
     { id: 'all', label: 'All Admins / Owners', icon: Users, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'pending', label: 'Pending Admins', icon: Clock, color: 'text-warning', bg: 'bg-warning-bg' },
@@ -18,7 +18,8 @@ export function SuperadminOwnersDirectoryMain({ tab: tabQuery }: SuperadminOwner
     { id: 'permissions', label: 'Admin Permissions', icon: Shield, color: 'text-purple', bg: 'bg-purple-bg' },
   ];
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'all';
-  const [activeTab, setActiveTab] = useState(resolvedTab);
+  const [localActiveTab, setActiveTab] = useState(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(resolvedTab);
@@ -62,7 +63,7 @@ export function SuperadminOwnersDirectoryMain({ tab: tabQuery }: SuperadminOwner
               Control the top-level accounts (PG Owners), configure global permissions, and manage onboarding.
             </p>
           </div>
-          <button onClick={() => setActiveTab('create')} className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
+          <button onClick={() => onViewChange ? onViewChange('create') : setActiveTab('create')} className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
             <UserPlus className="w-5 h-5" /> Add New Admin
           </button>
         </div>

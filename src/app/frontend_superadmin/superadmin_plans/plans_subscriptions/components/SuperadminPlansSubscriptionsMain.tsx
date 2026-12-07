@@ -7,7 +7,7 @@ import { Package, Check, X, Shield, Users, Building, Activity, Copy, Edit, Archi
 
 import { SuperadminPlansSubscriptionsRenewalPreview } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsRenewalPreview';
 
-export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPlansSubscriptionsHostInput = {}) {
+export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }: SuperadminPlansSubscriptionsHostInput = {}) {
   const tabs = [
     { id: 'plans', label: 'Pricing Plans', icon: Package, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'subscriptions', label: 'Active Subscriptions', icon: Users, color: 'text-success', bg: 'bg-success-bg' },
@@ -15,7 +15,8 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
     { id: 'workflow', label: 'Renewal Workflow', icon: Activity, color: 'text-purple', bg: 'bg-purple-bg' },
   ];
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'plans';
-  const [activeTab, setActiveTab] = useState(resolvedTab);
+  const [localActiveTab, setActiveTab] = useState(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(resolvedTab);
@@ -200,7 +201,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
             </div>
           )}
 
-          {activeTab === 'features' && <section className="rounded-lg border border-border bg-card p-6 space-y-3"><h2 className="text-xl font-semibold text-text-primary">Feature Access Control</h2><p role="status" className="text-text-secondary">No verified feature-entitlement service or editing panel exists. Review the existing plan features; no access changes are made.</p><button type="button" onClick={() => setActiveTab('plans')} className="min-h-11 rounded-md border border-border px-4 text-text-primary">Open pricing plans</button></section>}
+          {activeTab === 'features' && <section className="rounded-lg border border-border bg-card p-6 space-y-3"><h2 className="text-xl font-semibold text-text-primary">Feature Access Control</h2><p role="status" className="text-text-secondary">No verified feature-entitlement service or editing panel exists. Review the existing plan features; no access changes are made.</p><button type="button" onClick={() => onViewChange ? onViewChange('plans') : setActiveTab('plans')} className="min-h-11 rounded-md border border-border px-4 text-text-primary">Open pricing plans</button></section>}
           {/* RENEWAL WORKFLOW TAB */}
           {activeTab === 'workflow' && <SuperadminPlansSubscriptionsRenewalPreview />}
 
