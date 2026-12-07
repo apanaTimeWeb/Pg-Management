@@ -1,9 +1,10 @@
 'use client';
 import { Suspense } from 'react';
-import Owner360Page from '@/app/frontend_superadmin/superadmin_owners/owners_detail/[id]/page';
+import { SuperadminOwnersDetailWorkspace } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/components/SuperadminOwnersDetailWorkspace';
+import type { SuperadminOwnersDetailHostInput } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/contracts/host-stubs';
 
 // Existing source preview, not a real API or permission test.
-// Framework navigation is supplied by the colocated RTL test where required.
-export function SuperadminOwnersDetailPreviewHarness() {
-  return <Suspense fallback={<p role="status">Loading preview…</p>}><Owner360Page/></Suspense>;
+// The requested identity is explicit; no Next navigation shim is needed.
+export function SuperadminOwnersDetailPreviewHarness({ id }: SuperadminOwnersDetailHostInput = { id: '2' }) {
+  return <Suspense fallback={<p role="status">Loading preview…</p>}><SuperadminOwnersDetailWorkspace key={id} id={id}/></Suspense>;
 }

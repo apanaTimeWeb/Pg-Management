@@ -15,6 +15,11 @@ portability_score: "NOT_VERIFIED/8"
 
 Owner detail / 360 view is part of the Superadmin role. Existing UI evidence: Owner profile, usage and lists; password reset request, status controls and notes.. Existing generic route screen and separate rich component retained; reconcile behavior and verify access contract. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Dynamic route page receives `params: Promise<{ id: string }>`. The resolved ID is passed to `SuperadminOwnersDetailWorkspace` via the actual `SuperadminOwnersDetailHostInput` contract in `contracts/host-stubs.d.ts`.
+- Both route host and standalone preview use the same workspace. The ID is a fixture selector, not authorization. Unknown IDs remain fail-closed and changing IDs remounts the workspace to prevent carrying notices or dialogs between identities. No Next navigation hook or sibling business import is required by this workspace. The real owner identity, usage, note, reset and status mutation services remain CONTRACT_MISSING; theme tokens are host CSS.
+
 ### Physical source inventory
 - `[id]/loading.tsx`
 - `[id]/page.tsx`
@@ -110,7 +115,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminOwnersDetailPreviewHarness.tsx`. Regression test: `tests/SuperadminOwnersDetailPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_owners/owners_detail/tests/SuperadminOwnersDetailPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; Next.js navigation is supplied by a test-only route shim. Exact fixture ID 2 and unmatched ID are covered. View types are local, not server DTOs. The shared base entity type remains a host type dependency. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminOwnersDetailPreviewHarness.tsx`. Regression test: `tests/SuperadminOwnersDetailPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_owners/owners_detail/tests/SuperadminOwnersDetailPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; The preview supplies the owner ID explicitly and renders the extracted client workspace. Exact fixture ID 2 and unmatched ID are covered. View types are local, not server DTOs. The shared base entity type remains a host type dependency. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
