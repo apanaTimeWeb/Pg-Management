@@ -1,4 +1,3 @@
-// @ts-nocheck
 
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
@@ -11,8 +10,8 @@ export const pricingApi = {
     return db.getAll<PricingRule>(STORAGE_KEYS.PRICING_RULES).filter(r => r.propertyId === propertyId && !r?.isDeleted);
   },
 
-  create: (data: Omit<PricingRule, 'id' | 'createdAt' | 'updatedAt' | 'createdBy' | 'updatedBy' | 'isDeleted'>, actorId: string): PricingRule => {
-    const newRule = {
+  create: (data: Pick<PricingRule, 'propertyId' | 'name' | 'startMonth' | 'endMonth' | 'adjustmentType' | 'adjustmentValue'>, actorId: string): PricingRule => {
+    const newRule: PricingRule = {
       ...data,
       id: createId('prc'),
       createdAt: new Date().toISOString(),
@@ -20,8 +19,8 @@ export const pricingApi = {
       createdBy: actorId,
       updatedBy: actorId,
       isDeleted: false
-    } as PricingRule;
-    db.insert(STORAGE_KEYS.PRICING_RULES, newRule as unknown as import('@/lib/storage/db').BaseEntity as unknown as import('@/lib/storage/db').BaseEntity);
+    };
+    db.insert(STORAGE_KEYS.PRICING_RULES, newRule);
     return newRule;
   },
 

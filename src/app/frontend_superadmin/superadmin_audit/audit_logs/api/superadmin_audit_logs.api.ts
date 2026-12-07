@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
@@ -15,16 +14,16 @@ export interface AuditLog extends BaseEntity {
 }
 
 export const auditApi = {
-  write(params: Omit<AuditLog, 'id' | 'createdAt' | 'updatedAt' | 'createdBy' | 'updatedBy' | 'isDeleted'>) {
-    const log = {
+  write(params: Pick<AuditLog, 'actorId' | 'actorRole' | 'action' | 'entity' | 'entityId' | 'meta'>) {
+    const log: AuditLog = {
       id: createId('log'),
       ...params,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
-      createdBy: params.actorId as string,
+      createdBy: params.actorId,
       updatedBy: params.actorId as string,
       isDeleted: false
-    } as AuditLog;
+    };
     return db.insert(STORAGE_KEYS.AUDIT_LOGS, log);
   },
   

@@ -1,6 +1,4 @@
-// @ts-nocheck
 import { db } from '@/lib/storage/db';
-import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
 
 export interface Ticket {
@@ -23,20 +21,26 @@ export const ticketsApi = {
     let SuperadminTickets = db.getAll<Ticket>('spg_tickets');
     if (SuperadminTickets.length === 0) {
       // Seed dummy SuperadminTickets
-      const dummy = [
-        { id: createId('tkt'), title: 'App not loading on mobile', description: 'Students are complaining app is stuck on white screen.', status: 'Open', priority: 'High', ownerId: 'own_1', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
-        { id: createId('tkt'), title: 'Need custom GST format', description: 'Can you change the invoice format for my state?', status: 'Resolved', priority: 'Low', ownerId: 'own_1', createdAt: new Date(Date.now() - 86400000).toISOString(), updatedAt: new Date().toISOString() }
+      const dummy: Ticket[] = [
+        { id: createId('tkt'), title: 'App not loading on mobile', description: 'Students are complaining app is stuck on white screen.', status: 'Open', priority: 'High', ownerId: 'own_1', createdBy: 'system', updatedBy: 'system', isDeleted: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+        { id: createId('tkt'), title: 'Need custom GST format', description: 'Can you change the invoice format for my state?', status: 'Resolved', priority: 'Low', ownerId: 'own_1', createdBy: 'system', updatedBy: 'system', isDeleted: false, createdAt: new Date(Date.now() - 86400000).toISOString(), updatedAt: new Date().toISOString() }
       ];
-      dummy.forEach(d => db.insert('spg_tickets', d as unknown as import('@/lib/storage/db').BaseEntity));
-      SuperadminTickets = dummy as Ticket[];
+      dummy.forEach(d => db.insert('spg_tickets', d));
+      SuperadminTickets = dummy;
     }
     return SuperadminTickets.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   },
   
   createTicketOnBehalf(data: { ownerId: string, title: string, description: string, priority: string }) {
-    const ticket = {
+    if (!data.ownerId.trim() || !data.title.trim() || !data.description.trim()) throw new Error('Owner, title and description are required.');
+    const priority = data.priority;
+    if (priority !== 'Low' && priority !== 'Medium' && priority !== 'High') throw new Error('Invalid ticket priority.');
+    const ticket: Ticket = {
       id: createId('tkt'),
-      ...data,
+      ownerId: data.ownerId,
+      title: data.title,
+      description: data.description,
+      priority,
       status: 'Open',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -44,11 +48,13 @@ export const ticketsApi = {
       updatedBy: 'superadmin',
       isDeleted: false
     };
-    db.insert('spg_tickets', ticket as unknown as import('@/lib/storage/db').BaseEntity);
+    db.insert('spg_tickets', ticket);
     return ticket;
   },
   
   updateTicketStatus(id: string, status: string) {
-    db.update<Ticket>('spg_tickets', id, { status } as unknown as Partial<Ticket>);
+    if (status !== 'Open' && status !== 'In Progress' && status !== 'Resolved') throw new Error('Invalid ticket status.');
+    const updated = db.update<Ticket>('spg_tickets', id, { status });
+    if (!updated) throw new Error('Ticket not found.');
   }
 };

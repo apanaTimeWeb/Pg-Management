@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
@@ -31,14 +30,15 @@ export const plansApi = {
     const records = db.getAll<Plan>('spg_plans');
     if (records.length === 0) {
       // Seed them
-      SEEDED_PLANS.forEach(p => db.insert('spg_plans', { ...p, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: 'system', updatedBy: 'system', isDeleted: false } as unknown as import('@/lib/storage/db').BaseEntity));
+      SEEDED_PLANS.forEach(p => db.insert('spg_plans', { ...p, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: 'system', updatedBy: 'system', isDeleted: false }));
       return SEEDED_PLANS;
     }
     return records;
   },
   
   updatePlan(id: string, data: Partial<Plan>) {
-    db.update('spg_plans', id, data);
+    const updated = db.update<Plan>('spg_plans', id, data);
+    if (!updated) throw new Error('Plan not found.');
     
     db.insert(STORAGE_KEYS.AUDIT_LOGS, {
       id: createId('aud'),

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
@@ -22,9 +21,8 @@ export interface PlatformSettings {
 export const settingsApi = {
   getSettings(): PlatformSettings {
     const records = db.getAll<PlatformSettings>('spg_settings');
-    if (records.length > 0) {
-      return records[0]!;
-    }
+    const first = records[0];
+    if (first) return first;
     // Default SuperadminSettings if not seeded
     const def: PlatformSettings = {
       id: 'set_1',
@@ -40,14 +38,14 @@ export const settingsApi = {
       updatedBy: 'system',
       isDeleted: false
     };
-    db.insert('spg_settings', def as unknown as import('@/lib/storage/db').BaseEntity);
+    db.insert('spg_settings', def);
     return def;
   },
   
   updateSettings(data: Partial<PlatformSettings>) {
     const current = this.getSettings();
-    const updated = { ...current, ...data };
-    db.update<PlatformSettings>('spg_settings', current.id, updated);
+    const updated = db.update<PlatformSettings>('spg_settings', current.id, { ...data, id: current.id });
+    if (!updated) throw new Error('Settings record not found.');
     
     db.insert(STORAGE_KEYS.AUDIT_LOGS, {
       id: createId('aud'),
