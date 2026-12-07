@@ -27,4 +27,16 @@ describe('legacy ticket adapter validation', () => {
       expect(update).not.toHaveBeenCalled();
     } finally { insert.mockRestore(); update.mockRestore(); }
   });
+  it('rejects malformed direct-call drafts before persistence and normalizes valid form input', () => {
+    const insert = vi.spyOn(db, 'insert').mockImplementation((_key, item) => item);
+    try {
+      for (const invalid of [null, {}, {ownerId:42,title:'Demo',description:'Demo',priority:'Low'}, {ownerId:'demo',title:'  ',description:'Demo',priority:'Low'}]) {
+        expect(() => Reflect.apply(ticketsApi.createTicketOnBehalf, ticketsApi, [invalid])).toThrow('Owner, title and description are required.');
+      }
+      expect(insert).not.toHaveBeenCalled();
+      const record = ticketsApi.createTicketOnBehalf({ownerId:' demo ',title:' Demo ',description:' Description ',priority:'Low'});
+      expect(record).toMatchObject({ownerId:'demo',title:'Demo',description:'Description',priority:'Low',status:'Open',isDeleted:false});
+      expect(insert).toHaveBeenCalledTimes(1);
+    } finally { insert.mockRestore(); }
+  });
 });

@@ -21,4 +21,14 @@ describe('legacy demonstration audit record integrity', () => {
     try { expect(auditApi.getAll().map(record => record.id)).toEqual(['active']); }
     finally { list.mockRestore(); }
   });
+  it('rejects malformed actor and record fields before persistence', () => {
+    const insert = vi.spyOn(db, 'insert');
+    const valid = {actorId:'demo',actorRole:'superadmin',action:'demo',entity:'sample',entityId:'sample-1'};
+    try {
+      for (const invalid of [null, {...valid,actorId:' '}, {...valid,actorRole:'invalid'}, {...valid,action:42}, {...valid,entityId:''}]) {
+        expect(() => Reflect.apply(auditApi.write, auditApi, [invalid])).toThrow('Invalid local audit record.');
+      }
+      expect(insert).not.toHaveBeenCalled();
+    } finally { insert.mockRestore(); }
+  });
 });

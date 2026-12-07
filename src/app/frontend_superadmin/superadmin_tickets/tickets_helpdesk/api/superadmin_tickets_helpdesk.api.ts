@@ -1,6 +1,7 @@
 import { db } from '@/lib/storage/db';
 import { createId } from '@/lib/utils/id';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
+import { superadminTicketsHelpdeskLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/schemas/superadmin_tickets_helpdesk_legacy_draft.schemas';
 
 export interface Ticket {
   id: string;
@@ -33,14 +34,20 @@ export const ticketsApi = {
   },
   
   createTicketOnBehalf(data: { ownerId: string, title: string, description: string, priority: string }) {
-    if (!data.ownerId.trim() || !data.title.trim() || !data.description.trim()) throw new Error('Owner, title and description are required.');
-    const priority = data.priority;
-    if (priority !== 'Low' && priority !== 'Medium' && priority !== 'High') throw new Error('Invalid ticket priority.');
+    // Direct callers must pass the same source-backed draft validation as the form.
+    const parsed = superadminTicketsHelpdeskLegacyDraftSchema.safeParse(data);
+    if (!parsed.success) {
+      if (parsed.error.issues.every(issue => issue.path[0] === 'priority')) {
+        throw new Error('Invalid ticket priority.');
+      }
+      throw new Error('Owner, title and description are required.');
+    }
+    const { ownerId, title, description, priority } = parsed.data;
     const ticket: Ticket = {
       id: createId('tkt'),
-      ownerId: data.ownerId,
-      title: data.title,
-      description: data.description,
+      ownerId,
+      title,
+      description,
       priority,
       status: 'Open',
       createdAt: new Date().toISOString(),

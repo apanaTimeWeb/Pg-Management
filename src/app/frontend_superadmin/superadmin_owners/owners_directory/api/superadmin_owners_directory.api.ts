@@ -1,6 +1,7 @@
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
+import { superadminOwnersDirectoryLegacyRequestSchema } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/schemas/superadmin_owners_directory_legacy_request.schemas';
 
 import type { BaseEntity } from '@/lib/types/models';
 
@@ -23,7 +24,10 @@ export interface OwnerRequest extends BaseEntity {
 export type OwnerRequestInput = Pick<OwnerRequest, 'name' | 'businessName' | 'email' | 'phone' | 'city' | 'pgCount' | 'bedCount' | 'planId' | 'gst' | 'message'>;
 
 export const ownerRequestsApi = {
-  create(data: OwnerRequestInput) {
+  create(input: OwnerRequestInput) {
+    const parsed = superadminOwnersDirectoryLegacyRequestSchema.safeParse(input);
+    if (!parsed.success) throw new Error('Invalid local owner request.');
+    const data = parsed.data;
     const req: OwnerRequest = {
       name: data.name,
       businessName: data.businessName,

@@ -27,4 +27,14 @@ describe('legacy owner-request input preservation', () => {
       expect(insert).toHaveBeenCalledWith(STORAGE_KEYS.OWNER_REQUESTS, record);
     } finally { insert.mockRestore(); }
   });
+  it('rejects malformed request drafts without persistence', () => {
+    const insert = vi.spyOn(db, 'insert');
+    const valid = {name:'Demo',businessName:'Demo PG',email:'demo@example.test',phone:'0000000000',city:'Demo city',pgCount:2,bedCount:40};
+    try {
+      for (const invalid of [null, {...valid,name:'  '}, {...valid,email:'invalid'}, {...valid,pgCount:0}, {...valid,bedCount:1.5}, {...valid,bedCount:NaN}, {...valid,message:42}]) {
+        expect(() => Reflect.apply(ownerRequestsApi.create, ownerRequestsApi, [invalid])).toThrow('Invalid local owner request.');
+      }
+      expect(insert).not.toHaveBeenCalled();
+    } finally { insert.mockRestore(); }
+  });
 });
