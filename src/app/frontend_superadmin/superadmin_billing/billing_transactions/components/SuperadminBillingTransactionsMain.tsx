@@ -3,16 +3,12 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
 import { CreditCard, Receipt, Activity, CheckCircle, XCircle, AlertCircle, RefreshCcw, Landmark, PieChart, Search, Filter, Download, Send, Eye, MoreVertical, X, Check } from 'lucide-react';
 
 
 
-import type { SuperadminBillingTransactionsNavigation } from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/contracts/SuperadminBillingTransactionsNavigation';
-export function SuperadminBillingTransactionsMain({ navigation }: { navigation: SuperadminBillingTransactionsNavigation }) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams.get('tab');
+import type { SuperadminBillingTransactionsHostInput } from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/contracts/host-stubs';
+export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, onNavigate }: SuperadminBillingTransactionsHostInput) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'transactions');
 
   useEffect(() => {
@@ -69,7 +65,7 @@ export function SuperadminBillingTransactionsMain({ navigation }: { navigation: 
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => { if (tab.id === 'invoices') router.push(navigation.invoiceHref); else if (tab.id === 'refunds') router.push(navigation.refundHref); else setActiveTab(tab.id); }}
+              onClick={() => { if (tab.id === 'invoices') onNavigate(navigation.invoiceHref); else if (tab.id === 'refunds') onNavigate(navigation.refundHref); else setActiveTab(tab.id); }}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 

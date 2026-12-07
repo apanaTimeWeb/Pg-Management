@@ -15,6 +15,12 @@ portability_score: "NOT_VERIFIED/8"
 
 Billing and payments is part of the Superadmin role. Existing UI evidence: Transactions; subscription payments; invoices; refunds; failed payments; outstanding dues; revenue reports. Existing main has hardcoded invoices/refunds; settlement and gateway sidebar tabs require reconciliation. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Route page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; host passes the first tab value when repeated. Legacy redirect and query preservation remain unchanged.
+- `SuperadminBillingTransactionsHostInput` in `contracts/host-stubs.d.ts` requires invoice/refund destinations and `onNavigate(href: string): void` callback; optional tab initializes/synchronizes the existing local tab state. The Next.js client route host supplies router.push. Standalone preview receives an explicit callback. Next Link retains its framework package dependency for visible links.
+- The page-only imports of invoice/refund route configurations remain host route composition dependencies. No financial mutation, API transport, session or authorization is asserted by this presentation port. Real financial service and backend contract remain CONTRACT_MISSING; host CSS tokens remain the theme contract.
+
 ### Physical source inventory
 - `components/SuperadminBillingTransactionsMain.tsx`
 - `config/superadmin_billing_transactions.url_config.ts`
@@ -99,7 +105,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminBillingTransactionsPreviewHarness.tsx`. Regression test: `tests/SuperadminBillingTransactionsPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_billing/billing_transactions/tests/SuperadminBillingTransactionsPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Next.js navigation is supplied by a test-only route shim. Host injects invoice/refund destinations through `contracts/SuperadminBillingTransactionsNavigation.ts`; no sibling business import in the workspace. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminBillingTransactionsPreviewHarness.tsx`. Regression test: `tests/SuperadminBillingTransactionsPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_billing/billing_transactions/tests/SuperadminBillingTransactionsPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; The preview injects a tab and navigation callback; the route host alone uses the Next router. Host injects invoice/refund destinations through `contracts/SuperadminBillingTransactionsNavigation.ts`; no sibling business import in the workspace. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
