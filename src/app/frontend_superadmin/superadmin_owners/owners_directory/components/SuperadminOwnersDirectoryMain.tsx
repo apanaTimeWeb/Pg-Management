@@ -11,20 +11,22 @@ import { SuperadminOwnersDirectoryCreatePreview } from '@/app/frontend_superadmi
 import { SuperadminOwnersDirectoryPermissionsPreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryPermissionsPreview';
 
 export function SuperadminOwnersDirectoryMain({ tab: tabQuery }: SuperadminOwnersDirectoryHostInput = {}) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'all');
-
-  useEffect(() => {
-    setActiveTab(tabQuery || 'all');
-  }, [tabQuery]);
-  const [selectedOwner, setSelectedOwner] = useState<SuperadminOwnersDirectorySample | null>(null);
-  const [search, setSearch] = useState('');
-
   const tabs = [
     { id: 'all', label: 'All Admins / Owners', icon: Users, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'pending', label: 'Pending Admins', icon: Clock, color: 'text-warning', bg: 'bg-warning-bg' },
     { id: 'create', label: 'Create Admin / Owner', icon: UserPlus, color: 'text-success', bg: 'bg-success-bg' },
     { id: 'permissions', label: 'Admin Permissions', icon: Shield, color: 'text-purple', bg: 'bg-purple-bg' },
   ];
+  const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'all';
+  const [activeTab, setActiveTab] = useState(resolvedTab);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab, tabQuery]);
+  const [selectedOwner, setSelectedOwner] = useState<SuperadminOwnersDirectorySample | null>(null);
+  const [search, setSearch] = useState('');
+
+
 
   const dummyOwners = [
     { id: 'OWN-1042', name: 'Rahul Sharma', pg: 'Sunshine Boys PG', email: 'rahul@sunshine.com', mobile: '+91 9876543210', status: 'Active', plan: 'Professional', lastLogin: '2 hrs ago', created: '01 Jan 2026' },

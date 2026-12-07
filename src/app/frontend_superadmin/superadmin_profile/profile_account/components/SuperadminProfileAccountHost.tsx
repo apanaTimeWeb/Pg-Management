@@ -10,18 +10,20 @@ import { SuperadminProfileAccountSessionsPanel } from '@/app/frontend_superadmin
 import { SuperadminProfileAccountNotificationsPanel } from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountNotificationsPanel';
 
 export function SuperadminProfileAccountHost({ session, tab: tabQuery }: SuperadminProfileAccountHostInput) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'personal');
-
-  useEffect(() => {
-    if (tabQuery) setActiveTab(tabQuery);
-  }, [tabQuery]);
-
   const tabs = [
     { id: 'personal', label: 'Personal Info', icon: User, color: 'text-info' },
     { id: 'security', label: 'Security & 2FA', icon: Shield, color: 'text-success' },
     { id: 'sessions', label: 'Sessions & History', icon: Clock, color: 'text-warning' },
     { id: 'notifications', label: 'Notifications', icon: Bell, color: 'text-purple' },
   ];
+  const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'personal';
+  const [activeTab, setActiveTab] = useState(resolvedTab);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab, tabQuery]);
+
+
 
   return (
     <div className="w-full h-full space-y-6">

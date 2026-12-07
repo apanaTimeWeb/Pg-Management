@@ -11,12 +11,6 @@ import { SuperadminSettingsConfigurationSecurityPreview } from '@/app/frontend_s
 import { SuperadminSettingsConfigurationStoragePreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationStoragePreview';
 
 export function SuperadminSettingsConfigurationMain({ tab: tabQuery }: SuperadminSettingsConfigurationHostInput = {}) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'platform');
-
-  useEffect(() => {
-    setActiveTab(tabQuery || 'platform');
-  }, [tabQuery]);
-
   const tabs = [
     { id: 'platform', label: 'Platform Settings', icon: Globe, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'pg', label: 'Default PG Settings', icon: Building, color: 'text-success', bg: 'bg-success-bg' },
@@ -24,6 +18,14 @@ export function SuperadminSettingsConfigurationMain({ tab: tabQuery }: Superadmi
     { id: 'security', label: 'Security Policy', icon: ShieldCheck, color: 'text-danger', bg: 'bg-danger-bg' },
     { id: 'storage', label: 'File & Storage', icon: HardDrive, color: 'text-purple', bg: 'bg-purple-bg' },
   ];
+  const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'platform';
+  const [activeTab, setActiveTab] = useState(resolvedTab);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab, tabQuery]);
+
+
 
   return (
     <div className="w-full h-full space-y-6 pb-20">

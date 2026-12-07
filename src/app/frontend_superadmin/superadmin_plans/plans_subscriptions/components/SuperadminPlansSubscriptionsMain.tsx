@@ -7,19 +7,21 @@ import { Package, Check, X, Shield, Users, Building, Activity, Copy, Edit, Archi
 import { SuperadminPlansSubscriptionsRenewalPreview } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsRenewalPreview';
 
 export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPlansSubscriptionsHostInput = {}) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'plans');
-
-  useEffect(() => {
-    setActiveTab(tabQuery || 'plans');
-  }, [tabQuery]);
-  const [showCreateModal, setShowCreateModal] = useState(false);
-
   const tabs = [
     { id: 'plans', label: 'Pricing Plans', icon: Package, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'subscriptions', label: 'Active Subscriptions', icon: Users, color: 'text-success', bg: 'bg-success-bg' },
     { id: 'features', label: 'Feature Access Control', icon: Shield, color: 'text-warning', bg: 'bg-warning-bg' },
     { id: 'workflow', label: 'Renewal Workflow', icon: Activity, color: 'text-purple', bg: 'bg-purple-bg' },
   ];
+  const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'plans';
+  const [activeTab, setActiveTab] = useState(resolvedTab);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab, tabQuery]);
+  const [showCreateModal, setShowCreateModal] = useState(false);
+
+
 
   const plans = [
     { 
@@ -181,7 +183,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
                           </span>
                         </td>
                         <td className="py-4 px-4 text-right">
-                          <select className="bg-bg-page border border-border/50 text-sm font-bold text-primary px-3 py-1.5 rounded-lg outline-none focus:ring-2 focus:ring-theme-primary">
+                          <select disabled aria-label={`Manage ${sub.pg} (unavailable)`} className="bg-bg-page border border-border/50 text-sm font-bold text-primary px-3 py-1.5 rounded-lg outline-none focus:ring-2 focus:ring-theme-primary">
                              <option>Manage...</option>
                              <option>Upgrade Plan</option>
                              <option>Downgrade Plan</option>
@@ -197,6 +199,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
             </div>
           )}
 
+          {activeTab === 'features' && <section className="rounded-lg border border-border bg-card p-6 space-y-3"><h2 className="text-xl font-semibold text-text-primary">Feature Access Control</h2><p role="status" className="text-text-secondary">No verified feature-entitlement service or editing panel exists. Review the existing plan features; no access changes are made.</p><button type="button" onClick={() => setActiveTab('plans')} className="min-h-11 rounded-md border border-border px-4 text-text-primary">Open pricing plans</button></section>}
           {/* RENEWAL WORKFLOW TAB */}
           {activeTab === 'workflow' && <SuperadminPlansSubscriptionsRenewalPreview />}
 

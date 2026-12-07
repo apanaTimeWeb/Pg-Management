@@ -10,4 +10,13 @@ describe('plans/plans_subscriptions source preview', () => {
     render(<SuperadminPlansSubscriptionsPreviewHarness tab="subscriptions"/>);
     expect(screen.getByRole('heading', { name: "Active Subscriptions" })).toBeTruthy();
   });
+  it('renders the existing default view for an unknown tab', () => {
+    render(<SuperadminPlansSubscriptionsPreviewHarness tab="unsupported"/>);
+    expect(screen.getByRole('heading', { name: 'Active Plans' })).toBeTruthy();
+  });
+  it('shows an explicit unavailable state for feature access instead of a blank preview', () => {
+    render(<SuperadminPlansSubscriptionsPreviewHarness tab="features"/>);
+    expect(screen.getByRole('heading', { name: 'Feature Access Control' })).toBeTruthy();
+    expect(screen.getByText(/No verified feature-entitlement service/)).toBeTruthy();
+  });
 });
