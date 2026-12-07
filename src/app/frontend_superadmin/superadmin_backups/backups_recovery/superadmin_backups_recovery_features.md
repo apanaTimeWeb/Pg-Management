@@ -15,6 +15,12 @@ portability_score: "NOT_VERIFIED/8"
 
 Backup and recovery is part of the Superadmin role. Existing UI evidence: Database backup; files backup; schedule; history; restore. Existing backup screen includes destructive restore controls; verified backup/restore API absent. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Next.js page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; the page passes its first tab value as an explicit optional string. Existing workspace/archive selection is unchanged.
+- Workspace and preview accept `SuperadminBackupsRecoveryHostInput` in `contracts/host-stubs.d.ts`. Omitted or empty tab selects the existing default; subsequent input changes synchronize existing local tab state. Explicit unknown tab behavior remains unchanged.
+- React, lucide-react and Next.js (route wrapper only) are package dependencies. All 11 original TypeScript/TSX files in this capability were inspected for literal imports: no application-host or sibling business import beyond the removed Next navigation hook. Host CSS tokens remain the theme contract. No real backup, restore or authorization service is asserted; CONTRACT_MISSING.
+
 ### Physical source inventory
 - `components/SuperadminBackupsRecoveryMain.tsx`
 - `config/superadmin_backups_recovery.url_config.ts`
@@ -99,7 +105,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminBackupsRecoveryPreviewHarness.tsx`. Regression test: `tests/SuperadminBackupsRecoveryPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_backups/backups_recovery/tests/SuperadminBackupsRecoveryPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Next.js navigation is supplied by a test-only route shim.  No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminBackupsRecoveryPreviewHarness.tsx`. Regression test: `tests/SuperadminBackupsRecoveryPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_backups/backups_recovery/tests/SuperadminBackupsRecoveryPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Route selection is injected through the typed host input; no navigation mock is needed.  No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 

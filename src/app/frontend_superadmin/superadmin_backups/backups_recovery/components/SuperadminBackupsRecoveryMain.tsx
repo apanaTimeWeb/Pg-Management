@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import type { SuperadminBackupsRecoveryHostInput } from '@/app/frontend_superadmin/superadmin_backups/backups_recovery/contracts/host-stubs';
 import { Database, FileArchive, Clock, History, RotateCcw, Download, Server, Cloud, HardDrive, CheckCircle, AlertTriangle, ShieldCheck, Play, Save } from 'lucide-react';
 
 import { SuperadminBackupsRecoveryDatabasePanel } from '@/app/frontend_superadmin/superadmin_backups/backups_recovery/components/SuperadminBackupsRecoveryDatabasePanel';
@@ -11,9 +11,7 @@ import { SuperadminBackupsRecoveryScheduledPanel } from '@/app/frontend_superadm
 import { SuperadminBackupsRecoveryHistoryPanel } from '@/app/frontend_superadmin/superadmin_backups/backups_recovery/components/SuperadminBackupsRecoveryHistoryPanel';
 import { SuperadminBackupsRecoveryRestorePanel } from '@/app/frontend_superadmin/superadmin_backups/backups_recovery/components/SuperadminBackupsRecoveryRestorePanel';
 
-export function SuperadminBackupsRecoveryMain() {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams.get('tab');
+export function SuperadminBackupsRecoveryMain({ tab: tabQuery }: SuperadminBackupsRecoveryHostInput = {}) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'database');
 
   useEffect(() => {
