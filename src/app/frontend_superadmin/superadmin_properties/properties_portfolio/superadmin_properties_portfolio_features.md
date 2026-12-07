@@ -17,7 +17,7 @@ Property portfolio is part of the Superadmin role. Existing UI evidence: All PGs
 
 ### Physical source inventory
 - `api/SuperadminPricing.ts`
-- `components/SuperadminPGManagementMain.tsx`
+- `components/SuperadminPropertiesPortfolioMain.tsx`
 - `config/superadmin_properties_portfolio.url_config.ts`
 - `page.tsx`
 
@@ -27,7 +27,7 @@ Route: `/frontend_superadmin/superadmin_properties/properties_portfolio`.
 
 Observed capabilities: All PGs; pending; suspended/expired; archived; onboarding; details
 
-- `components/SuperadminPGManagementMain.tsx`
+- `components/SuperadminPropertiesPortfolioMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
