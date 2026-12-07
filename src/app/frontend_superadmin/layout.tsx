@@ -1,6 +1,7 @@
 // RESPONSIBILITY: Superadmin role authentication, providers and shell composition.
 'use client';
 import { useMemo, useState } from 'react';
+import { SuperadminSessionQueryBoundary } from '@/app/frontend_superadmin/SuperadminSessionQueryBoundary';
 import { useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { SuperadminLoginAuthenticationGuard } from '@/app/frontend_superadmin/superadmin_login/login_authentication/components/SuperadminLoginAuthenticationGuard';
@@ -17,13 +18,21 @@ export default function SuperAdminLayout({ children }: { children: ReactNode }) 
   const queryClient = useQueryClient();
   const { session } = useSuperadminLoginAuthenticationSession();
   const identity = useMemo<SuperadminProfileIdentity>(() => session?.role === 'superadmin' ? { name: session.name, email: session.email } : null, [session]);
-  const [logoutOpen, setLogoutOpen] = useState(false);
+  const scope = session?.role === 'superadmin' ? JSON.stringify(session) : 'signed-out';
   return <SuperadminLoginAuthenticationGuard dashboardHref={SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES.screen}>
-    <SuperadminI18nProvider>
+    <SuperadminSessionQueryBoundary scope={scope}>
+      <SuperadminRoleContent identity={identity} onLogout={() => { clearSession(); queryClient.clear(); window.location.href = '/'; }}>{children}</SuperadminRoleContent>
+    </SuperadminSessionQueryBoundary>
+  </SuperadminLoginAuthenticationGuard>;
+}
+
+function SuperadminRoleContent({ children, identity, onLogout }: { children: ReactNode; identity: SuperadminProfileIdentity; onLogout: () => void }) {
+  const [logoutOpen, setLogoutOpen] = useState(false);
+  const queryClient = useQueryClient();
+  return <SuperadminI18nProvider>
       <SuperadminProfileIdentityProvider identity={identity}>
         <SuperadminNavigationShell adminName={identity?.name ?? ''} onLogout={() => setLogoutOpen(true)}>{children}</SuperadminNavigationShell>
       </SuperadminProfileIdentityProvider>
-      <LogoutModal isOpen={logoutOpen} onClose={() => setLogoutOpen(false)} onConfirm={() => { clearSession(); queryClient.clear(); window.location.href = '/'; }} />
-    </SuperadminI18nProvider>
-  </SuperadminLoginAuthenticationGuard>;
+      <LogoutModal isOpen={logoutOpen} onClose={() => setLogoutOpen(false)} onConfirm={() => { queryClient.clear(); onLogout(); }} />
+    </SuperadminI18nProvider>;
 }

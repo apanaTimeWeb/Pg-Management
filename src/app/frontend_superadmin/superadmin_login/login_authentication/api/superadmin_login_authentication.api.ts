@@ -6,8 +6,11 @@ import type { SessionUser, Role, User } from '@/lib/types/models';
 
 export const authApi = {
   login({ email, password, expectedRole }: { email: string; password: string; expectedRole?: Role }) {
+    // This role-owned demonstration adapter must not authenticate another role.
+    if (expectedRole !== undefined && expectedRole !== 'superadmin') throw new Error('Invalid demonstration role.');
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) throw new Error('Invalid demonstration credentials.');
     const users = db.getAll<User>(STORAGE_KEYS.USERS);
-    const user = users.find(u => u.email && u.email.toLowerCase().trim() === email.toLowerCase().trim() && !u.isDeleted && u.status === 'Active' && (!expectedRole || u.role === expectedRole));
+    const user = users.find(u => u.role === 'superadmin' && typeof u.email === 'string' && u.email.toLowerCase().trim() === email.toLowerCase().trim() && !u.isDeleted && u.status === 'Active');
     
     if (!user) throw new Error('User not found or inactive');
     if (!password || user.password !== password) throw new Error('Invalid password');
@@ -31,7 +34,10 @@ export const authApi = {
 
   logout() { clearSession(); },
 
-  currentUser(): SessionUser | null { return getSession(); },
+  currentUser(): SessionUser | null {
+    const session = getSession();
+    return session?.role === 'superadmin' ? session : null;
+  },
 
   changePassword(_userId: string, _newPassword: string): never {
     // Never update plaintext credentials through an unauthenticated browser adapter.

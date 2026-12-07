@@ -1,8 +1,25 @@
 import { describe, expect, it, vi } from 'vitest';
 import { parseSuperadminLoginAuthenticationSession, setSession, clearSession, getSession, subscribeToSessionChanges } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminLoginAuthenticationSession';
+import { db } from '@/lib/storage/db';
 import { authApi } from '@/app/frontend_superadmin/superadmin_login/login_authentication/api/superadmin_login_authentication.api';
 
 describe('untrusted demonstration identity', () => {
+  it('rejects a foreign expected role before reading credentials', () => {
+    const read = vi.spyOn(db, 'getAll');
+    const write = vi.spyOn(Storage.prototype, 'setItem');
+    try {
+      expect(() => authApi.login({email:'demo@example.test',password:'preview',expectedRole:'owner'})).toThrow('Invalid demonstration role.');
+      expect(read).not.toHaveBeenCalled(); expect(write).not.toHaveBeenCalled();
+    } finally { read.mockRestore(); write.mockRestore(); }
+  });
+  it('does not accept a foreign role when expectedRole is omitted', () => {
+    const read = vi.spyOn(db, 'getAll').mockReturnValue([{id:'owner',role:'owner',name:'Demo',email:'demo@example.test',password:'preview',status:'Active',createdAt:'2026-01-01',updatedAt:'2026-01-01'}]);
+    const write = vi.spyOn(Storage.prototype, 'setItem');
+    try {
+      expect(() => authApi.login({email:'demo@example.test',password:'preview'})).toThrow('User not found or inactive');
+      expect(write).not.toHaveBeenCalled();
+    } finally { read.mockRestore(); write.mockRestore(); }
+  });
   it('notifies same-tab changes and relevant cross-tab storage changes, and unsubscribes', () => {
     const previous = window.localStorage.getItem('spg_current_session');
     const listener = vi.fn();
