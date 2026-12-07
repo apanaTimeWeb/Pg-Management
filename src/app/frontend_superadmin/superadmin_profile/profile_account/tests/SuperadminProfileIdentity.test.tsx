@@ -1,8 +1,7 @@
-import {describe,expect,it,vi} from 'vitest';
+import {describe,expect,it} from 'vitest';
 import {render,screen} from '@testing-library/react';
 import {SuperadminProfileIdentityProvider} from '@/app/frontend_superadmin/superadmin_profile/profile_account/contracts/SuperadminProfileIdentity';
 import {SuperadminProfileAccountMain} from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountMain';
-vi.mock('next/navigation',()=>({useSearchParams:()=>new URLSearchParams()}));
 describe('profile presentation host contract',()=>{
   it('injects identity and updates form defaults without login storage',()=>{
     const view=render(<SuperadminProfileIdentityProvider identity={null}><SuperadminProfileAccountMain/></SuperadminProfileIdentityProvider>);

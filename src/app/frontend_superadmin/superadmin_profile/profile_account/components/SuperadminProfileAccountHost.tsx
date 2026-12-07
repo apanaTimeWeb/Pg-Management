@@ -2,8 +2,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
-import type { SuperadminProfileIdentity } from '@/app/frontend_superadmin/superadmin_profile/profile_account/contracts/SuperadminProfileIdentity';
+import type { SuperadminProfileAccountHostInput } from '@/app/frontend_superadmin/superadmin_profile/profile_account/contracts/host-stubs';
 import { User, Mail, Phone, Shield, Key, Smartphone, Clock, Monitor, Bell, Lock, AlertTriangle, CheckCircle, Save, LogOut } from 'lucide-react';
 
 import { SuperadminProfileAccountPersonalPanel } from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountPersonalPanel';
@@ -11,9 +10,7 @@ import { SuperadminProfileAccountSecurityPanel } from '@/app/frontend_superadmin
 import { SuperadminProfileAccountSessionsPanel } from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountSessionsPanel';
 import { SuperadminProfileAccountNotificationsPanel } from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountNotificationsPanel';
 
-export function SuperadminProfileAccountHost({session}:{session:SuperadminProfileIdentity}) {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams.get('tab');
+export function SuperadminProfileAccountHost({ session, tab: tabQuery }: SuperadminProfileAccountHostInput) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'personal');
 
   useEffect(() => {

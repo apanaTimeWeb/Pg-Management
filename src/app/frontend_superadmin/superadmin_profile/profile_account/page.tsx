@@ -7,10 +7,11 @@ export const metadata = {
 
 import { Suspense } from 'react';
 
-export default function SuperadminProfilePage() {
+export default async function SuperadminProfilePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const params = await searchParams;
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <SuperadminProfileAccountMain />
+      <SuperadminProfileAccountMain tab={Array.isArray(params.tab) ? params.tab[0] : params.tab} />
     </Suspense>
   );
 }

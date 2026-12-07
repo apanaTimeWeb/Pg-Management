@@ -15,6 +15,11 @@ portability_score: "NOT_VERIFIED/8"
 
 Personal profile is part of the Superadmin role. Existing UI evidence: Personal information; security and 2FA; personal sessions; notification preferences. Personal account and platform-wide audit sessions must remain separate. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Next.js page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; it passes the first tab value as an optional string. The workspace retains its existing presentation identity context, with `SuperadminProfileIdentity = { name?: string; email?: string } | null`. `SuperadminProfileAccountHostInput` in `contracts/host-stubs.d.ts` binds that actual identity and optional tab at the presentation boundary.
+- The preview provides fixture identity and route input explicitly, with no Next navigation shim or session storage access. The role host continues to provide the identity context. This is read-only display data, not a verified session/tenant/auth contract. Save/password/session/notification services remain CONTRACT_MISSING. Theme tokens remain the host CSS contract.
+
 ### Physical source inventory
 - `components/SuperadminProfileAccountHost.tsx`
 - `config/superadmin_profile_account.url_config.ts`
@@ -99,7 +104,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminProfileAccountPreviewHarness.tsx`. Regression test: `tests/SuperadminProfileAccountPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_profile/profile_account/tests/SuperadminProfileAccountPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; Next.js navigation is supplied by a test-only route shim. Presentation identity is injected through `contracts/SuperadminProfileIdentity.tsx`, without direct login-module dependency. It grants no authorization. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminProfileAccountPreviewHarness.tsx`. Regression test: `tests/SuperadminProfileAccountPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_profile/profile_account/tests/SuperadminProfileAccountPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; The preview injects the route input explicitly and supplies the existing presentation identity provider. Presentation identity is injected through `contracts/SuperadminProfileIdentity.tsx`, without direct login-module dependency. It grants no authorization. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
