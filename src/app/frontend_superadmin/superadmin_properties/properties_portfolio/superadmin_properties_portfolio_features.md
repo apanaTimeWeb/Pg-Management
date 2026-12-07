@@ -15,6 +15,12 @@ portability_score: "NOT_VERIFIED/8"
 
 Property portfolio is part of the Superadmin role. Existing UI evidence: All PGs; pending; suspended/expired; archived; onboarding; details. Existing generic route and PG management component retained; status filters are not automatically independent aggregates. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Route page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; host passes the first tab value when repeated. Existing redirects and query preservation remain unchanged.
+- `SuperadminPropertiesPortfolioHostInput` in `contracts/host-stubs.d.ts` requires the onboarding destination and `onNavigate(href: string): void` callback; optional tab initializes/synchronizes local view state. Next.js client route host supplies router.push. Standalone preview receives the same explicit input. Next Link retains package dependency for visible links.
+- Page-only onboarding route config import remains host route composition. Legacy pricing adapter and real property, authorization, tenant and persistence contracts remain unresolved; this presentation port does not assert them. Host CSS tokens remain the theme contract.
+
 ### Physical source inventory
 - `api/superadmin_properties_portfolio.api.ts`
 - `components/SuperadminPropertiesPortfolioMain.tsx`
@@ -100,7 +106,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminPropertiesPortfolioPreviewHarness.tsx`. Regression test: `tests/SuperadminPropertiesPortfolioPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_properties/properties_portfolio/tests/SuperadminPropertiesPortfolioPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; Next.js navigation is supplied by a test-only route shim. Host injects onboarding destination via `contracts/SuperadminPropertiesPortfolioNavigation.ts`; no sibling business import in the workspace. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminPropertiesPortfolioPreviewHarness.tsx`. Regression test: `tests/SuperadminPropertiesPortfolioPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_properties/properties_portfolio/tests/SuperadminPropertiesPortfolioPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; The preview injects a tab and navigation callback; the route host alone uses the Next router. Host injects onboarding destination via `contracts/SuperadminPropertiesPortfolioNavigation.ts`; no sibling business import in the workspace. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
