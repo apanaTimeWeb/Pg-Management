@@ -6,14 +6,14 @@ import type { SuperadminAuditLogsFiltersProps } from '@/app/frontend_superadmin/
 
 export const SuperadminAuditLogsFilters: React.FC<SuperadminAuditLogsFiltersProps> = ({ search, setSearch, roleFilter, setRoleFilter, filters }) => {
   return (
-    <div className="p-4 border-b border flex flex-col sm:flex-row gap-4 justify-between items-center bg-card rounded-t-[var(--radius-lg,12px)]">
+    <div className="p-4 border-b border flex flex-col sm:flex-row gap-4 justify-between items-center bg-card rounded-t-lg">
       <div className="flex gap-2">
         {filters.map(f => (
           <button 
             key={f}
             type="button" aria-pressed={roleFilter === f} 
             onClick={() => setRoleFilter(f)}
-            className={`px-3 py-1.5 text-sm font-medium rounded-[var(--radius-full,999px)] motion-safe:transition-colors ${roleFilter === f ? 'bg-primary-subtle text-text-primary' : 'bg-page text-text-secondary hover:bg-border'}`}
+            className={`px-3 py-1.5 text-sm font-medium rounded-full motion-safe:transition-colors ${roleFilter === f ? 'bg-primary-subtle text-text-primary' : 'bg-page text-text-secondary hover:bg-border'}`}
           >
             {f}
           </button>

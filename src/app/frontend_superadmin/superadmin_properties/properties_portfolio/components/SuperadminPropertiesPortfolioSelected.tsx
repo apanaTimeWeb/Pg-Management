@@ -1,13 +1,15 @@
 'use client';
 import { ChevronRight, ArrowRightLeft, Edit, Building2, MapPin, Bed, Users, FileText, ShieldAlert } from 'lucide-react';
+import { superadminPropertiesPortfolioOccupancyPercent } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/utils/superadmin_properties_portfolio_occupancy.utils';
 import type { SuperadminPropertiesPortfolioSelectedProps } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/superadmin_properties_portfolio_preview.types';
 export function SuperadminPropertiesPortfolioSelected({ selectedPG, setSelectedPG }: SuperadminPropertiesPortfolioSelectedProps) {
+  const occupancy=superadminPropertiesPortfolioOccupancyPercent(selectedPG.occupiedBeds,selectedPG.totalBeds);
   return (
          <div className="bg-card border border-border rounded-3xl shadow-lg motion-safe:animate-in motion-safe:slide-in-from-bottom-8 motion-safe:duration-xslow overflow-hidden min-h-[800px] flex flex-col">
             
             {/* Top Toolbar */}
             <div className="bg-page border-b border-border p-4 flex justify-between items-center backdrop-blur">
-               <button onClick={() => setSelectedPG(null)} className="px-4 py-2 bg-card border border-border rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary motion-safe:transition-colors flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
+               <button type="button" onClick={() => setSelectedPG(null)} className="px-4 py-2 bg-card border border-border rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary motion-safe:transition-colors flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
                   <ChevronRight className="w-4 h-4 rotate-180" /> Back to Directory
                </button>
                <div className="flex gap-2">
@@ -63,11 +65,11 @@ export function SuperadminPropertiesPortfolioSelected({ selectedPG, setSelectedP
                      </div>
                      <div>
                         <div className="flex items-end gap-2 mb-2">
-                           <span className="text-3xl font-black text-primary">{selectedPG.occupiedBeds}</span>
-                           <span className="text-sm font-bold text-text-secondary mb-1">/ {selectedPG.totalBeds} Beds</span>
+                           <span className="text-3xl font-black text-primary">{occupancy === null ? '—' : selectedPG.occupiedBeds}</span>
+                           <span className="text-sm font-bold text-text-secondary mb-1">{occupancy === null ? 'Occupancy unavailable' : `/ ${selectedPG.totalBeds} Beds`}</span>
                         </div>
                         <div className="h-1.5 w-full bg-card rounded-full overflow-hidden border border-border">
-                           <div className="h-full bg-primary" style={{width: `${(selectedPG.occupiedBeds / selectedPG.totalBeds) * 100}%`}}></div>
+                           <div className="h-full bg-primary" style={{width: `${occupancy ?? 0}%`}}></div>
                         </div>
                      </div>
                   </div>
@@ -79,9 +81,9 @@ export function SuperadminPropertiesPortfolioSelected({ selectedPG, setSelectedP
                         <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">Active Users</span>
                      </div>
                      <div className="space-y-1">
-                        <div className="flex justify-between items-center"><span className="text-sm font-medium text-text-secondary">Students</span><span className="text-sm font-black text-primary">{selectedPG.occupiedBeds}</span></div>
-                        <div className="flex justify-between items-center"><span className="text-sm font-medium text-text-secondary">Managers</span><span className="text-sm font-black text-primary">2</span></div>
-                        <div className="flex justify-between items-center"><span className="text-sm font-medium text-text-secondary">Cooks</span><span className="text-sm font-black text-primary">3</span></div>
+                        <div className="flex justify-between items-center"><span className="text-sm font-medium text-text-secondary">Students</span><span className="text-sm font-black text-primary">Not available</span></div>
+                        <div className="flex justify-between items-center"><span className="text-sm font-medium text-text-secondary">Managers</span><span className="text-sm font-black text-primary">Not available</span></div>
+                        <div className="flex justify-between items-center"><span className="text-sm font-medium text-text-secondary">Cooks</span><span className="text-sm font-black text-primary">Not available</span></div>
                      </div>
                   </div>
 
@@ -101,7 +103,7 @@ export function SuperadminPropertiesPortfolioSelected({ selectedPG, setSelectedP
                   <div className="bg-danger-bg border border-danger rounded-2xl p-6 mt-4 flex items-center justify-between">
                      <div>
                         <h4 className="font-bold text-danger flex items-center gap-2"><ShieldAlert className="w-5 h-5"/> Account Suspended</h4>
-                        <p className="text-sm text-text-primary font-medium mt-1">Reason: {selectedPG.suspendReason}. The owner and students cannot log into this PG.</p>
+                        <p className="text-sm text-text-primary font-medium mt-1">Reason: {selectedPG.suspendReason ?? 'Not available'}. Actual login restrictions are not verified in this preview.</p>
                      </div>
                      <div className="flex gap-3">
                         <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-card border border-border text-text-primary px-4 py-2 rounded-xl text-sm font-bold shadow-sm focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">Contact Owner</button>

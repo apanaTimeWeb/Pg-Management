@@ -15,9 +15,9 @@ export default function Loading() {
         {/* Filters Skeleton */}
         <div className="p-4 border-b border flex gap-4 items-center">
           <div className="flex gap-2 flex-wrap">
-            <div className="h-8 w-16 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-full,999px)]"></div>
-            <div className="h-8 w-20 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-full,999px)]"></div>
-            <div className="h-8 w-24 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-full,999px)]"></div>
+            <div className="h-8 w-16 bg-skeleton-base motion-safe:animate-pulse rounded-full"></div>
+            <div className="h-8 w-20 bg-skeleton-base motion-safe:animate-pulse rounded-full"></div>
+            <div className="h-8 w-24 bg-skeleton-base motion-safe:animate-pulse rounded-full"></div>
           </div>
           <div className="h-9 w-64 bg-skeleton-base motion-safe:animate-pulse rounded-md ml-auto"></div>
         </div>
@@ -41,7 +41,7 @@ export default function Loading() {
                 <div className="h-4 w-20 bg-skeleton-base motion-safe:animate-pulse rounded-md ml-auto"></div>
               </div>
               <div className="w-1/6 flex justify-center">
-                <div className="h-6 w-20 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-full,999px)]"></div>
+                <div className="h-6 w-20 bg-skeleton-base motion-safe:animate-pulse rounded-full"></div>
               </div>
             </div>
           ))}

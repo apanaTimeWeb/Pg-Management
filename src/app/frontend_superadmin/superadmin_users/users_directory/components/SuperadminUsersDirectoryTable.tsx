@@ -1,5 +1,6 @@
 'use client';
 import { Users, Search, Filter, Eye, Edit, ShieldAlert, PowerOff, Key, History, MoreVertical, CheckCircle } from 'lucide-react';
+import { maskSuperadminUsersDirectoryPhone } from '@/app/frontend_superadmin/superadmin_users/users_directory/utils/superadmin_users_directory_contact.utils';
 import type {SuperadminUsersDirectoryRecord,SuperadminUsersDirectoryView} from '@/app/frontend_superadmin/superadmin_users/users_directory/types/superadmin_users_directory.types';
 export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,search,onSearch}:{activeTab:SuperadminUsersDirectoryView;filteredUsers:readonly SuperadminUsersDirectoryRecord[];onSelect:(record:SuperadminUsersDirectoryRecord)=>void;search:string;onSearch:(value:string)=>void}){return (
         <div className="flex min-h-[400px]">
@@ -43,7 +44,7 @@ export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,
                           </div>
                           <div>
                             <div className="font-bold text-text-primary">{usr.name}</div>
-                            <div className="text-xs text-text-secondary font-medium">{usr.id} • {usr.mobile}</div>
+                            <div className="text-xs text-text-secondary font-medium">{usr.id} • {maskSuperadminUsersDirectoryPhone(usr.mobile)}</div>
                           </div>
                         </div>
                       </td>
@@ -66,7 +67,7 @@ export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,
                       <td className="py-4 px-4 text-sm text-text-secondary font-medium">{usr.lastLogin}</td>
                       <td className="py-4 px-4 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <button type="button" aria-label={`View profile for ${usr.name}`} onClick={() => onSelect(usr)} className="p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="View Profile"><Eye className="w-4 h-4" /></button>
+                          <button type="button" aria-label={`View profile for ${usr.name}`} onClick={() => onSelect(usr)} className="min-h-[44px] min-w-[44px] p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="View Profile"><Eye className="w-4 h-4" /></button>
                           <details className="relative text-left">
                             <summary aria-label={`Unavailable account actions for ${usr.name}`} className="cursor-pointer rounded-md border border-border px-2 py-1 text-sm text-text-secondary">Actions</summary>
                             <div className="mt-2 w-48 rounded-lg border border-border bg-card">

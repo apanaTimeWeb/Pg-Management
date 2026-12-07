@@ -160,3 +160,12 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 ### Local source boundaries
 - `api/superadmin_data_governance_records.query_keys.ts`
 - `constants/superadmin_data_governance_records_views.constants.ts`
+
+## Closure A4 — residual source checkpoint
+
+Legacy retention description uses the host text-text-disabled alias.
+
+A4 current business-source count: 7; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminDataGovernanceRecordsLegacy.tsx` — 967fb1f33fda7b3273ada755dc73eb9515571021
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

@@ -48,4 +48,23 @@ describe('master_data/master_data_catalog source preview', () => {
     expect(screen.getByText('Boys PG')).toBeTruthy();
     expect(screen.queryByRole('alertdialog')).toBeNull();
   });
+  it('requires explicit discard of dirty form changes and keeps a draft when requested',()=>{
+    render(<SuperadminMasterDataCatalogPreviewHarness/>);
+    fireEvent.click(screen.getByRole('button',{name:'Add New'}));
+    const name=screen.getByLabelText(/Name/);
+    fireEvent.change(name,{target:{value:'Unsaved sample'}});
+    fireEvent.click(screen.getByRole('button',{name:'Cancel'}));
+    expect(screen.getByText('Discard unsaved record changes?')).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByRole('button',{name:'Keep editing'}));
+    fireEvent.click(screen.getByRole('button',{name:'Keep editing'}));
+    expect((screen.getByLabelText(/Name/) as HTMLInputElement).value).toBe('Unsaved sample');
+    expect(screen.queryByText('Discard unsaved record changes?')).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Close record form'}));
+    fireEvent.click(screen.getByRole('button',{name:'Discard changes'}));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Add New'}));
+    expect((screen.getByLabelText(/Name/) as HTMLInputElement).value).toBe('');
+    fireEvent.click(screen.getByRole('button',{name:'Cancel'}));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
 });

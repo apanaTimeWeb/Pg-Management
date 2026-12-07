@@ -200,3 +200,12 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 - `constants/superadmin_analytics_reports.constants.ts`
 - `hooks/useSuperadminAnalyticsReportsData.ts`
 - `types/superadmin_analytics_reports.types.ts`
+
+## Closure A4 — residual source checkpoint
+
+Top-properties table uses the verified host divide-border alias.
+
+A4 current business-source count: 16; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminAnalyticsReportsTopProperties.tsx` — 929021fd2df5da584f62f125bf94a63af87a681c
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

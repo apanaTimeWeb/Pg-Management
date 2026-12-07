@@ -199,3 +199,13 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 ### A3 targeted behavior and limitations
 
 Mixed legacy audit envelopes and duplicate IDs are now checked before list/append; generated identity collisions are rejected. Legacy Auth/Owners filters match actual ADMIN_LOGIN/OWNER_* fixture actions, and trimmed search is supported. Added two regression cases. Mixed producer event fields and real audit authority remain CONTRACT_MISSING. Tests are NOT_RUN.
+
+## Closure A4 — residual source checkpoint
+
+Audit filters and loading skeleton use named radius tokens in place of literal CSS variable wrappers.
+
+A4 current business-source count: 15; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminAuditLogsFilters.tsx` — 13f2ece63382a5f9498487af1d465be535da3b0d
+- `loading.tsx` — b06e1e2b89353cb41cd71f7f1ee5de651377bc8b
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

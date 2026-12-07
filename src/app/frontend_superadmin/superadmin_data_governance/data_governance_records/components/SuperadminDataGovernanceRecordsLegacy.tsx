@@ -38,7 +38,7 @@ export default function SuperAdminDataGovernancePage() {
             </div>
             Data Governance
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-2 font-medium">Manage data retention policies, archiving, and privacy compliance.</p>
+          <p className="text-text-disabled text-sm mt-2 font-medium">Manage data retention policies, archiving, and privacy compliance.</p>
         </div>
         
         <div className="flex items-center gap-3">

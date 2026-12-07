@@ -19,12 +19,12 @@ export const SuperadminOwnersDetailHeader: React.FC<{ data: Owner360Data; backLi
           <p className="text-text-secondary text-sm">{owner.name} • {owner.city} • Joined {new Date(owner.createdAt).toLocaleDateString('en-IN')}</p>
         </div>
         <div className="ml-auto flex gap-3">
-          <span className={`px-3 py-1 rounded-[var(--radius-full,999px)] text-[11px] font-semibold border ${
+          <span className={`px-3 py-1 rounded-full text-[11px] font-semibold border ${
             user?.status === 'Active' ? 'bg-success-bg text-success border-success' : 'bg-danger-bg text-danger border-danger'
           }`}>
             {(user?.status || 'UNKNOWN').toUpperCase()}
           </span>
-          <span className="px-3 py-1 bg-primary-subtle text-primary border border-primary rounded-[var(--radius-full,999px)] text-[11px] font-semibold capitalize">
+          <span className="px-3 py-1 bg-primary-subtle text-primary border border-primary rounded-full text-[11px] font-semibold capitalize">
             {subscription?.planId ?? 'Plan unavailable'} Plan
           </span>
         </div>

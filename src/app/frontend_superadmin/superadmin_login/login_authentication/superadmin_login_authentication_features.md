@@ -196,3 +196,12 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 ### A3 targeted behavior and limitations
 
 The demo sign-in adapter rejects malformed user collection envelopes and duplicate identity keys before session writes. Added regression source. Production sign-in remains fail-closed; server authentication not established. Tests are NOT_RUN.
+
+## Closure A4 — residual source checkpoint
+
+Four input/feedback/button radius expressions use the host rounded-sm token. Existing session controls and validation unchanged.
+
+A4 current business-source count: 10; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminLoginAuthenticationMain.tsx` — 6b877c0afae5811cf89fa82304646efbf4c7fcbf
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

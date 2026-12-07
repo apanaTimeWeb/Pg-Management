@@ -31,4 +31,12 @@ describe('owners/owners_directory source preview', () => {
     expect(screen.queryByRole('heading',{name:'Admin Profile'})).toBeNull();
     expect(screen.getByRole('button',{name:'View profile for Rahul Sharma'})).toBeTruthy();
   });
+  it('redacts list contact information while retaining the selected sample detail',()=>{
+    render(<SuperadminOwnersDirectoryPreviewHarness tab="all"/>);
+    expect(screen.getByText('•••• 3210 • ••••@sunshine.com')).toBeTruthy();
+    expect(screen.queryByText(/rahul@sunshine\.com/)).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'View profile for Rahul Sharma'}));
+    expect(screen.getByText('rahul@sunshine.com')).toBeTruthy();
+    expect(screen.getByText('+91 9876543210')).toBeTruthy();
+  });
 });

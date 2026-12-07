@@ -19,6 +19,9 @@
     "FORM_SHORT_CODE": "संक्षिप्त कोड",
     "DIALOG_CLOSE_RECORD": "रिकॉर्ड फ़ॉर्म बंद करें",
     "DIALOG_DELETE_RECORD": "रिकॉर्ड हटाएँ?",
-    "LOADING": "लोड हो रहा है..."
+    "LOADING": "लोड हो रहा है...",
+    "DISCARD_RECORD_PROMPT": "रिकॉर्ड के न सहेजे गए बदलाव छोड़ें?",
+    "KEEP_EDITING": "संपादन जारी रखें",
+    "DISCARD_CHANGES": "बदलाव छोड़ें"
   }
 }

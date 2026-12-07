@@ -1,5 +1,6 @@
 'use client';
 import { Search, Filter, Eye, Edit, Trash2, MoreVertical, CheckCircle, ShieldAlert, Key, PowerOff, Mail, History } from 'lucide-react';
+import { maskSuperadminOwnersDirectoryPhone, maskSuperadminOwnersDirectoryEmail } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/superadmin_owners_directory_contact.utils';
 import type { SuperadminOwnersDirectoryListProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/superadmin_owners_directory_preview.types';
 export function SuperadminOwnersDirectoryList({ search, setSearch, visibleOwners, setSelectedOwner }: SuperadminOwnersDirectoryListProps) {
   return (
@@ -15,7 +16,7 @@ export function SuperadminOwnersDirectoryList({ search, setSearch, visibleOwners
               </div>
 
               <div className="flex-1 overflow-auto p-4">
-                <table className="w-full text-left border-collapse whitespace-nowrap">
+                <table aria-label="Owner directory preview" className="w-full text-left border-collapse whitespace-nowrap">
                   <thead>
                     <tr className="bg-page border-b border-border">
                       <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">Admin Info</th>
@@ -25,7 +26,7 @@ export function SuperadminOwnersDirectoryList({ search, setSearch, visibleOwners
                       <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border/30">
+                  <tbody className="divide-y divide-border">
                     {visibleOwners.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-text-secondary">No matching sample owners.</td></tr>}
                     {visibleOwners.map(own => (
                       <tr key={own.id} className="hover:bg-page motion-safe:transition-colors">
@@ -36,7 +37,7 @@ export function SuperadminOwnersDirectoryList({ search, setSearch, visibleOwners
                             </div>
                             <div>
                               <div className="font-bold text-primary">{own.name}</div>
-                              <div className="text-xs text-text-secondary font-medium">{own.mobile} • {own.email}</div>
+                              <div className="text-xs text-text-secondary font-medium">{maskSuperadminOwnersDirectoryPhone(own.mobile)} • {maskSuperadminOwnersDirectoryEmail(own.email)}</div>
                             </div>
                           </div>
                         </td>
@@ -54,7 +55,7 @@ export function SuperadminOwnersDirectoryList({ search, setSearch, visibleOwners
                         <td className="py-4 px-4 text-sm text-text-secondary font-medium">{own.lastLogin}</td>
                         <td className="py-4 px-4 text-right">
                           <div className="flex items-center justify-end gap-2">
-                            <button type="button" aria-label={`View profile for ${own.name}`} onClick={() => setSelectedOwner(own)} className="p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="View Profile"><Eye className="w-4 h-4" /></button>
+                            <button type="button" aria-label={`View profile for ${own.name}`} onClick={() => setSelectedOwner(own)} className="min-h-[44px] min-w-[44px] p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="View Profile"><Eye className="w-4 h-4" /></button>
                             <button type="button" disabled aria-disabled="true" className="p-1.5 text-info hover:bg-info-bg rounded-lg motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Edit Admin" aria-label="Edit Admin"><Edit className="w-4 h-4"  aria-hidden="true"/></button>
                             <button type="button" disabled aria-disabled="true" className="p-1.5 text-danger hover:bg-danger-bg rounded-lg motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Delete Admin" aria-label="Delete Admin"><Trash2 className="w-4 h-4"  aria-hidden="true"/></button>
                             <details className="relative text-left">

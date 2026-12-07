@@ -64,7 +64,7 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
                 aria-invalid={!!errors.email}
                 aria-describedby={errors.email ? "superadmin-login-email-error" : undefined}
                 {...register("email")}
-                className="w-full px-4 py-3 border border-border bg-input rounded-[var(--radius-sm)] shadow-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus focus:border-transparent text-text-primary motion-safe:transition-all focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+                className="w-full px-4 py-3 border border-border bg-input rounded-sm shadow-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus focus:border-transparent text-text-primary motion-safe:transition-all focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
                 placeholder="admin@smartpg.com"
               />
               {errors.email && <p id="superadmin-login-email-error" role="alert" className="text-sm text-danger">{errors.email.message}</p>}
@@ -84,7 +84,7 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
                   aria-invalid={!!errors.password}
                   aria-describedby={errors.password ? "superadmin-login-password-error" : undefined}
                   {...register("password")}
-                  className="w-full px-4 py-3 pr-12 border border-border bg-input rounded-[var(--radius-sm)] shadow-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus focus:border-transparent text-text-primary motion-safe:transition-all focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+                  className="w-full px-4 py-3 pr-12 border border-border bg-input rounded-sm shadow-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-border-focus focus:border-transparent text-text-primary motion-safe:transition-all focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
                   placeholder="••••••••"
                 />
                 <button
@@ -101,7 +101,7 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
             </div>
 
             {error && (
-              <div role="alert" className="text-danger text-sm bg-danger-bg border border-danger p-3 rounded-[var(--radius-sm)] flex items-center gap-2">
+              <div role="alert" className="text-danger text-sm bg-danger-bg border border-danger p-3 rounded-sm flex items-center gap-2">
                 <Shield className="w-4 h-4" /> {error}
               </div>
             )}
@@ -109,7 +109,7 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 px-4 rounded-[var(--radius-sm)] shadow-lg text-sm font-bold text-text-primary bg-primary-subtle border border-border hover:bg-overlay focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-border-focus disabled:opacity-70 motion-safe:transition-all motion-safe:hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+              className="w-full py-3 px-4 rounded-sm shadow-lg text-sm font-bold text-text-primary bg-primary-subtle border border-border hover:bg-overlay focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-border-focus disabled:opacity-70 motion-safe:transition-all motion-safe:hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
             >
               {isSubmitting ? 'Authenticating...' : 'Access Console'}
             </button>

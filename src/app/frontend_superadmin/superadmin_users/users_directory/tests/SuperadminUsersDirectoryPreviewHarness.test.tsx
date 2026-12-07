@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { SuperadminUsersDirectoryFixture } from '@/app/frontend_superadmin/superadmin_users/users_directory/mocks/SuperadminUsersDirectoryFixture';
 import { SuperadminUsersDirectoryPreviewHarness } from '@/app/frontend_superadmin/superadmin_users/users_directory/tests/harness/SuperadminUsersDirectoryPreviewHarness';
+import { maskSuperadminUsersDirectoryPhone } from '@/app/frontend_superadmin/superadmin_users/users_directory/utils/superadmin_users_directory_contact.utils';
 describe('users/users_directory source preview', () => {
   it('renders the existing domain workspace without a sibling business screen', () => {
     render(<SuperadminUsersDirectoryPreviewHarness/>);
@@ -43,5 +44,17 @@ describe('users/users_directory source preview', () => {
     expect(screen.queryByText("Neha Verma")).toBeNull();
     fireEvent.change(selector,{target:{value:'ACTIVE_RECORDS'}});
     expect(screen.getByText("Neha Verma")).toBeTruthy();
+  });
+  it('redacts list phone numbers while retaining the selected sample detail',()=>{
+    render(<SuperadminUsersDirectoryPreviewHarness tab="students"/>);
+    expect(screen.getByText('USR-8901 • •••• 3210')).toBeTruthy();
+    expect(screen.queryByText(/9876543210/)).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'View profile for Neha Verma'}));
+    expect(screen.getByText('+91 9876543210')).toBeTruthy();
+  });
+  it('redacts malformed and short phone input without returning it raw',()=>{
+    expect(maskSuperadminUsersDirectoryPhone('1234')).toBe('••••');
+    expect(maskSuperadminUsersDirectoryPhone('abc')).toBe('••••');
+    expect(maskSuperadminUsersDirectoryPhone('')).toBe('—');
   });
 });

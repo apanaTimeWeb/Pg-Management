@@ -10,10 +10,10 @@ export default function Loading() {
 
       <div className="bg-card border border rounded-lg shadow-sm">
         {/* Filters Skeleton */}
-        <div className="p-4 border-b border flex flex-col sm:flex-row gap-4 justify-between items-center bg-card rounded-t-[var(--radius-lg,12px)]">
+        <div className="p-4 border-b border flex flex-col sm:flex-row gap-4 justify-between items-center bg-card rounded-t-lg">
           <div className="flex gap-2">
             {[1, 2, 3, 4].map(i => (
-              <div key={`fallback-${i}`} className="h-8 w-16 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-full,999px)]"></div>
+              <div key={`fallback-${i}`} className="h-8 w-16 bg-skeleton-base motion-safe:animate-pulse rounded-full"></div>
             ))}
           </div>
           <div className="w-full sm:w-72 h-9 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>

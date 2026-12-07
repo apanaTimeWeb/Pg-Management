@@ -36,7 +36,7 @@ export default function Loading() {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border)]">
+            <tbody className="divide-y divide-border">
               {Array.from({ length: mockRows }).map((_, rIdx) => (
                 <tr key={rIdx}>
                   <td className="px-6 py-4 sticky left-0 bg-card shadow-[1px_0_0_0_var(--border)] z-10">

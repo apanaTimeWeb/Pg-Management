@@ -1,12 +1,13 @@
 'use client';
 import { Building2, UserCheck, ShieldAlert, History, Plus, Search, Filter, Eye, MoreVertical, ArrowRightLeft, CheckCircle, XCircle, FileText, Edit, Package, Trash2 } from 'lucide-react';
+import { superadminPropertiesPortfolioOccupancyPercent } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/utils/superadmin_properties_portfolio_occupancy.utils';
 import type { SuperadminPropertiesPortfolioListProps } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/superadmin_properties_portfolio_preview.types';
 export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, openOnboarding, search, setSearch, filteredPGs, setSelectedPG }: SuperadminPropertiesPortfolioListProps) {
   const tabs = [
     { id: 'all', label: 'All PGs (Active)', icon: Building2, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'pending', label: 'Pending PGs', icon: UserCheck, color: 'text-warning', bg: 'bg-warning-bg' },
     { id: 'suspended', label: 'Suspended / Expired', icon: ShieldAlert, color: 'text-danger', bg: 'bg-danger-bg' },
-    { id: 'archived', label: 'Archived PGs', icon: History, color: 'text-text-secondary', bg: 'bg-secondary/10' },
+    { id: 'archived', label: 'Archived PGs', icon: History, color: 'text-text-secondary', bg: 'bg-page' },
     { id: 'add', label: 'Add New PG', icon: Plus, color: 'text-success', bg: 'bg-success-bg' },
   ] as const;
   return (
@@ -48,7 +49,7 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
             </div>
 
             <div className="flex-1 overflow-auto p-4">
-              <table className="w-full text-left border-collapse whitespace-nowrap">
+              <table aria-label="Property portfolio preview" className="w-full text-left border-collapse whitespace-nowrap">
                 <thead>
                   <tr className="bg-page border-b border-border">
                     <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">PG Information</th>
@@ -58,8 +59,11 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
                     <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider text-right">Manage</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/30">
-                  {filteredPGs.map((pg) => (
+                <tbody className="divide-y divide-border">
+                  {filteredPGs.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-text-secondary">No matching sample properties.</td></tr>}
+                  {filteredPGs.map((pg) => {
+                    const occupancy=superadminPropertiesPortfolioOccupancyPercent(pg.occupiedBeds,pg.totalBeds);
+                    return (
                     <tr key={pg.id} className="hover:bg-page motion-safe:transition-colors">
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-3">
@@ -82,16 +86,16 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-2">
                            <div className="w-24 h-2 bg-page rounded-full overflow-hidden border border-border">
-                              <div className="h-full bg-primary" style={{width: `${(pg.occupiedBeds / pg.totalBeds) * 100}%`}}></div>
+                              <div className="h-full bg-primary" style={{width: `${occupancy ?? 0}%`}}></div>
                            </div>
-                           <span className="text-xs font-bold text-primary">{pg.occupiedBeds}/{pg.totalBeds}</span>
+                           <span className="text-xs font-bold text-primary">{occupancy === null ? 'Occupancy unavailable' : `${pg.occupiedBeds}/${pg.totalBeds}`}</span>
                         </div>
                       </td>
                       <td className="py-4 px-4 text-center">
                         <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold mb-1 block w-fit mx-auto ${
                           pg.status === 'Active' ? 'bg-success-bg text-success' : 
                           pg.status === 'Pending' ? 'bg-warning-bg text-text-primary' : 
-                          pg.status === 'Archived' ? 'bg-secondary/10 text-text-secondary' : 'bg-danger-bg text-danger'
+                          pg.status === 'Archived' ? 'bg-page text-text-secondary' : 'bg-danger-bg text-danger'
                         }`}>
                           {pg.status}
                         </span>
@@ -99,7 +103,7 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
                       </td>
                       <td className="py-4 px-4 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <button onClick={() => setSelectedPG(pg)} className="p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Open PG Details Dashboard"><Eye className="w-4 h-4" /></button>
+                          <button type="button" aria-label={`View property ${pg.name}`} onClick={() => setSelectedPG(pg)} className="min-h-[44px] min-w-[44px] p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Open PG Details Dashboard"><Eye className="w-4 h-4" /></button>
                           <div className="relative group/menu">
                             <button disabled type="button" title="Unavailable: verified service or workflow required" className="p-1.5 text-text-secondary hover:bg-page rounded-lg motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" aria-label="Unavailable: verified service or workflow required"><MoreVertical className="w-4 h-4"  aria-hidden="true"/></button>
                             <div className="absolute right-0 mt-2 w-56 bg-card border border-border rounded-xl shadow-xl opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible motion-safe:transition-all z-50">
@@ -134,7 +138,7 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
                         </div>
                       </td>
                     </tr>
-                  ))}
+                  ); })}
                 </tbody>
               </table>
             </div>

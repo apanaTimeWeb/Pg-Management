@@ -48,7 +48,7 @@ export const SuperadminTicketsHelpdeskTable: React.FC<SuperadminTicketsHelpdeskT
               <th scope="col" className="px-6 py-4 font-semibold text-right">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+          <tbody className="divide-y divide-border">
             {loading ? (
               <tr>
                 <td colSpan={5} className="px-6 py-12 text-center text-text-secondary motion-safe:animate-pulse">
@@ -65,7 +65,7 @@ export const SuperadminTicketsHelpdeskTable: React.FC<SuperadminTicketsHelpdeskT
               tickets.map((t: SuperadminTicketsHelpdeskTicket) => {
                 const owner = owners.find(o => o.id === t.ownerId);
                 return (
-                  <tr key={t.id} className="h-12 even:bg-page hover:bg-[var(--primary-subtle)] motion-safe:transition-colors">
+                  <tr key={t.id} className="h-12 even:bg-page hover:bg-primary-subtle motion-safe:transition-colors">
                     <td className="px-6 py-4">
                       <div className="font-bold text-text-primary">{t.title}</div>
                       <div className="text-[11px] text-text-secondary truncate max-w-[250px]">{t.description}</div>

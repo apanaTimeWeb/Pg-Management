@@ -6,6 +6,7 @@ import { SuperadminOwnersDirectoryLegacyStatusBadge } from '@/app/frontend_super
 import { superadminOwnersDirectoryFormatCurrency } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/superadmin_owners_directory_currency.utils';
 import { Pagination } from '@/components/ui/Pagination';
 
+import { maskSuperadminOwnersDirectoryEmail } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/superadmin_owners_directory_contact.utils';
 import type { SuperadminOwnersDirectoryTableProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/superadmin_owners_directory.types';
 
 export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryTableProps> = ({
@@ -30,7 +31,7 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
               <th scope="col" className="px-6 py-4 font-semibold text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+          <tbody className="divide-y divide-border">
             {loading ? (
               <tr>
                 <td colSpan={6} className="px-6 py-12 text-center text-text-secondary motion-safe:animate-pulse">
@@ -50,12 +51,12 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
                 <tr 
                   key={o.id} 
                   onClick={() => onRowClick(o.id)} 
-                  className="h-12 even:bg-page hover:bg-[var(--primary-subtle)] motion-safe:transition-colors group cursor-pointer"
+                  className="h-12 even:bg-page hover:bg-primary-subtle motion-safe:transition-colors group cursor-pointer"
                 >
                   <td className="px-6 py-4">
                     <div className="font-bold text-primary truncate max-w-[200px]">{o.name}</div>
                     <div className="text-text-secondary truncate max-w-[200px]">{o.businessName}</div>
-                    <div className="text-[11px] text-text-disabled mt-0.5 truncate max-w-[200px]">{o.email}</div>
+                    <div className="text-[11px] text-text-disabled mt-0.5 truncate max-w-[200px]">{maskSuperadminOwnersDirectoryEmail(o.email)}</div>
                   </td>
                   <td className="px-6 py-4">
                     <span className="font-medium text-primary capitalize">{o.planId}</span>
@@ -73,7 +74,7 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
                   <td className="px-6 py-4 text-right">
                     <div className="motion-safe:transition-opacity">
                       <button 
-                        className="p-2 text-text-secondary hover:text-danger hover:bg-danger-bg rounded-md motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" 
+                        className="min-h-[44px] min-w-[44px] p-2 text-text-secondary hover:text-danger hover:bg-danger-bg rounded-md motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" 
                         type="button"
                         aria-label={`View owner ${o.name}`}
                         title="View owner"

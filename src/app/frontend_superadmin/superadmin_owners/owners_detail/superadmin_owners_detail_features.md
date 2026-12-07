@@ -188,3 +188,12 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 ### A3 targeted behavior and limitations
 
 Added interaction regression source covering the A2 native password-reset preview dialog, cancellation, focus restoration and unavailable confirmation. No credentials collected or actual password reset enabled. Tests are NOT_RUN.
+
+## Closure A4 — residual source checkpoint
+
+Owner-header badges use rounded-full; the host color mapping and existing detail behavior are retained.
+
+A4 current business-source count: 9; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminOwnersDetailHeader.tsx` — 9edc94b9d16ef615dd0bb52450442c27f0389b67
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

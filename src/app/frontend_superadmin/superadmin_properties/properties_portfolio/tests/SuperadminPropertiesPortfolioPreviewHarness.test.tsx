@@ -39,4 +39,22 @@ describe('properties/properties_portfolio source preview', () => {
     fireEvent.click(link);
     expect(onNavigate).toHaveBeenCalledWith("/frontend_superadmin/superadmin_properties/properties_onboarding");
   });
+  it('clears departed property details and does not restore an old selection',()=>{
+    const onNavigate=vi.fn();
+    const {rerender}=render(<SuperadminPropertiesPortfolioPreviewHarness tab="all" onNavigate={onNavigate}/>);
+    fireEvent.click(screen.getByRole('button',{name:'View property Sunshine Boys PG'}));
+    expect(screen.getByRole('heading',{name:'Sunshine Boys PG'})).toBeTruthy();
+    expect(screen.getAllByText('Not available')).toHaveLength(3);
+    rerender(<SuperadminPropertiesPortfolioPreviewHarness tab="pending" onNavigate={onNavigate}/>);
+    expect(screen.queryByRole('heading',{name:'Sunshine Boys PG'})).toBeNull();
+    expect(screen.getByRole('button',{name:'View property Green Valley PG'})).toBeTruthy();
+    rerender(<SuperadminPropertiesPortfolioPreviewHarness tab="all" onNavigate={onNavigate}/>);
+    expect(screen.queryByRole('heading',{name:'Sunshine Boys PG'})).toBeNull();
+    expect(screen.getByRole('button',{name:'View property Sunshine Boys PG'})).toBeTruthy();
+  });
+  it('shows a visible empty state after filtering the preview',async()=>{
+    render(<SuperadminPropertiesPortfolioPreviewHarness tab="all" onNavigate={vi.fn()}/>);
+    fireEvent.change(screen.getByRole('searchbox',{name:'Search properties'}),{target:{value:'no-matching-property'}});
+    expect(await screen.findByText('No matching sample properties.')).toBeTruthy();
+  });
 });

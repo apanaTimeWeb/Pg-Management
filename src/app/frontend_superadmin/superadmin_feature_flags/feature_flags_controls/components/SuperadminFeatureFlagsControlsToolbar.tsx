@@ -6,7 +6,7 @@ import type { SuperadminFeatureFlagsControlsToolbarProps } from '@/app/frontend_
 
 export const SuperadminFeatureFlagsControlsToolbar: React.FC<SuperadminFeatureFlagsControlsToolbarProps> = ({ search, setSearch }) => {
   return (
-    <div className="p-4 border-b border flex justify-between items-center bg-page rounded-t-[var(--radius-lg,12px)]">
+    <div className="p-4 border-b border flex justify-between items-center bg-page rounded-t-lg">
       <div className="relative w-full sm:w-72">
         <Search className="w-4 h-4 absolute left-3 top-2.5 text-text-secondary" />
         <input 

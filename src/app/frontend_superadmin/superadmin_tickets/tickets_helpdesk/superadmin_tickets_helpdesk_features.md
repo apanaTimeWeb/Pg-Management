@@ -232,3 +232,13 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 ### A3 targeted behavior and limitations
 
 Initial demo seed records are validated as a whole before first insert, including generated ID uniqueness. Local notifications have stable IDs. Added seed collision regression source; sequential writes and real lifecycle authority remain unresolved. Tests are NOT_RUN.
+
+## Closure A4 — residual source checkpoint
+
+Legacy badge/table use named radius, divider and hover tokens; lifecycle and persistence contracts unchanged.
+
+A4 current business-source count: 16; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminTicketsHelpdeskLegacyStatusBadge.tsx` — b1aa69a1ae682c0ab2a2c70e350748244c3fb7a0
+- `components/SuperadminTicketsHelpdeskTable.tsx` — a1433dbb2444ae4875505a3ee6ad5ba1a5c98283
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

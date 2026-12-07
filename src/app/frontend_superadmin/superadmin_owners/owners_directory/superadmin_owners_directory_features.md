@@ -229,3 +229,19 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 - `types/superadmin_owners_directory.types.ts`
 - `types/superadmin_owners_directory_preview.types.ts`
 - `utils/superadmin_owners_directory_currency.utils.ts`
+
+## Closure A4 — residual source checkpoint
+
+Owner preview list and legacy table visually redact contact fields without mutating records or changing selection/search; existing owner preview detail keeps original sample contact values. Local contact formatter and tests added. Named radius, divider and hover tokens retained; named table and larger view targets. Pending request and other list masking, backend field authorization and data minimization remain unresolved. New utility raises physical business count from 20 to 21 (target 5–20; below >25 mega-module threshold); explicit target deviation to keep shared presentation logic capability-local rather than create a fake submodule.
+
+A4 current business-source count: 21; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminOwnersDirectoryFilters.tsx` — 66fb4c235fcf157905a3741de963029f5e3d12c3
+- `components/SuperadminOwnersDirectoryLegacyStatusBadge.tsx` — 1cc74b59c8b44200b90ff61dd2f670f5962ecabe
+- `components/SuperadminOwnersDirectoryList.tsx` — beb774d16bc7c9ca495d78ecae9414024686d087
+- `components/SuperadminOwnersDirectoryTable.tsx` — 7cb854a9efad5420bac6ccf7a4df1b7b99030300
+- `loading.tsx` — 480613aa2318e6925762fd13ed44017a6ec20c93
+- `tests/SuperadminOwnersDirectoryLegacyPresentation.test.tsx` — 4dc2ee50e3ffef426ffdddb2f1f1bc33da07ada8
+- `tests/SuperadminOwnersDirectoryPreviewHarness.test.tsx` — 0c8956d4de8595efaac503df42489310db623ffd
+- `utils/superadmin_owners_directory_contact.utils.ts` — 8826e040af9b69519fc798994e0ecd0d9d59ce68
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

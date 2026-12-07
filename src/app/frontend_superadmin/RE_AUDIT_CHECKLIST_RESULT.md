@@ -160,3 +160,7 @@ The prior 18 entry-page style-only changes are preserved. All 26 API maps remain
 ### Current release disposition
 
 BOUNDED_STATIC_CHECKPOINT_DELIVERED / REPAIR_REQUIRED / FINAL_RELEASE_BLOCKED. Gate 11 scope verified for A3; all other release gates retain their evidence limitations. Zero of 26 capabilities certified all five qualification gates. The three planned closure batches have checkpoints, not a compliant final release. Refer to the 14-gate table in the A3 final cumulative report.
+
+## Closure A4 — residual source handoff
+
+A4 approved parent `55a32b5e610b16445ad2af83a88a27064cf347a9`; source candidate tree `b3b34515dc72ccf0a6e42b84ebd52590e46f75a8`. A4 changes 33 source/catalog paths across 11 capabilities (29 TS/TSX paths including six existing tests and three new local utilities; four catalogs); all 26 capabilities retain their A3 path evidence. 662 inherited baseline source/catalog rows reconciled with zero mismatch, 665 candidate rows, no route/config/contract changes, no path deletions or outside-role changes. See CLOSURE_A4_RESIDUAL_SOURCE_REPORT.md, CLOSURE_A4_SOURCE_COVERAGE.tsv and CLOSURE_A4_CAPABILITY_COVERAGE.tsv. No runtime verification. Historical findings remain open unless explicitly superseded. Owner Directory has 21 business source paths, one above target; do not certify Gate 3 for it. Release remains blocked.

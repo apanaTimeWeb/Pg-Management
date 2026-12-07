@@ -23,7 +23,7 @@ export const SuperadminAnalyticsReportsTopProperties: React.FC<SuperadminAnalyti
               <th scope="col" className="px-6 py-4 font-semibold text-right">Revenue (MTD)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+          <tbody className="divide-y divide-border">
             {[1,2,3,4,5].map(i => (
               <tr key={`fallback-${i}`} className="h-12 even:bg-page hover:bg-primary-subtle motion-safe:transition-colors">
                 <td className="px-6 py-4 font-medium text-text-primary">Elite PG {i}</td>

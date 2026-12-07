@@ -189,3 +189,13 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 ### A3 targeted behavior and limitations
 
 Existing unavailable-entitlement notification now carries a stable capability-local ID; no entitlement contract implemented. Tests are NOT_RUN.
+
+## Closure A4 — residual source checkpoint
+
+Toolbar and loading table use named radius/divider tokens. Two sticky-column shadow expressions remain pending a supported semantic shadow mapping.
+
+A4 current business-source count: 12; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminFeatureFlagsControlsToolbar.tsx` — c41b362c624bdfa428438cc2b21b190776ece6f7
+- `loading.tsx` — d2eef21c5e9acffa4e0958306f6b55bce3737c83
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

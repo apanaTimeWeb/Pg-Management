@@ -193,3 +193,19 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 - `types/superadmin_properties_portfolio.types.ts`
 - `types/superadmin_properties_portfolio_preview.types.ts`
 - `utils/SuperadminPropertiesPortfolioFilter.ts`
+
+## Closure A4 — residual source checkpoint
+
+Selection is view-scoped by ID, resolved from existing fixtures; route changes clear stale details. Empty search state and named view actions added. Occupancy helper avoids invalid CSS widths; unavailable values are explicit, bar capped without changing underlying valid counts. Hardcoded manager/cook and inferred student counts replaced with unavailable values; unverified login restriction no longer asserted. Six bilingual keys and regression source added. Actual data, contact policy and authorization remain unavailable.
+
+A4 current business-source count: 14; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminPropertiesPortfolioList.tsx` — 91ea46b6e3c8e22a776e8f8b61b8f3a62a5d118f
+- `components/SuperadminPropertiesPortfolioSelected.tsx` — cffe74d70855f9aeecc3686b4ab681b8297d206b
+- `hooks/useSuperadminPropertiesPortfolioSelection.ts` — d5f0f9ff5355f0bcddd0515386be9cff0ad3431b
+- `locales/superadmin_properties_portfolio_en.json` — fd79f0cf4c59059f0599a87221457fa92ee9fb1c
+- `locales/superadmin_properties_portfolio_hi.json` — aaec7543b50bb643c425ebf310b6585165857561
+- `tests/SuperadminPropertiesPortfolioFilter.test.ts` — cb73e55d0e5ad64df440c310b714f10f63f94e9e
+- `tests/SuperadminPropertiesPortfolioPreviewHarness.test.tsx` — 9899752dde5e6a0466c9b4d954f03fa02d47d155
+- `utils/superadmin_properties_portfolio_occupancy.utils.ts` — c04a95ef4ab6267812f44be46633fd3c9437a755
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

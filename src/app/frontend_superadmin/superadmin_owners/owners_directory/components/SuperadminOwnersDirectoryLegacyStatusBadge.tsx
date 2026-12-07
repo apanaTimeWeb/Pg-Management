@@ -56,7 +56,7 @@ export const SuperadminOwnersDirectoryLegacyStatusBadge = ({ status, className =
   const Icon = config.icon;
   
   return (
-    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[var(--radius-full,999px)] text-[11px] font-semibold border ${config.bgClass} ${config.textClass} ${config.borderClass} ${className}`}>
+    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${config.bgClass} ${config.textClass} ${config.borderClass} ${className}`}>
       <Icon className="w-3 h-3" />
       {status.toUpperCase()}
     </span>

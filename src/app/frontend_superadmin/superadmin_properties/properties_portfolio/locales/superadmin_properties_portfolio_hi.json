@@ -25,6 +25,12 @@
     "FORM_SEARCH_NAME_ID_OWNER": "नाम, आईडी या मालिक से खोजें...",
     "FORM_SEARCH_DEMO_OWNER": "प्रदर्शन रिकॉर्ड नाम, आईडी या मालिक से खोजें",
     "FILTER_ALL_PGS": "सभी पीजी",
-    "RENDER_ERROR_TITLE": "प्रॉपर्टी पोर्टफोलियो उपलब्ध नहीं है"
+    "RENDER_ERROR_TITLE": "प्रॉपर्टी पोर्टफोलियो उपलब्ध नहीं है",
+    "PORTFOLIO_TABLE_LABEL": "प्रॉपर्टी पोर्टफोलियो का पूर्वावलोकन",
+    "EMPTY_SAMPLE_PROPERTIES": "कोई मेल खाती नमूना प्रॉपर्टी नहीं मिली।",
+    "VIEW_PROPERTY": "प्रॉपर्टी {name} देखें",
+    "OCCUPANCY_UNAVAILABLE": "अधिभोग की जानकारी उपलब्ध नहीं है",
+    "VALUE_UNAVAILABLE": "उपलब्ध नहीं है",
+    "LOGIN_RESTRICTIONS_UNVERIFIED": "इस पूर्वावलोकन में वास्तविक लॉगिन प्रतिबंध सत्यापित नहीं हैं।"
   }
 }

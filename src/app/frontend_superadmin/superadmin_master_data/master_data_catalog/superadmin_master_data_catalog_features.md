@@ -184,3 +184,15 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 ### A3 targeted behavior and limitations
 
 Added a named search field, explicit keyboard-accessible status action and responsive table height cap. Preview catalog operations remain local. Tests are NOT_RUN.
+
+## Closure A4 — residual source checkpoint
+
+RHF dirty draft now guards Cancel, close and Escape through an inline explicit keep/discard prompt and a dirty-only beforeunload listener. Existing local save/delete behavior retained; host-driven category and route changes are not intercepted. Three English/Hindi key pairs added; no provider wiring. Existing harness test extended.
+
+A4 current business-source count: 10; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminMasterDataCatalogFormModal.tsx` — 92f2e09dfd8418d08fdb76a19b41ab86e32875bc
+- `locales/superadmin_master_data_catalog_en.json` — 2aafaa6d9080d2ec198b79fb5b96aa64ca67fa63
+- `locales/superadmin_master_data_catalog_hi.json` — ff0bd728e2215dbb7ccff0bb2b98a3653df56efc
+- `tests/SuperadminMasterDataCatalogPreviewHarness.test.tsx` — 2274c80fb434e3707b09510b49dc41356848aa9a
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

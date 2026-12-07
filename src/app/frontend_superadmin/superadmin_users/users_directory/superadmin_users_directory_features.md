@@ -168,3 +168,14 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 - `hooks/useSuperadminUsersDirectorySelection.ts`
 - `types/superadmin_users_directory.types.ts`
 - `utils/SuperadminUsersDirectoryFilter.ts`
+
+## Closure A4 — residual source checkpoint
+
+User list visually redacts phones while maintaining original source records, search and selected sample detail; local utility and regression source added, larger view target. Server masking/permissions and remaining list paths are not verified.
+
+A4 current business-source count: 9; all existing route/config/contract paths unchanged. Changed source/catalog blob evidence:
+- `components/SuperadminUsersDirectoryTable.tsx` — 4be8a3c5edeb4afe7dbcc3860008db7fe17c7b19
+- `tests/SuperadminUsersDirectoryPreviewHarness.test.tsx` — e3e9122b1bfda149da87a0a72f50d4220536756d
+- `utils/superadmin_users_directory_contact.utils.ts` — b35819563c309810cc660e46742cd6a516734fb1
+
+Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.

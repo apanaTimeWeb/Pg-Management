@@ -19,6 +19,9 @@
     "FORM_SHORT_CODE": "Short Code",
     "DIALOG_CLOSE_RECORD": "Close record form",
     "DIALOG_DELETE_RECORD": "Delete Record?",
-    "LOADING": "Loading..."
+    "LOADING": "Loading...",
+    "DISCARD_RECORD_PROMPT": "Discard unsaved record changes?",
+    "KEEP_EDITING": "Keep editing",
+    "DISCARD_CHANGES": "Discard changes"
   }
 }
