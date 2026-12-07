@@ -117,3 +117,7 @@ Status: BOUNDED_STATIC_HANDOFF_DELIVERED / REPAIR_REQUIRED / FINAL_RELEASE_BLOCK
 ## Phase 4 Batch 4 — final bounded cumulative checkpoint
 
 See `PHASE_4_FINAL_CUMULATIVE_COMPLIANCE_REPORT.md` for exact source candidate, all 26 capability rows, fresh physical route/config/harness evidence, original 14-gate disposition, source/host/backend blockers and deferred execution. 62 source paths repaired, 32 new regression cases authored but not executed. All four planned Phase 4 batches delivered bounded checkpoints; final status REPAIR_REQUIRED / FINAL_RELEASE_BLOCKED. Prior findings retained. No unconditional release freeze, runtime pass, fabricated contracts, or main merge.
+
+
+## Closure A1 checkpoint
+See [CLOSURE_A1_ARCHITECTURE_REPORT.md](CLOSURE_A1_ARCHITECTURE_REPORT.md), [source coverage](CLOSURE_A1_SOURCE_COVERAGE.tsv) and [dependency edges](CLOSURE_A1_DEPENDENCY_EDGES.tsv). All 593 baseline source paths have hash-backed lexical evidence; 609 candidate source paths, 30 mapped moves, 152 changed/new source blobs read back. All 26 preview harnesses have owning literal repository closure. Full semantic compliance, runtime, external inbound coverage and backend contracts remain unverified. No release authorization.
