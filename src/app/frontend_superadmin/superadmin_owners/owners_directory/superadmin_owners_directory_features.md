@@ -142,3 +142,8 @@ This user-approved static-only continuation does not execute runtime tests or bu
 ## Residual repair 7A
 
 Existing owner-request create adapter now retains explicitly declared source input fields instead of discarding the submitted payload. Lifecycle metadata remains adapter-owned. Existing Owner role caller of updateStatus is untouched. Browser storage and server authorization remain P0; this repair is local data-integrity only. Regression test authored, not executed.
+
+
+## Residual Batch 12
+
+Legacy adapter excludes soft-deleted requests in detail and status updates; existing status union is enforced at the boundary. Missing/deleted updates return null. No new approval transition or authorization rules. Regression source expanded, not executed.

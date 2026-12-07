@@ -128,3 +128,8 @@ Existing SessionUser fields now undergo Zod shape validation before display/sess
 ## Residual Batch 11
 
 Existing email/password demonstration form migrated to RHF/Zod, field labels/errors and password reset on submission completion added; removed source suppression. Preview remains fail closed. Existing browser credentials and client-controlled session remain P0, not production authentication. Regression source updated, not executed.
+
+
+## Residual Batch 12
+
+The role host and guard now observe the same validated demonstration session snapshot via subscription, including same-adapter writes, relevant storage events and focus. No stale route-only visibility decision is retained. This remains client-controlled identity and does not establish server authentication or query-cache isolation. Regression source added and expanded, not executed.

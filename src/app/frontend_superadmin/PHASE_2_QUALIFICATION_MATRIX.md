@@ -128,3 +128,8 @@ Source commit `fb098b1bdb69e345772ed318dd680d01a098836c`. See PHASE_2_BATCH_REPA
 ## Residual Batch 11 checkpoint
 
 Source commit `2ef2f50aa920ab1b3421e9ae3fe17300b5e355e2`. See PHASE_2_BATCH_REPAIR_LEDGER.md for login RHF/Zod migration, strict local plan/settings patch validation, seven source readbacks and 16 resolved literal repository import occurrences. One new test source file and two existing test files expanded; none executed. 611 tracked role files, 460 TS/TSX/declaration paths, 60 test files. Browser credential/session/business storage, inbound external callers, server authorization and backend contracts remain open. No full Phase 2 acceptance or runtime execution.
+
+
+## Residual Batch 12 checkpoint
+
+Source checkpoint `a6b8510a3f219454b91423acaf4afd4d352e4c5c`. See PHASE_2_BATCH_REPAIR_LEDGER.md for demonstration-session subscription and role visibility repair, legacy owner request/ticket deletion guards, pricing draft validation, 13 source readbacks and 41 resolved literal repository import occurrences. 615 tracked role files, 464 TS/TSX/declaration paths, 62 test source files; measured G3 range 5–15 across 26 capabilities. No server authorization or tenant-isolation claim, no runtime execution; Phase 2 remains partial.

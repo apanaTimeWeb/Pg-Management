@@ -124,3 +124,8 @@ Source checkpoint `d8e14a87ee14ba7841a75f3412777c62c826a0f4`: 9 executable busin
 - `components/SuperadminPropertiesPortfolioSelected.tsx`
 
 This user-approved static-only continuation does not execute runtime tests or build. The local preview harness remains, while complete standalone host contracts, canonical MSW transport coverage and backend lifecycle alignment are not established. See role-level PHASE_2_STATIC_HANDOFF.md for measured evidence and outstanding source findings.
+
+
+## Residual Batch 12
+
+Legacy pricing drafts validated using the existing PricingRule field definitions and documented month bounds; unknown fields rejected and missing/deleted deletion targets fail. Negative adjustments and wraparound months remain accepted pending policy confirmation. This is local input integrity, not financial authorization. Regression source authored, not executed.

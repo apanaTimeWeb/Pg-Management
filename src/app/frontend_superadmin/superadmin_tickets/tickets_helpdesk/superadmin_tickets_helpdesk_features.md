@@ -143,3 +143,8 @@ Existing local draft constraints are validated using a capability-owned Zod sche
 ## Residual Batch 10
 
 Legacy create-ticket form migrated to RHF/Zod with existing priority and required-field constraints, local preview owner membership check, native modal and validated draft callback. Action hook retains event entry point; no live persistence or authorization. Regression source authored, not executed.
+
+
+## Residual Batch 12
+
+Legacy list excludes soft-deleted tickets and status updates fail for deleted/missing records. Existing status union and browser demonstration persistence retained. No authoritative ticket lifecycle or tenant isolation asserted. Regression source expanded, not executed.
