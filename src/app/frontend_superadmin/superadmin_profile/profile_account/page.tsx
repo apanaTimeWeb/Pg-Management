@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { SuperadminProfileAccountMain } from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountMain';
 
 export const metadata = {

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { Suspense } from 'react';
 import { SuperadminMasterDataCatalogMain } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataCatalogMain';
 
