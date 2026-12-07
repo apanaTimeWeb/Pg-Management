@@ -77,3 +77,8 @@ See [PHASE_2_STRUCTURAL_REPAIR_RESULT.md](./PHASE_2_STRUCTURAL_REPAIR_RESULT.md)
 ## Latest static-only handoff — 2026-12-07
 
 User explicitly excluded runtime/build checks. See [PHASE_2_STATIC_HANDOFF.md](./PHASE_2_STATIC_HANDOFF.md) for current source checkpoint, 26-row gate ledger, 25-file static checks, removal of the dedicated CI workflow, and all remaining static/contract findings. Historical counts and runtime evidence above are retained as history only. Static handoff delivered; full source/contract compliance is not certified.
+
+
+## Batch 5 source checkpoint — 2026-12-07
+
+Source commit `722d0f97b8924f810d637ade0009cfa11d456dbc`: six source repair commits; 48 changed files, no deletions, 41 changed TypeScript/TSX/declaration paths physically read back and 106 literal repository imports resolved. All 26 canonical host declarations now have source-backed presentation types, not full server/legacy host contracts. 17 targeted ERP headers corrected, 13 source suppressions removed, selected helpdesk identity repaired, onboarding organization draft validated and master catalog RHF/Zod validation added. No runtime/build/test execution by user scope. See [PHASE_2_BATCH_REPAIR_LEDGER.md](./PHASE_2_BATCH_REPAIR_LEDGER.md) for exact commits, evidence and open source findings. G2/G4/G5, legacy adapters/security, incomplete onboarding stages and full unchanged-source review remain open. This is a partial source repair checkpoint, not unconditional Phase 2 acceptance.

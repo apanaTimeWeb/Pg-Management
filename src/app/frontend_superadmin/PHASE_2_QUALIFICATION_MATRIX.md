@@ -98,3 +98,8 @@ User explicitly excluded runtime/build checks. See [PHASE_2_STATIC_HANDOFF.md](.
 ## Batch 3 naming checkpoint — 2026-12-07
 
 Source checkpoint `d6f649e103396cc1161176e6738c5382732eb00c`. The 54 outstanding filename prefix candidates were corrected; 83/83 baseline candidates now satisfy the measured filename prefix pattern. See [PHASE_2_BATCH_REPAIR_LEDGER.md](./PHASE_2_BATCH_REPAIR_LEDGER.md) for the exact commits and 75-file/161-import verification scope. Previous historical filename/path counts are superseded, but full inbound reference, standalone, backend, security, UI/UX and source compliance findings remain. Runtime excluded by user.
+
+
+## Batch 5 source checkpoint — 2026-12-07
+
+Source commit `722d0f97b8924f810d637ade0009cfa11d456dbc`: six source repair commits; 48 changed files, no deletions, 41 changed TypeScript/TSX/declaration paths physically read back and 106 literal repository imports resolved. All 26 canonical host declarations now have source-backed presentation types, not full server/legacy host contracts. 17 targeted ERP headers corrected, 13 source suppressions removed, selected helpdesk identity repaired, onboarding organization draft validated and master catalog RHF/Zod validation added. No runtime/build/test execution by user scope. See [PHASE_2_BATCH_REPAIR_LEDGER.md](./PHASE_2_BATCH_REPAIR_LEDGER.md) for exact commits, evidence and open source findings. G2/G4/G5, legacy adapters/security, incomplete onboarding stages and full unchanged-source review remain open. This is a partial source repair checkpoint, not unconditional Phase 2 acceptance.

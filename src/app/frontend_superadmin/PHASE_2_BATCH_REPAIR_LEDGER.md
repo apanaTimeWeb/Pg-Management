@@ -139,3 +139,31 @@ Baseline: `37defa03b6af628c2b7177d2ffa2e2e3f0147382`. Source checkpoint: `5dc278
 ### Remaining mandatory source and contract work
 
 Batch 4 presentation isolation and missing-file remediation delivered. Full ambient host declaration coverage for legacy host-consuming adapters/hooks, isolated ZIP compilation portability, MSW service parity and server contracts are NOT_VERIFIED / CONTRACT_MISSING, not PASS. G2/G4/G5 remain open. Legacy cross-role Owner consumers, browser-storage credentials/business entities, server auth/tenant authorization, original host transport shapes and actual service lifecycle contracts remain unresolved. No fake declaration should conceal these violations. Four pre-existing canonical files require meaningful typed extraction where applicable, not invented ambient APIs. Batch 5: remaining architecture/UI/UX/strictness, duplicate workflows, onboarding completeness, helpdesk detail consistency and security gaps. Batch 6: cumulative static re-audit; no unconditional Phase 3 approval or production readiness. Runtime verification remains DEFERRED_BY_USER_SCOPE.
+
+
+## Batch 5 — bounded architecture, UI and strictness repair — 2026-12-07
+
+Baseline `e8c3d3679c1c2d3612454284a73571aafc2d6a1d`; source checkpoint `722d0f97b8924f810d637ade0009cfa11d456dbc`; tree `946115d9c554e03b4645c7d01988f4977498d30b`. Main read at `bd15096a36e02bb20152bee8239685d82102332f`. No main writes. Normative source: supplied Architecture V1 and UI/UX Design (recovered relevant rule sections and precedence from user library; full all-rule requalification not established in this continuation). Static-only user scope: no dependency install, tsc, lint, build, test runner, CI dispatch or deployment initiated.
+
+| Repair | Commit | Evidence |
+|---|---|---|
+| 5a | c4d50bf78a9c0361cf6bf7815cedd13747655452 | Four empty host declarations replaced with actual invoice/refund fixture, duplicate initial-stage and onboarding cancel contracts. |
+| 5b | 0a72d43cdeedcba69f5d0caaeafed3ad06bc4da0 | Helpdesk selected-record metadata and identity; extracted detail; original default payment thread restricted to its source ticket. Unknown or injected records do not borrow the thread. Unverified contact details and assignments no longer substituted; unsupported mutations disabled. |
+| 5c | 07565543c3aa9f7b03da40c349828469380ef341 | 16 additional authenticated workspace headers changed from aggressive gradient to existing semantic card/border/text colors. Helpdesk was repaired separately in 5b, making 17 headers in this batch. |
+| 5d | cd523ea4fd3c8313fc83befc140b37a66bf8ae30 | Onboarding Zod validation of source-required PG name; associated labels/errors, responsive stepper, draft review and explicit missing-step notices. |
+| 5e | 5109be80768c8fbb8e0123107f9154bf85699b91 | Removed 12 reviewed file-level ts-nocheck suppressions, adjusted inferred presentation state types and accessible tab/toggle labels where applicable. Helpdesk removal in 5b makes 13. |
+| 5f | 722d0f97b8924f810d637ade0009cfa11d456dbc | Master catalog RHF/Zod form, source-required name and 2–4 character code, normalization and duplicate rejection within complete local category; inline field errors and regression test. |
+
+### Static verification (changed-file scope)
+
+- Git compare: 6 source commits; 48 changed paths, 43 modified and 5 added, none deleted, all under Superadmin. 41 TS/TSX/declaration paths and 7 feature/theme documents. Recursive tree non-truncated; all 26 canonical host-stubs paths present. Four new source-backed typed declarations plus 22 previously verified typed declarations supersede the earlier empty-file finding; this is presentation coverage, not full legacy host contract compliance.
+- Read back all 41 changed TS/TSX/declaration files from exact source checkpoint; 106 literal repository import occurrences resolved against case-sensitive physical tree; zero missing imports, zero literal relative imports, zero cross-capability literal imports in these changed files. No ts-nocheck or ts-ignore directive found in these 41 changed paths; no targeted legacy gradient pattern found. Maximum inspected line count 273 including trailing newline. Path-level checks are not compiler/symbol or behavioral validation. No role-wide closure inferred from this changed-file scan.
+- Regression tests authored for helpdesk identity and missing thread, onboarding required name and local step preview, and master catalog required fields and duplicate code. Test runner excluded by user scope; no test PASS claim.
+- One oversized readback request hit the per-call tool limit; subsequent smaller batches completed all 41 source readbacks. No repository mutation occurred from that failed readback.
+
+### Remaining source/contract findings — not waived by runtime exclusion
+
+- Full legacy adapter dependency isolation, cross-role Owner consumers, browser-storage auth/business persistence and secure server authentication/authorization/tenant scope remain P0/CONTRACT_MISSING. Existing storage adapters were not migrated in this batch; no fabricated backend contract. Backend 1:1 alignment (G5) remains open. G2 independent lifecycle qualification and G4 complete standalone/host service dependency closure remain open.
+- Onboarding stages 2–5 lack verified field contracts and services; the local wizard preview explicitly identifies unavailable stages and can display the organization draft without implying completed provisioning. No actual onboarding save, activation or upload. The existing local draft hook uses Zod; full RHF migration remains open.
+- Full unchanged-source strictness, duplicate-screen reconciliation, tokens, localization, confirmation-dialog integration/focus management, accessibility, exhaustive qualification and feature/theme documentation still require review. Existing master-data deletion confirmation retained; shared useConfirm integration is not claimed. No wholesale whole-role audit, no release freeze and no unconditional Phase 3 authorization.
+- Batch 5 source repair checkpoint delivered, remaining source repairs not closed; Batch 6 is the cumulative static audit, not an automatic release approval. Original rule requirements and prior unresolved findings are retained unless specifically superseded above. Runtime DEFERRED_BY_USER_SCOPE.
