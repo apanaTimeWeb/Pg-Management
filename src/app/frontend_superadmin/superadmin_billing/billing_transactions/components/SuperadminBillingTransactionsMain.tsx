@@ -38,7 +38,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
       
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-xslow">
           <CreditCard className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
@@ -52,10 +52,10 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
             </p>
           </div>
           <div className="flex gap-3">
-            <button type="button" disabled title="Unavailable: verified service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button type="button" disabled title="Unavailable: verified service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
               <Landmark className="w-5 h-5" /> Tax / GST Config
             </button>
-            <button type="button" disabled title="Unavailable: verified service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button type="button" disabled title="Unavailable: verified service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
               <Download className="w-5 h-5" /> Export All
             </button>
           </div>
@@ -71,7 +71,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
               onClick={() => { if (tab.id === 'invoices') onNavigate(navigation.invoiceHref); else if (tab.id === 'refunds') onNavigate(navigation.refundHref); else if (onViewChange) onViewChange(tab.id); else setActiveTab(tab.id); }}
-              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 
                   : 'text-secondary hover:bg-bg-page hover:text-primary'
@@ -86,7 +86,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
         </div>
 
         {/* Dynamic Content Area */}
-        <div className="w-full bg-card border border-border/50 rounded-3xl shadow-sm flex flex-col h-[800px] overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-8 motion-safe:duration-500 relative">
+        <div className="w-full bg-card border border-border/50 rounded-3xl shadow-sm flex flex-col h-[800px] overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-8 motion-safe:duration-xslow relative">
           
           {/* INVOICES SECTION */}
 

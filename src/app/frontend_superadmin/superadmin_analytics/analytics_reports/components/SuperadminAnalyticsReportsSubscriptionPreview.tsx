@@ -3,7 +3,7 @@ import { Package } from 'lucide-react';
 
 export function SuperadminAnalyticsReportsSubscriptionPreview() {
   return (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-purple-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2 relative z-10">
                 <Package className="w-6 h-6 text-purple" /> Subscription Analytics
@@ -18,7 +18,7 @@ export function SuperadminAnalyticsReportsSubscriptionPreview() {
                   { label: 'Trial Conv.', value: '68%', trend: '+4%' },
                   { label: 'Total Active', value: '1,105', trend: '' },
                 ].map((stat, i) => (
-                  <div key={i} className="p-4 rounded-2xl border border-border/50 bg-bg-page flex flex-col items-center justify-center text-center hover:border-purple/30 transition-colors">
+                  <div key={i} className="p-4 rounded-2xl border border-border/50 bg-bg-page flex flex-col items-center justify-center text-center hover:border-purple/30 motion-safe:transition-colors">
                     <p className="text-[10px] font-bold text-secondary uppercase tracking-wider mb-2">{stat.label}</p>
                     <h3 className="text-xl font-black text-purple">{stat.value}</h3>
                     {stat.trend && <p className={`text-[10px] font-bold mt-1 ${stat.trend.startsWith('+') ? 'text-success' : 'text-danger'}`}>{stat.trend}</p>}

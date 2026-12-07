@@ -19,7 +19,8 @@ export function SuperadminNavigationHeader({ adminName, onLogout, onOpenNavigati
   const [debounced, setDebounced] = useState('');
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => { const timeout = window.setTimeout(() => setDebounced(search.trim()), 300); return () => window.clearTimeout(timeout); }, [search]);
-  const matches = debounced ? superadminNavigationItems.filter(item => item.name.toLowerCase().includes(debounced.toLowerCase())) : [];
+  const searchReady = search.trim() === debounced;
+  const matches = searchReady && debounced ? superadminNavigationItems.filter(item => item.name.toLowerCase().includes(debounced.toLowerCase())) : [];
   const active = superadminNavigationItems.find(item => superadminNavigationPathMatches(pathname, item.href));
   const control = 'flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-md px-2 hover:bg-overlay';
   return <header className="sticky top-0 z-30 flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-border bg-header px-3 py-2 text-text-primary md:px-4">
@@ -33,7 +34,8 @@ export function SuperadminNavigationHeader({ adminName, onLogout, onOpenNavigati
       {!!search.trim() && <div className="absolute top-full z-40 mt-2 w-full rounded-lg border border-border bg-card p-2 shadow-lg">
         <p role="status" className="p-2 text-xs text-text-secondary">Navigation results only. Business record search is not connected.</p>
         {matches.map(item => <Link key={item.key} href={item.href} onClick={() => setSearch('')} className="block min-h-11 rounded-md p-2 hover:bg-overlay">{item.name}</Link>)}
-        {debounced && !matches.length && <p className="p-2 text-sm">No matching destination.</p>}
+        {!searchReady && <p role="status" className="p-2 text-sm text-text-secondary">Searching navigation…</p>}
+        {searchReady && debounced && !matches.length && <p className="p-2 text-sm">No matching destination.</p>}
       </div>}
     </div>
     <div className="flex flex-wrap items-center gap-1">

@@ -3,7 +3,7 @@
 import { MessageSquare, Send, Mail, Smartphone } from 'lucide-react';
 export function SuperadminCommunicationAnnouncementsLogsPanel(){
  return (
-  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500">
+  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
     <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2">
       <Send className="w-6 h-6 text-success" /> Message Delivery Logs
     </h2>
@@ -26,7 +26,7 @@ export function SuperadminCommunicationAnnouncementsLogsPanel(){
             { to: '+91 9123456789', ch: 'SMS', tpl: 'OTP Verification', status: 'Failed', time: '1 hour ago', icon: Smartphone, color: 'text-danger', error: true },
             { to: 'amit@sunshinepg.com', ch: 'Email', tpl: 'Subscription Expiry', status: 'Sent', time: '3 hours ago', icon: Mail, color: 'text-info' },
           ].map((log, i) => (
-            <tr key={i} className="hover:bg-bg-page/50 transition-colors">
+            <tr key={i} className="hover:bg-bg-page/50 motion-safe:transition-colors">
               <td className="py-4 px-4 text-sm font-bold text-primary">{log.to}</td>
               <td className="py-4 px-4">
                 <span className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-bold bg-bg-page border border-border/50 ${log.color}`}>

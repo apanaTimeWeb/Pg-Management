@@ -3,7 +3,7 @@ import { Shield, Lock } from 'lucide-react';
 
 export function SuperadminOwnersDirectoryPermissionsPreview() {
   return (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-purple-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2 relative z-10">
                 <Shield className="w-6 h-6 text-purple" /> Global Role Permissions
@@ -15,7 +15,7 @@ export function SuperadminOwnersDirectoryPermissionsPreview() {
                 {/* Roles Selector */}
                 <div className="flex gap-2">
                    {['Superadmin', 'Admin/Owner', 'Manager', 'Cook', 'Student'].map((role, i) => (
-                      <button key={i} type="button" disabled className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${role === 'Admin/Owner' ? 'bg-purple-bg text-purple border border-purple/30' : 'bg-bg-page border border-border/50 text-secondary hover:text-primary'}`}>
+                      <button key={i} type="button" disabled className={`px-4 py-2 rounded-xl text-sm font-bold motion-safe:transition-colors ${role === 'Admin/Owner' ? 'bg-purple-bg text-purple border border-purple/30' : 'bg-bg-page border border-border/50 text-secondary hover:text-primary'}`}>
                         {role}
                       </button>
                    ))}
@@ -44,7 +44,7 @@ export function SuperadminOwnersDirectoryPermissionsPreview() {
                         { module: 'Reports', view: true, add: false, edit: false, del: false },
                         { module: 'Staff Management', view: true, add: true, edit: true, del: true },
                       ].map((perm, i) => (
-                        <tr key={i} className="hover:bg-card transition-colors">
+                        <tr key={i} className="hover:bg-card motion-safe:transition-colors">
                           <td className="py-4 px-6 text-sm font-bold text-primary">{perm.module}</td>
                           <td className="py-4 px-6 text-center"><input type="checkbox" defaultChecked={perm.view} className="w-5 h-5 rounded border-border text-purple focus:ring-purple bg-bg-page" /></td>
                           <td className="py-4 px-6 text-center"><input type="checkbox" defaultChecked={perm.add} className="w-5 h-5 rounded border-border text-purple focus:ring-purple bg-bg-page" /></td>

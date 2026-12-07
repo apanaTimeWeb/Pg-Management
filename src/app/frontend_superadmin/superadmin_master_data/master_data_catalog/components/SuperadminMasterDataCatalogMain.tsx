@@ -33,7 +33,7 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
 
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-xslow">
           <Database className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
@@ -58,7 +58,7 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
               key={tab.id}
               type="button" aria-pressed={activeMaster === tab.id}
               onClick={() => setActiveMaster(tab.id)}
-              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeMaster === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 
                   : 'text-secondary hover:bg-bg-page hover:text-primary'
@@ -90,7 +90,7 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
                   className="pl-9 pr-4 py-2 w-48 bg-card border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" 
                 />
               </div>
-              <button onClick={() => { setEditRecord(null); setIsFormOpen(true); }} className="bg-theme-primary hover:bg-theme-primary-hover text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 transition-colors text-sm shadow-sm">
+              <button onClick={() => { setEditRecord(null); setIsFormOpen(true); }} className="bg-theme-primary hover:bg-theme-primary-hover text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors text-sm shadow-sm">
                 <Plus className="w-4 h-4" /> Add New
               </button>
             </div>
@@ -108,8 +108,8 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
               </thead>
               <tbody className="divide-y divide-border/30">
                 {currentData.map((row) => (
-                  <tr key={row.id} className="hover:bg-bg-page/80 transition-colors group">
-                    <td className="py-4 px-6 text-sm font-bold text-primary group-hover:text-theme-primary transition-colors">{row.name}</td>
+                  <tr key={row.id} className="hover:bg-bg-page/80 motion-safe:transition-colors group">
+                    <td className="py-4 px-6 text-sm font-bold text-primary group-hover:text-theme-primary motion-safe:transition-colors">{row.name}</td>
                     <td className="py-4 px-6 text-sm font-mono text-secondary"><span className="bg-bg-page/50 rounded px-2">{row.code}</span></td>
                     <td className="py-4 px-6">
                       <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold ${row.status === 'Active' ? 'bg-success-bg text-success' : 'bg-danger-bg text-danger'}`}>
@@ -119,11 +119,11 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
                     </td>
                     <td className="py-4 px-6 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <button onClick={() => { setEditRecord(row); setIsFormOpen(true); }} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg transition-colors tooltip" title="Edit Record" aria-label={`Edit ${row.name}`}><Edit className="w-4 h-4" /></button>
-                        <button onClick={() => toggleStatus(row)} className={`p-1.5 ${row.status === 'Active' ? 'text-warning hover:bg-warning-bg' : 'text-success hover:bg-success-bg'} rounded-lg transition-colors tooltip`} title={row.status === 'Active' ? 'Deactivate' : 'Activate'} aria-label={`${row.status === 'Active' ? 'Deactivate' : 'Activate'} ${row.name}`}>
+                        <button onClick={() => { setEditRecord(row); setIsFormOpen(true); }} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip" title="Edit Record" aria-label={`Edit ${row.name}`}><Edit className="w-4 h-4" /></button>
+                        <button onClick={() => toggleStatus(row)} className={`p-1.5 ${row.status === 'Active' ? 'text-warning hover:bg-warning-bg' : 'text-success hover:bg-success-bg'} rounded-lg motion-safe:transition-colors tooltip`} title={row.status === 'Active' ? 'Deactivate' : 'Activate'} aria-label={`${row.status === 'Active' ? 'Deactivate' : 'Activate'} ${row.name}`}>
                            {row.status === 'Active' ? <PowerOff className="w-4 h-4" /> : <Power className="w-4 h-4" />}
                         </button>
-                        <button type="button" aria-label={`Delete ${row.name}`} onClick={async () => { if (deletion.isOpen) return; setDeleteRecord(row); if (await deletion.confirm({title:'Delete Record?', message:`Delete ${row.name} from this local preview?`, confirmText:'Delete'})) handleDelete(activeMaster, row.id); else setDeleteRecord(null); }} className="p-1.5 text-danger hover:bg-danger-bg rounded-lg transition-colors tooltip" title="Delete Permanently"><Trash2 className="w-4 h-4" /></button>
+                        <button type="button" aria-label={`Delete ${row.name}`} onClick={async () => { if (deletion.isOpen) return; setDeleteRecord(row); if (await deletion.confirm({title:'Delete Record?', message:`Delete ${row.name} from this local preview?`, confirmText:'Delete'})) handleDelete(activeMaster, row.id); else setDeleteRecord(null); }} className="p-1.5 text-danger hover:bg-danger-bg rounded-lg motion-safe:transition-colors tooltip" title="Delete Permanently"><Trash2 className="w-4 h-4" /></button>
                       </div>
                     </td>
                   </tr>

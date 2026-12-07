@@ -34,7 +34,7 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
           <h3 id={id+"-title"} className="text-xl font-black text-text-primary">
             {editData ? 'Edit' : 'Add New'} {activeMasterLabel}
           </h3>
-          <button type="button" aria-label="Close record form" onClick={onClose} className="p-2 text-secondary hover:text-danger hover:bg-danger-bg rounded-xl transition-colors">
+          <button type="button" aria-label="Close record form" onClick={onClose} className="p-2 text-secondary hover:text-danger hover:bg-danger-bg rounded-xl motion-safe:transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -89,12 +89,12 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
         </div>
 
         <div className="p-6 border-t border-border bg-page flex justify-end gap-3">
-          <button type="button" onClick={onClose} className="px-5 py-2.5 rounded-xl font-bold text-secondary hover:bg-card border border-border transition-colors">
+          <button type="button" onClick={onClose} className="px-5 py-2.5 rounded-xl font-bold text-secondary hover:bg-card border border-border motion-safe:transition-colors">
             Cancel
           </button>
           <button 
             type="submit"
-            className="px-5 py-2.5 rounded-xl font-bold text-text-primary bg-primary-subtle border border-border hover:bg-overlay transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-5 py-2.5 rounded-xl font-bold text-text-primary bg-primary-subtle border border-border hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Save className="w-4 h-4" />
             {editData ? 'Update Record' : 'Save Record'}

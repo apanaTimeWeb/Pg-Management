@@ -3,9 +3,9 @@ import { CheckCircle, AlertCircle, RefreshCcw, Send, Eye, X, Check } from 'lucid
 import type { SuperadminBillingRefundsRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_refunds/types/SuperadminBillingRefunds.types';
 export function SuperadminBillingRefundsDetail({ selectedRefund, onBack }: { selectedRefund: SuperadminBillingRefundsRecord; onBack: () => void }) {
   return (
-  <div className="flex flex-col h-full animate-in slide-in-from-right-8 duration-300">
+  <div className="flex flex-col h-full motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-slow">
     <div className="p-6 border-b border-border/50 flex items-center gap-4 bg-bg-page/50">
-      <button onClick={() => onBack()} className="px-3 py-1.5 border border-border/50 bg-card rounded-xl text-sm font-bold text-secondary hover:text-primary transition-colors">Back</button>
+      <button onClick={() => onBack()} className="px-3 py-1.5 border border-border/50 bg-card rounded-xl text-sm font-bold text-secondary hover:text-primary motion-safe:transition-colors">Back</button>
       <h2 className="text-xl font-black text-primary">Process Refund: {selectedRefund.id}</h2>
     </div>
     
@@ -64,10 +64,10 @@ export function SuperadminBillingRefundsDetail({ selectedRefund, onBack }: { sel
                  </label>
                </div>
                <div className="flex gap-3 pt-4 mt-auto border-t border-border/50">
-                  <button disabled title="Unavailable: backend contract not verified" className="flex-1 bg-success hover:bg-success/90 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors shadow-md">
+                  <button disabled title="Unavailable: backend contract not verified" className="flex-1 bg-success hover:bg-success/90 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 motion-safe:transition-colors shadow-md">
                      <Check className="w-5 h-5" /> Approve Refund
                   </button>
-                  <button disabled title="Unavailable: backend contract not verified" className="flex-1 bg-danger hover:bg-danger/90 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors shadow-md">
+                  <button disabled title="Unavailable: backend contract not verified" className="flex-1 bg-danger hover:bg-danger/90 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 motion-safe:transition-colors shadow-md">
                      <X className="w-5 h-5" /> Reject Request
                   </button>
                </div>

@@ -6,7 +6,7 @@ import { User, Mail, Phone, Save } from 'lucide-react';
 export function SuperadminProfileAccountPersonalPanel({session}:{session:SuperadminProfileIdentity}){
  const id=useId();
  return (
-  <div className="bg-card border border-border rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500">
+  <div className="bg-card border border-border rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
     <h2 className="text-xl font-black text-text-primary mb-6 border-b border-border pb-4 flex items-center gap-2">
       <User className="w-6 h-6 text-info" /> Personal Information
     </h2>
@@ -19,7 +19,7 @@ export function SuperadminProfileAccountPersonalPanel({session}:{session:Superad
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <User className="w-5 h-5 text-text-secondary" />
             </div>
-            <input id={id+'-name'} type="text" defaultValue={session?.name || ''} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-border-focus transition-all font-medium" />
+            <input id={id+'-name'} type="text" defaultValue={session?.name || ''} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-border-focus motion-safe:transition-all font-medium" />
           </div>
         </div>
         <div className="space-y-2">
@@ -28,7 +28,7 @@ export function SuperadminProfileAccountPersonalPanel({session}:{session:Superad
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Mail className="w-5 h-5 text-text-secondary" />
             </div>
-            <input id={id+'-email'} type="email" defaultValue={session?.email || ''} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-border-focus transition-all font-medium" />
+            <input id={id+'-email'} type="email" defaultValue={session?.email || ''} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-border-focus motion-safe:transition-all font-medium" />
           </div>
         </div>
         <div className="space-y-2">
@@ -37,12 +37,12 @@ export function SuperadminProfileAccountPersonalPanel({session}:{session:Superad
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Phone className="w-5 h-5 text-text-secondary" />
             </div>
-            <input id={id+'-phone'} type="tel" placeholder="Demo: +91 9876543210" className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-border-focus transition-all font-medium" />
+            <input id={id+'-phone'} type="tel" placeholder="Demo: +91 9876543210" className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-border-focus motion-safe:transition-all font-medium" />
           </div>
         </div>
       </div>
       <div className="flex justify-end pt-4 border-t border-border">
-        <button disabled title="Unavailable: verified service required" type="button" className="bg-primary-subtle text-text-primary border border-border hover:bg-overlay px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-md hover:shadow-lg">
+        <button disabled title="Unavailable: verified service required" type="button" className="bg-primary-subtle text-text-primary border border-border hover:bg-overlay px-6 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all shadow-md hover:shadow-lg">
           <Save className="w-5 h-5" /> Save Changes
         </button>
       </div>

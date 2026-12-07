@@ -4,14 +4,14 @@ import type { SuperadminTicketsHelpdeskPreviewDetailProps } from '@/app/frontend
 
 export function SuperadminTicketsHelpdeskPreviewDetail({ selectedTicket, onBack, showSourceThread }: SuperadminTicketsHelpdeskPreviewDetailProps) {
   return (
-<div className="bg-card border border-border/50 rounded-3xl shadow-sm motion-safe:animate-in motion-safe:slide-in-from-right-8 duration-500 flex flex-col md:flex-row overflow-hidden min-h-[600px]">
+<div className="bg-card border border-border/50 rounded-3xl shadow-sm motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-xslow flex flex-col md:flex-row overflow-hidden min-h-[600px]">
           
           {/* Main Chat/Thread Area */}
           <div className="flex-1 flex flex-col border-r border-border/50">
             {/* Thread Header */}
             <div className="p-6 border-b border-border/50 flex items-center justify-between bg-bg-page/50">
               <div className="flex items-center gap-4">
-                <button type="button" onClick={onBack} className="text-secondary hover:text-primary transition-colors bg-card border border-border rounded-lg p-2 font-bold text-sm">
+                <button type="button" onClick={onBack} className="text-secondary hover:text-primary motion-safe:transition-colors bg-card border border-border rounded-lg p-2 font-bold text-sm">
                    Back
                 </button>
                 <div>
@@ -20,8 +20,8 @@ export function SuperadminTicketsHelpdeskPreviewDetail({ selectedTicket, onBack,
                 </div>
               </div>
               <div className="flex gap-2">
-                <button type="button" disabled aria-disabled="true" className="p-2 text-success hover:bg-success-bg rounded-xl transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Resolve Ticket (unavailable)" title="Resolve Ticket"><CheckCircle className="w-5 h-5" /></button>
-                <button type="button" disabled aria-disabled="true" className="p-2 text-danger hover:bg-danger-bg rounded-xl transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Escalate (unavailable)" title="Escalate"><ArrowRightCircle className="w-5 h-5" /></button>
+                <button type="button" disabled aria-disabled="true" className="p-2 text-success hover:bg-success-bg rounded-xl motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Resolve Ticket (unavailable)" title="Resolve Ticket"><CheckCircle className="w-5 h-5" /></button>
+                <button type="button" disabled aria-disabled="true" className="p-2 text-danger hover:bg-danger-bg rounded-xl motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Escalate (unavailable)" title="Escalate"><ArrowRightCircle className="w-5 h-5" /></button>
               </div>
             </div>
 
@@ -61,17 +61,17 @@ export function SuperadminTicketsHelpdeskPreviewDetail({ selectedTicket, onBack,
 
             {/* Reply Box */}
             <div className="p-4 border-t border-border/50 bg-bg-page/50">
-               <div className="bg-card border border-border/50 rounded-2xl focus-within:ring-2 focus-within:ring-theme-primary focus-within:border-theme-primary transition-all p-2">
+               <div className="bg-card border border-border/50 rounded-2xl focus-within:ring-2 focus-within:ring-theme-primary focus-within:border-theme-primary motion-safe:transition-all p-2">
                  <textarea disabled aria-label="Reply unavailable in preview" rows={3} placeholder="Type your reply here... (Use @ to mention staff)" className="w-full bg-transparent border-none focus:ring-0 text-sm p-2 text-primary resize-none"></textarea>
                  <div className="flex items-center justify-between pt-2 border-t border-border/30 px-2 mt-2">
                     <div className="flex items-center gap-3">
-                      <button type="button" disabled aria-disabled="true" aria-label="Attach file (unavailable)" className="text-secondary hover:text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"><Paperclip className="w-4 h-4" /></button>
+                      <button type="button" disabled aria-disabled="true" aria-label="Attach file (unavailable)" className="text-secondary hover:text-primary motion-safe:transition-colors disabled:opacity-50 disabled:cursor-not-allowed"><Paperclip className="w-4 h-4" /></button>
                       <label className="flex items-center gap-1.5 text-xs font-bold text-warning cursor-pointer">
                         <input disabled type="checkbox" className="rounded border-border bg-bg-page text-warning focus:ring-warning" />
                         Internal Note
                       </label>
                     </div>
-                    <button type="button" disabled aria-disabled="true" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-5 py-2 rounded-xl font-bold flex items-center gap-2 shadow-md transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                    <button type="button" disabled aria-disabled="true" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-5 py-2 rounded-xl font-bold flex items-center gap-2 shadow-md motion-safe:transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed">
                       <Send className="w-4 h-4" /> Send Reply
                     </button>
                  </div>

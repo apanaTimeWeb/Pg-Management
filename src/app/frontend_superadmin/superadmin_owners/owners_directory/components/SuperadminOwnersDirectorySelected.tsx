@@ -3,10 +3,10 @@ import { Edit, CheckCircle, ShieldAlert, Trash2, Key, PowerOff, Mail, History } 
 import type { SuperadminOwnersDirectorySelectedProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
 export function SuperadminOwnersDirectorySelected({ selectedOwner, setSelectedOwner }: SuperadminOwnersDirectorySelectedProps) {
   return (
-            <div className="bg-card border border-border/50 rounded-3xl shadow-sm animate-in slide-in-from-right-8 duration-300 flex flex-col min-h-[600px]">
+            <div className="bg-card border border-border/50 rounded-3xl shadow-sm motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-slow flex flex-col min-h-[600px]">
               <div className="p-6 border-b border-border/50 flex items-center justify-between bg-bg-page/50">
                 <div className="flex items-center gap-4">
-                  <button onClick={() => setSelectedOwner(null)} className="px-3 py-1.5 border border-border/50 bg-card rounded-xl text-sm font-bold text-secondary hover:text-primary transition-colors">Back</button>
+                  <button onClick={() => setSelectedOwner(null)} className="px-3 py-1.5 border border-border/50 bg-card rounded-xl text-sm font-bold text-secondary hover:text-primary motion-safe:transition-colors">Back</button>
                   <h2 className="text-xl font-black text-primary">Admin Profile</h2>
                 </div>
               </div>

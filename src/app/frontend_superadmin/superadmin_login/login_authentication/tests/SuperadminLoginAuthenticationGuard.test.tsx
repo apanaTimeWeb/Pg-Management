@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { SuperadminLoginAuthenticationGuard } from '@/app/frontend_superadmin/superadmin_login/login_authentication/components/SuperadminLoginAuthenticationGuard';
 import { clearSession, setSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminLoginAuthenticationSession';
 import { SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES } from '@/app/frontend_superadmin/superadmin_login/login_authentication/config/superadmin_login_authentication.url_config';
@@ -31,5 +31,16 @@ describe('local demonstration visibility guard', () => {
     act(() => setSession({ ...demo, mustChangePassword:true }));
     expect(screen.queryByText('Protected preview')).toBeNull();
     expect(screen.getByText('Password change required')).toBeTruthy();
+  });
+  it('reports failed local sign-out and retains the forced-password-change guard', () => {
+    setSession({...demo, mustChangePassword:true});
+    render(<SuperadminLoginAuthenticationGuard dashboardHref="/frontend_superadmin/superadmin_dashboard/dashboard_overview"><p>Protected preview</p></SuperadminLoginAuthenticationGuard>);
+    const remove = vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => { throw new Error('storage denied'); });
+    try {
+      fireEvent.click(screen.getByRole('button',{name:'Return to sign in'}));
+      expect(screen.getByRole('alert').textContent).toContain('Local sign-out could not be completed');
+      expect(screen.queryByText('Protected preview')).toBeNull();
+      expect(replace).not.toHaveBeenCalled();
+    } finally { remove.mockRestore(); }
   });
 });

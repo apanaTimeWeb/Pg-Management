@@ -3,16 +3,16 @@ import { ChevronRight, ArrowRightLeft, Edit, Building2, MapPin, Bed, Users, File
 import type { SuperadminPropertiesPortfolioSelectedProps } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/SuperadminPropertiesPortfolioPreview.types';
 export function SuperadminPropertiesPortfolioSelected({ selectedPG, setSelectedPG }: SuperadminPropertiesPortfolioSelectedProps) {
   return (
-         <div className="bg-card border border-border/50 rounded-3xl shadow-lg animate-in slide-in-from-bottom-8 duration-500 overflow-hidden min-h-[800px] flex flex-col">
+         <div className="bg-card border border-border/50 rounded-3xl shadow-lg motion-safe:animate-in motion-safe:slide-in-from-bottom-8 motion-safe:duration-xslow overflow-hidden min-h-[800px] flex flex-col">
             
             {/* Top Toolbar */}
             <div className="bg-bg-page/80 border-b border-border/50 p-4 flex justify-between items-center backdrop-blur">
-               <button onClick={() => setSelectedPG(null)} className="px-4 py-2 bg-card border border-border/50 rounded-xl text-sm font-bold text-secondary hover:text-primary transition-colors flex items-center gap-2">
+               <button onClick={() => setSelectedPG(null)} className="px-4 py-2 bg-card border border-border/50 rounded-xl text-sm font-bold text-secondary hover:text-primary motion-safe:transition-colors flex items-center gap-2">
                   <ChevronRight className="w-4 h-4 rotate-180" /> Back to Directory
                </button>
                <div className="flex gap-2">
-                  <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-2 bg-info-bg text-info hover:bg-info-bg rounded-xl text-sm font-bold transition-colors flex items-center gap-2"><ArrowRightLeft className="w-4 h-4"/> Login as Owner</button>
-                  <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-2 bg-theme-primary text-white hover:bg-theme-primary-hover shadow-md rounded-xl text-sm font-bold transition-colors flex items-center gap-2"><Edit className="w-4 h-4"/> Edit PG Config</button>
+                  <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-2 bg-info-bg text-info hover:bg-info-bg rounded-xl text-sm font-bold motion-safe:transition-colors flex items-center gap-2"><ArrowRightLeft className="w-4 h-4"/> Login as Owner</button>
+                  <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-2 bg-theme-primary text-white hover:bg-theme-primary-hover shadow-md rounded-xl text-sm font-bold motion-safe:transition-colors flex items-center gap-2"><Edit className="w-4 h-4"/> Edit PG Config</button>
                </div>
             </div>
 
@@ -56,9 +56,9 @@ export function SuperadminPropertiesPortfolioSelected({ selectedPG, setSelectedP
                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                   
                   {/* Occupancy Card */}
-                  <div className="bg-bg-page border border-border/50 rounded-2xl p-6 flex flex-col justify-between group hover:border-theme-primary/50 transition-colors">
+                  <div className="bg-bg-page border border-border/50 rounded-2xl p-6 flex flex-col justify-between group hover:border-theme-primary/50 motion-safe:transition-colors">
                      <div className="flex justify-between items-start mb-4">
-                        <div className="p-3 bg-card border border-border/50 rounded-xl group-hover:bg-primary-subtle group-hover:text-theme-primary transition-colors"><Bed className="w-5 h-5"/></div>
+                        <div className="p-3 bg-card border border-border/50 rounded-xl group-hover:bg-primary-subtle group-hover:text-theme-primary motion-safe:transition-colors"><Bed className="w-5 h-5"/></div>
                         <span className="text-xs font-bold text-secondary uppercase tracking-wider">Occupancy</span>
                      </div>
                      <div>
@@ -73,9 +73,9 @@ export function SuperadminPropertiesPortfolioSelected({ selectedPG, setSelectedP
                   </div>
 
                   {/* Users Card */}
-                  <div className="bg-bg-page border border-border/50 rounded-2xl p-6 flex flex-col justify-between group hover:border-success/50 transition-colors">
+                  <div className="bg-bg-page border border-border/50 rounded-2xl p-6 flex flex-col justify-between group hover:border-success/50 motion-safe:transition-colors">
                      <div className="flex justify-between items-start mb-4">
-                        <div className="p-3 bg-card border border-border/50 rounded-xl group-hover:bg-success-bg group-hover:text-success transition-colors"><Users className="w-5 h-5"/></div>
+                        <div className="p-3 bg-card border border-border/50 rounded-xl group-hover:bg-success-bg group-hover:text-success motion-safe:transition-colors"><Users className="w-5 h-5"/></div>
                         <span className="text-xs font-bold text-secondary uppercase tracking-wider">Active Users</span>
                      </div>
                      <div className="space-y-1">
@@ -88,9 +88,9 @@ export function SuperadminPropertiesPortfolioSelected({ selectedPG, setSelectedP
                   {/* Quick Modules */}
                   <div className="col-span-1 md:col-span-2 grid grid-cols-2 gap-4">
                      {['Subscription & Payments', 'Organization Documents', 'Mess & Inventory', 'Complaints / Support'].map((mod, i) => (
-                        <button disabled type="button" title="Unavailable: verified service or workflow required" key={i} className="bg-bg-page border border-border/50 rounded-2xl p-4 flex flex-col items-center justify-center text-center hover:bg-card hover:border-theme-primary/50 transition-colors group">
+                        <button disabled type="button" title="Unavailable: verified service or workflow required" key={i} className="bg-bg-page border border-border/50 rounded-2xl p-4 flex flex-col items-center justify-center text-center hover:bg-card hover:border-theme-primary/50 motion-safe:transition-colors group">
                            <FileText className={`w-6 h-6 mb-2 ${i === 0 ? 'text-purple' : i === 1 ? 'text-warning' : i === 2 ? 'text-success' : 'text-danger'}`} />
-                           <span className="text-xs font-bold text-primary group-hover:text-theme-primary transition-colors">{mod}</span>
+                           <span className="text-xs font-bold text-primary group-hover:text-theme-primary motion-safe:transition-colors">{mod}</span>
                         </button>
                      ))}
                   </div>

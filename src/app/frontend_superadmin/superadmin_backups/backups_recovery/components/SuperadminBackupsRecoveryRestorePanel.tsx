@@ -3,7 +3,7 @@
 import { Database, FileArchive, RotateCcw, AlertTriangle } from 'lucide-react';
 export function SuperadminBackupsRecoveryRestorePanel(){
  return (
-  <div className="bg-card border border-danger/30 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+  <div className="bg-card border border-danger/30 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
     <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-danger-bg rounded-full blur-3xl"></div>
     <h2 className="text-xl font-black text-danger mb-6 border-b border-danger/20 pb-4 flex items-center gap-2 relative z-10">
       <RotateCcw className="w-6 h-6" /> Restore System
@@ -28,15 +28,15 @@ export function SuperadminBackupsRecoveryRestorePanel(){
 
       <div className="space-y-2">
         <label className="text-sm font-bold text-secondary uppercase tracking-wider">Upload Backup File (Optional)</label>
-        <div className="border-2 border-dashed border-border/50 rounded-2xl p-8 text-center hover:border-danger/50 hover:bg-danger/5 transition-colors cursor-pointer group">
-           <FileArchive className="w-10 h-10 text-secondary group-hover:text-danger mx-auto mb-3 transition-colors" />
-           <p className="font-bold text-primary group-hover:text-danger transition-colors">Drag and drop a .tar.gz or .sql file here</p>
+        <div className="border-2 border-dashed border-border/50 rounded-2xl p-8 text-center hover:border-danger/50 hover:bg-danger/5 motion-safe:transition-colors cursor-pointer group">
+           <FileArchive className="w-10 h-10 text-secondary group-hover:text-danger mx-auto mb-3 motion-safe:transition-colors" />
+           <p className="font-bold text-primary group-hover:text-danger motion-safe:transition-colors">Drag and drop a .tar.gz or .sql file here</p>
            <p className="text-sm text-secondary mt-1">or click to browse from your computer</p>
         </div>
       </div>
 
       <div className="flex justify-end pt-4 border-t border-border/50 mt-8">
-        <button disabled title="Unavailable: verified service required" className="bg-danger hover:bg-danger/90 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-md hover:shadow-lg">
+        <button disabled title="Unavailable: verified service required" className="bg-danger hover:bg-danger/90 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all shadow-md hover:shadow-lg">
           <RotateCcw className="w-5 h-5" /> Confirm & Restore Data
         </button>
       </div>

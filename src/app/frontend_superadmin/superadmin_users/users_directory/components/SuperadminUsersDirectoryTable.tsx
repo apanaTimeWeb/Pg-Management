@@ -4,7 +4,7 @@ import type {SuperadminUsersDirectoryRecord,SuperadminUsersDirectoryView} from '
 export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,search,onSearch}:{activeTab:SuperadminUsersDirectoryView;filteredUsers:readonly SuperadminUsersDirectoryRecord[];onSelect:(record:SuperadminUsersDirectoryRecord)=>void;search:string;onSearch:(value:string)=>void}){return (
         <div className="flex min-h-[400px]">
           {/* User Table Area */}
-          <div className="w-full flex-1 bg-card border border-border rounded-3xl shadow-sm flex flex-col min-w-0 overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-8 motion-safe:duration-500 relative">
+          <div className="w-full flex-1 bg-card border border-border rounded-3xl shadow-sm flex flex-col min-w-0 overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-8 motion-safe:duration-xslow relative">
             <div className="p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-page">
               <div className="flex items-center gap-3">
                  <h2 className="text-xl font-black text-text-primary capitalize">{activeTab === 'all' ? 'All Users' : activeTab}</h2>
@@ -14,7 +14,7 @@ export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,
                   <Search className="w-4 h-4 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
                   <input type="search" aria-label="Search users" value={search} onChange={event=>onSearch(event.target.value)} placeholder="Search users by name, mobile, ID..." className="pl-9 pr-4 py-2 w-full max-w-72 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary font-medium" />
                 </div>
-                <button type="button" disabled title="Unavailable: verified service required" className="p-2 border border-border bg-card rounded-xl text-text-secondary hover:text-text-primary transition-colors tooltip"><Filter className="w-4 h-4" /></button>
+                <button type="button" disabled title="Unavailable: verified service required" className="p-2 border border-border bg-card rounded-xl text-text-secondary hover:text-text-primary motion-safe:transition-colors tooltip"><Filter className="w-4 h-4" /></button>
               </div>
             </div>
 
@@ -32,7 +32,7 @@ export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,
                 <tbody className="divide-y divide-border">
                   {filteredUsers.length===0 && <tr><td colSpan={5} className="p-6 text-center text-text-secondary">No matching sample users.</td></tr>}
                   {filteredUsers.map((usr) => (
-                    <tr key={usr.id} className="hover:bg-page transition-colors">
+                    <tr key={usr.id} className="hover:bg-page motion-safe:transition-colors">
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-3">
                           <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
@@ -66,7 +66,7 @@ export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,
                       <td className="py-4 px-4 text-sm text-text-secondary font-medium">{usr.lastLogin}</td>
                       <td className="py-4 px-4 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <button type="button" aria-label={`View profile for ${usr.name}`} onClick={() => onSelect(usr)} className="p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg transition-colors tooltip" title="View Profile"><Eye className="w-4 h-4" /></button>
+                          <button type="button" aria-label={`View profile for ${usr.name}`} onClick={() => onSelect(usr)} className="p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip" title="View Profile"><Eye className="w-4 h-4" /></button>
                           <details className="relative text-left">
                             <summary aria-label={`Unavailable account actions for ${usr.name}`} className="cursor-pointer rounded-md border border-border px-2 py-1 text-sm text-text-secondary">Actions</summary>
                             <div className="mt-2 w-48 rounded-lg border border-border bg-card">

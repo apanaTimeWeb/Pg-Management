@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { SuperadminPropertiesOnboardingStep, SuperadminPropertiesOnboardingOrganizationDraft } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/SuperadminPropertiesOnboarding.types';
@@ -7,6 +7,7 @@ import { superadminPropertiesOnboardingOrganizationSchema } from '@/app/frontend
 
 export function useSuperadminPropertiesOnboardingDraft() {
   const [step, setStep] = useState<SuperadminPropertiesOnboardingStep>(1);
+  const advancing = useRef(false);
   const form = useForm<SuperadminPropertiesOnboardingOrganizationDraft>({
     resolver: zodResolver(superadminPropertiesOnboardingOrganizationSchema),
     defaultValues: {name:'',code:'',license:'',address:'',city:'',state:''},
@@ -14,16 +15,21 @@ export function useSuperadminPropertiesOnboardingDraft() {
   });
   const draft = form.watch();
   const nameError = form.formState.errors.name?.message ?? null;
-  const advance = () => setStep(previous => Math.min(6, previous + 1) as SuperadminPropertiesOnboardingStep);
+  const advance = () => setStep(previous => previous === step ? Math.min(6, previous + 1) as SuperadminPropertiesOnboardingStep : previous);
   function update(field: keyof SuperadminPropertiesOnboardingOrganizationDraft, value: string) {
     form.setValue(field, value, {shouldDirty:true});
     form.clearErrors(field);
   }
   async function next() {
-    if (step === 1) { await form.handleSubmit(advance)(); return; }
-    advance();
+    if (advancing.current) return;
+    advancing.current = true;
+    try {
+      if (step === 1) { await form.handleSubmit(advance)(); return; }
+      advance();
+    } finally { advancing.current = false; }
   }
   function back() {
+    if (advancing.current) return;
     form.clearErrors();
     setStep(previous => Math.max(1, previous - 1) as SuperadminPropertiesOnboardingStep);
   }

@@ -19,7 +19,7 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
               onClick={() => tab.id === 'add' ? openOnboarding() : setActiveTab(tab.id)}
-              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 
                   : 'text-secondary hover:bg-bg-page hover:text-primary'
@@ -33,7 +33,7 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
           ))}
         </div>
 
-        <div className="w-full flex-1 bg-card border border-border/50 rounded-3xl shadow-sm flex flex-col min-h-[700px] overflow-hidden animate-in fade-in slide-in-from-right-8 duration-500 relative">
+        <div className="w-full flex-1 bg-card border border-border/50 rounded-3xl shadow-sm flex flex-col min-h-[700px] overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-8 motion-safe:duration-xslow relative">
             <div className="p-6 border-b border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-bg-page/50">
               <div className="flex items-center gap-3">
                  <h2 className="text-xl font-black text-primary capitalize">{activeTab === 'all' ? 'All PGs' : activeTab}</h2>
@@ -43,7 +43,7 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
                   <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
                   <input type="search" aria-label="Search properties" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Search PG name, code, owner, city..." className="pl-9 pr-4 py-2 w-72 bg-card border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
                 </div>
-                <button disabled type="button" className="p-2 border border-border/50 bg-card rounded-xl text-secondary hover:text-primary transition-colors tooltip" title="Advanced Filter"><Filter className="w-4 h-4" /></button>
+                <button disabled type="button" className="p-2 border border-border/50 bg-card rounded-xl text-secondary hover:text-primary motion-safe:transition-colors tooltip" title="Advanced Filter"><Filter className="w-4 h-4" /></button>
               </div>
             </div>
 
@@ -60,7 +60,7 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
                 </thead>
                 <tbody className="divide-y divide-border/30">
                   {filteredPGs.map((pg) => (
-                    <tr key={pg.id} className="hover:bg-bg-page/50 transition-colors">
+                    <tr key={pg.id} className="hover:bg-bg-page/50 motion-safe:transition-colors">
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-3">
                           <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm ${
@@ -99,10 +99,10 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
                       </td>
                       <td className="py-4 px-4 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <button onClick={() => setSelectedPG(pg)} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg transition-colors tooltip" title="Open PG Details Dashboard"><Eye className="w-4 h-4" /></button>
+                          <button onClick={() => setSelectedPG(pg)} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip" title="Open PG Details Dashboard"><Eye className="w-4 h-4" /></button>
                           <div className="relative group/menu">
-                            <button disabled type="button" title="Unavailable: verified service or workflow required" className="p-1.5 text-secondary hover:bg-bg-page rounded-lg transition-colors"><MoreVertical className="w-4 h-4" /></button>
-                            <div className="absolute right-0 mt-2 w-56 bg-card border border-border/50 rounded-xl shadow-xl opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible transition-all z-50">
+                            <button disabled type="button" title="Unavailable: verified service or workflow required" className="p-1.5 text-secondary hover:bg-bg-page rounded-lg motion-safe:transition-colors"><MoreVertical className="w-4 h-4" /></button>
+                            <div className="absolute right-0 mt-2 w-56 bg-card border border-border/50 rounded-xl shadow-xl opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible motion-safe:transition-all z-50">
                               <div className="p-2 space-y-1 text-left">
                                 <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><ArrowRightLeft className="w-4 h-4 text-info"/> Login as Admin</button>
                                 {activeTab === 'pending' && (

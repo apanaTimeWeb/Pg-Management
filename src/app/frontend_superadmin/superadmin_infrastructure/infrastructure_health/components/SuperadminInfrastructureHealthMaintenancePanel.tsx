@@ -5,9 +5,9 @@ import { Server, Power } from 'lucide-react';
 export function SuperadminInfrastructureHealthMaintenancePanel({maintenanceEnabled,setMaintenanceEnabled}:{maintenanceEnabled:boolean;setMaintenanceEnabled:(value:boolean)=>void}){
  const id=useId();
  return (
-  <div className={`bg-card border ${maintenanceEnabled ? 'border-warning' : 'border-border'} rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500 relative overflow-hidden transition-colors`}>
-    <div className={`absolute -right-10 -bottom-10 w-48 h-48 ${maintenanceEnabled ? 'bg-warning-bg' : 'bg-border/20'} rounded-full blur-3xl transition-colors`}></div>
-    <h2 className={`text-xl font-black mb-6 border-b ${maintenanceEnabled ? 'border-warning text-warning' : 'border-border text-text-primary'} pb-4 flex items-center gap-2 relative z-10 transition-colors`}>
+  <div className={`bg-card border ${maintenanceEnabled ? 'border-warning' : 'border-border'} rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden motion-safe:transition-colors`}>
+    <div className={`absolute -right-10 -bottom-10 w-48 h-48 ${maintenanceEnabled ? 'bg-warning-bg' : 'bg-border/20'} rounded-full blur-3xl motion-safe:transition-colors`}></div>
+    <h2 className={`text-xl font-black mb-6 border-b ${maintenanceEnabled ? 'border-warning text-warning' : 'border-border text-text-primary'} pb-4 flex items-center gap-2 relative z-10 motion-safe:transition-colors`}>
       <Power className="w-6 h-6" /> Maintenance Mode
     </h2>
     
@@ -58,7 +58,7 @@ export function SuperadminInfrastructureHealthMaintenancePanel({maintenanceEnabl
       )}
 
       <div className="flex justify-end pt-4 border-t border-border mt-8">
-        <button type="button" disabled title="Unavailable: verified service required" className={`${maintenanceEnabled ? 'bg-warning-bg text-text-primary border border-warning' : 'bg-primary-subtle text-text-primary border border-border hover:bg-overlay'} px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-md hover:shadow-lg`}>
+        <button type="button" disabled title="Unavailable: verified service required" className={`${maintenanceEnabled ? 'bg-warning-bg text-text-primary border border-warning' : 'bg-primary-subtle text-text-primary border border-border hover:bg-overlay'} px-6 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all shadow-md hover:shadow-lg`}>
           <Server className="w-5 h-5" /> Save Configuration
         </button>
       </div>

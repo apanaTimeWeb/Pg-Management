@@ -26,7 +26,7 @@ export function SuperadminBillingRefundsList({ records, onSelect }: { records: r
         <tbody className="divide-y divide-border/30">
           {records.length===0 && <tr><td colSpan={6} className="p-6 text-center text-text-secondary">No refund sample records available.</td></tr>}
           {records.map((ref, i) => (
-            <tr key={i} className="hover:bg-bg-page/50 transition-colors">
+            <tr key={i} className="hover:bg-bg-page/50 motion-safe:transition-colors">
               <td className="py-4 px-4 font-bold text-primary">{ref.id}</td>
               <td className="py-4 px-4">
                 <div className="font-bold text-primary">{ref.invoiceId}</div>
@@ -42,7 +42,7 @@ export function SuperadminBillingRefundsList({ records, onSelect }: { records: r
                 </span>
               </td>
               <td className="py-4 px-4 text-right">
-                <button onClick={() => onSelect(ref)} className="bg-bg-page border border-border/50 px-3 py-1.5 rounded-lg text-sm font-bold text-primary hover:border-theme-primary transition-colors">Process</button>
+                <button onClick={() => onSelect(ref)} className="bg-bg-page border border-border/50 px-3 py-1.5 rounded-lg text-sm font-bold text-primary hover:border-theme-primary motion-safe:transition-colors">Process</button>
               </td>
             </tr>
           ))}

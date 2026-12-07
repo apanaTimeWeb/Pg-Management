@@ -3,7 +3,7 @@ import { Building2, MapPin } from 'lucide-react';
 
 export function SuperadminAnalyticsReportsPgPreview() {
   return (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-info-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2"><Building2 className="w-6 h-6 text-info" /> PG Analytics</div>
@@ -37,8 +37,8 @@ export function SuperadminAnalyticsReportsPgPreview() {
                       { city: 'Noida', height: '50%' },
                     ].map((bar, i) => (
                       <div key={i} className="flex flex-col items-center gap-2 w-full group cursor-pointer">
-                        <div className="w-full max-w-[40px] bg-info/80 hover:bg-info transition-colors rounded-t-md relative group" style={{ height: bar.height }}>
-                           <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-card border border-border shadow-md text-xs font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        <div className="w-full max-w-[40px] bg-info/80 hover:bg-info motion-safe:transition-colors rounded-t-md relative group" style={{ height: bar.height }}>
+                           <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-card border border-border shadow-md text-xs font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 motion-safe:transition-opacity pointer-events-none">
                              {bar.height}
                            </div>
                         </div>

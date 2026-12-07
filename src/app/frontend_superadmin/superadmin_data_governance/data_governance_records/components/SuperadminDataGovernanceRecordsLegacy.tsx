@@ -26,7 +26,7 @@ export default function SuperAdminDataGovernancePage() {
   };
 
   return (
-    <div className="p-6 md:p-8 space-y-8 motion-safe:animate-in motion-safe:fade-in duration-500 max-w-[1600px] mx-auto">
+    <div className="p-6 md:p-8 space-y-8 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-xslow max-w-[1600px] mx-auto">
       
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Archived generic demonstration records only. These samples are not data-governance records; unsupported views and actions are unavailable.</p>
       {/* Header */}
@@ -42,10 +42,10 @@ export default function SuperAdminDataGovernancePage() {
         </div>
         
         <div className="flex items-center gap-3">
-          <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 bg-card hover:bg-page border border-border text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors">
+          <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 bg-card hover:bg-page border border-border text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors">
             <Activity className="w-4 h-4" /> Run Diagnostics
           </button>
-          <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 bg-overlay hover:bg-page text-text-primary px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-all transform motion-safe:hover:scale-105">
+          <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 bg-overlay hover:bg-page text-text-primary px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-all transform motion-safe:hover:scale-105">
             <ShieldAlert className="w-4 h-4 text-danger" /> Admin Action
           </button>
         </div>
@@ -60,7 +60,7 @@ export default function SuperAdminDataGovernancePage() {
             disabled={tab !== 'Overview'}
             aria-pressed={activeTab === tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-5 py-3 text-sm font-bold transition-all whitespace-nowrap relative ${
+            className={`px-5 py-3 text-sm font-bold motion-safe:transition-all whitespace-nowrap relative ${
               activeTab === tab 
               ? 'text-text-primary dark:text-slate-200' 
               : 'text-secondary hover:text-primary'
@@ -86,14 +86,14 @@ export default function SuperAdminDataGovernancePage() {
               placeholder="Search components or logs..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-border-focus focus:ring-1 focus:ring-primary text-primary transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-border-focus focus:ring-1 focus:ring-primary text-primary motion-safe:transition-colors"
             />
           </div>
           <div className="flex items-center gap-2">
-            <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-secondary hover:text-primary hover:bg-page transition-colors">
+            <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-secondary hover:text-primary hover:bg-page motion-safe:transition-colors">
               <SlidersHorizontal className="w-4 h-4" /> Filters
             </button>
-            <button disabled type="button" className="p-2.5 bg-input border border-border rounded-xl text-secondary hover:text-primary hover:bg-page transition-colors" title="Refresh">
+            <button disabled type="button" className="p-2.5 bg-input border border-border rounded-xl text-secondary hover:text-primary hover:bg-page motion-safe:transition-colors" title="Refresh">
               <RefreshCw className="w-4 h-4" />
             </button>
           </div>
@@ -114,7 +114,7 @@ export default function SuperAdminDataGovernancePage() {
             </thead>
             <tbody className="divide-y divide-border/50">
               {filteredData.map((item) => (
-                <tr key={item.id} className="hover:bg-page/40 transition-colors group">
+                <tr key={item.id} className="hover:bg-page/40 motion-safe:transition-colors group">
                   <td className="p-5">
                     <p className="text-sm font-bold text-primary">{item.name}</p>
                     <p className="text-[11px] text-secondary mt-1 font-mono bg-page inline-block px-1.5 py-0.5 rounded border border-border">{item.id}</p>
@@ -132,9 +132,9 @@ export default function SuperAdminDataGovernancePage() {
                     </span>
                   </td>
                   <td className="p-5 text-right">
-                    <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button disabled type="button" className="p-2 text-info hover:text-text-primary bg-info-bg hover:bg-overlay rounded-lg border border-info transition-colors" title="View Logs"><Eye className="w-4 h-4" /></button>
-                      <button disabled type="button" className="p-2 text-text-secondary hover:text-text-primary bg-page hover:bg-overlay rounded-lg border border-border transition-colors" title="Configure"><Settings className="w-4 h-4" /></button>
+                    <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 motion-safe:transition-opacity">
+                      <button disabled type="button" className="p-2 text-info hover:text-text-primary bg-info-bg hover:bg-overlay rounded-lg border border-info motion-safe:transition-colors" title="View Logs"><Eye className="w-4 h-4" /></button>
+                      <button disabled type="button" className="p-2 text-text-secondary hover:text-text-primary bg-page hover:bg-overlay rounded-lg border border-border motion-safe:transition-colors" title="Configure"><Settings className="w-4 h-4" /></button>
                     </div>
                   </td>
                 </tr>

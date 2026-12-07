@@ -3,10 +3,10 @@ import { Download, Send } from 'lucide-react';
 import type { SuperadminBillingInvoicesRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_invoices/types/SuperadminBillingInvoices.types';
 export function SuperadminBillingInvoicesDetail({ selectedInvoice, onBack }: { selectedInvoice: SuperadminBillingInvoicesRecord; onBack: () => void }) {
   return (
-  <div className="flex flex-col h-full animate-in slide-in-from-right-8 duration-300">
+  <div className="flex flex-col h-full motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-slow">
     <div className="p-6 border-b border-border/50 flex items-center justify-between bg-bg-page/50">
       <div className="flex items-center gap-4">
-        <button onClick={() => onBack()} className="px-3 py-1.5 border border-border/50 bg-card rounded-xl text-sm font-bold text-secondary hover:text-primary transition-colors">Back</button>
+        <button onClick={() => onBack()} className="px-3 py-1.5 border border-border/50 bg-card rounded-xl text-sm font-bold text-secondary hover:text-primary motion-safe:transition-colors">Back</button>
         <div>
           <h2 className="text-xl font-black text-primary">Invoice: {selectedInvoice.id}</h2>
           <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold mt-1 ${
@@ -19,8 +19,8 @@ export function SuperadminBillingInvoicesDetail({ selectedInvoice, onBack }: { s
         </div>
       </div>
       <div className="flex gap-2">
-         <button disabled title="Unavailable: backend contract not verified" className="bg-info hover:bg-info/90 text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 transition-colors text-sm"><Download className="w-4 h-4"/> Download PDF</button>
-         <button disabled title="Unavailable: backend contract not verified" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 transition-colors text-sm"><Send className="w-4 h-4"/> Resend Email</button>
+         <button disabled title="Unavailable: backend contract not verified" className="bg-info hover:bg-info/90 text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors text-sm"><Download className="w-4 h-4"/> Download PDF</button>
+         <button disabled title="Unavailable: backend contract not verified" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors text-sm"><Send className="w-4 h-4"/> Resend Email</button>
       </div>
     </div>
     <div className="flex-1 overflow-auto p-8 bg-bg-page/30 flex justify-center">

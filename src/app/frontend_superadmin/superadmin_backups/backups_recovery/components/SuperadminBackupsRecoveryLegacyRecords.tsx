@@ -26,7 +26,7 @@ export default function SuperadminBackupsRecoveryLegacyRecords() {
   };
 
   return (
-    <div className="p-6 md:p-8 space-y-8 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 max-w-[1600px] mx-auto">
+    <div className="p-6 md:p-8 space-y-8 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-xslow max-w-[1600px] mx-auto">
       
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Archived generic demonstration records only. These samples are not records of this domain. Live actions and unsupported sample views are unavailable.</p>
       {/* Header */}
@@ -42,7 +42,7 @@ export default function SuperadminBackupsRecoveryLegacyRecords() {
         </div>
         
         <div className="flex items-center gap-3">
-          <button type="button" disabled className="flex items-center gap-2 bg-card hover:bg-page border border-border text-text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="button" disabled className="flex items-center gap-2 bg-card hover:bg-page border border-border text-text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50">
             <Activity className="w-4 h-4" /> Run Diagnostics
           </button>
           <button type="button" disabled className="flex items-center gap-2 bg-overlay text-text-secondary border border-border px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50">
@@ -60,7 +60,7 @@ export default function SuperadminBackupsRecoveryLegacyRecords() {
             disabled={tab !== 'Overview'}
             aria-pressed={activeTab === tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-5 py-3 text-sm font-bold transition-all whitespace-nowrap relative ${
+            className={`px-5 py-3 text-sm font-bold motion-safe:transition-all whitespace-nowrap relative ${
               activeTab === tab 
               ? 'text-text-primary' 
               : 'text-text-secondary hover:text-text-primary'
@@ -86,14 +86,14 @@ export default function SuperadminBackupsRecoveryLegacyRecords() {
               aria-label="Search demonstration components or logs" placeholder="Search components or logs..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-border-focus focus:ring-1 focus:ring-primary text-text-primary transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-border-focus focus:ring-1 focus:ring-primary text-text-primary motion-safe:transition-colors"
             />
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" disabled className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary hover:bg-page transition-colors disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" disabled className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary hover:bg-page motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50">
               <SlidersHorizontal className="w-4 h-4" /> Filters
             </button>
-            <button type="button" disabled className="p-2.5 bg-input border border-border rounded-xl text-text-secondary hover:text-text-primary hover:bg-page transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="Refresh">
+            <button type="button" disabled className="p-2.5 bg-input border border-border rounded-xl text-text-secondary hover:text-text-primary hover:bg-page motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="Refresh">
               <RefreshCw className="w-4 h-4" />
             </button>
           </div>
@@ -114,7 +114,7 @@ export default function SuperadminBackupsRecoveryLegacyRecords() {
             </thead>
             <tbody className="divide-y divide-border">
               {filteredData.map((item) => (
-                <tr key={item.id} className="hover:bg-page transition-colors group">
+                <tr key={item.id} className="hover:bg-page motion-safe:transition-colors group">
                   <td className="p-5">
                     <p className="text-sm font-bold text-text-primary">{item.name}</p>
                     <p className="text-[11px] text-text-secondary mt-1 font-mono bg-page inline-block px-1.5 py-0.5 rounded border border-border">{item.id}</p>
@@ -132,9 +132,9 @@ export default function SuperadminBackupsRecoveryLegacyRecords() {
                     </span>
                   </td>
                   <td className="p-5 text-right">
-                    <div className="flex items-center justify-end gap-2 transition-opacity">
-                      <button type="button" disabled className="p-2 text-info hover:text-text-primary bg-info-bg hover:bg-info-bg rounded-lg border border-info transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="View Logs"><Eye className="w-4 h-4" /></button>
-                      <button type="button" disabled className="p-2 text-text-secondary hover:text-text-primary bg-overlay hover:bg-overlay rounded-lg border border-border transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="Configure"><Settings className="w-4 h-4" /></button>
+                    <div className="flex items-center justify-end gap-2 motion-safe:transition-opacity">
+                      <button type="button" disabled className="p-2 text-info hover:text-text-primary bg-info-bg hover:bg-info-bg rounded-lg border border-info motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="View Logs"><Eye className="w-4 h-4" /></button>
+                      <button type="button" disabled className="p-2 text-text-secondary hover:text-text-primary bg-overlay hover:bg-overlay rounded-lg border border-border motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="Configure"><Settings className="w-4 h-4" /></button>
                     </div>
                   </td>
                 </tr>

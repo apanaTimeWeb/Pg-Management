@@ -3,7 +3,7 @@
 import { Activity, AlertTriangle, CheckCircle, XCircle } from 'lucide-react';
 export function SuperadminInfrastructureHealthHealthPanel(){
  return (
-  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
     <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-success-bg rounded-full blur-3xl"></div>
     <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2 relative z-10">
       <Activity className="w-6 h-6 text-success" /> System Health Status
@@ -20,7 +20,7 @@ export function SuperadminInfrastructureHealthHealthPanel(){
         { name: 'SMS Gateway', status: 'Healthy', ping: '20ms', color: 'text-success', bg: 'bg-success-bg', border: 'border-success/20' },
         { name: 'WhatsApp Service', status: 'Warning', ping: '180ms', color: 'text-warning', bg: 'bg-warning-bg', border: 'border-warning/30' },
       ].map((sys, i) => (
-        <div key={i} className={`p-4 rounded-2xl border ${sys.border} bg-bg-page hover:bg-bg-page/50 transition-colors flex items-center justify-between`}>
+        <div key={i} className={`p-4 rounded-2xl border ${sys.border} bg-bg-page hover:bg-bg-page/50 motion-safe:transition-colors flex items-center justify-between`}>
           <div className="flex items-center gap-3">
             <div className={`p-2 rounded-lg ${sys.bg}`}>
               {sys.status === 'Healthy' && <CheckCircle className={`w-5 h-5 ${sys.color}`} />}

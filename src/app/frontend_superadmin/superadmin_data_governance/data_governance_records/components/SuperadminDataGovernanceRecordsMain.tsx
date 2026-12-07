@@ -27,7 +27,7 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
       
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-xslow">
           <Database className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
@@ -61,7 +61,7 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
               onClick={() => tab.id === 'duplicates' ? onNavigate(navigation.duplicatesHref) : onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
-              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-text-primary shadow-sm' 
                   : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'

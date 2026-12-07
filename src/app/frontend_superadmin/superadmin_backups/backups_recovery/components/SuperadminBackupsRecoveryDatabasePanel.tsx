@@ -3,7 +3,7 @@
 import { Database, FileArchive, Download } from 'lucide-react';
 export function SuperadminBackupsRecoveryDatabasePanel(){
  return (
-  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
     <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-info-bg rounded-full blur-3xl"></div>
     <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2 relative z-10">
       <Database className="w-6 h-6 text-info" /> Database Backup
@@ -20,7 +20,7 @@ export function SuperadminBackupsRecoveryDatabasePanel(){
              <p className="text-xs font-bold text-info mt-2">Est. Size: ~245 MB</p>
            </div>
         </div>
-        <div className="p-5 rounded-2xl border border-border/50 bg-bg-page flex items-start gap-4 hover:border-theme-primary/30 transition-colors cursor-pointer">
+        <div className="p-5 rounded-2xl border border-border/50 bg-bg-page flex items-start gap-4 hover:border-theme-primary/30 motion-safe:transition-colors cursor-pointer">
            <div className="p-3 bg-card border border-border text-secondary rounded-xl"><FileArchive className="w-6 h-6" /></div>
            <div>
              <h3 className="font-bold text-primary">Schema Only</h3>
@@ -31,7 +31,7 @@ export function SuperadminBackupsRecoveryDatabasePanel(){
       </div>
 
       <div className="flex gap-4 pt-4 border-t border-border/50">
-        <button disabled title="Unavailable: verified service required" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-md hover:shadow-lg">
+        <button disabled title="Unavailable: verified service required" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all shadow-md hover:shadow-lg">
           <Download className="w-5 h-5" /> Generate Database Backup
         </button>
       </div>

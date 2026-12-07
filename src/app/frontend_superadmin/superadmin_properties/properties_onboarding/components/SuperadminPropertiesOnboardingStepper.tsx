@@ -18,7 +18,7 @@ export function SuperadminPropertiesOnboardingStepper({formStep}:{formStep:Super
                  }`}>
                     {formStep > s.num && s.num === 1 ? <CheckCircle className="w-4 h-4"/> : s.num}
                  </div>
-                 <span className={`font-bold text-xs text-center leading-tight ${formStep === s.num ? 'text-primary' : 'text-secondary'}`}>{s.title}</span>
+                 <span className={`font-bold text-xs text-center leading-tight ${formStep === s.num ? 'text-primary' : 'text-secondary'}`}>{s.title}{s.num > 1 && s.num < 6 && <span className="block text-text-secondary">Unavailable</span>}</span>
               </div>
            ))}
          </div>);}

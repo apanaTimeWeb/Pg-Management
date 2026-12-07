@@ -1,7 +1,7 @@
 'use client';
 import { AlertTriangle, Merge, XCircle, Users } from 'lucide-react';
 export function SuperadminDataGovernanceDuplicatesReview({onBack}:{onBack:()=>void}) {return <div className="space-y-4"><button type="button" onClick={onBack} className="min-h-11 rounded-md border border-border px-3">Return to detection</button>
-  <div className="space-y-6 animate-in slide-in-from-right-4">
+  <div className="space-y-6 motion-safe:animate-in motion-safe:slide-in-from-right-4">
     <div className="flex items-center justify-between bg-warning-bg border border-warning/20 p-4 rounded-xl">
       <div className="flex items-center gap-3">
         <AlertTriangle className="w-5 h-5 text-warning" />
@@ -64,10 +64,10 @@ export function SuperadminDataGovernanceDuplicatesReview({onBack}:{onBack:()=>vo
 
       {/* Actions */}
       <div className="flex items-center gap-4 mt-6 pt-4 border-t border-border/50">
-        <button disabled title="Unavailable: verified merge contract required" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all flex-1 shadow-md">
+        <button disabled title="Unavailable: verified merge contract required" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 motion-safe:transition-all flex-1 shadow-md">
           <Merge className="w-5 h-5" /> Merge into Record A (unavailable)
         </button>
-        <button disabled title="Unavailable: verified merge contract required" className="bg-danger-bg hover:bg-danger hover:text-white text-danger px-6 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all flex-1">
+        <button disabled title="Unavailable: verified merge contract required" className="bg-danger-bg hover:bg-danger hover:text-white text-danger px-6 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 motion-safe:transition-all flex-1">
           <XCircle className="w-5 h-5" /> Reject Duplicate (unavailable)
         </button>
       </div>

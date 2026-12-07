@@ -3,7 +3,7 @@ import { Clock, CheckCircle, XCircle } from 'lucide-react';
 import type { SuperadminOwnersDirectoryPendingListProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
 export function SuperadminOwnersDirectoryPendingList({ dummyPending }: SuperadminOwnersDirectoryPendingListProps) {
   return (
-            <div className="bg-card border border-border/50 rounded-3xl shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 overflow-hidden flex flex-col h-full p-6">
+            <div className="bg-card border border-border/50 rounded-3xl shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow overflow-hidden flex flex-col h-full p-6">
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2">
                 <Clock className="w-6 h-6 text-warning" /> Pending Onboarding Requests
               </h2>
@@ -33,9 +33,9 @@ export function SuperadminOwnersDirectoryPendingList({ dummyPending }: Superadmi
                       </div>
                     </div>
                     <div className="flex gap-2">
-                       <button type="button" disabled aria-disabled="true" className="bg-success hover:bg-success/90 text-white px-4 py-2 rounded-xl text-sm font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Approve</button>
-                       <button type="button" disabled aria-disabled="true" className="bg-danger-bg hover:bg-danger-bg text-danger px-4 py-2 rounded-xl text-sm font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Reject</button>
-                       <button type="button" disabled aria-disabled="true" className="bg-card border border-border/50 hover:bg-bg-page px-4 py-2 rounded-xl text-sm font-bold text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Resend Invite</button>
+                       <button type="button" disabled aria-disabled="true" className="bg-success hover:bg-success/90 text-white px-4 py-2 rounded-xl text-sm font-bold motion-safe:transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Approve</button>
+                       <button type="button" disabled aria-disabled="true" className="bg-danger-bg hover:bg-danger-bg text-danger px-4 py-2 rounded-xl text-sm font-bold motion-safe:transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Reject</button>
+                       <button type="button" disabled aria-disabled="true" className="bg-card border border-border/50 hover:bg-bg-page px-4 py-2 rounded-xl text-sm font-bold text-primary motion-safe:transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Resend Invite</button>
                     </div>
                   </div>
                 ))}

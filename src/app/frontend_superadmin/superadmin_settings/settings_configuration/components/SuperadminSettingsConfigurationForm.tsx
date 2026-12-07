@@ -112,7 +112,7 @@ export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsCon
         <button 
           type="submit" 
           disabled={saving||isSubmitting} 
-          className="flex items-center gap-2 bg-primary-subtle text-text-primary border border-border px-6 py-2.5 rounded-xl font-semibold hover:bg-overlay transition-colors disabled:opacity-50 shadow-sm focus:ring-2 focus:ring-primary focus:outline-none"
+          className="flex items-center gap-2 bg-primary-subtle text-text-primary border border-border px-6 py-2.5 rounded-xl font-semibold hover:bg-overlay motion-safe:transition-colors disabled:opacity-50 shadow-sm focus:ring-2 focus:ring-primary focus:outline-none"
         >
           <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save Settings'}
         </button>

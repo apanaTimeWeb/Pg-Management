@@ -41,7 +41,7 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
       
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-xslow">
           <Activity className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
@@ -65,10 +65,10 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
                <option className="text-text-primary">This Month</option>
                <option className="text-text-primary">This Year</option>
             </select>
-            <button disabled type="button" className="bg-bg-page backdrop-blur text-text-primary border border-border p-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors tooltip" title="Refresh Dashboard">
+            <button disabled type="button" className="bg-bg-page backdrop-blur text-text-primary border border-border p-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors tooltip" title="Refresh Dashboard">
               <RefreshCcw className="w-5 h-5" />
             </button>
-            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2">
+            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2">
               <Download className="w-5 h-5" /> Export Report
             </button>
           </div>
@@ -78,9 +78,9 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
       {/* Main KPI Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
          {mainWidgets.map((w, i) => (
-            <div key={i} className="bg-card border border-border/50 p-6 rounded-3xl shadow-sm hover:border-theme-primary/30 hover:shadow-md transition-all group">
+            <div key={i} className="bg-card border border-border/50 p-6 rounded-3xl shadow-sm hover:border-theme-primary/30 hover:shadow-md motion-safe:transition-all group">
                <div className="flex justify-between items-start mb-4">
-                  <div className={`p-3 rounded-xl ${w.bg} ${w.color} group-hover:scale-110 transition-transform`}>
+                  <div className={`p-3 rounded-xl ${w.bg} ${w.color} motion-safe:group-hover:scale-110 motion-safe:transition-transform`}>
                      <w.icon className="w-6 h-6" />
                   </div>
                   <TrendingUp className="w-4 h-4 text-secondary/50" />
@@ -142,21 +142,21 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
          <div className="lg:col-span-1 bg-card border border-border/50 p-6 rounded-3xl shadow-sm flex flex-col">
             <h3 className="text-sm font-bold text-secondary uppercase tracking-wider mb-6 flex items-center gap-2"><Bell className="w-4 h-4" /> Action Alerts</h3>
             <div className="space-y-4 flex-1">
-               <div className="flex items-start gap-4 p-4 bg-warning-bg border border-warning/20 rounded-2xl cursor-pointer hover:bg-warning-bg transition-colors">
+               <div className="flex items-start gap-4 p-4 bg-warning-bg border border-warning/20 rounded-2xl cursor-pointer hover:bg-warning-bg motion-safe:transition-colors">
                   <div className="w-10 h-10 rounded-xl bg-white text-warning flex items-center justify-center font-bold shadow-sm shrink-0"><Building2 className="w-5 h-5"/></div>
                   <div>
                      <h4 className="font-bold text-primary text-sm">15 New PG Registrations</h4>
                      <p className="text-xs text-secondary font-medium mt-1">Pending approval and verification.</p>
                   </div>
                </div>
-               <div className="flex items-start gap-4 p-4 bg-danger-bg border border-danger/20 rounded-2xl cursor-pointer hover:bg-danger-bg transition-colors">
+               <div className="flex items-start gap-4 p-4 bg-danger-bg border border-danger/20 rounded-2xl cursor-pointer hover:bg-danger-bg motion-safe:transition-colors">
                   <div className="w-10 h-10 rounded-xl bg-white text-danger flex items-center justify-center font-bold shadow-sm shrink-0"><Ticket className="w-5 h-5"/></div>
                   <div>
                      <h4 className="font-bold text-primary text-sm">24 Open Support Tickets</h4>
                      <p className="text-xs text-secondary font-medium mt-1">Require immediate administrative attention.</p>
                   </div>
                </div>
-               <div className="flex items-start gap-4 p-4 bg-purple-bg border border-purple/20 rounded-2xl cursor-pointer hover:bg-purple-bg transition-colors">
+               <div className="flex items-start gap-4 p-4 bg-purple-bg border border-purple/20 rounded-2xl cursor-pointer hover:bg-purple-bg motion-safe:transition-colors">
                   <div className="w-10 h-10 rounded-xl bg-white text-purple flex items-center justify-center font-bold shadow-sm shrink-0"><Users className="w-5 h-5"/></div>
                   <div>
                      <h4 className="font-bold text-primary text-sm">New Owner Registrations</h4>
@@ -181,7 +181,7 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
                   <div key={i} className="flex flex-col gap-2 p-4 bg-bg-page border border-border/50 rounded-2xl">
                      <div className="flex justify-between items-center">
                         <span className="font-bold text-sm text-primary">{sys.name}</span>
-                        <div className={`w-2 h-2 rounded-full ${sys.bg} animate-pulse`}></div>
+                        <div className={`w-2 h-2 rounded-full ${sys.bg} motion-safe:animate-pulse`}></div>
                      </div>
                      <span className={`text-xs font-bold ${sys.color}`}>{sys.status}</span>
                      <span className="text-xs font-bold text-secondary mt-1">{sys.val}</span>

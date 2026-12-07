@@ -18,7 +18,7 @@ export const SuperadminAuditLogsTimeline: React.FC<SuperadminAuditLogsTimelinePr
               <span className="absolute -left-[17px] top-1 bg-card border-[3px] border-primary w-[32px] h-[32px] rounded-full flex items-center justify-center shadow-sm">
                 <Shield className="w-4 h-4 text-theme-primary" />
               </span>
-              <div className="bg-card border border-border rounded-xl p-5 shadow-sm hover:shadow-md hover:border-border-focus transition-all">
+              <div className="bg-card border border-border rounded-xl p-5 shadow-sm hover:shadow-md hover:border-border-focus motion-safe:transition-all">
                 <div className="flex justify-between items-start mb-2">
                   <div className="font-bold text-primary text-sm">
                     {log.action ? log.action.replace(/_/g, ' ') : 'Unknown Action'}

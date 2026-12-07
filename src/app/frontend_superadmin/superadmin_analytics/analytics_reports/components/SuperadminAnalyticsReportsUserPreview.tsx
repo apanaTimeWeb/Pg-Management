@@ -3,7 +3,7 @@ import { Users } from 'lucide-react';
 
 export function SuperadminAnalyticsReportsUserPreview() {
   return (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-success-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2 relative z-10">
                 <Users className="w-6 h-6 text-success" /> User Analytics
@@ -16,7 +16,7 @@ export function SuperadminAnalyticsReportsUserPreview() {
                   { label: 'Total Cooks', value: '850', color: 'text-warning' },
                   { label: 'Total Students', value: '45,100', color: 'text-theme-primary' },
                 ].map((stat, i) => (
-                  <div key={i} className={`p-5 rounded-2xl border border-border/50 bg-bg-page hover:border-${stat.color.split('-')[1]}/30 transition-colors`}>
+                  <div key={i} className={`p-5 rounded-2xl border border-border/50 bg-bg-page hover:border-${stat.color.split('-')[1]}/30 motion-safe:transition-colors`}>
                     <p className="text-xs font-bold text-secondary uppercase tracking-wider mb-2">{stat.label}</p>
                     <h3 className={`text-2xl font-black ${stat.color}`}>{stat.value}</h3>
                   </div>

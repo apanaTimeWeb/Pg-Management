@@ -3,7 +3,7 @@
 import { Smartphone, Clock, Monitor, AlertTriangle, CheckCircle, LogOut } from 'lucide-react';
 export function SuperadminProfileAccountSessionsPanel(){
  return (
-  <div className="space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500">
+  <div className="space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
     <p role="status" className="text-sm text-text-secondary">Sample sessions and login history, not your actual devices or sign-ins. Revocation is unavailable.</p>
     
     {/* Example Active Sessions */}
@@ -12,7 +12,7 @@ export function SuperadminProfileAccountSessionsPanel(){
         <div className="flex items-center gap-2">
           <Monitor className="w-6 h-6 text-info" /> Active Sessions
         </div>
-        <button type="button" disabled title="Unavailable: verified service required" className="text-sm font-bold text-danger hover:bg-danger-bg px-3 py-1.5 rounded-lg transition-colors">
+        <button type="button" disabled title="Unavailable: verified service required" className="text-sm font-bold text-danger hover:bg-danger-bg px-3 py-1.5 rounded-lg motion-safe:transition-colors">
           Logout All Other Devices
         </button>
       </h2>
@@ -37,7 +37,7 @@ export function SuperadminProfileAccountSessionsPanel(){
               <p className="text-xs text-text-secondary font-medium mt-0.5">IP: 112.196.25.10 • Delhi, India</p>
             </div>
           </div>
-          <button type="button" disabled title="Unavailable: verified service required" className="text-xs font-bold text-danger hover:bg-danger-bg px-3 py-1 rounded-full transition-colors border border-transparent hover:border-danger/30 flex items-center gap-1">
+          <button type="button" disabled title="Unavailable: verified service required" className="text-xs font-bold text-danger hover:bg-danger-bg px-3 py-1 rounded-full motion-safe:transition-colors border border-transparent hover:border-danger/30 flex items-center gap-1">
             <LogOut className="w-3 h-3" /> Revoke
           </button>
         </div>
@@ -66,7 +66,7 @@ export function SuperadminProfileAccountSessionsPanel(){
               { time: '2 Oct 2026, 11:20 AM', device: 'MacBook Pro • Firefox', ip: '45.112.89.2', status: 'Failed', alert: true },
               { time: '1 Oct 2026, 09:00 AM', device: 'Windows 11 • Chrome', ip: '192.168.1.45', status: 'Success' },
             ].map((log, i) => (
-              <tr key={i} className="hover:bg-page transition-colors group">
+              <tr key={i} className="hover:bg-page motion-safe:transition-colors group">
                 <td className="py-3 px-4 text-sm font-medium text-text-primary">{log.time}</td>
                 <td className="py-3 px-4 text-sm text-text-secondary">{log.device}</td>
                 <td className="py-3 px-4 text-sm text-text-secondary">{log.ip}</td>

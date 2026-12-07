@@ -6,7 +6,7 @@ import type { SuperadminPlansSubscriptionsCardProps } from '@/app/frontend_super
 
 export const SuperadminPlansSubscriptionsCard: React.FC<SuperadminPlansSubscriptionsCardProps> = ({ plan, onEditClick }) => {
   return (
-    <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm flex flex-col hover:shadow-lg transition-shadow">
+    <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm flex flex-col hover:shadow-lg motion-safe:transition-shadow">
       <div className={`p-6 border-b border text-center ${plan.id === 'platinum' ? 'bg-primary-subtle' : ''}`}>
         <h2 className="text-xl font-bold text-primary uppercase">{plan.name}</h2>
         <div className="mt-4 flex items-baseline justify-center gap-1">

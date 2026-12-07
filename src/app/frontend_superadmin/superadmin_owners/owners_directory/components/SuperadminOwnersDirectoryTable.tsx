@@ -50,7 +50,7 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
                 <tr 
                   key={o.id} 
                   onClick={() => onRowClick(o.id)} 
-                  className="h-12 even:bg-page hover:bg-[var(--primary-subtle)] transition-colors group cursor-pointer"
+                  className="h-12 even:bg-page hover:bg-[var(--primary-subtle)] motion-safe:transition-colors group cursor-pointer"
                 >
                   <td className="px-6 py-4">
                     <div className="font-bold text-primary truncate max-w-[200px]">{o.name}</div>
@@ -71,7 +71,7 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
                     <StatusBadge status={o.status} />
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <div className="transition-opacity">
+                    <div className="motion-safe:transition-opacity">
                       <button 
                         className="p-2 text-secondary hover:text-danger hover:bg-danger-bg rounded-[var(--radius-md,8px)] motion-safe:transition-colors" 
                         type="button"

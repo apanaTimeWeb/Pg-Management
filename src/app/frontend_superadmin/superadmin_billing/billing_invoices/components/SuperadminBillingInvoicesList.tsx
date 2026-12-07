@@ -14,7 +14,7 @@ export function SuperadminBillingInvoicesList({ records, onSelect }: { records: 
           <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
           <input type="text" placeholder="Search Invoice No..." className="pl-9 pr-4 py-2 w-64 bg-card border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
         </div>
-        <button disabled title="Unavailable: backend contract not verified" className="p-2 border border-border/50 bg-card rounded-xl text-secondary hover:text-primary transition-colors"><Filter className="w-4 h-4" /></button>
+        <button disabled title="Unavailable: backend contract not verified" className="p-2 border border-border/50 bg-card rounded-xl text-secondary hover:text-primary motion-safe:transition-colors"><Filter className="w-4 h-4" /></button>
       </div>
     </div>
 
@@ -32,7 +32,7 @@ export function SuperadminBillingInvoicesList({ records, onSelect }: { records: 
         <tbody className="divide-y divide-border/30">
           {records.length===0 && <tr><td colSpan={5} className="p-6 text-center text-text-secondary">No invoice sample records available.</td></tr>}
           {records.map((inv, i) => (
-            <tr key={i} className="hover:bg-bg-page/50 transition-colors">
+            <tr key={i} className="hover:bg-bg-page/50 motion-safe:transition-colors">
               <td className="py-4 px-4">
                 <div className="font-bold text-primary">{inv.id}</div>
                 <div className="text-xs text-secondary font-medium">{inv.date} • {inv.plan}</div>
@@ -50,11 +50,11 @@ export function SuperadminBillingInvoicesList({ records, onSelect }: { records: 
               </td>
               <td className="py-4 px-4 text-right">
                 <div className="flex items-center justify-end gap-2">
-                  <button onClick={() => onSelect(inv)} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg transition-colors tooltip" title="View Details"><Eye className="w-4 h-4" /></button>
-                  <button disabled title="Unavailable: backend contract not verified" className="p-1.5 text-info hover:bg-info-bg rounded-lg transition-colors tooltip"><Download className="w-4 h-4" /></button>
-                  <button disabled title="Unavailable: backend contract not verified" className="p-1.5 text-success hover:bg-success-bg rounded-lg transition-colors tooltip"><Send className="w-4 h-4" /></button>
-                  {inv.status === 'Paid' && <button disabled title="Unavailable: backend contract not verified" className="p-1.5 text-warning hover:bg-warning-bg rounded-lg transition-colors tooltip"><RefreshCcw className="w-4 h-4" /></button>}
-                  {inv.status === 'Pending' && <button disabled title="Unavailable: backend contract not verified" className="p-1.5 text-danger hover:bg-danger-bg rounded-lg transition-colors tooltip"><XCircle className="w-4 h-4" /></button>}
+                  <button onClick={() => onSelect(inv)} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip" title="View Details"><Eye className="w-4 h-4" /></button>
+                  <button disabled title="Unavailable: backend contract not verified" className="p-1.5 text-info hover:bg-info-bg rounded-lg motion-safe:transition-colors tooltip"><Download className="w-4 h-4" /></button>
+                  <button disabled title="Unavailable: backend contract not verified" className="p-1.5 text-success hover:bg-success-bg rounded-lg motion-safe:transition-colors tooltip"><Send className="w-4 h-4" /></button>
+                  {inv.status === 'Paid' && <button disabled title="Unavailable: backend contract not verified" className="p-1.5 text-warning hover:bg-warning-bg rounded-lg motion-safe:transition-colors tooltip"><RefreshCcw className="w-4 h-4" /></button>}
+                  {inv.status === 'Pending' && <button disabled title="Unavailable: backend contract not verified" className="p-1.5 text-danger hover:bg-danger-bg rounded-lg motion-safe:transition-colors tooltip"><XCircle className="w-4 h-4" /></button>}
                 </div>
               </td>
             </tr>

@@ -50,7 +50,7 @@ export function SuperadminOwnersDirectoryMain({ tab: tabQuery, onViewChange }: S
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Demonstration accounts only. Account changes, approvals, invitations, password resets and permission persistence are unavailable until verified services exist.</p>
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-xslow">
           <Shield className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
@@ -63,7 +63,7 @@ export function SuperadminOwnersDirectoryMain({ tab: tabQuery, onViewChange }: S
               Control the top-level accounts (PG Owners), configure global permissions, and manage onboarding.
             </p>
           </div>
-          <button onClick={() => onViewChange ? onViewChange('create') : setActiveTab('create')} className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
+          <button onClick={() => onViewChange ? onViewChange('create') : setActiveTab('create')} className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
             <UserPlus className="w-5 h-5" /> Add New Admin
           </button>
         </div>

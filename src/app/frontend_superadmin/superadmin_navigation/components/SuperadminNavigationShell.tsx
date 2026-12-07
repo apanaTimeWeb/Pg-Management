@@ -3,7 +3,7 @@
 import { Suspense, useCallback, useState } from 'react';
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { SUPERADMIN_LOGIN_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_login/login_authentication/config/superadmin_login_authentication.url_config';
+import { SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES } from '@/app/frontend_superadmin/superadmin_login/login_authentication/config/superadmin_login_authentication.url_config';
 import { SuperadminNavigationHeader } from '@/app/frontend_superadmin/superadmin_navigation/components/SuperadminNavigationHeader';
 import { SuperadminNavigationSidebar } from '@/app/frontend_superadmin/superadmin_navigation/components/SuperadminNavigationSidebar';
 import { SuperadminNavigationMobileDrawer } from '@/app/frontend_superadmin/superadmin_navigation/components/SuperadminNavigationMobileDrawer';
@@ -14,7 +14,7 @@ export function SuperadminNavigationShell({ children, adminName, onLogout }: { c
   const [collapsed, setCollapsed] = useState(false);
   const closeMobile = useCallback(() => setMobileOpen(false), []);
   const openMobile = useCallback(() => setMobileOpen(true), []);
-  if (pathname === SUPERADMIN_LOGIN_NAV_ROUTES.root || pathname.startsWith(SUPERADMIN_LOGIN_NAV_ROUTES.root + '/')) return <>{children}</>;
+  if (pathname === SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES.root || pathname.startsWith(SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES.root + '/')) return <>{children}</>;
   return <div className="flex min-h-screen bg-page text-text-primary">
     <aside className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-sidebar md:flex ${collapsed ? 'w-16' : 'w-60'}`}>
       <button type="button" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed} onClick={() => setCollapsed(value => !value)} className="min-h-11 border-b border-border text-sm">{collapsed ? '»' : 'Collapse'}</button>

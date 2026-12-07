@@ -3,7 +3,7 @@
 import { Clock, Cloud, CheckCircle, Play, Save } from 'lucide-react';
 export function SuperadminBackupsRecoveryScheduledPanel(){
  return (
-  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
     <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-success-bg rounded-full blur-3xl"></div>
     <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center justify-between relative z-10">
       <div className="flex items-center gap-2"><Clock className="w-6 h-6 text-success" /> Scheduled Backups</div>
@@ -46,10 +46,10 @@ export function SuperadminBackupsRecoveryScheduledPanel(){
       </div>
 
       <div className="flex gap-4 pt-4 border-t border-border/50">
-        <button disabled title="Unavailable: verified service required" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-md hover:shadow-lg">
+        <button disabled title="Unavailable: verified service required" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all shadow-md hover:shadow-lg">
           <Save className="w-5 h-5" /> Save Schedule
         </button>
-        <button disabled title="Unavailable: verified service required" className="bg-bg-page border border-border hover:border-theme-primary hover:text-theme-primary text-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all">
+        <button disabled title="Unavailable: verified service required" className="bg-bg-page border border-border hover:border-theme-primary hover:text-theme-primary text-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all">
           <Play className="w-5 h-5" /> Run Now
         </button>
       </div>

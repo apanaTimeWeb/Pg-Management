@@ -52,7 +52,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Sample plans and subscriptions only. Create, edit, duplicate, archive and save are not connected to verified services.</p>
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-xslow">
           <Package className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
@@ -65,7 +65,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
               Configure commercial PG software tiers, manage PG subscriptions, and define feature access limits.
             </p>
           </div>
-          <button onClick={() => setShowCreateModal(true)} className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
+          <button onClick={() => setShowCreateModal(true)} className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
             <Package className="w-5 h-5" /> Create New Plan
           </button>
         </div>
@@ -78,7 +78,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
           
           {/* PLANS TAB */}
           {activeTab === 'plans' && (
-            <div className="space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500">
+            <div className="space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-black text-primary flex items-center gap-2">
                   <Package className="w-6 h-6 text-text-primary" /> Active Plans
@@ -87,7 +87,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {plans.map((plan, i) => (
-                  <div key={i} className={`bg-card border ${plan.popular ? 'border-theme-primary shadow-lg ring-4 ring-theme-primary/10 scale-105' : 'border-border/50 shadow-sm'} rounded-3xl p-6 flex flex-col relative overflow-hidden transition-all hover:shadow-xl`}>
+                  <div key={i} className={`bg-card border ${plan.popular ? 'border-theme-primary shadow-lg ring-4 ring-theme-primary/10 scale-105' : 'border-border/50 shadow-sm'} rounded-3xl p-6 flex flex-col relative overflow-hidden motion-safe:transition-all hover:shadow-xl`}>
                     {plan.popular && <div className="absolute top-4 right-[-30px] bg-theme-primary text-white text-[10px] font-black uppercase tracking-wider py-1 px-10 rotate-45">Most Popular</div>}
                     
                     <h3 className={`text-2xl font-black mb-1 ${plan.color}`}>{plan.name}</h3>
@@ -127,9 +127,9 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
                     </div>
                     
                     <div className="mt-8 pt-4 border-t border-border/50 flex gap-2">
-                      <button type="button" disabled aria-disabled="true" className="flex-1 p-2 bg-bg-page hover:bg-primary-subtle text-text-primary rounded-xl font-bold transition-colors tooltip flex justify-center items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Edit Plan"><Edit className="w-4 h-4" /> Edit</button>
-                      <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-info-bg text-info rounded-xl font-bold transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Duplicate"><Copy className="w-4 h-4" /></button>
-                      <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-warning-bg text-warning rounded-xl font-bold transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Archive"><Archive className="w-4 h-4" /></button>
+                      <button type="button" disabled aria-disabled="true" className="flex-1 p-2 bg-bg-page hover:bg-primary-subtle text-text-primary rounded-xl font-bold motion-safe:transition-colors tooltip flex justify-center items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Edit Plan"><Edit className="w-4 h-4" /> Edit</button>
+                      <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-info-bg text-info rounded-xl font-bold motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Duplicate"><Copy className="w-4 h-4" /></button>
+                      <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-warning-bg text-warning rounded-xl font-bold motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Archive"><Archive className="w-4 h-4" /></button>
                     </div>
                   </div>
                 ))}
@@ -139,7 +139,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
 
           {/* SUBSCRIPTIONS TAB */}
           {activeTab === 'subscriptions' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2">
                 <Users className="w-6 h-6 text-success" /> Active Subscriptions
               </h2>
@@ -162,7 +162,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
                       { pg: 'Elite Stay Co-ed', owner: 'Amit Singh', plan: 'Enterprise', type: 'Yearly', start: '15 Aug 2025', expiry: '14 Aug 2026', status: 'Grace' },
                       { pg: 'Student Nest PG', owner: 'Vikas Kumar', plan: 'Basic', type: 'Monthly', start: '01 Aug 2026', expiry: '31 Aug 2026', status: 'Suspended' },
                     ].map((sub, i) => (
-                      <tr key={i} className="hover:bg-bg-page/50 transition-colors">
+                      <tr key={i} className="hover:bg-bg-page/50 motion-safe:transition-colors">
                         <td className="py-4 px-4">
                           <div className="font-bold text-primary">{sub.pg}</div>
                           <div className="text-xs text-secondary font-medium">{sub.owner}</div>

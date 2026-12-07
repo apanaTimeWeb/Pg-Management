@@ -3,7 +3,7 @@
 import { Database, History, Download, CheckCircle, AlertTriangle } from 'lucide-react';
 export function SuperadminBackupsRecoveryHistoryPanel(){
  return (
-  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500">
+  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
     <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2">
       <History className="w-6 h-6 text-purple" /> Backup History
     </h2>
@@ -25,7 +25,7 @@ export function SuperadminBackupsRecoveryHistoryPanel(){
             { time: '2 Oct 2026, 14:20 PM', type: 'Database Only (Manual)', size: '245 MB', status: 'Success' },
             { time: '1 Oct 2026, 00:00 AM', type: 'Full System (Auto)', size: '0 MB', status: 'Failed', alert: true },
           ].map((log, i) => (
-            <tr key={i} className="hover:bg-bg-page/50 transition-colors group">
+            <tr key={i} className="hover:bg-bg-page/50 motion-safe:transition-colors group">
               <td className="py-4 px-4 text-sm font-bold text-primary">{log.time}</td>
               <td className="py-4 px-4 text-sm text-secondary font-medium">{log.type}</td>
               <td className="py-4 px-4 text-sm text-secondary font-medium">{log.size}</td>

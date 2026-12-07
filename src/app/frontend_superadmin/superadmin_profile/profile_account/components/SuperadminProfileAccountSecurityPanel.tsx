@@ -5,7 +5,7 @@ import { Shield, Key, Smartphone, Lock } from 'lucide-react';
 export function SuperadminProfileAccountSecurityPanel(){
  const id=useId();
  return (
-  <div className="space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500">
+  <div className="space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
     
     {/* Change Password */}
     <div className="bg-card border border-border rounded-3xl p-8 shadow-sm">
@@ -16,18 +16,18 @@ export function SuperadminProfileAccountSecurityPanel(){
       <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
         <div className="space-y-2 max-w-md">
           <label htmlFor={id+'-current'} className="text-sm font-bold text-text-secondary uppercase tracking-wider">Current Password</label>
-          <input id={id+'-current'} disabled type="password" placeholder="••••••••" className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary transition-all font-medium" />
+          <input id={id+'-current'} disabled type="password" placeholder="••••••••" className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary motion-safe:transition-all font-medium" />
         </div>
         <div className="space-y-2 max-w-md">
           <label htmlFor={id+'-new'} className="text-sm font-bold text-text-secondary uppercase tracking-wider">New Password</label>
-          <input id={id+'-new'} disabled type="password" placeholder="••••••••" className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary transition-all font-medium" />
+          <input id={id+'-new'} disabled type="password" placeholder="••••••••" className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary motion-safe:transition-all font-medium" />
         </div>
         <div className="space-y-2 max-w-md">
           <label htmlFor={id+'-confirm'} className="text-sm font-bold text-text-secondary uppercase tracking-wider">Confirm New Password</label>
-          <input id={id+'-confirm'} disabled type="password" placeholder="••••••••" className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary transition-all font-medium" />
+          <input id={id+'-confirm'} disabled type="password" placeholder="••••••••" className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary motion-safe:transition-all font-medium" />
         </div>
         <div className="pt-2">
-          <button disabled title="Unavailable: verified service required" type="button" className="bg-bg-page border border-border hover:border-border-focus hover:text-text-primary text-text-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all">
+          <button disabled title="Unavailable: verified service required" type="button" className="bg-bg-page border border-border hover:border-border-focus hover:text-text-primary text-text-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all">
             Update Password
           </button>
         </div>
@@ -50,7 +50,7 @@ export function SuperadminProfileAccountSecurityPanel(){
               <p className="text-sm text-text-secondary font-medium max-w-md">Example TOTP setup; actual enrollment is not verified. Secure your account with TOTP (Time-based One Time Password) using Google Authenticator or Authy.</p>
             </div>
           </div>
-          <button disabled title="Unavailable: verified service required" className="bg-success-bg text-text-primary border border-success px-4 py-2 rounded-xl font-bold shadow-sm hover:bg-overlay transition-colors shrink-0">
+          <button disabled title="Unavailable: verified service required" className="bg-success-bg text-text-primary border border-success px-4 py-2 rounded-xl font-bold shadow-sm hover:bg-overlay motion-safe:transition-colors shrink-0">
             Sample: enabled
           </button>
         </div>
@@ -65,7 +65,7 @@ export function SuperadminProfileAccountSecurityPanel(){
               <p className="text-sm text-text-secondary font-medium max-w-md">Only allow logins from recognized whitelisted IP addresses.</p>
             </div>
           </div>
-          <button disabled title="Unavailable: verified service required" className="bg-bg-page border border-border hover:bg-primary-subtle hover:border-border-focus text-text-primary hover:text-text-primary px-4 py-2 rounded-xl font-bold transition-all shrink-0">
+          <button disabled title="Unavailable: verified service required" className="bg-bg-page border border-border hover:bg-primary-subtle hover:border-border-focus text-text-primary hover:text-text-primary px-4 py-2 rounded-xl font-bold motion-safe:transition-all shrink-0">
             Enable
           </button>
         </div>

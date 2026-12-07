@@ -28,11 +28,12 @@ export default function SuperAdminLayout({ children }: { children: ReactNode }) 
 
 function SuperadminRoleContent({ children, identity, onLogout }: { children: ReactNode; identity: SuperadminProfileIdentity; onLogout: () => void }) {
   const [logoutOpen, setLogoutOpen] = useState(false);
+  const [logoutError, setLogoutError] = useState(false);
   const queryClient = useQueryClient();
   return <SuperadminI18nProvider>
       <SuperadminProfileIdentityProvider identity={identity}>
-        <SuperadminNavigationShell adminName={identity?.name ?? ''} onLogout={() => setLogoutOpen(true)}>{children}</SuperadminNavigationShell>
+        <SuperadminNavigationShell adminName={identity?.name ?? ''} onLogout={() => { setLogoutError(false); setLogoutOpen(true); }}>{children}</SuperadminNavigationShell>
       </SuperadminProfileIdentityProvider>
-      <LogoutModal isOpen={logoutOpen} onClose={() => setLogoutOpen(false)} onConfirm={() => { queryClient.clear(); onLogout(); }} />
+      <LogoutModal isOpen={logoutOpen} onClose={() => setLogoutOpen(false)} message={logoutError ? 'Local sign-out could not be completed. Retry sign-out. Do not leave this device unattended while the local session remains active.' : 'Are you sure you want to log out of your account? You will need to login again to access your dashboard.'} onConfirm={() => { queryClient.clear(); try { onLogout(); } catch { setLogoutError(true); } }} />
     </SuperadminI18nProvider>;
 }

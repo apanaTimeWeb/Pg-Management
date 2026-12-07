@@ -11,7 +11,7 @@ export function SuperadminUsersDirectoryMain({ tab }: SuperadminUsersDirectoryHo
       
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-xslow">
           <Users className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
@@ -25,7 +25,7 @@ export function SuperadminUsersDirectoryMain({ tab }: SuperadminUsersDirectoryHo
             </p>
           </div>
           <div className="flex gap-3">
-            <button type="button" disabled title="Unavailable: verified export service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button type="button" disabled title="Unavailable: verified export service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
               <Download className="w-5 h-5" /> Export Data
             </button>
           </div>

@@ -21,11 +21,11 @@ export const SuperadminDashboardOverviewKpiGrid: React.FC<SuperadminDashboardOve
       {kpis.map((kpi) => {
         const CardContent = (
           <>
-            <div className={`absolute -right-4 -top-4 w-24 h-24 rounded-full blur-2xl ${kpi.bg} motion-safe:group-hover:scale-150 motion-safe:transition-transform duration-700`}></div>
+            <div className={`absolute -right-4 -top-4 w-24 h-24 rounded-full blur-2xl ${kpi.bg} motion-safe:group-hover:scale-150 motion-safe:transition-transform motion-safe:duration-xslow`}></div>
             
             <div className="relative z-10 flex flex-col h-full">
               <div className="flex items-center gap-3 mb-4">
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${kpi.bg} motion-safe:group-hover:scale-110 motion-safe:transition-transform duration-300`}>
+                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${kpi.bg} motion-safe:group-hover:scale-110 motion-safe:transition-transform motion-safe:duration-slow`}>
                   <kpi.icon className={`w-6 h-6 ${kpi.color}`} />
                 </div>
               </div>
@@ -41,7 +41,7 @@ export const SuperadminDashboardOverviewKpiGrid: React.FC<SuperadminDashboardOve
           </>
         );
 
-        const className = `bg-card border border-border/50 rounded-3xl p-6 shadow-sm min-h-[160px] relative overflow-hidden group transition-all duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1 ${kpi.hover}`;
+        const className = `bg-card border border-border/50 rounded-3xl p-6 shadow-sm min-h-[160px] relative overflow-hidden group motion-safe:transition-all motion-safe:duration-slow hover:shadow-xl motion-safe:hover:-translate-y-1 ${kpi.hover}`;
 
         if (kpi.route) {
           return (

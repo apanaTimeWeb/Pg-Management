@@ -3,15 +3,15 @@ import { Edit, ShieldAlert, PowerOff, Key, History, GraduationCap, MapPin, Check
 import type {SuperadminUsersDirectoryRecord} from '@/app/frontend_superadmin/superadmin_users/users_directory/types/SuperadminUsersDirectory.types';
 export function SuperadminUsersDirectoryDetail({selectedUser,onBack}:{selectedUser:SuperadminUsersDirectoryRecord;onBack:()=>void}){return (
         
-        <div className="bg-card border border-border rounded-3xl shadow-sm motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-300 flex flex-col min-h-[700px]">
+        <div className="bg-card border border-border rounded-3xl shadow-sm motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-slow flex flex-col min-h-[700px]">
           {/* Header */}
           <div className="p-6 border-b border-border flex items-center justify-between bg-page">
             <div className="flex items-center gap-4">
-              <button type="button" onClick={() => onBack()} className="px-3 py-1.5 border border-border bg-card rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary transition-colors">Back</button>
+              <button type="button" onClick={() => onBack()} className="px-3 py-1.5 border border-border bg-card rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary motion-safe:transition-colors">Back</button>
               <h2 className="text-xl font-black text-text-primary">User Profile</h2>
             </div>
             <div className="flex gap-2">
-               <button type="button" disabled title="Unavailable: verified service required" className="bg-primary-subtle text-text-primary border border-border hover:bg-overlay px-4 py-2 rounded-xl font-bold flex items-center gap-2 transition-colors text-sm shadow-md"><Edit className="w-4 h-4"/> Edit Profile</button>
+               <button type="button" disabled title="Unavailable: verified service required" className="bg-primary-subtle text-text-primary border border-border hover:bg-overlay px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors text-sm shadow-md"><Edit className="w-4 h-4"/> Edit Profile</button>
             </div>
           </div>
 
@@ -103,22 +103,22 @@ export function SuperadminUsersDirectoryDetail({selectedUser,onBack}:{selectedUs
                    <h4 className="text-xs font-bold text-text-secondary uppercase tracking-wider mb-4">Quick Administrative Actions</h4>
                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                       {selectedUser.status !== 'Active' && (
-                        <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-success/30 rounded-2xl hover:bg-success-bg transition-colors text-success font-bold text-sm">
+                        <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-success/30 rounded-2xl hover:bg-success-bg motion-safe:transition-colors text-success font-bold text-sm">
                            <CheckCircle className="w-6 h-6" /> Activate User
                         </button>
                       )}
                       {selectedUser.status === 'Active' && (
-                        <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-danger/30 rounded-2xl hover:bg-danger-bg transition-colors text-danger font-bold text-sm">
+                        <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-danger/30 rounded-2xl hover:bg-danger-bg motion-safe:transition-colors text-danger font-bold text-sm">
                            <ShieldAlert className="w-6 h-6" /> Suspend User
                         </button>
                       )}
-                      <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-warning/30 rounded-2xl hover:bg-warning-bg transition-colors text-warning font-bold text-sm">
+                      <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-warning/30 rounded-2xl hover:bg-warning-bg motion-safe:transition-colors text-warning font-bold text-sm">
                          <Key className="w-6 h-6" /> Reset Password
                       </button>
-                      <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-danger/30 rounded-2xl hover:bg-danger-bg transition-colors text-danger font-bold text-sm">
+                      <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-danger/30 rounded-2xl hover:bg-danger-bg motion-safe:transition-colors text-danger font-bold text-sm">
                          <PowerOff className="w-6 h-6" /> Force Logout
                       </button>
-                      <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-info/30 rounded-2xl hover:bg-info-bg transition-colors text-info font-bold text-sm">
+                      <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-info/30 rounded-2xl hover:bg-info-bg motion-safe:transition-colors text-info font-bold text-sm">
                          <History className="w-6 h-6" /> View Login History
                       </button>
                    </div>

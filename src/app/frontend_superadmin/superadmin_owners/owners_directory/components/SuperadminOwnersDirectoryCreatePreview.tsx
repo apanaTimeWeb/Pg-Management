@@ -3,7 +3,7 @@ import { UserPlus, ChevronRight } from 'lucide-react';
 import type { SuperadminOwnersDirectoryCreatePreviewProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
 export function SuperadminOwnersDirectoryCreatePreview({ createFlowSteps }: SuperadminOwnersDirectoryCreatePreviewProps) {
   return (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-success-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-primary mb-8 border-b border-border/50 pb-4 flex items-center gap-2 relative z-10">
                 <UserPlus className="w-6 h-6 text-success" /> Admin Onboarding Flow
@@ -42,7 +42,7 @@ export function SuperadminOwnersDirectoryCreatePreview({ createFlowSteps }: Supe
                     </div>
                   </div>
                   <div className="flex justify-end pt-4">
-                    <button type="button" disabled aria-disabled="true" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+                    <button type="button" disabled aria-disabled="true" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
                       Next Step <ChevronRight className="w-5 h-5" />
                     </button>
                   </div>

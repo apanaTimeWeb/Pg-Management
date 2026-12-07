@@ -37,7 +37,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Demonstration tickets only. Creation, replies, escalation, resolution, attachments and other live changes require a verified service.</p>
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-xslow">
           <Ticket className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
@@ -50,7 +50,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
               Manage platform issues, communicate with users, and track ticket lifecycles efficiently.
             </p>
           </div>
-          <button type="button" disabled aria-disabled="true" className="bg-card text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
+          <button type="button" disabled aria-disabled="true" className="bg-card text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
             <Plus className="w-5 h-5" /> Create Ticket
           </button>
         </div>
@@ -61,7 +61,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
           {/* KPI Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {stats.map((stat, i) => (
-              <div key={i} className={`p-5 rounded-2xl border border-border/50 bg-bg-page flex items-center justify-between hover:border-${stat.color.split('-')[1] ?? 'secondary'}/30 transition-colors`}>
+              <div key={i} className={`p-5 rounded-2xl border border-border/50 bg-bg-page flex items-center justify-between hover:border-${stat.color.split('-')[1] ?? 'secondary'}/30 motion-safe:transition-colors`}>
                 <div>
                   <p className="text-xs font-bold text-secondary uppercase tracking-wider mb-1">{stat.label}</p>
                   <h3 className={`text-2xl font-black ${stat.color}`}>{stat.value}</h3>
@@ -74,11 +74,11 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
           </div>
 
           {/* Ticket List Area */}
-          <div className="bg-card border border-border/50 rounded-3xl shadow-sm overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500">
+          <div className="bg-card border border-border/50 rounded-3xl shadow-sm overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
             <div className="p-6 border-b border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex gap-2 bg-bg-page p-1 rounded-xl border border-border/50">
                 {['All', 'Open', 'In Progress', 'Resolved'].map((tab) => (
-                  <button key={tab} type="button" aria-pressed={activeTab === tab.toLowerCase()} onClick={() => setActiveTab(tab.toLowerCase())} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-colors ${activeTab === tab.toLowerCase() ? 'bg-card shadow-sm text-theme-primary border border-border/50' : 'text-secondary hover:text-primary'}`}>
+                  <button key={tab} type="button" aria-pressed={activeTab === tab.toLowerCase()} onClick={() => setActiveTab(tab.toLowerCase())} className={`px-4 py-1.5 rounded-lg text-sm font-bold motion-safe:transition-colors ${activeTab === tab.toLowerCase() ? 'bg-card shadow-sm text-theme-primary border border-border/50' : 'text-secondary hover:text-primary'}`}>
                     {tab}
                   </button>
                 ))}
@@ -88,7 +88,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
                   <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
                   <input type="text" aria-label="Search sample tickets" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search tickets..." className="pl-9 pr-4 py-2 bg-bg-page border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
                 </div>
-                <button type="button" disabled aria-disabled="true" aria-label="Filter unavailable in preview" className="p-2 border border-border/50 bg-bg-page rounded-xl text-secondary hover:text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                <button type="button" disabled aria-disabled="true" aria-label="Filter unavailable in preview" className="p-2 border border-border/50 bg-bg-page rounded-xl text-secondary hover:text-primary motion-safe:transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                   <Filter className="w-4 h-4" />
                 </button>
               </div>
@@ -107,10 +107,10 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
                 <tbody className="divide-y divide-border/30">
                   {visibleTickets.length === 0 && <tr><td colSpan={4} className="p-6 text-center text-secondary">No matching sample tickets.</td></tr>}
                   {visibleTickets.map(tkt => (
-                    <tr key={tkt.id} className="hover:bg-bg-page/50 transition-colors cursor-pointer group" onClick={() => setSelectedTicket(tkt)}>
+                    <tr key={tkt.id} className="hover:bg-bg-page/50 motion-safe:transition-colors cursor-pointer group" onClick={() => setSelectedTicket(tkt)}>
                       <td className="py-4 px-6">
                         <div className="flex flex-col">
-                          <span className="font-bold text-primary group-hover:text-theme-primary transition-colors">{tkt.subject}</span>
+                          <span className="font-bold text-primary group-hover:text-theme-primary motion-safe:transition-colors">{tkt.subject}</span>
                           <span className="text-xs text-secondary font-medium mt-1">{tkt.id} • {tkt.user} • {tkt.date}</span>
                         </div>
                       </td>

@@ -27,7 +27,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
       
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-xslow">
           <ShieldCheck className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
@@ -58,7 +58,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
               onClick={() => onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
-              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 
                   : 'text-secondary hover:bg-bg-page hover:text-primary'
@@ -77,7 +77,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
           
           {/* AUDIT LOGS TAB */}
           {activeTab === 'auditLogs' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-info-bg rounded-full blur-3xl"></div>
               
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/50 pb-6 mb-6 relative z-10">
@@ -89,7 +89,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
                     <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
                     <input type="text" placeholder="Search by Who, What, PG..." className="pl-9 pr-4 py-2 bg-bg-page border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-info font-medium" />
                   </div>
-                  <button disabled type="button" title="Unavailable: verified service or workflow required" className="p-2 border border-border/50 bg-bg-page rounded-xl text-secondary hover:text-primary transition-colors">
+                  <button disabled type="button" title="Unavailable: verified service or workflow required" className="p-2 border border-border/50 bg-bg-page rounded-xl text-secondary hover:text-primary motion-safe:transition-colors">
                     <Filter className="w-4 h-4" />
                   </button>
                 </div>
@@ -101,7 +101,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
                   { who: 'Owner (Amit Singh)', action: 'Deleted Tenant', pg: 'Sunshine PG', old: 'Tenant ID: 145', new: 'Deleted', time: '02 Oct 2026, 09:15 PM', ip: '102.45.x.x', device: 'iPhone / Safari' },
                   { who: 'Manager (Vikas)', action: 'Updated Rent', pg: 'Blue Lagoon', old: '₹5,000', new: '₹5,500', time: '01 Oct 2026, 11:45 AM', ip: '27.100.x.x', device: 'Android / Chrome' },
                 ].map((log, i) => (
-                  <div key={i} className="bg-bg-page border border-border/50 rounded-2xl p-5 hover:border-info/30 transition-colors">
+                  <div key={i} className="bg-bg-page border border-border/50 rounded-2xl p-5 hover:border-info/30 motion-safe:transition-colors">
                     <div className="flex items-center justify-between mb-3 border-b border-border/50 pb-3">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-info-bg text-info flex items-center justify-center font-bold">{log.who.charAt(0)}</div>
@@ -138,7 +138,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
 
           {/* LOGIN ACTIVITY TAB */}
           {activeTab === 'loginActivity' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-success-bg rounded-full blur-3xl"></div>
               
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2 relative z-10">
@@ -163,7 +163,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
                       { user: 'Vikas (Manager)', event: 'Logout', device: 'Android / Chrome (27.100.x.x)', loc: 'Pune, India', time: '3 hours ago', success: true, neutral: true },
                       { user: 'Unknown', event: 'Failed Login (Invalid User)', device: 'Unknown / Bot (185.12.x.x)', loc: 'Moscow, Russia', time: '5 hours ago', success: false },
                     ].map((log, i) => (
-                      <tr key={i} className="hover:bg-bg-page/50 transition-colors">
+                      <tr key={i} className="hover:bg-bg-page/50 motion-safe:transition-colors">
                         <td className="py-4 px-4 text-sm font-bold text-primary">{log.user}</td>
                         <td className="py-4 px-4">
                           <span className={`px-2.5 py-1 rounded-md text-xs font-bold ${log.success && !log.neutral ? 'bg-success-bg text-success' : log.neutral ? 'bg-secondary/10 text-secondary' : 'bg-danger-bg text-danger'}`}>
@@ -187,7 +187,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
 
           {/* ACTIVE SESSIONS TAB */}
           {activeTab === 'activeSessions' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-primary-subtle rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2"><Monitor className="w-6 h-6 text-theme-primary" /> Active User Sessions</div>
@@ -202,7 +202,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
                   { user: 'Neha Verma (Student)', role: 'Student', device: 'iPhone 13 / App', ip: '112.196.25.10', loginTime: 'Today, 08:30 AM', lastActive: 'Active Now' },
                   { user: 'Vikas Kumar (Manager)', role: 'Manager', device: 'MacBook Air / Safari', ip: '27.100.45.12', loginTime: 'Yesterday, 09:00 AM', lastActive: '5 mins ago' },
                 ].map((session, i) => (
-                  <div key={i} className="p-5 bg-bg-page border border-border/50 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-theme-primary/30 transition-colors">
+                  <div key={i} className="p-5 bg-bg-page border border-border/50 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-theme-primary/30 motion-safe:transition-colors">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 bg-card border border-border/50 rounded-xl flex items-center justify-center font-bold text-lg text-theme-primary shadow-sm">
                         {session.user.charAt(0)}
@@ -218,7 +218,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
                         <p className="text-xs text-secondary uppercase font-bold tracking-wider mb-1">Last Active</p>
                         <p className={`text-sm font-bold ${session.lastActive === 'Active Now' ? 'text-success' : 'text-primary'}`}>{session.lastActive}</p>
                       </div>
-                      <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-danger-bg text-danger hover:bg-danger hover:text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 transition-all shadow-sm text-xs border border-transparent hover:border-danger/30">
+                      <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-danger-bg text-danger hover:bg-danger hover:text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all shadow-sm text-xs border border-transparent hover:border-danger/30">
                         <UserX className="w-4 h-4" /> Force Logout
                       </button>
                     </div>
@@ -230,11 +230,11 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
 
           {/* SECURITY ALERTS TAB */}
           {activeTab === 'securityAlerts' && (
-            <div className="bg-card border border-danger/20 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-danger/20 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-danger-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-danger mb-6 border-b border-danger/20 pb-4 flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2"><ShieldAlert className="w-6 h-6" /> Security Alerts</div>
-                <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-sm font-bold text-danger hover:bg-danger-bg px-3 py-1.5 rounded-lg transition-colors">
+                <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-sm font-bold text-danger hover:bg-danger-bg px-3 py-1.5 rounded-lg motion-safe:transition-colors">
                   Dismiss All
                 </button>
               </h2>
@@ -259,7 +259,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
                       <p className="text-sm text-primary font-medium">{alert.desc}</p>
                       <div className="mt-4 flex gap-3">
                         <button disabled type="button" title="Unavailable: verified service or workflow required" className={`px-4 py-1.5 rounded-lg text-xs font-bold ${alert.type === 'Critical' ? 'bg-danger text-white' : alert.type === 'High' ? 'bg-warning text-warning-fg' : 'bg-info text-white'}`}>Investigate</button>
-                        <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-1.5 rounded-lg text-xs font-bold bg-bg-card border border-border hover:bg-border/50 text-secondary transition-colors">Dismiss</button>
+                        <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-1.5 rounded-lg text-xs font-bold bg-bg-card border border-border hover:bg-border/50 text-secondary motion-safe:transition-colors">Dismiss</button>
                       </div>
                     </div>
                   </div>

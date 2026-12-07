@@ -31,7 +31,7 @@ export function SuperadminCommunicationAnnouncementsMain({ tab: tabQuery, onView
       
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-xslow">
           <MessageSquare className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
@@ -44,7 +44,7 @@ export function SuperadminCommunicationAnnouncementsMain({ tab: tabQuery, onView
               Broadcast platform-wide announcements, manage templates, and track delivery across Email, SMS, and WhatsApp.
             </p>
           </div>
-          <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
+          <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
             <Megaphone className="w-5 h-5" /> New Announcement
           </button>
         </div>
@@ -59,7 +59,7 @@ export function SuperadminCommunicationAnnouncementsMain({ tab: tabQuery, onView
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
               onClick={() => onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
-              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 
                   : 'text-secondary hover:bg-bg-page hover:text-primary'
