@@ -1,4 +1,3 @@
-// @ts-nocheck
 export interface SuperadminFeatureFlagsControlsOwner {
   id: string;
   businessName: string;

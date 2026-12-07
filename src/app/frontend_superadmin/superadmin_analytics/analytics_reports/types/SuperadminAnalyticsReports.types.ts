@@ -1,4 +1,3 @@
-// @ts-nocheck
 export interface SuperadminAnalyticsReportsStats {
   activeOwnersCount: number;
   pendingRequestsCount: number;

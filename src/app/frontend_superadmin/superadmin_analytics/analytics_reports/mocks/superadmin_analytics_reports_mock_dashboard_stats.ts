@@ -1,8 +1,8 @@
-// @ts-nocheck
-// Central repository for all hardcoded mock data used across the Superadmin module.
-// All fields are aligned to match their respective TypeScript interfaces exactly.
+import { MOCK_REQUESTS } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/mocks/superadmin_analytics_reports_mock_requests';
+import { MOCK_AUDIT_LOGS } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/mocks/superadmin_analytics_reports_mock_audit_logs';
+import type { SuperadminAnalyticsReportsStats } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
 
-// Matches: OwnerDirectoryItem (which extends OwnerProfile + BaseEntity)
+// Existing local analytics snapshot; not a live response.
 export const MOCK_DASHBOARD_STATS = {
   activeOwnersCount: 42,
   pendingRequestsCount: 8,
@@ -27,4 +27,4 @@ export const MOCK_DASHBOARD_STATS = {
     { month: 'Feb', revenue: 1150000 },
     { month: 'Mar', revenue: 1250000 },
   ],
-};
+} satisfies SuperadminAnalyticsReportsStats & {revenueByMonth: {month:string;revenue:number}[]};

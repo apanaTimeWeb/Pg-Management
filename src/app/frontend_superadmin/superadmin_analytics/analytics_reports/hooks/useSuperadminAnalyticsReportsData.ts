@@ -1,4 +1,3 @@
-// @ts-nocheck
 // DATA FLOW: Mock data → useState (synchronous) → AnalyticsPage
 'use client';
 
@@ -7,7 +6,7 @@ import { MOCK_DASHBOARD_STATS } from '@/app/frontend_superadmin/superadmin_analy
 import type { SuperadminAnalyticsReportsStats } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
 
 export function useSuperadminAnalyticsReportsData() {
-  const [stats] = useState<SuperadminAnalyticsReportsStats>(MOCK_DASHBOARD_STATS as unknown as SuperadminAnalyticsReportsStats);
+  const [stats] = useState<SuperadminAnalyticsReportsStats>(MOCK_DASHBOARD_STATS);
   const [loading] = useState(false);
 
   return { stats, loading };
