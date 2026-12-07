@@ -11,12 +11,6 @@ import { SuperadminAnalyticsReportsFinancialPreview } from '@/app/frontend_super
 import { SuperadminAnalyticsReportsOperationalPreview } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/components/SuperadminAnalyticsReportsOperationalPreview';
 
 export function SuperadminAnalyticsReportsMain({ tab: tabQuery }: SuperadminAnalyticsReportsHostInput = {}) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'pg');
-
-  useEffect(() => {
-    setActiveTab(tabQuery || 'pg');
-  }, [tabQuery]);
-
   const tabs = [
     { id: 'pg', label: 'PG Reports', icon: Building2, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'users', label: 'User Reports', icon: Users, color: 'text-success', bg: 'bg-success-bg' },
@@ -24,6 +18,14 @@ export function SuperadminAnalyticsReportsMain({ tab: tabQuery }: SuperadminAnal
     { id: 'financial', label: 'Financials', icon: DollarSign, color: 'text-warning', bg: 'bg-warning-bg' },
     { id: 'operational', label: 'Operations', icon: Activity, color: 'text-danger', bg: 'bg-danger-bg' },
   ];
+  const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'pg';
+  const [activeTab, setActiveTab] = useState(resolvedTab);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab]);
+
+
 
   return (
     <div className="w-full h-full space-y-6 pb-20">

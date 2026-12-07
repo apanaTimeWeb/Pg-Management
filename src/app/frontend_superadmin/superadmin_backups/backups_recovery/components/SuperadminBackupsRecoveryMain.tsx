@@ -11,12 +11,6 @@ import { SuperadminBackupsRecoveryHistoryPanel } from '@/app/frontend_superadmin
 import { SuperadminBackupsRecoveryRestorePanel } from '@/app/frontend_superadmin/superadmin_backups/backups_recovery/components/SuperadminBackupsRecoveryRestorePanel';
 
 export function SuperadminBackupsRecoveryMain({ tab: tabQuery }: SuperadminBackupsRecoveryHostInput = {}) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'database');
-
-  useEffect(() => {
-    setActiveTab(tabQuery || 'database');
-  }, [tabQuery]);
-
   const tabs = [
     { id: 'database', label: 'Database Backup', icon: Database, color: 'text-info' },
     { id: 'files', label: 'File Backup', icon: FileArchive, color: 'text-warning' },
@@ -24,6 +18,14 @@ export function SuperadminBackupsRecoveryMain({ tab: tabQuery }: SuperadminBacku
     { id: 'history', label: 'Backup History', icon: History, color: 'text-purple' },
     { id: 'restore', label: 'Restore System', icon: RotateCcw, color: 'text-danger' },
   ];
+  const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'database';
+  const [activeTab, setActiveTab] = useState(resolvedTab);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab]);
+
+
 
   return (
     <div className="w-full h-full space-y-6">

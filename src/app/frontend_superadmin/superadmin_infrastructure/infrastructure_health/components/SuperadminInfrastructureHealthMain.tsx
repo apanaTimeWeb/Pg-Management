@@ -10,19 +10,21 @@ import { SuperadminInfrastructureHealthJobsPanel } from '@/app/frontend_superadm
 import { SuperadminInfrastructureHealthMaintenancePanel } from '@/app/frontend_superadmin/superadmin_infrastructure/infrastructure_health/components/SuperadminInfrastructureHealthMaintenancePanel';
 
 export function SuperadminInfrastructureHealthMain({ tab: tabQuery }: SuperadminInfrastructureHealthHostInput = {}) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'health');
-
-  useEffect(() => {
-    setActiveTab(tabQuery || 'health');
-  }, [tabQuery]);
-  const [maintenanceEnabled, setMaintenanceEnabled] = useState(false);
-
   const tabs = [
     { id: 'health', label: 'System Health', icon: Activity, color: 'text-success', bg: 'bg-success-bg' },
     { id: 'logs', label: 'Error Logs', icon: Bug, color: 'text-danger', bg: 'bg-danger-bg' },
     { id: 'jobs', label: 'Background Jobs', icon: Clock, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'maintenance', label: 'Maintenance Mode', icon: Power, color: 'text-warning', bg: 'bg-warning-bg' },
   ];
+  const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'health';
+  const [activeTab, setActiveTab] = useState(resolvedTab);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab]);
+  const [maintenanceEnabled, setMaintenanceEnabled] = useState(false);
+
+
 
   return (
     <div className="w-full h-full space-y-6">

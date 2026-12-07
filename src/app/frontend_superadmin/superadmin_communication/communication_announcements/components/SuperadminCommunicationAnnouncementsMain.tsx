@@ -10,18 +10,20 @@ import { SuperadminCommunicationAnnouncementsLogsPanel } from '@/app/frontend_su
 import { SuperadminCommunicationAnnouncementsProvidersPanel } from '@/app/frontend_superadmin/superadmin_communication/communication_announcements/components/SuperadminCommunicationAnnouncementsProvidersPanel';
 
 export function SuperadminCommunicationAnnouncementsMain({ tab: tabQuery }: SuperadminCommunicationAnnouncementsHostInput = {}) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'announcements');
-
-  useEffect(() => {
-    setActiveTab(tabQuery || 'announcements');
-  }, [tabQuery]);
-
   const tabs = [
     { id: 'announcements', label: 'Announcements', icon: Megaphone, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'templates', label: 'Notification Templates', icon: LayoutTemplate, color: 'text-purple', bg: 'bg-purple-bg' },
     { id: 'logs', label: 'Delivery Logs', icon: Send, color: 'text-success', bg: 'bg-success-bg' },
     { id: 'providers', label: 'Provider Status', icon: Server, color: 'text-warning', bg: 'bg-warning-bg' },
   ];
+  const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'announcements';
+  const [activeTab, setActiveTab] = useState(resolvedTab);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab]);
+
+
 
   return (
     <div className="w-full h-full space-y-6 pb-20">

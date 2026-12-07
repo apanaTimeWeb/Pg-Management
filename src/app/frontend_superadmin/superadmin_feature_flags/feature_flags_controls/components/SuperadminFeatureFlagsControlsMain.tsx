@@ -5,16 +5,18 @@ import type { SuperadminFeatureFlagsControlsHostInput } from '@/app/frontend_sup
 import { ToggleLeft, Zap, MessageSquare, CreditCard, Bot, Server, ShieldCheck, DownloadCloud, RotateCw, GitBranch, ArrowUpCircle } from 'lucide-react';
 
 export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: SuperadminFeatureFlagsControlsHostInput = {}) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'flags');
-
-  useEffect(() => {
-    setActiveTab(tabQuery || 'flags');
-  }, [tabQuery]);
-
   const tabs = [
     { id: 'flags', label: 'Feature Flags', icon: ToggleLeft, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'system', label: 'System Version', icon: Server, color: 'text-success', bg: 'bg-success-bg' },
   ];
+  const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'flags';
+  const [activeTab, setActiveTab] = useState(resolvedTab);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab]);
+
+
 
   // Feature Flags State
   const [flags, setFlags] = useState({

@@ -5,18 +5,20 @@ import type { SuperadminAuditLogsHostInput } from '@/app/frontend_superadmin/sup
 import { ShieldCheck, History, LogIn, Monitor, ShieldAlert, Search, Filter, Eye, AlertTriangle, UserX, CheckCircle, MapPin, MonitorSmartphone } from 'lucide-react';
 
 export function SuperadminAuditLogsMain({ tab: tabQuery }: SuperadminAuditLogsHostInput = {}) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'auditLogs');
-
-  useEffect(() => {
-    setActiveTab(tabQuery || 'auditLogs');
-  }, [tabQuery]);
-
   const tabs = [
     { id: 'auditLogs', label: 'Audit Logs', icon: History, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'loginActivity', label: 'Login Activity', icon: LogIn, color: 'text-success', bg: 'bg-success-bg' },
     { id: 'activeSessions', label: 'Active Sessions', icon: Monitor, color: 'text-theme-primary', bg: 'bg-primary-subtle' },
     { id: 'securityAlerts', label: 'Security Alerts', icon: ShieldAlert, color: 'text-danger', bg: 'bg-danger-bg' },
   ];
+  const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'auditLogs';
+  const [activeTab, setActiveTab] = useState(resolvedTab);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab]);
+
+
 
   return (
     <div className="w-full h-full space-y-6">
