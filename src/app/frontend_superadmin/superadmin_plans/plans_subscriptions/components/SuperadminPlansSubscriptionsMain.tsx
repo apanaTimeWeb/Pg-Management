@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { SuperadminPlansSubscriptionsCreatePreview } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsCreatePreview';
 import type { SuperadminPlansSubscriptionsHostInput } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/contracts/host-stubs';
 import { Package, Check, X, Shield, Users, Building, Activity, Copy, Edit, Archive, Play, Pause, ChevronRight, Clock, ShieldCheck, CheckCircle, RefreshCcw, Bell, AlertCircle } from 'lucide-react';
 
@@ -34,7 +35,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
       name: 'Professional', price: '₹2,499/mo', yearly: '₹24,990/yr', users: 'Up to 250', pgs: '5 PGs', storage: '20 GB', 
       features: ['Everything in Basic', 'Mess Management', 'WhatsApp Alerts', 'Advanced Analytics'], 
       missing: ['API Access', 'White-labeling'],
-      status: 'Active', color: 'text-theme-primary', popular: true 
+      status: 'Active', color: 'text-text-primary', popular: true 
     },
     { 
       name: 'Enterprise', price: '₹5,999/mo', yearly: '₹59,990/yr', users: 'Unlimited', pgs: 'Unlimited', storage: '100 GB', 
@@ -79,7 +80,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
             <div className="space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-black text-primary flex items-center gap-2">
-                  <Package className="w-6 h-6 text-theme-primary" /> Active Plans
+                  <Package className="w-6 h-6 text-text-primary" /> Active Plans
                 </h2>
               </div>
               
@@ -125,7 +126,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
                     </div>
                     
                     <div className="mt-8 pt-4 border-t border-border/50 flex gap-2">
-                      <button type="button" disabled aria-disabled="true" className="flex-1 p-2 bg-bg-page hover:bg-primary-subtle text-theme-primary rounded-xl font-bold transition-colors tooltip flex justify-center items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Edit Plan"><Edit className="w-4 h-4" /> Edit</button>
+                      <button type="button" disabled aria-disabled="true" className="flex-1 p-2 bg-bg-page hover:bg-primary-subtle text-text-primary rounded-xl font-bold transition-colors tooltip flex justify-center items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Edit Plan"><Edit className="w-4 h-4" /> Edit</button>
                       <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-info-bg text-info rounded-xl font-bold transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Duplicate"><Copy className="w-4 h-4" /></button>
                       <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-warning-bg text-warning rounded-xl font-bold transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Archive"><Archive className="w-4 h-4" /></button>
                     </div>
@@ -166,7 +167,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
                           <div className="text-xs text-secondary font-medium">{sub.owner}</div>
                         </td>
                         <td className="py-4 px-4">
-                          <div className="font-bold text-theme-primary">{sub.plan}</div>
+                          <div className="font-bold text-text-primary">{sub.plan}</div>
                           <div className="text-[10px] font-bold text-secondary uppercase tracking-wider">{sub.type} Auto-renew</div>
                         </td>
                         <td className="py-4 px-4 text-sm font-medium text-secondary">
@@ -176,14 +177,14 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
                           <span className={`inline-flex items-center justify-center px-3 py-1 rounded-lg text-xs font-bold ${
                             sub.status === 'Active' ? 'bg-success-bg text-success' : 
                             sub.status === 'Trial' ? 'bg-info-bg text-info' : 
-                            sub.status === 'Grace' ? 'bg-warning-bg text-warning-fg' : 
+                            sub.status === 'Grace' ? 'bg-warning-bg text-text-primary' : 
                             'bg-danger-bg text-danger'
                           }`}>
                             {sub.status}
                           </span>
                         </td>
                         <td className="py-4 px-4 text-right">
-                          <select disabled aria-label={`Manage ${sub.pg} (unavailable)`} className="bg-bg-page border border-border/50 text-sm font-bold text-primary px-3 py-1.5 rounded-lg outline-none focus:ring-2 focus:ring-theme-primary">
+                          <select disabled aria-label={`Manage ${sub.pg} (unavailable)`} className="bg-bg-page border border-border/50 text-sm font-bold text-primary px-3 py-1.5 rounded-lg outline-none focus:ring-2 focus:ring-primary">
                              <option>Manage...</option>
                              <option>Upgrade Plan</option>
                              <option>Downgrade Plan</option>
@@ -206,47 +207,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
         </div>
       </div>
 
-      {/* CREATE PLAN MODAL */}
-      {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-card border border-border/50 rounded-3xl p-8 w-full max-w-3xl shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-black text-primary">Create New Subscription Plan</h2>
-              <button onClick={() => setShowCreateModal(false)} className="p-2 bg-bg-page hover:bg-danger-bg text-secondary hover:text-danger rounded-xl transition-colors"><X className="w-5 h-5"/></button>
-            </div>
-            
-            <div className="grid grid-cols-2 gap-6 mb-6">
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-secondary uppercase tracking-wider">Plan Name</label>
-                <input type="text" placeholder="e.g. Ultra Premium" className="w-full px-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary font-medium text-primary" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-secondary uppercase tracking-wider">Monthly Price (₹)</label>
-                <input type="number" placeholder="4999" className="w-full px-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary font-medium text-primary" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-secondary uppercase tracking-wider">Yearly Price (₹)</label>
-                <input type="number" placeholder="49990" className="w-full px-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary font-medium text-primary" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-secondary uppercase tracking-wider">Max Students Limit</label>
-                <input type="number" placeholder="500" className="w-full px-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary font-medium text-primary" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-secondary uppercase tracking-wider">Trial Days</label>
-                <input type="number" placeholder="14" className="w-full px-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary font-medium text-primary" />
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-3 pt-4 border-t border-border/50">
-               <button onClick={() => setShowCreateModal(false)} className="px-6 py-3 rounded-xl font-bold text-secondary hover:bg-bg-page transition-colors">Cancel</button>
-               <button type="button" disabled aria-disabled="true" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
-                 <Check className="w-5 h-5" /> Save Plan
-               </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {showCreateModal && <SuperadminPlansSubscriptionsCreatePreview onClose={()=>setShowCreateModal(false)}/>} 
 
     </div>
   );
