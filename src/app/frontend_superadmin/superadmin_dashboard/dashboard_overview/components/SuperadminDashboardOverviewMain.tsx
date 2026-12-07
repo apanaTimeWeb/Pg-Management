@@ -4,11 +4,13 @@
 import React, { useState } from 'react';
 import { Building2, Users, Package, CreditCard, Activity, Server, AlertCircle, TrendingUp, Clock, CheckCircle, Ticket, XCircle, ShieldCheck, Download, RefreshCcw, Bell } from 'lucide-react';
 
-export function SuperadminDashboardOverviewMain() {
+import type { SuperadminDashboardOverviewPreviewInput } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/contracts/host-stubs';
+
+export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOverviewPreviewInput = {}) {
   const [filterPeriod, setFilterPeriod] = useState('Today');
 
   // Dummy stats based on user request
-  const mainWidgets = [
+  const mainWidgets = input.mainWidgets ?? [
     { title: 'Total PGs', value: '142', icon: Building2, color: 'text-info', bg: 'bg-info-bg', trend: '+12 this month' },
     { title: 'Active PGs', value: '118', icon: CheckCircle, color: 'text-success', bg: 'bg-success-bg', trend: 'Operational' },
     { title: 'Pending PGs', value: '15', icon: Clock, color: 'text-warning', bg: 'bg-warning-bg', trend: 'Awaiting approval' },
@@ -20,14 +22,14 @@ export function SuperadminDashboardOverviewMain() {
     { title: 'Total Cooks', value: '180', icon: Users, color: 'text-warning', bg: 'bg-warning-bg', trend: 'Active staff' },
   ];
 
-  const subWidgets = [
+  const subWidgets = input.subWidgets ?? [
     { title: 'Active Subs', value: '110', label: 'Subscriptions' },
     { title: 'Trial Subs', value: '8', label: 'In Trial Period' },
     { title: 'Expiring Soon', value: '14', label: 'Next 30 days', alert: true },
     { title: 'Expired', value: '10', label: 'Needs renewal', alert: true },
   ];
 
-  const revenueWidgets = [
+  const revenueWidgets = input.revenueWidgets ?? [
     { title: 'Monthly Revenue', value: '₹4,50,000', label: 'Subscription Fees', color: 'text-success' },
     { title: 'Pending Payments', value: '₹45,000', label: 'Due this month', color: 'text-warning' },
     { title: 'Refunds Processed', value: '₹12,500', label: 'This month', color: 'text-danger' },

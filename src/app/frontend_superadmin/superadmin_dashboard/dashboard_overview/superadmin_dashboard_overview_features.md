@@ -15,6 +15,11 @@ portability_score: "NOT_VERIFIED/8"
 
 Executive dashboard is part of the Superadmin role. Existing UI evidence: KPIs; acquisition chart; latest requests. Existing dashboard adapter reads mock statistics. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- The workspace has no external application-host import. It accepts an optional `SuperadminDashboardOverviewPreviewInput` in `contracts/host-stubs.d.ts` containing the existing KPI, subscription and revenue sample-card shapes. The standalone harness can inject an empty fixture; omitted inputs retain the original demonstration values. Icons use the installed lucide-react package type. Theme tokens remain host CSS.
+- This is a display fixture contract, not a live dashboard data source. System-health/alert samples remain static, and the period selector does not establish real filtering. Retained legacy API/hook dependencies, authoritative statistics, authorization and tenant contracts remain CONTRACT_MISSING or NOT_VERIFIED. No invented API or authentication declaration.
+
 ### Physical source inventory
 - `api/superadmin_dashboard_overview.api.ts`
 - `components/SuperadminDashboardOverviewAcquisitionChart.tsx`
