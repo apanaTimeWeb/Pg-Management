@@ -28,20 +28,22 @@ const SEEDED_PLANS: Plan[] = [
 
 export const plansApi = {
   listPlans(): Plan[] {
-    const records = db.getAll<Plan>('spg_plans');
+    const records = db.getAll<Plan>(STORAGE_KEYS.PLANS);
     if (records.length === 0) {
       // Seed them
-      SEEDED_PLANS.forEach(p => db.insert('spg_plans', { ...p, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: 'system', updatedBy: 'system', isDeleted: false }));
+      SEEDED_PLANS.forEach(p => db.insert(STORAGE_KEYS.PLANS, { ...p, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: 'system', updatedBy: 'system', isDeleted: false }));
       return SEEDED_PLANS;
     }
-    return records;
+    return records.filter(record => !record.isDeleted);
   },
   
   updatePlan(id: string, data: Partial<Plan>) {
     // Only the existing editable price/limit fields may cross this demonstration boundary.
     const parsed = superadminPlansSubscriptionsLegacyDraftSchema.partial().strict().safeParse(data);
     if (!parsed.success || Object.keys(parsed.data).length === 0 || Object.values(parsed.data).some(value => value === undefined)) throw new Error('Invalid local plan update.');
-    const updated = db.update<Plan>('spg_plans', id, parsed.data);
+    const current = db.getById<Plan>(STORAGE_KEYS.PLANS, id);
+    if (!current || current.isDeleted) throw new Error('Plan not found.');
+    const updated = db.update<Plan>(STORAGE_KEYS.PLANS, id, parsed.data);
     if (!updated) throw new Error('Plan not found.');
     
     db.insert(STORAGE_KEYS.AUDIT_LOGS, {

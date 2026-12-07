@@ -14,9 +14,22 @@ describe('legacy plan adapter integrity', () => {
     } finally { update.mockRestore(); insert.mockRestore(); }
   });
   it('does not record successful audit entries when an update target is missing', () => {
-    const update = vi.spyOn(db, 'update').mockReturnValue(null);
+    const read = vi.spyOn(db, 'getById').mockReturnValue(null);
+    const update = vi.spyOn(db, 'update');
     const insert = vi.spyOn(db, 'insert');
     try { expect(() => plansApi.updatePlan('missing',{price:999})).toThrow('Plan not found.'); expect(insert).not.toHaveBeenCalled(); }
-    finally { update.mockRestore(); insert.mockRestore(); }
+    finally { read.mockRestore(); update.mockRestore(); insert.mockRestore(); }
+  });
+  it('does not show or update deleted plans, or reseed when deleted records exist', () => {
+    const deleted = {id:'deleted',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:true};
+    const list = vi.spyOn(db, 'getAll').mockReturnValue([deleted]);
+    const read = vi.spyOn(db, 'getById').mockReturnValue(deleted);
+    const update = vi.spyOn(db, 'update');
+    const insert = vi.spyOn(db, 'insert');
+    try {
+      expect(plansApi.listPlans()).toEqual([]);
+      expect(() => plansApi.updatePlan('deleted',{price:999})).toThrow('Plan not found.');
+      expect(update).not.toHaveBeenCalled(); expect(insert).not.toHaveBeenCalled();
+    } finally { list.mockRestore(); read.mockRestore(); update.mockRestore(); insert.mockRestore(); }
   });
 });

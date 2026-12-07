@@ -15,19 +15,25 @@ export interface AuditLog extends BaseEntity {
 
 export const auditApi = {
   write(params: Pick<AuditLog, 'actorId' | 'actorRole' | 'action' | 'entity' | 'entityId' | 'meta'>) {
+    // Local demonstration audit only. Never accept caller-supplied record metadata.
     const log: AuditLog = {
       id: createId('log'),
-      ...params,
+      actorId: params.actorId,
+      actorRole: params.actorRole,
+      action: params.action,
+      entity: params.entity,
+      entityId: params.entityId,
+      meta: params.meta,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       createdBy: params.actorId,
-      updatedBy: params.actorId as string,
+      updatedBy: params.actorId,
       isDeleted: false
     };
     return db.insert(STORAGE_KEYS.AUDIT_LOGS, log);
   },
   
   getAll() {
-    return db.getAll<AuditLog>(STORAGE_KEYS.AUDIT_LOGS);
+    return db.getAll<AuditLog>(STORAGE_KEYS.AUDIT_LOGS).filter(record => !record.isDeleted);
   }
 };

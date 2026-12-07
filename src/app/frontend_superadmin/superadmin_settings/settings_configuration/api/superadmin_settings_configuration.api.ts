@@ -19,11 +19,16 @@ export interface PlatformSettings {
   [key: string]: unknown;
 }
 
+// Existing legacy key is absent from the shared key registry; do not modify another scope.
+const SETTINGS_STORAGE_KEY = 'spg_settings';
+
 export const settingsApi = {
   getSettings(): PlatformSettings {
-    const records = db.getAll<PlatformSettings>('spg_settings');
-    const first = records[0];
+    const records = db.getAll<PlatformSettings>(SETTINGS_STORAGE_KEY);
+    const first = records.find(record => !record.isDeleted);
     if (first) return first;
+    // Never resurrect a deleted singleton by seeding another record with the same ID.
+    if (records.length > 0) throw new Error('Settings record not found.');
     // Default SuperadminSettings if not seeded
     const def: PlatformSettings = {
       id: 'set_1',
@@ -39,7 +44,7 @@ export const settingsApi = {
       updatedBy: 'system',
       isDeleted: false
     };
-    db.insert('spg_settings', def);
+    db.insert(SETTINGS_STORAGE_KEY, def);
     return def;
   },
   
@@ -47,7 +52,7 @@ export const settingsApi = {
     const parsed = superadminSettingsConfigurationLegacyDraftSchema.partial().strict().safeParse(data);
     if (!parsed.success || Object.keys(parsed.data).length === 0 || Object.values(parsed.data).some(value => value === undefined)) throw new Error('Invalid local settings update.');
     const current = this.getSettings();
-    const updated = db.update<PlatformSettings>('spg_settings', current.id, parsed.data);
+    const updated = db.update<PlatformSettings>(SETTINGS_STORAGE_KEY, current.id, parsed.data);
     if (!updated) throw new Error('Settings record not found.');
     
     db.insert(STORAGE_KEYS.AUDIT_LOGS, {
