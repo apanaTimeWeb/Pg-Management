@@ -141,3 +141,8 @@ This user-approved static-only continuation does not execute runtime tests or bu
 ## Residual Batch 8 — legacy form/action boundary
 
 Existing local draft constraints are validated using a capability-owned Zod schema at the action boundary; unsuccessful local writes are reported, and form labels are associated with controls. Explicit local demonstration notice retained. This does not establish React Hook Form migration, full modal keyboard/focus behavior, or a verified server mutation. See role repair ledger for exact commits and static evidence. Regression coverage authored, not executed.
+
+
+## Residual Batch 10
+
+Active create-plan preview extracted to a local native modal, existing fields and disabled persistence preserved. Legacy edit form now owns validated RHF/Zod draft, and action hook accepts draft or prior event entry point. Sample plans and browser adapter remain distinct; no authoritative price/entitlement contract. Regression source authored, not executed.

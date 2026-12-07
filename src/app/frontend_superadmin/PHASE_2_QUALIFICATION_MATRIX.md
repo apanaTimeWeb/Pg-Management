@@ -118,3 +118,8 @@ Source commit `a49c54775657b5e7b6dfce1ce2a6971aa74016f4`. See PHASE_2_BATCH_REPA
 ## Residual Batch 9 checkpoint
 
 Source commit `137c7fe71f3d0a78ace13e6febce11f556cf3487`. See PHASE_2_BATCH_REPAIR_LEDGER.md for onboarding RHF migration, 14 active preview component repairs, six expanded test files, 23 changed TS/TSX readbacks and 30 resolved literal repository imports. Physical tree: 600 tracked role files, 449 TS paths, 53 test files; no source additions/deletions. Remaining source compliance and contract gaps remain open; no unconditional Phase 2 approval or runtime execution.
+
+
+## Residual Batch 10 checkpoint
+
+Source commit `fb098b1bdb69e345772ed318dd680d01a098836c`. See PHASE_2_BATCH_REPAIR_LEDGER.md for seven source commits, 40 source readbacks, 56 resolved literal repository imports, six new test files and 26 capability groups (5–15 measured business files). Legacy fixture hooks, analytics references, aggregate read containment, owner entitlement unknown state and three RHF form migrations are delivered. Existing live-service contracts remain missing; no full Phase 2 acceptance or runtime execution.

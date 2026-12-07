@@ -147,3 +147,8 @@ The legacy whole-browser backup/restore surface exposed all `spg_` storage entri
 ## Residual Batch 8 — legacy form/action boundary
 
 Existing local draft constraints are validated using a capability-owned Zod schema at the action boundary; unsuccessful local writes are reported, and form labels are associated with controls. Explicit local demonstration notice retained. This does not establish React Hook Form migration, full modal keyboard/focus behavior, or a verified server mutation. See role repair ledger for exact commits and static evidence. Regression coverage authored, not executed.
+
+
+## Residual Batch 10
+
+Legacy settings form uses RHF/Zod and passes only validated draft fields; action hook accepts draft or previous event entry point. Existing browser-local write boundary remains a P0 finding, not platform policy enforcement. Regression source authored, not executed.

@@ -138,3 +138,8 @@ The extracted `SuperadminTicketsHelpdeskPreviewDetail` renders the selected reco
 ## Residual Batch 8 — legacy form/action boundary
 
 Existing local draft constraints are validated using a capability-owned Zod schema at the action boundary; unsuccessful local writes are reported, and form labels are associated with controls. Explicit local demonstration notice retained. This does not establish React Hook Form migration, full modal keyboard/focus behavior, or a verified server mutation. See role repair ledger for exact commits and static evidence. Regression coverage authored, not executed.
+
+
+## Residual Batch 10
+
+Legacy create-ticket form migrated to RHF/Zod with existing priority and required-field constraints, local preview owner membership check, native modal and validated draft callback. Action hook retains event entry point; no live persistence or authorization. Regression source authored, not executed.

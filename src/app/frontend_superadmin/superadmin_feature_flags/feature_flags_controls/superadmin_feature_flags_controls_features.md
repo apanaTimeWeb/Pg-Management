@@ -124,3 +124,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_feature_flags/feature_fl
 ## 22. Deliverables & Version History
 
 2026-12-07: source-preserving directory migration. Portability score: NOT_VERIFIED / 8. No release or final ZIP claim.
+
+
+## Residual Batch 10
+
+Legacy owner entitlement table displays unavailable rather than random check states; hook projects existing owner identity and refuses unverified mutations. Global preview switches remain distinct local samples. Regression source authored, not executed.

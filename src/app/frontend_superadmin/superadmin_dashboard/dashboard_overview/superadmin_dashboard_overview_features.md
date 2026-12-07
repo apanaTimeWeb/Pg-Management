@@ -131,3 +131,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_dashboard/dashboard_over
 ## Residual repair 7A
 
 Legacy dashboard snapshot referenced two undefined fixture identifiers. Exact original request and audit fixture arrays are now locally owned under dashboard mocks, imported explicitly; no sibling runtime import and no invented records. The existing mock return is inferred instead of cast to any. Separate browser-storage calculation hook remains a P0 legacy adapter finding. Regression test authored, not executed.
+
+
+## Residual Batch 10
+
+Legacy automatic browser-wide aggregate reading is unavailable until an authorized source exists. Existing active dashboard fixture and explicit presentation snapshot remain; corrected stale owner links using the observed route config. This is a security containment, not new aggregate service functionality. Regression source authored, not executed.

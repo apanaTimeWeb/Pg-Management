@@ -139,3 +139,8 @@ Source checkpoint `d8e14a87ee14ba7841a75f3412777c62c826a0f4`: 14 executable busi
 - `components/SuperadminAnalyticsReportsUserPreview.tsx`
 
 This user-approved static-only continuation does not execute runtime tests or build. The local preview harness remains, while complete standalone host contracts, canonical MSW transport coverage and backend lifecycle alignment are not established. See role-level PHASE_2_STATIC_HANDOFF.md for measured evidence and outstanding source findings.
+
+
+## Residual Batch 10
+
+Legacy analytics snapshot's missing identifiers now resolve from exact existing source fixtures locally; typed return, no sibling import or live analytics response implied. Regression test authored, not executed.
