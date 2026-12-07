@@ -36,12 +36,36 @@ const extracted=[
   "superadmin_data_governance/data_governance_duplicates",
   "superadmin_properties/properties_onboarding"
 ] as const;
+const businessCategories = ['components','hooks','api','state','types','schemas','constants','utils'] as const;
+function countBusinessFiles(dir: string): number {
+  if (!existsSync(dir)) return 0;
+  return readdirSync(dir,{withFileTypes:true}).reduce((sum,entry) => sum + (entry.isDirectory()
+    ? countBusinessFiles(join(dir,entry.name))
+    : /\.tsx?$/.test(entry.name) && !entry.name.endsWith('.d.ts') ? 1 : 0),0);
+}
 describe('Phase 2 provisional capability placement',()=>{
   it('preserves 22 root folders and the 26 recorded capability folders',()=>{
     const roots=readdirSync(role,{withFileTypes:true}).filter(x=>x.isDirectory());
     expect(roots).toHaveLength(22);
     const actual=roots.filter(x=>x.name!=='superadmin_navigation').flatMap(x=>readdirSync(join(role,x.name),{withFileTypes:true}).filter(y=>y.isDirectory()).map(y=>x.name+'/'+y.name)).sort();
     expect(actual).toEqual([...capabilities].sort());
+  });
+  it('keeps all 26 candidates within the source-count band with physical route, docs and preview artifacts', () => {
+    for (const folder of capabilities) {
+      const name = folder.split('/')[1];
+      const base = join(role,folder);
+      const route = name === 'owners_detail' ? join(base,'[id]','page.tsx') : join(base,'page.tsx');
+      expect(existsSync(route), folder).toBe(true);
+      const count = businessCategories.reduce((sum,category) => sum + countBusinessFiles(join(base,category)),0);
+      expect(count,folder).toBeGreaterThanOrEqual(5);
+      expect(count,folder).toBeLessThanOrEqual(20);
+      expect(existsSync(join(base,'config','superadmin_'+name+'.url_config.ts')),folder).toBe(true);
+      expect(existsSync(join(base,'contracts','host-stubs.d.ts')),folder).toBe(true);
+      for (const kind of ['features','forbidden','theme_contract']) expect(existsSync(join(base,'superadmin_'+name+'_'+kind+'.md')),folder).toBe(true);
+      const harness = join(base,'tests','harness');
+      expect(existsSync(harness),folder).toBe(true);
+      expect(readdirSync(harness).filter(file=>/Harness\.tsx$/.test(file)),folder).toHaveLength(1);
+    }
   });
   it('has physical route, route config and documentation trio for each extracted boundary',()=>{
     for(const folder of extracted){const name=folder.split('/')[1];expect(existsSync(join(role,folder,'page.tsx'))).toBe(true);expect(existsSync(join(role,folder,'config','superadmin_'+name+'.url_config.ts'))).toBe(true);for(const kind of ['features','forbidden','theme_contract'])expect(existsSync(join(role,folder,'superadmin_'+name+'_'+kind+'.md'))).toBe(true);}

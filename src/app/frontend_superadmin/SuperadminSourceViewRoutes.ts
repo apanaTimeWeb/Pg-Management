@@ -4,7 +4,8 @@ export type SuperadminSourceSearchParams = Record<string, string | string[] | un
 export function resolveSuperadminSourceView(params: SuperadminSourceSearchParams, allowedTabs: readonly string[]) {
   // An archive is an explicit opt-in, never the fallback for an invalid or ambiguous tab.
   const workspace = params.view !== 'records';
-  const tab = typeof params.tab === 'string' && allowedTabs.includes(params.tab) ? params.tab : undefined;
+  // Reject ambiguous repeated view selectors consistently with navigation active-state matching.
+  const tab = !Array.isArray(params.view) && typeof params.tab === 'string' && allowedTabs.includes(params.tab) ? params.tab : undefined;
   return { workspace, tab };
 }
 

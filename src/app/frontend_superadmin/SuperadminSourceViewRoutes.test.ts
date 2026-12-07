@@ -4,7 +4,7 @@ import { resolveSuperadminSourceView, superadminExtractedWorkflowHref, superadmi
 describe('role-host source view routing', () => {
   const allowed = ['all','pending'];
   it('uses the canonical workspace by default and for invalid or repeated tabs', () => {
-    for (const params of [{}, {tab:'unknown'}, {tab:['pending','all']}, {view:['records','workspace']}]) {
+    for (const params of [{}, {tab:'unknown'}, {tab:['pending','all']}, {view:['records','workspace']}, {view:['records','workspace'],tab:'pending'}]) {
       expect(resolveSuperadminSourceView(params,allowed)).toEqual({workspace:true,tab:undefined});
     }
   });
