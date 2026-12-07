@@ -27,7 +27,7 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
   if (!isOpen) return null;
 
   return (
-    <dialog ref={dialogRef} aria-labelledby={id+"-title"} aria-modal="true" onCancel={event => { event.preventDefault(); onClose(); }} className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md max-h-[90vh] overflow-auto rounded-xl border border-border bg-card text-text-primary shadow-xl backdrop:bg-overlay backdrop:backdrop-blur-sm">
+    <dialog ref={dialogRef} aria-labelledby={id+"-title"} aria-modal="true" onCancel={event => { event.preventDefault(); onClose(); }} className="fixed inset-0 m-auto w-[90vw] max-w-md max-h-[90vh] overflow-auto rounded-xl border border-border bg-card text-text-primary shadow-xl backdrop:bg-overlay backdrop:backdrop-blur-sm">
       <form noValidate onSubmit={submit} className="flex flex-col">
         
         <div className="flex items-center justify-between p-6 border-b border-border bg-page">
@@ -45,7 +45,7 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
             <input 
               type="text" 
               id={id+"-name"} data-initial-focus {...register("name")} aria-required="true" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? id+"-name-error" : undefined}
-              className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl text-primary font-medium focus:outline-none focus:ring-2 focus:ring-primary" 
+              className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl text-text-primary font-medium focus:outline-none focus:ring-2 focus:ring-primary" 
               placeholder={`Enter ${activeMasterLabel} name`} 
             />
             {errors.name && <p id={id+"-name-error"} role="alert" className="text-sm text-danger">{errors.name.message}</p>}
@@ -56,7 +56,7 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
             <input 
               type="text" 
               id={id+"-code"} {...register("code")} aria-required="true" aria-invalid={Boolean(errors.code)} aria-describedby={errors.code ? id+"-code-error" : id+"-code-hint"}
-              className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl text-primary font-mono focus:outline-none focus:ring-2 focus:ring-primary" 
+              className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl text-text-primary font-mono focus:outline-none focus:ring-2 focus:ring-primary" 
               placeholder="e.g. BPG, SAC" 
             />
             {errors.code && <p id={id+"-code-error"} role="alert" className="text-sm text-danger">{errors.code.message}</p>}
@@ -74,7 +74,7 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
                   {...register("status")} value="Active" 
                   className="accent-success"
                 />
-                <span className="text-sm font-bold text-primary">Active</span>
+                <span className="text-sm font-bold text-text-primary">Active</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input 

@@ -15,7 +15,7 @@ export function SuperadminMasterDataCatalogDeleteModal({ isOpen, onClose, onConf
   const ref = useSuperadminMasterDataCatalogDialog(isOpen);
   if (!isOpen) return null;
   return (
-    <dialog ref={ref} role="alertdialog" aria-modal="true" aria-labelledby={id+'-title'} aria-describedby={id+'-description'} onCancel={event => { event.preventDefault(); onClose(); }} className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm max-h-[90vh] overflow-auto rounded-xl border border-border bg-card p-6 text-center text-text-primary shadow-xl backdrop:bg-overlay backdrop:backdrop-blur-sm">
+    <dialog ref={ref} role="alertdialog" aria-modal="true" aria-labelledby={id+'-title'} aria-describedby={id+'-description'} onCancel={event => { event.preventDefault(); onClose(); }} className="fixed inset-0 m-auto w-[90vw] max-w-sm max-h-[90vh] overflow-auto rounded-xl border border-border bg-card p-6 text-center text-text-primary shadow-xl backdrop:bg-overlay backdrop:backdrop-blur-sm">
       <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-danger-bg">
         <AlertTriangle className="h-8 w-8 text-danger" aria-hidden="true"/>
       </div>

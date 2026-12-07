@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within, waitFor } from '@testing-library/react';
 import { SuperadminMasterDataCatalogPreviewHarness } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/tests/harness/SuperadminMasterDataCatalogPreviewHarness';
 describe('master_data/master_data_catalog source preview', () => {
   it('renders the existing domain workspace without a sibling business screen', () => {
@@ -30,11 +30,12 @@ describe('master_data/master_data_catalog source preview', () => {
     const name = "Boys PG";
     fireEvent.click(screen.getByRole('button', {name:'Delete '+name}));
     let dialog = screen.getByRole('alertdialog', {name:'Delete Record?'});
-    fireEvent.click(within(dialog).getByRole('button',{name:'Cancel'}));
+    await act(async () => { fireEvent.click(within(dialog).getByRole('button',{name:'Cancel'})); });
+    expect(screen.queryByRole('alertdialog')).toBeNull();
     expect(screen.getByText(name)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', {name:'Delete '+name}));
     dialog = screen.getByRole('alertdialog', {name:'Delete Record?'});
     fireEvent.click(within(dialog).getByRole('button',{name:'Delete'}));
-    await import('@testing-library/react').then(({waitFor}) => waitFor(() => expect(screen.queryByText(name)).toBeNull()));
+    await waitFor(() => expect(screen.queryByText(name)).toBeNull());
   });
 });
