@@ -1,6 +1,6 @@
 'use client';
 import { Building2, UserCheck, ShieldAlert, History, Plus, Search, Filter, Eye, MoreVertical, ArrowRightLeft, CheckCircle, XCircle, FileText, Edit, Package, Trash2 } from 'lucide-react';
-import type { SuperadminPropertiesPortfolioListProps } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/SuperadminPropertiesPortfolioPreview.types';
+import type { SuperadminPropertiesPortfolioListProps } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/superadmin_properties_portfolio_preview.types';
 export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, openOnboarding, search, setSearch, filteredPGs, setSelectedPG }: SuperadminPropertiesPortfolioListProps) {
   const tabs = [
     { id: 'all', label: 'All PGs (Active)', icon: Building2, color: 'text-info', bg: 'bg-info-bg' },

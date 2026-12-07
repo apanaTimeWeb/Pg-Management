@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { superadminSettingsConfigurationLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/schemas/superadmin_settings_configuration_legacy_draft.schemas';
 import { ShieldAlert, Clock, Smartphone, Info, Save } from 'lucide-react';
 
-import type { SuperadminSettingsConfigurationFormProps, SuperadminSettingsConfigurationLegacyDraft } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
+import type { SuperadminSettingsConfigurationFormProps, SuperadminSettingsConfigurationLegacyDraft } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/superadmin_settings_configuration.types';
 
 export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsConfigurationFormProps> = ({ settings, handleSave, saving }) => {
   const id = useId();

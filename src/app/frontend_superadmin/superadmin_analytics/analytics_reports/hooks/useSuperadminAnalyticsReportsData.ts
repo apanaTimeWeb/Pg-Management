@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { MOCK_DASHBOARD_STATS } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/mocks/superadmin_analytics_reports_mock_dashboard_stats';
-import type { SuperadminAnalyticsReportsStats } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
+import type { SuperadminAnalyticsReportsStats } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/superadmin_analytics_reports.types';
 
 export function useSuperadminAnalyticsReportsData() {
   const [stats] = useState<SuperadminAnalyticsReportsStats>(MOCK_DASHBOARD_STATS);

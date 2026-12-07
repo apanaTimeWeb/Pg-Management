@@ -1,6 +1,6 @@
 'use client';
 import { CheckCircle } from 'lucide-react';
-import type {SuperadminPropertiesOnboardingStep} from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/SuperadminPropertiesOnboarding.types';
+import type {SuperadminPropertiesOnboardingStep} from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/superadmin_properties_onboarding.types';
 export function SuperadminPropertiesOnboardingStepper({formStep}:{formStep:SuperadminPropertiesOnboardingStep}){return (<div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 relative mt-2" role="list" aria-label="Onboarding preview steps">
            <div className="hidden lg:block absolute top-[15px] left-[50px] right-[50px] h-0.5 bg-border/50 -z-10"></div>
            {[

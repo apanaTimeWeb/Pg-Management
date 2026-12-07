@@ -51,3 +51,28 @@ describe('Superadmin canonical role structure', () => {
     }
   });
 });
+
+
+it('keeps capability type and constant artifacts canonical without file-wide checking suppressions', () => {
+  const roleFiles = files(root).filter(file => /\.tsx?$/.test(file));
+  for (const file of roleFiles) {
+    const relative = file.slice(root.length + 1).replace(/\\/g, '/');
+    const parts = relative.split('/');
+    const [domain, capability, category] = parts;
+    const name = parts[parts.length - 1] ?? '';
+    if (domain && capability && category && domain !== 'superadmin_navigation' && parts.length >= 4) {
+      const namespace = 'superadmin_' + capability;
+      if (category === 'types') {
+        expect(name.startsWith(namespace), relative).toBe(true);
+        expect(name, relative).toMatch(/^[a-z0-9_]+\.types\.ts$/);
+      }
+      if (category === 'constants') {
+        expect(name.startsWith(namespace), relative).toBe(true);
+        expect(name, relative).toMatch(/^[a-z0-9_]+\.constants\.ts$/);
+      }
+      if (category === 'utils') expect(name, relative).not.toMatch(/\.constants\.ts$/);
+    }
+    const source = readFileSync(file, 'utf8');
+    expect(source, relative).not.toMatch(/^\s*\/\/\s*@ts-(?:nocheck|ignore)\b/m);
+  }
+});

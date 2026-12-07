@@ -1,7 +1,7 @@
 // RESPONSIBILITY: Renders the SuperadminFeatureFlagsControlsHeader component.
 import React from 'react';
 
-import type { SuperadminFeatureFlagsControlsHeaderProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperadminFeatureFlagsControls.types';
+import type { SuperadminFeatureFlagsControlsHeaderProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/superadmin_feature_flags_controls.types';
 
 export const SuperadminFeatureFlagsControlsHeader: React.FC<SuperadminFeatureFlagsControlsHeaderProps> = () => {
   return (

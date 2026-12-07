@@ -1,6 +1,6 @@
 'use client';
 import { AlertCircle, ArrowRightCircle, CheckCircle, Paperclip, Send } from 'lucide-react';
-import type { SuperadminTicketsHelpdeskPreviewDetailProps } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdeskPreviewDetail.types';
+import type { SuperadminTicketsHelpdeskPreviewDetailProps } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/superadmin_tickets_helpdesk_preview_detail.types';
 
 export function SuperadminTicketsHelpdeskPreviewDetail({ selectedTicket, onBack, showSourceThread }: SuperadminTicketsHelpdeskPreviewDetailProps) {
   return (

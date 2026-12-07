@@ -1,7 +1,7 @@
 'use client';
 import { useId } from 'react';
 import type { UseFormRegister } from 'react-hook-form';
-import type { SuperadminPropertiesOnboardingOrganizationDraft as Draft } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/SuperadminPropertiesOnboarding.types';
+import type { SuperadminPropertiesOnboardingOrganizationDraft as Draft } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/superadmin_properties_onboarding.types';
 
 const fields: {key:keyof Draft; label:string; placeholder?:string}[] = [
   {key:'name',label:'PG Name',placeholder:'e.g. Royal Residency'},

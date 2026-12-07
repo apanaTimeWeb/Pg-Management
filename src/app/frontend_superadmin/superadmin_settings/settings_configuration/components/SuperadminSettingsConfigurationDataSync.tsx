@@ -1,6 +1,6 @@
 'use client';
 import { Database, Download, Upload, AlertTriangle } from 'lucide-react';
-import type { SuperadminSettingsConfigurationDataSyncProps } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
+import type { SuperadminSettingsConfigurationDataSyncProps } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/superadmin_settings_configuration.types';
 
 export function SuperadminSettingsConfigurationDataSync(_props: SuperadminSettingsConfigurationDataSyncProps) {
   return (

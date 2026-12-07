@@ -1,7 +1,7 @@
 // RESPONSIBILITY: Renders the SuperadminFeatureFlagsControlsTable component.
 import React from 'react';
 
-import type { SuperadminFeatureFlagsControlsTableProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperadminFeatureFlagsControls.types';
+import type { SuperadminFeatureFlagsControlsTableProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/superadmin_feature_flags_controls.types';
 
 export const SuperadminFeatureFlagsControlsTable: React.FC<SuperadminFeatureFlagsControlsTableProps> = ({ owners, availableFeatures }) => {
   return (

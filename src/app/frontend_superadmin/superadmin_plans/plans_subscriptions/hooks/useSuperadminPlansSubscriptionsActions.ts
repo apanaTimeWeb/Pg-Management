@@ -7,7 +7,7 @@ import { superadminPlansSubscriptionsLegacyDraftSchema } from '@/app/frontend_su
 
 import { plansApi, SuperadminPlansLocalAuditWriteError } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
 
-import type { SuperadminPlansSubscriptionsPlan, SuperadminPlansSubscriptionsLegacyDraft } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
+import type { SuperadminPlansSubscriptionsPlan, SuperadminPlansSubscriptionsLegacyDraft } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/superadmin_plans_subscriptions.types';
 
 export function useSuperadminPlansSubscriptionsActions(refetch: () => void) {
   const [editPlan, setEditPlan] = useState<SuperadminPlansSubscriptionsPlan | null>(null);

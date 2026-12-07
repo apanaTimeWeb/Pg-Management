@@ -1,8 +1,6 @@
-// @ts-nocheck
-// Central repository for all hardcoded mock data used across the Superadmin module.
-// All fields are aligned to match their respective TypeScript interfaces exactly.
-
-// Matches: OwnerDirectoryItem (which extends OwnerProfile + BaseEntity)
+// RESPONSIBILITY: Capability-owned archived dashboard fixture; not a verified API DTO.
+import { MOCK_REQUESTS } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/mocks/superadmin_owners_detail_mock_requests';
+import { MOCK_AUDIT_LOGS } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/mocks/superadmin_owners_detail_mock_audit_logs';
 export const MOCK_DASHBOARD_STATS = {
   activeOwnersCount: 42,
   pendingRequestsCount: 8,

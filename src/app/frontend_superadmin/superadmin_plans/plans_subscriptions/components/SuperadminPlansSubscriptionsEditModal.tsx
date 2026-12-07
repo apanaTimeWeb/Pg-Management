@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Save } from 'lucide-react';
 import { superadminPlansSubscriptionsLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/schemas/superadmin_plans_subscriptions_legacy_draft.schemas';
-import type { SuperadminPlansSubscriptionsEditModalProps, SuperadminPlansSubscriptionsLegacyDraft } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
+import type { SuperadminPlansSubscriptionsEditModalProps, SuperadminPlansSubscriptionsLegacyDraft } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/superadmin_plans_subscriptions.types';
 const fields = [{key:'price',label:'Monthly Price (₹)',min:0},{key:'maxProperties',label:'Properties',min:1},{key:'maxBeds',label:'Beds',min:1},{key:'maxStaff',label:'Staff',min:1}] as const;
 export function SuperadminPlansSubscriptionsEditModal({editPlan,setEditPlan,onSave}:SuperadminPlansSubscriptionsEditModalProps) {
   const id=useId();

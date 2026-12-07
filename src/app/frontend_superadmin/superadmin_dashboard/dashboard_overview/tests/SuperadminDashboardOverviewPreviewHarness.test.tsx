@@ -37,4 +37,9 @@ describe('dashboard/dashboard_overview source preview', () => {
     fireEvent.change(selector,{target:{value:'ACTIVE_RECORDS'}});
     expect(screen.getByText("Total PGs")).toBeTruthy();
   });
+  it('retains independent dashboard overview sections after extraction', () => {
+    render(<SuperadminDashboardOverviewPreviewHarness/>);
+    for (const title of ['Subscription Overview','Financial Overview','Action Alerts','System Health Status']) expect(screen.getByRole('heading',{name:new RegExp(title)})).toBeTruthy();
+    expect(screen.getByRole('button',{name:'Export Report'})).toHaveProperty('disabled',true);
+  });
 });

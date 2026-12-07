@@ -2,7 +2,7 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 
-import type { SuperadminPlansSubscriptionsCardProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
+import type { SuperadminPlansSubscriptionsCardProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/superadmin_plans_subscriptions.types';
 
 export const SuperadminPlansSubscriptionsCard: React.FC<SuperadminPlansSubscriptionsCardProps> = ({ plan, onEditClick }) => {
   return (

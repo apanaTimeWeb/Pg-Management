@@ -34,8 +34,8 @@ Support helpdesk is part of the Superadmin role. Existing UI evidence: Ticket li
 - `mocks/superadmin_tickets_helpdesk_mock_owners.ts`
 - `mocks/superadmin_tickets_helpdesk_mock_tickets.ts`
 - `page.tsx`
-- `types/SuperadminTicketsHelpdesk.types.ts`
-- `utils/SuperadminTicketsHelpdesk.constants.ts`
+- `types/superadmin_tickets_helpdesk.types.ts`
+- `constants/superadmin_tickets_helpdesk.constants.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -175,3 +175,21 @@ Regression source authored, not executed. The NODE_ENV restriction is build-mode
 - Added `api/superadmin_tickets_helpdesk.query_keys.ts`: reserved all/list/detail prefixes and resource identity, scoped by explicit tenant ID, user ID and nullable branch. No demo-derived scope, no request, no live useQuery/useMutation/invalidation; unbound until verified session and endpoint contracts. Scalar filters snapshot and reject nonfinite numbers. Source tests co-located; not executed.
 - Existing harness `SuperadminTicketsHelpdeskPreviewHarness.tsx`: local ACTIVE_RECORDS / EMPTY_DATA switch now uses capability-owned mocks/scenarios registry; NOT MSW. MSW ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, NETWORK_TIMEOUT, UNAUTHORIZED_401, FORBIDDEN_403, exact envelope and dataset scale tiers remain CONTRACT_MISSING / NOT_IMPLEMENTED. Do not register a handler against an empty endpoint map.
 - Dedicated route error fallback (render failures only) now has non-disclosing message and reset callback; inline query error/permission/offline/loading behavior, actual idempotency and tenant-scoped cache invalidation await authoritative contracts. No runtime tests executed.
+
+
+## Closure A1 — legacy fixture type-check enablement
+
+Removed legacy file-wide `@ts-nocheck` from capability-owned fixture literals, preserving data and export names. These inferred fixtures are not verified API DTOs. No compiler or runner executed; type-check results deferred.
+
+
+## Closure A1 — canonical source naming
+
+- Moved types/SuperadminTicketsHelpdesk.types.ts to types/superadmin_tickets_helpdesk.types.ts; direct owning imports updated, exported names and data preserved.
+- Moved utils/SuperadminTicketsHelpdesk.constants.ts to constants/superadmin_tickets_helpdesk.constants.ts; direct owning imports updated, exported names and data preserved.
+- Moved types/SuperadminTicketsHelpdeskPreviewDetail.types.ts to types/superadmin_tickets_helpdesk_preview_detail.types.ts; direct owning imports updated, exported names and data preserved.
+No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.
+
+
+## Closure A1 — local presentation dependency
+
+Replaced the host-wide business status registry with an owning legacy status badge retaining its exact existing mapping and markup. Generic host Pagination remains an explicit dependency. Unknown status fallback and existing visual semantics preserved, including legacy In Progress neutral mapping where applicable; semantic redesign deferred to A2/authoritative contract. Regression source authored, not executed.

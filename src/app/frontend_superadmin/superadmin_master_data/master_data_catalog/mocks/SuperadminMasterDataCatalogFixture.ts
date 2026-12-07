@@ -1,4 +1,4 @@
-import type {SuperadminMasterDataCatalogRecords} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/SuperadminMasterDataCatalog.types';
+import type {SuperadminMasterDataCatalogRecords} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/superadmin_master_data_catalog.types';
 export const SuperadminMasterDataCatalogFixture:SuperadminMasterDataCatalogRecords={
     pgTypes: [ { id: 1, name: 'Boys PG', code: 'BPG', status: 'Active' }, { id: 2, name: 'Girls PG', code: 'GPG', status: 'Active' }, { id: 3, name: 'Co-ed PG', code: 'CPG', status: 'Inactive' } ],
     roomTypes: [ { id: 1, name: 'Single AC', code: 'SAC', status: 'Active' }, { id: 2, name: 'Double Non-AC', code: 'DNAC', status: 'Active' } ],

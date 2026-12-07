@@ -1,9 +1,11 @@
 'use client';
+import { SuperadminPlansSubscriptionsPricingPlansPanel } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsPricingPlansPanel';
+import { SuperadminPlansSubscriptionsActiveSubscriptionsPanel } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsActiveSubscriptionsPanel';
 
 import React, { useState, useEffect } from 'react';
 import { SuperadminPlansSubscriptionsCreatePreview } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsCreatePreview';
 import type { SuperadminPlansSubscriptionsHostInput } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/contracts/host-stubs';
-import { Package, Check, X, Shield, Users, Building, Activity, Copy, Edit, Archive, Play, Pause, ChevronRight, Clock, ShieldCheck, CheckCircle, RefreshCcw, Bell, AlertCircle } from 'lucide-react';
+import { Package, Shield, Users, Activity } from 'lucide-react';
 
 import { SuperadminPlansSubscriptionsRenewalPreview } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsRenewalPreview';
 
@@ -25,26 +27,6 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
 
 
 
-  const plans = [
-    { 
-      name: 'Basic', price: '₹999/mo', yearly: '₹9,990/yr', users: 'Up to 50', pgs: '1 PG', storage: '5 GB', 
-      features: ['Student Management', 'Fees Collection', 'Basic Reports'], 
-      missing: ['Mess Management', 'API Access', 'WhatsApp Alerts'],
-      status: 'Active', color: 'text-info' 
-    },
-    { 
-      name: 'Professional', price: '₹2,499/mo', yearly: '₹24,990/yr', users: 'Up to 250', pgs: '5 PGs', storage: '20 GB', 
-      features: ['Everything in Basic', 'Mess Management', 'WhatsApp Alerts', 'Advanced Analytics'], 
-      missing: ['API Access', 'White-labeling'],
-      status: 'Active', color: 'text-text-primary', popular: true 
-    },
-    { 
-      name: 'Enterprise', price: '₹5,999/mo', yearly: '₹59,990/yr', users: 'Unlimited', pgs: 'Unlimited', storage: '100 GB', 
-      features: ['Everything in Pro', 'API Access', 'White-labeling', 'Dedicated Support Manager'], 
-      missing: [],
-      status: 'Active', color: 'text-warning' 
-    }
-  ];
 
   return (
     <div className="w-full h-full space-y-6 pb-20">
@@ -77,129 +59,10 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
         <div className="w-full flex-1 space-y-6">
           
           {/* PLANS TAB */}
-          {activeTab === 'plans' && (
-            <div className="space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl font-black text-text-primary flex items-center gap-2">
-                  <Package className="w-6 h-6 text-text-primary" /> Active Plans
-                </h2>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {plans.map((plan, i) => (
-                  <div key={i} className={`bg-card border ${plan.popular ? 'border-primary shadow-lg ring-4 ring-border-focus scale-105' : 'border-border shadow-sm'} rounded-3xl p-6 flex flex-col relative overflow-hidden motion-safe:transition-all hover:shadow-xl`}>
-                    {plan.popular && <div className="absolute top-4 right-[-30px] bg-primary-subtle text-text-primary text-[10px] font-black uppercase tracking-wider py-1 px-10 rotate-45">Most Popular</div>}
-                    
-                    <h3 className={`text-2xl font-black mb-1 ${plan.color}`}>{plan.name}</h3>
-                    <div className="flex items-baseline gap-1 mb-4">
-                      <span className="text-3xl font-black text-text-primary">{plan.price.split('/')[0]}</span>
-                      <span className="text-sm font-bold text-text-secondary">/{plan.price.split('/')[1] ?? ''}</span>
-                    </div>
-                    
-                    <div className="space-y-4 flex-1">
-                      <div className="flex justify-between text-sm border-b border-border pb-2">
-                        <span className="text-text-secondary font-medium">Students</span>
-                        <span className="font-bold text-text-primary">{plan.users}</span>
-                      </div>
-                      <div className="flex justify-between text-sm border-b border-border pb-2">
-                        <span className="text-text-secondary font-medium">Max PGs</span>
-                        <span className="font-bold text-text-primary">{plan.pgs}</span>
-                      </div>
-                      <div className="flex justify-between text-sm border-b border-border pb-2">
-                        <span className="text-text-secondary font-medium">Storage</span>
-                        <span className="font-bold text-text-primary">{plan.storage}</span>
-                      </div>
-                      
-                      <div className="pt-2 space-y-2">
-                        {plan.features.map((f, j) => (
-                          <div key={j} className="flex items-start gap-2 text-sm">
-                            <Check className="w-4 h-4 text-success shrink-0 mt-0.5" />
-                            <span className="font-medium text-text-primary">{f}</span>
-                          </div>
-                        ))}
-                        {plan.missing.map((f, j) => (
-                          <div key={j} className="flex items-start gap-2 text-sm opacity-50">
-                            <X className="w-4 h-4 text-danger shrink-0 mt-0.5" />
-                            <span className="font-medium text-text-secondary line-through">{f}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    <div className="mt-8 pt-4 border-t border-border flex gap-2">
-                      <button type="button" disabled aria-disabled="true" className="flex-1 p-2 bg-bg-page hover:bg-primary-subtle text-text-primary rounded-xl font-bold motion-safe:transition-colors tooltip flex justify-center items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Edit Plan"><Edit className="w-4 h-4" /> Edit</button>
-                      <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-info-bg text-info rounded-xl font-bold motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Duplicate"><Copy className="w-4 h-4" /></button>
-                      <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-warning-bg text-warning rounded-xl font-bold motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Archive"><Archive className="w-4 h-4" /></button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+          {activeTab === 'plans' && <SuperadminPlansSubscriptionsPricingPlansPanel />}
 
           {/* SUBSCRIPTIONS TAB */}
-          {activeTab === 'subscriptions' && (
-            <div className="bg-card border border-border rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
-              <h2 className="text-xl font-black text-text-primary mb-6 border-b border-border pb-4 flex items-center gap-2">
-                <Users className="w-6 h-6 text-success" /> Active Subscriptions
-              </h2>
-              
-              <div className="overflow-x-auto">
-                <table aria-label="Subscription &amp; Plans" className="w-full text-left border-collapse whitespace-nowrap">
-                  <thead>
-                    <tr className="border-b border-border">
-                      <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">PG / Owner</th>
-                      <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">Plan & Billing</th>
-                      <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">Dates</th>
-                      <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider text-center">Status</th>
-                      <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider text-right">Manage</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {[
-                      { pg: 'Sunshine Boys PG', owner: 'Rahul Sharma', plan: 'Professional', type: 'Yearly', start: '01 Jan 2026', expiry: '31 Dec 2026', status: 'Active' },
-                      { pg: 'Comfort Girls PG', owner: 'Neha Verma', plan: 'Basic', type: 'Monthly', start: '01 Oct 2026', expiry: '31 Oct 2026', status: 'Trial' },
-                      { pg: 'Elite Stay Co-ed', owner: 'Amit Singh', plan: 'Enterprise', type: 'Yearly', start: '15 Aug 2025', expiry: '14 Aug 2026', status: 'Grace' },
-                      { pg: 'Student Nest PG', owner: 'Vikas Kumar', plan: 'Basic', type: 'Monthly', start: '01 Aug 2026', expiry: '31 Aug 2026', status: 'Suspended' },
-                    ].map((sub, i) => (
-                      <tr key={i} className="hover:bg-bg-page motion-safe:transition-colors">
-                        <td className="py-4 px-4">
-                          <div className="font-bold text-text-primary">{sub.pg}</div>
-                          <div className="text-xs text-text-secondary font-medium">{sub.owner}</div>
-                        </td>
-                        <td className="py-4 px-4">
-                          <div className="font-bold text-text-primary">{sub.plan}</div>
-                          <div className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">{sub.type} Auto-renew</div>
-                        </td>
-                        <td className="py-4 px-4 text-sm font-medium text-text-secondary">
-                          {sub.start} <br/> <span className="text-danger font-bold">Exp: {sub.expiry}</span>
-                        </td>
-                        <td className="py-4 px-4 text-center">
-                          <span className={`inline-flex items-center justify-center px-3 py-1 rounded-lg text-xs font-bold ${
-                            sub.status === 'Active' ? 'bg-success-bg text-success' : 
-                            sub.status === 'Trial' ? 'bg-info-bg text-info' : 
-                            sub.status === 'Grace' ? 'bg-warning-bg text-text-primary' : 
-                            'bg-danger-bg text-danger'
-                          }`}>
-                            {sub.status}
-                          </span>
-                        </td>
-                        <td className="py-4 px-4 text-right">
-                          <select disabled aria-label={`Manage ${sub.pg} (unavailable)`} className="bg-bg-page border border-border text-sm font-bold text-text-primary px-3 py-1.5 rounded-lg outline-none focus:ring-2 focus:ring-primary">
-                             <option>Manage...</option>
-                             <option>Upgrade Plan</option>
-                             <option>Downgrade Plan</option>
-                             <option>Add Grace Period (+7 Days)</option>
-                             <option>Suspend Account</option>
-                          </select>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
+          {activeTab === 'subscriptions' && <SuperadminPlansSubscriptionsActiveSubscriptionsPanel />}
 
           {activeTab === 'features' && <section className="rounded-lg border border-border bg-card p-6 space-y-3"><h2 className="text-xl font-semibold text-text-primary">Feature Access Control</h2><p role="status" className="text-text-secondary">No verified feature-entitlement service or editing panel exists. Review the existing plan features; no access changes are made.</p><button type="button" onClick={() => onViewChange ? onViewChange('plans') : setActiveTab('plans')} className="min-h-11 rounded-md border border-border px-4 text-text-primary">Open pricing plans</button></section>}
           {/* RENEWAL WORKFLOW TAB */}

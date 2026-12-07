@@ -6,7 +6,7 @@ import { Database, UploadCloud, DownloadCloud, CopyX, FileSpreadsheet, FileText,
 import { SuperadminDataGovernanceRecordsImportPanel } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/components/SuperadminDataGovernanceRecordsImportPanel';
 import { SuperadminDataGovernanceRecordsExportPanel } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/components/SuperadminDataGovernanceRecordsExportPanel';
 
-import {SuperadminDataGovernanceRecordsViews} from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/constants/SuperadminDataGovernanceRecordsViews';
+import {SuperadminDataGovernanceRecordsViews} from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/constants/superadmin_data_governance_records_views.constants';
 import type { SuperadminDataGovernanceRecordsHostInput } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/contracts/host-stubs';
 export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery, onNavigate, onViewChange }: SuperadminDataGovernanceRecordsHostInput) {
   const resolvedTab = SuperadminDataGovernanceRecordsViews.find(v=>v.id===tabQuery)?.id??'import';

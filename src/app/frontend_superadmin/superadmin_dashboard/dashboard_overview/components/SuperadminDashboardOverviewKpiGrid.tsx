@@ -4,7 +4,7 @@ import { Users, Building2, DoorOpen, Bed, UserCircle, Activity } from 'lucide-re
 import Link from 'next/link';
 import { SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/config/superadmin_dashboard_overview.url_config';
 
-import type { SuperadminDashboardOverviewKpiGridProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperadminDashboardOverview.types';
+import type { SuperadminDashboardOverviewKpiGridProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/superadmin_dashboard_overview.types';
 
 export const SuperadminDashboardOverviewKpiGrid: React.FC<SuperadminDashboardOverviewKpiGridProps> = ({ data }) => {
   const kpis = [

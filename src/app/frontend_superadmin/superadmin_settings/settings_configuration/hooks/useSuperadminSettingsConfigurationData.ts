@@ -7,7 +7,7 @@ import { superadminSettingsConfigurationLegacyDraftSchema } from '@/app/frontend
 
 import { settingsApi, SuperadminSettingsLocalAuditWriteError } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/api/superadmin_settings_configuration.api';
 
-import type { SuperadminSettingsConfigurationData, SuperadminSettingsConfigurationLegacyDraft } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
+import type { SuperadminSettingsConfigurationData, SuperadminSettingsConfigurationLegacyDraft } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/superadmin_settings_configuration.types';
 
 export function useSuperadminSettingsConfigurationData() {
   const [settings, setSettings] = useState<SuperadminSettingsConfigurationData | null>(null);

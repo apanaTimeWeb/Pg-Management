@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import type { SuperadminOwnersDirectoryHostInput } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/contracts/host-stubs';
 import { UserPlus, Shield, Users, Clock } from 'lucide-react';
-import type { SuperadminOwnersDirectorySample } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
+import type { SuperadminOwnersDirectorySample } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/superadmin_owners_directory_preview.types';
 import { SuperadminOwnersDirectoryList } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryList';
 import { SuperadminOwnersDirectorySelected } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectorySelected';
 import { SuperadminOwnersDirectoryPendingList } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryPendingList';

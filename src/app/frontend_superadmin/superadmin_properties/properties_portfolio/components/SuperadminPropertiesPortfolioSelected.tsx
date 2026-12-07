@@ -1,6 +1,6 @@
 'use client';
 import { ChevronRight, ArrowRightLeft, Edit, Building2, MapPin, Bed, Users, FileText, ShieldAlert } from 'lucide-react';
-import type { SuperadminPropertiesPortfolioSelectedProps } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/SuperadminPropertiesPortfolioPreview.types';
+import type { SuperadminPropertiesPortfolioSelectedProps } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/superadmin_properties_portfolio_preview.types';
 export function SuperadminPropertiesPortfolioSelected({ selectedPG, setSelectedPG }: SuperadminPropertiesPortfolioSelectedProps) {
   return (
          <div className="bg-card border border-border/50 rounded-3xl shadow-lg motion-safe:animate-in motion-safe:slide-in-from-bottom-8 motion-safe:duration-xslow overflow-hidden min-h-[800px] flex flex-col">

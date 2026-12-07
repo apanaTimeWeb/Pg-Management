@@ -1,8 +1,4 @@
-// @ts-nocheck
-// Central repository for all hardcoded mock data used across the Superadmin module.
-// All fields are aligned to match their respective TypeScript interfaces exactly.
-
-// Matches: OwnerDirectoryItem (which extends OwnerProfile + BaseEntity)
+// RESPONSIBILITY: Capability-owned legacy demonstration fixture; inferred source shape, not a verified API DTO.
 export const MOCK_REQUESTS = [
   {
     id: 'req1',
@@ -78,4 +74,3 @@ export const MOCK_REQUESTS = [
   },
 ];
 
-// Matches: SuperAdminPlan

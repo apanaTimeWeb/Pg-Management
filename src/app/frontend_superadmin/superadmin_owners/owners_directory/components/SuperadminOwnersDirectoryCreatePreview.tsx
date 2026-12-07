@@ -1,6 +1,6 @@
 'use client';
 import { UserPlus, ChevronRight } from 'lucide-react';
-import type { SuperadminOwnersDirectoryCreatePreviewProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
+import type { SuperadminOwnersDirectoryCreatePreviewProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/superadmin_owners_directory_preview.types';
 export function SuperadminOwnersDirectoryCreatePreview({ createFlowSteps }: SuperadminOwnersDirectoryCreatePreviewProps) {
   return (
             <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">

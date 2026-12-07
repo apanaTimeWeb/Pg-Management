@@ -3,8 +3,8 @@
 
 import { useState, useEffect } from 'react';
 import { MOCK_OWNERS } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/mocks/superadmin_owners_directory_mock_owners';
-import { ITEMS_PER_PAGE } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/SuperadminOwnersDirectory.constants';
-import type { OwnerDirectoryItem, OwnerStatus } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectory.types';
+import { ITEMS_PER_PAGE } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/constants/superadmin_owners_directory.constants';
+import type { OwnerDirectoryItem, OwnerStatus } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/superadmin_owners_directory.types';
 
 export function useSuperadminOwnersDirectoryData() {
   const [owners] = useState<OwnerDirectoryItem[]>(MOCK_OWNERS);

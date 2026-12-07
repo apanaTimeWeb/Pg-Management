@@ -1,7 +1,7 @@
 // RESPONSIBILITY: Renders the SuperadminSettingsConfigurationHeader component.
 import React from 'react';
 
-import type { SuperadminSettingsConfigurationHeaderProps } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
+import type { SuperadminSettingsConfigurationHeaderProps } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/superadmin_settings_configuration.types';
 
 export const SuperadminSettingsConfigurationHeader: React.FC<SuperadminSettingsConfigurationHeaderProps> = () => {
   return (

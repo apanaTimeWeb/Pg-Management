@@ -1,6 +1,6 @@
 'use client';
 import { Users, Search, Filter, Eye, Edit, ShieldAlert, PowerOff, Key, History, MoreVertical, CheckCircle } from 'lucide-react';
-import type {SuperadminUsersDirectoryRecord,SuperadminUsersDirectoryView} from '@/app/frontend_superadmin/superadmin_users/users_directory/types/SuperadminUsersDirectory.types';
+import type {SuperadminUsersDirectoryRecord,SuperadminUsersDirectoryView} from '@/app/frontend_superadmin/superadmin_users/users_directory/types/superadmin_users_directory.types';
 export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,search,onSearch}:{activeTab:SuperadminUsersDirectoryView;filteredUsers:readonly SuperadminUsersDirectoryRecord[];onSelect:(record:SuperadminUsersDirectoryRecord)=>void;search:string;onSearch:(value:string)=>void}){return (
         <div className="flex min-h-[400px]">
           {/* User Table Area */}

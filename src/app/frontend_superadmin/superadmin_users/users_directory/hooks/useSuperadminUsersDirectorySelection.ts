@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import type {SuperadminUsersDirectoryRecord,SuperadminUsersDirectoryView} from '@/app/frontend_superadmin/superadmin_users/users_directory/types/SuperadminUsersDirectory.types';
+import type {SuperadminUsersDirectoryRecord,SuperadminUsersDirectoryView} from '@/app/frontend_superadmin/superadmin_users/users_directory/types/superadmin_users_directory.types';
 import {SuperadminUsersDirectoryFixture} from '@/app/frontend_superadmin/superadmin_users/users_directory/mocks/SuperadminUsersDirectoryFixture';
 import {filterSuperadminUsersDirectory} from '@/app/frontend_superadmin/superadmin_users/users_directory/utils/SuperadminUsersDirectoryFilter';
 const views:readonly SuperadminUsersDirectoryView[]=['all','students','managers','cooks','pending','suspended'];

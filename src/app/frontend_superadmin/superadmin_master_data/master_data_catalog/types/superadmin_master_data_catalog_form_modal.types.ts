@@ -1,4 +1,4 @@
-import type { SuperadminMasterDataCatalogDraft, SuperadminMasterDataCatalogRecord } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/SuperadminMasterDataCatalog.types';
+import type { SuperadminMasterDataCatalogDraft, SuperadminMasterDataCatalogRecord } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/superadmin_master_data_catalog.types';
 
 export interface SuperadminMasterDataCatalogFormModalProps {
   isOpen: boolean;

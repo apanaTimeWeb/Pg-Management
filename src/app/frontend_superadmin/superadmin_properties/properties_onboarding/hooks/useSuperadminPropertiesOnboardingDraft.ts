@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import type { SuperadminPropertiesOnboardingStep, SuperadminPropertiesOnboardingOrganizationDraft } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/SuperadminPropertiesOnboarding.types';
+import type { SuperadminPropertiesOnboardingStep, SuperadminPropertiesOnboardingOrganizationDraft } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/superadmin_properties_onboarding.types';
 import { superadminPropertiesOnboardingOrganizationSchema } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/schemas/superadmin_properties_onboarding_organization.schemas';
 
 export function useSuperadminPropertiesOnboardingDraft() {

@@ -3,7 +3,7 @@ import { useEffect, useId, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { superadminTicketsHelpdeskLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/schemas/superadmin_tickets_helpdesk_legacy_draft.schemas';
-import type { CreateTicketFormData, SuperadminTicketsHelpdeskCreateModalProps } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';
+import type { CreateTicketFormData, SuperadminTicketsHelpdeskCreateModalProps } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/superadmin_tickets_helpdesk.types';
 export function SuperadminTicketsHelpdeskCreateModal({isOpen,onClose,owners,formData,onSubmit}:SuperadminTicketsHelpdeskCreateModalProps) {
   const id=useId();
   const { register, reset, handleSubmit, setError, formState:{errors,isSubmitting} }=useForm<CreateTicketFormData>({resolver:zodResolver(superadminTicketsHelpdeskLegacyDraftSchema),defaultValues:formData});

@@ -2,9 +2,9 @@
 import React from 'react';
 import { Search } from 'lucide-react';
 
-import { SUPER_ADMIN_OWNERS_STATUS_FILTERS } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/SuperadminOwnersDirectory.constants';
+import { SUPER_ADMIN_OWNERS_STATUS_FILTERS } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/constants/superadmin_owners_directory.constants';
 
-import type { SuperadminOwnersDirectoryFiltersProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectory.types';
+import type { SuperadminOwnersDirectoryFiltersProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/superadmin_owners_directory.types';
 
 export const SuperadminOwnersDirectoryFilters: React.FC<SuperadminOwnersDirectoryFiltersProps> = ({
   statusFilter,

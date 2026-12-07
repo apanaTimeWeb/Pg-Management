@@ -1,5 +1,5 @@
 // Existing capability-owned demonstration records, not a backend DTO.
-import type { OwnerDirectoryItem } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectory.types';
+import type { OwnerDirectoryItem } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/superadmin_owners_directory.types';
 
 export const MOCK_OWNERS: OwnerDirectoryItem[] = [
   {

@@ -27,4 +27,13 @@ describe('feature_flags/feature_flags_controls source preview', () => {
     rerender(<SuperadminFeatureFlagsControlsMain tab="flags" onViewChange={onViewChange}/>);
     expect(screen.getByRole('heading',{name:"Global Feature Flags"})).toBeTruthy();
   });
+  it('retains local switch state when navigating between preview panels', () => {
+    render(<SuperadminFeatureFlagsControlsPreviewHarness tab="flags" />);
+    fireEvent.click(screen.getByRole('switch', {name:'WhatsApp (preview)'}));
+    fireEvent.click(screen.getByRole('button', {name:'System Version'}));
+    expect(screen.getByRole('heading', {name:'System & Versioning'})).toBeTruthy();
+    expect(screen.getByRole('button', {name:'Check for Updates'})).toHaveProperty('disabled', true);
+    fireEvent.click(screen.getByRole('button', {name:'Feature Flags'}));
+    expect(screen.getByRole('switch', {name:'WhatsApp (preview)'})).toHaveProperty('checked', true);
+  });
 });

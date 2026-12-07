@@ -1,5 +1,5 @@
 // Existing capability-owned demonstration records, not a backend DTO.
-import type { SuperadminTicketsHelpdeskTicket } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';
+import type { SuperadminTicketsHelpdeskTicket } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/superadmin_tickets_helpdesk.types';
 
 export const MOCK_TICKETS: SuperadminTicketsHelpdeskTicket[] = [
   {

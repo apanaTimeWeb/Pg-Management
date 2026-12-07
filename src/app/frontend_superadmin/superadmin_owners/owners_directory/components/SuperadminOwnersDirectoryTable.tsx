@@ -2,11 +2,11 @@
 import React from 'react';
 import { Eye, Users } from 'lucide-react';
 
-import { StatusBadge } from '@/components/ui/statusBadgeConfig';
-import { formatINR } from '@/lib/utils/formatters';
+import { SuperadminOwnersDirectoryLegacyStatusBadge } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryLegacyStatusBadge';
+import { superadminOwnersDirectoryFormatCurrency } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/superadmin_owners_directory_currency.utils';
 import { Pagination } from '@/components/ui/Pagination';
 
-import type { SuperadminOwnersDirectoryTableProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectory.types';
+import type { SuperadminOwnersDirectoryTableProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/superadmin_owners_directory.types';
 
 export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryTableProps> = ({
   owners,
@@ -65,10 +65,10 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
                     <div className="text-secondary text-[12px]">{o.bedsCount} Beds ({o.occupancy}% full)</div>
                   </td>
                   <td className="px-6 py-4 text-right font-medium text-success">
-                    {formatINR(o.collectionThisMonth)}
+                    {superadminOwnersDirectoryFormatCurrency(o.collectionThisMonth)}
                   </td>
                   <td className="px-6 py-4 text-center">
-                    <StatusBadge status={o.status} />
+                    <SuperadminOwnersDirectoryLegacyStatusBadge status={o.status} />
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="motion-safe:transition-opacity">

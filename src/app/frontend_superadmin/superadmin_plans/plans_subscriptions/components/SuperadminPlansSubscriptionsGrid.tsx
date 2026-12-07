@@ -3,7 +3,7 @@ import React from 'react';
 
 import { SuperadminPlansSubscriptionsCard } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsCard';
 
-import type { SuperadminPlansSubscriptionsGridProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
+import type { SuperadminPlansSubscriptionsGridProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/superadmin_plans_subscriptions.types';
 
 export const SuperadminPlansSubscriptionsGrid: React.FC<SuperadminPlansSubscriptionsGridProps> = ({ plans, loading, onEditClick }) => {
   if (loading) {

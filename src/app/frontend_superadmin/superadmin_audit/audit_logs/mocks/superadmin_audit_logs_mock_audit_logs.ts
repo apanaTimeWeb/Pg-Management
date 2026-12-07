@@ -1,5 +1,5 @@
 // Existing capability-owned demonstration records, not a backend DTO.
-import type { SuperAdminAuditLog } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperadminAuditLogs.types';
+import type { SuperAdminAuditLog } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/superadmin_audit_logs.types';
 
 export const MOCK_AUDIT_LOGS: SuperAdminAuditLog[] = [
   {

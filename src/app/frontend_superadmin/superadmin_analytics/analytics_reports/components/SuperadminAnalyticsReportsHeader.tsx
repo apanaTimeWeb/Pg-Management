@@ -1,7 +1,7 @@
 // RESPONSIBILITY: Renders the SuperadminAnalyticsReportsHeader component.
 import React from 'react';
 
-import type { SuperadminAnalyticsReportsHeaderProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
+import type { SuperadminAnalyticsReportsHeaderProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/superadmin_analytics_reports.types';
 
 export const SuperadminAnalyticsReportsHeader: React.FC<SuperadminAnalyticsReportsHeaderProps> = () => {
   return (

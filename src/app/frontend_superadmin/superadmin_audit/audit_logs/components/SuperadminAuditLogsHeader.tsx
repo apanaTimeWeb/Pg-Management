@@ -1,7 +1,7 @@
 // RESPONSIBILITY: Renders the SuperadminAuditLogsHeader component.
 import React from 'react';
 
-import type { SuperadminAuditLogsHeaderProps } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperadminAuditLogs.types';
+import type { SuperadminAuditLogsHeaderProps } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/superadmin_audit_logs.types';
 
 export const SuperadminAuditLogsHeader: React.FC<SuperadminAuditLogsHeaderProps> = () => {
   return (

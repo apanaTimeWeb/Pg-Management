@@ -1,7 +1,7 @@
 // RESPONSIBILITY: Renders the SuperadminPlansSubscriptionsHeader component.
 import React from 'react';
 
-import type { SuperadminPlansSubscriptionsHeaderProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
+import type { SuperadminPlansSubscriptionsHeaderProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/superadmin_plans_subscriptions.types';
 
 export const SuperadminPlansSubscriptionsHeader: React.FC<SuperadminPlansSubscriptionsHeaderProps> = () => {
   return (

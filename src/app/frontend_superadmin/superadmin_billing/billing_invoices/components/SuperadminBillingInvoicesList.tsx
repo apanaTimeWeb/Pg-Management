@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Receipt, XCircle, RefreshCcw, Search, Filter, Download, Send, Eye } from 'lucide-react';
-import type { SuperadminBillingInvoicesRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_invoices/types/SuperadminBillingInvoices.types';
+import type { SuperadminBillingInvoicesRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_invoices/types/superadmin_billing_invoices.types';
 export function SuperadminBillingInvoicesList({ records, onSelect }: { records: readonly SuperadminBillingInvoicesRecord[]; onSelect: (record: SuperadminBillingInvoicesRecord) => void }) {
   const [search, setSearch] = useState('');
   const visibleRecords = records.filter(record => record.id.toLowerCase().includes(search.trim().toLowerCase()));

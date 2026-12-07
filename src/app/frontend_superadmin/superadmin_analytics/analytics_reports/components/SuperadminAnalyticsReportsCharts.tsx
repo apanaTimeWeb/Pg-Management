@@ -4,7 +4,7 @@ import React from 'react';
 import { AreaChart } from '@/components/ui/charts/AreaChart';
 import { DonutChart } from '@/components/ui/charts/DonutChart';
 
-import type { SuperadminAnalyticsReportsChartsProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
+import type { SuperadminAnalyticsReportsChartsProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/superadmin_analytics_reports.types';
 
 export const SuperadminAnalyticsReportsCharts: React.FC<SuperadminAnalyticsReportsChartsProps> = ({ revenueData, planData }) => {
   return (

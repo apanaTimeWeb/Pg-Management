@@ -1,5 +1,5 @@
 'use client';
-import type { SuperadminDashboardOverviewData } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperadminDashboardOverview.types';
+import type { SuperadminDashboardOverviewData } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/superadmin_dashboard_overview.types';
 
 // The former hook queried all browser-stored users, properties, payments, tickets and logs.
 // No tenant-scoped, server-authorized aggregate contract exists. Retain the presentation

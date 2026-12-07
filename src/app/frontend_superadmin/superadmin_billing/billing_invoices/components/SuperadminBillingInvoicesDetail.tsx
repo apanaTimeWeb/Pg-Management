@@ -1,6 +1,6 @@
 'use client';
 import { Download, Send } from 'lucide-react';
-import type { SuperadminBillingInvoicesRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_invoices/types/SuperadminBillingInvoices.types';
+import type { SuperadminBillingInvoicesRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_invoices/types/superadmin_billing_invoices.types';
 export function SuperadminBillingInvoicesDetail({ selectedInvoice, onBack }: { selectedInvoice: SuperadminBillingInvoicesRecord; onBack: () => void }) {
   return (
   <div className="flex flex-col h-full motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-slow">

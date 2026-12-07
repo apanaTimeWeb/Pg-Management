@@ -1,7 +1,7 @@
 'use client';
 import {useState,useEffect} from 'react';
-import {SuperadminMasterDataCatalogCategories} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/constants/SuperadminMasterDataCatalogCategories';
-import type {SuperadminMasterDataCatalogDraft,SuperadminMasterDataCatalogRecord,SuperadminMasterDataCatalogRecords} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/SuperadminMasterDataCatalog.types';
+import {SuperadminMasterDataCatalogCategories} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/constants/superadmin_master_data_catalog_categories.constants';
+import type {SuperadminMasterDataCatalogDraft,SuperadminMasterDataCatalogRecord,SuperadminMasterDataCatalogRecords} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/superadmin_master_data_catalog.types';
 import {SuperadminMasterDataCatalogFixture} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/mocks/SuperadminMasterDataCatalogFixture';
 import { superadminMasterDataCatalogDraftSchema } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/schemas/superadmin_master_data_catalog_draft.schemas';
 export function useSuperadminMasterDataCatalogState(tab?: string){

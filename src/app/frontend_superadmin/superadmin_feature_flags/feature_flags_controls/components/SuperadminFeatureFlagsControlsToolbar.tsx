@@ -2,7 +2,7 @@
 import React from 'react';
 import { Search, Settings2 } from 'lucide-react';
 
-import type { SuperadminFeatureFlagsControlsToolbarProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperadminFeatureFlagsControls.types';
+import type { SuperadminFeatureFlagsControlsToolbarProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/superadmin_feature_flags_controls.types';
 
 export const SuperadminFeatureFlagsControlsToolbar: React.FC<SuperadminFeatureFlagsControlsToolbarProps> = ({ search, setSearch }) => {
   return (

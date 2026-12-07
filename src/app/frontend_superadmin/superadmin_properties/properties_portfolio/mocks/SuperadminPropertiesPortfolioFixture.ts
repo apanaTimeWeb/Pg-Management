@@ -1,5 +1,5 @@
 // Existing sample records, not a live property portfolio.
-import type {SuperadminPropertiesPortfolioRecord} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/SuperadminPropertiesPortfolio.types';
+import type {SuperadminPropertiesPortfolioRecord} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/superadmin_properties_portfolio.types';
 export const SuperadminPropertiesPortfolioFixture:readonly SuperadminPropertiesPortfolioRecord[]=[
     { id: 'PG-001', name: 'Sunshine Boys PG', owner: 'Rahul Sharma', mobile: '+91 9876543210', email: 'rahul@sunshine.com', city: 'Gurugram', totalBeds: 50, occupiedBeds: 45, status: 'Active', plan: 'Professional', type: 'Boys', created: '01 Jan 2026' },
     { id: 'PG-002', name: 'Comfort Girls PG', owner: 'Neha Verma', mobile: '+91 9123456789', email: 'neha@comfort.com', city: 'Delhi', totalBeds: 100, occupiedBeds: 90, status: 'Active', plan: 'Basic', type: 'Girls', created: '15 Feb 2026' },

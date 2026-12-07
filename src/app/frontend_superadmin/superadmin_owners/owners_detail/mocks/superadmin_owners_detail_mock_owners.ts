@@ -1,5 +1,5 @@
 // Existing owner-detail demonstration fixture, not a production identity contract.
-import type { OwnerProfile } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/types/SuperadminOwnersDetail.types';
+import type { OwnerProfile } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/types/superadmin_owners_detail.types';
 export const MOCK_OWNERS = [
   {
     id: '1',

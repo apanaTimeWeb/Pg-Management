@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/config/superadmin_dashboard_overview.url_config';
 import { ArrowUpRight } from 'lucide-react';
 
-import type { SuperadminDashboardOverviewLatestRequestsTableProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperadminDashboardOverview.types';
+import type { SuperadminDashboardOverviewLatestRequestsTableProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/superadmin_dashboard_overview.types';
 
 export const SuperadminDashboardOverviewLatestRequestsTable: React.FC<SuperadminDashboardOverviewLatestRequestsTableProps> = ({ requests }) => {
   return (

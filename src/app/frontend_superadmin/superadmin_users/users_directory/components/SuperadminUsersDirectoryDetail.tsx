@@ -1,6 +1,6 @@
 'use client';
 import { Edit, ShieldAlert, PowerOff, Key, History, GraduationCap, MapPin, CheckCircle, Building } from 'lucide-react';
-import type {SuperadminUsersDirectoryRecord} from '@/app/frontend_superadmin/superadmin_users/users_directory/types/SuperadminUsersDirectory.types';
+import type {SuperadminUsersDirectoryRecord} from '@/app/frontend_superadmin/superadmin_users/users_directory/types/superadmin_users_directory.types';
 export function SuperadminUsersDirectoryDetail({selectedUser,onBack}:{selectedUser:SuperadminUsersDirectoryRecord;onBack:()=>void}){return (
         
         <div className="bg-card border border-border rounded-3xl shadow-sm motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-slow flex flex-col min-h-[700px]">

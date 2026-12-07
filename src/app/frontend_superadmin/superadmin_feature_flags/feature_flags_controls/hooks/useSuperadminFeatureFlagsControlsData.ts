@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 
 import { MOCK_OWNERS } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/mocks/superadmin_feature_flags_controls_mock_owners';
 
-import type { SuperadminFeatureFlagsControlsOwner } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperadminFeatureFlagsControls.types';
+import type { SuperadminFeatureFlagsControlsOwner } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/superadmin_feature_flags_controls.types';
 
 export function useSuperadminFeatureFlagsControlsData() {
   const [owners] = useState<SuperadminFeatureFlagsControlsOwner[]>(()=>MOCK_OWNERS.map(({id,businessName,planId})=>({id,businessName,planId})));

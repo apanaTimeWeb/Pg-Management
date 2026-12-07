@@ -29,4 +29,10 @@ describe('plans/plans_subscriptions source preview', () => {
     rerender(<SuperadminPlansSubscriptionsMain tab="plans" onViewChange={onViewChange}/>);
     expect(screen.getByRole('heading',{name:"Active Plans"})).toBeTruthy();
   });
+  it('preserves disabled pricing and subscription actions after extraction', () => {
+    const { rerender } = render(<SuperadminPlansSubscriptionsPreviewHarness tab="plans"/>);
+    expect(screen.getAllByRole('button',{name:'Edit'}).every(button => button.hasAttribute('disabled'))).toBe(true);
+    rerender(<SuperadminPlansSubscriptionsPreviewHarness tab="subscriptions"/>);
+    expect(screen.getByRole('combobox',{name:'Manage Sunshine Boys PG (unavailable)'})).toHaveProperty('disabled',true);
+  });
 });

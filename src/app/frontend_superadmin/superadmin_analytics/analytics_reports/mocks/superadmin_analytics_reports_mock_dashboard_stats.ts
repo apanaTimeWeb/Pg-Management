@@ -1,6 +1,6 @@
 import { MOCK_REQUESTS } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/mocks/superadmin_analytics_reports_mock_requests';
 import { MOCK_AUDIT_LOGS } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/mocks/superadmin_analytics_reports_mock_audit_logs';
-import type { SuperadminAnalyticsReportsStats } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
+import type { SuperadminAnalyticsReportsStats } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/superadmin_analytics_reports.types';
 
 // Existing local analytics snapshot; not a live response.
 export const MOCK_DASHBOARD_STATS = {

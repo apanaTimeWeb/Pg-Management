@@ -2,7 +2,7 @@
 import React from 'react';
 import { Plus } from 'lucide-react';
 
-import type { SuperadminTicketsHelpdeskHeaderProps } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';
+import type { SuperadminTicketsHelpdeskHeaderProps } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/superadmin_tickets_helpdesk.types';
 
 export const SuperadminTicketsHelpdeskHeader: React.FC<SuperadminTicketsHelpdeskHeaderProps> = ({ onCreateClick }) => {
   return (

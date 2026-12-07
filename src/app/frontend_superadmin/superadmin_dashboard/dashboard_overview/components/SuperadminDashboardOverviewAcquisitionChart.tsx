@@ -3,7 +3,7 @@ import React from 'react';
 
 import { BarChart } from '@/components/ui/charts/BarChart';
 
-import type { SuperadminDashboardOverviewAcquisitionChartProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperadminDashboardOverview.types';
+import type { SuperadminDashboardOverviewAcquisitionChartProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/superadmin_dashboard_overview.types';
 
 export const SuperadminDashboardOverviewAcquisitionChart: React.FC<SuperadminDashboardOverviewAcquisitionChartProps> = ({ data }) => {
   return (

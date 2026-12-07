@@ -5,8 +5,8 @@ import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { MOCK_TICKETS } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/mocks/superadmin_tickets_helpdesk_mock_tickets';
 import { MOCK_OWNERS } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/mocks/superadmin_tickets_helpdesk_mock_owners';
-import { SUPER_ADMIN_TICKETS_ITEMS_PER_PAGE } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/utils/SuperadminTicketsHelpdesk.constants';
-import type { SuperadminTicketsHelpdeskTicket, TicketOwnerContext } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';
+import { SUPER_ADMIN_TICKETS_ITEMS_PER_PAGE } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/constants/superadmin_tickets_helpdesk.constants';
+import type { SuperadminTicketsHelpdeskTicket, TicketOwnerContext } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/superadmin_tickets_helpdesk.types';
 
 export function useSuperadminTicketsHelpdeskData() {
   const [tickets] = useState<SuperadminTicketsHelpdeskTicket[]>(MOCK_TICKETS);

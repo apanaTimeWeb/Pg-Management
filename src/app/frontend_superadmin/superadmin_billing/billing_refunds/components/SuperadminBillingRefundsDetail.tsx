@@ -1,6 +1,6 @@
 'use client';
 import { CheckCircle, AlertCircle, RefreshCcw, Send, Eye, X, Check } from 'lucide-react';
-import type { SuperadminBillingRefundsRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_refunds/types/SuperadminBillingRefunds.types';
+import type { SuperadminBillingRefundsRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_refunds/types/superadmin_billing_refunds.types';
 export function SuperadminBillingRefundsDetail({ selectedRefund, onBack }: { selectedRefund: SuperadminBillingRefundsRecord; onBack: () => void }) {
   return (
   <div className="flex flex-col h-full motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-slow">

@@ -2,9 +2,9 @@
 import React from 'react';
 import { Search } from 'lucide-react';
 
-import { StatusBadge } from '@/components/ui/statusBadgeConfig';
+import { SuperadminTicketsHelpdeskLegacyStatusBadge } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/components/SuperadminTicketsHelpdeskLegacyStatusBadge';
 import { Pagination } from '@/components/ui/Pagination';
-import { type SuperadminTicketsHelpdeskTableProps, type SuperadminTicketsHelpdeskTicket } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';
+import { type SuperadminTicketsHelpdeskTableProps, type SuperadminTicketsHelpdeskTicket } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/superadmin_tickets_helpdesk.types';
 
 const PriorityBadge = ({ p }: { p: string }) => {
   const color = p === 'High' ? 'text-danger' : p === 'Medium' ? 'text-warning' : 'text-success';
@@ -82,7 +82,7 @@ export const SuperadminTicketsHelpdeskTable: React.FC<SuperadminTicketsHelpdeskT
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex flex-col items-end gap-2">
-                        <StatusBadge status={t.status} />
+                        <SuperadminTicketsHelpdeskLegacyStatusBadge status={t.status} />
                         <select 
                           aria-label={`Status for ${t.title}`}
                           value={t.status}

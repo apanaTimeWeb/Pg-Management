@@ -4,10 +4,10 @@ import { useSuperadminMasterDataCatalogDialog } from '@/app/frontend_superadmin/
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { superadminMasterDataCatalogDraftSchema } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/schemas/superadmin_master_data_catalog_draft.schemas';
-import type { SuperadminMasterDataCatalogFormModalProps } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/SuperadminMasterDataCatalogFormModal.types';
+import type { SuperadminMasterDataCatalogFormModalProps } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/superadmin_master_data_catalog_form_modal.types';
 import { X, Save, AlertCircle } from 'lucide-react';
 
-import type {SuperadminMasterDataCatalogDraft} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/SuperadminMasterDataCatalog.types';
+import type {SuperadminMasterDataCatalogDraft} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/superadmin_master_data_catalog.types';
 
 export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, editData, activeMasterLabel }: SuperadminMasterDataCatalogFormModalProps) {
   const id = useId();

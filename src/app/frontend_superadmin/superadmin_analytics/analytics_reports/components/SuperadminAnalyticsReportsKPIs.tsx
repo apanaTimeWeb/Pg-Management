@@ -2,7 +2,7 @@
 import React from 'react';
 import { TrendingUp, Users, Activity, CreditCard, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 
-import type { SuperadminAnalyticsReportsKPIsProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
+import type { SuperadminAnalyticsReportsKPIsProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/superadmin_analytics_reports.types';
 
 export const SuperadminAnalyticsReportsKPIs: React.FC<SuperadminAnalyticsReportsKPIsProps> = ({ stats }) => {
   const kpis = [

@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import type {SuperadminPropertiesPortfolioRecord,SuperadminPropertiesPortfolioView} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/SuperadminPropertiesPortfolio.types';
+import type {SuperadminPropertiesPortfolioRecord,SuperadminPropertiesPortfolioView} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/superadmin_properties_portfolio.types';
 import {SuperadminPropertiesPortfolioFixture} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/mocks/SuperadminPropertiesPortfolioFixture';
 import {filterSuperadminPropertiesPortfolio} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/utils/SuperadminPropertiesPortfolioFilter';
 const views:readonly SuperadminPropertiesPortfolioView[]=['all','pending','suspended','archived','add'];

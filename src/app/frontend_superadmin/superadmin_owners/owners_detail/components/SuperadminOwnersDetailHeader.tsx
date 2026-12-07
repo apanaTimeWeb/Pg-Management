@@ -3,7 +3,7 @@ import React from 'react';
 import { SUPERADMIN_OWNERS_DETAIL_ROUTES } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/config/superadmin_owners_detail.url_config';
 import { ArrowLeft, AlertTriangle } from 'lucide-react';
 
-import type { Owner360Data } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/types/SuperadminOwnersDetail.types';
+import type { Owner360Data } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/types/superadmin_owners_detail.types';
 
 export const SuperadminOwnersDetailHeader: React.FC<{ data: Owner360Data; backLink?: React.ReactNode }> = ({ data, backLink }) => {
   const { owner, user, subscription } = data;

@@ -1,5 +1,5 @@
 // Existing capability-owned demonstration records, not a backend DTO.
-import type { SuperadminPlansSubscriptionsPlan } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
+import type { SuperadminPlansSubscriptionsPlan } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/superadmin_plans_subscriptions.types';
 
 export const MOCK_PLANS: SuperadminPlansSubscriptionsPlan[] = [
   {

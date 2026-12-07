@@ -31,7 +31,7 @@ Feature controls is part of the Superadmin role. Existing UI evidence: Feature f
 - `loading.tsx`
 - `mocks/superadmin_feature_flags_controls_mock_owners.ts`
 - `page.tsx`
-- `types/SuperadminFeatureFlagsControls.types.ts`
+- `types/superadmin_feature_flags_controls.types.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -138,3 +138,19 @@ Legacy owner entitlement table displays unavailable rather than random check sta
 - Added `api/superadmin_feature_flags_controls.query_keys.ts`: reserved all/list/detail prefixes and resource identity, scoped by explicit tenant ID, user ID and nullable branch. No demo-derived scope, no request, no live useQuery/useMutation/invalidation; unbound until verified session and endpoint contracts. Scalar filters snapshot and reject nonfinite numbers. Source tests co-located; not executed.
 - Existing harness `SuperadminFeatureFlagsControlsPreviewHarness.tsx`: local presentation preview; no complete HTTP scenario selector. MSW ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, NETWORK_TIMEOUT, UNAUTHORIZED_401, FORBIDDEN_403, exact envelope and dataset scale tiers remain CONTRACT_MISSING / NOT_IMPLEMENTED. Do not register a handler against an empty endpoint map.
 - Dedicated route error fallback (render failures only) now has non-disclosing message and reset callback; inline query error/permission/offline/loading behavior, actual idempotency and tenant-scoped cache invalidation await authoritative contracts. No runtime tests executed.
+
+
+## Closure A1 — preview architecture
+
+Extracted owning child components `SuperadminFeatureFlagsControlsPreviewHeader.tsx`, `SuperadminFeatureFlagsControlsFlagsPanel.tsx`, `SuperadminFeatureFlagsControlsSystemVersionPanel.tsx` from `SuperadminFeatureFlagsControlsMain.tsx`. Existing preview markup, sample values, disabled operations, selector semantics and state ownership retained; only local child imports added. Added one regression case to existing preview harness test; not executed. No endpoint or host contract change.
+
+
+## Closure A1 — legacy fixture type-check enablement
+
+Removed legacy file-wide `@ts-nocheck` from capability-owned fixture literals, preserving data and export names. These inferred fixtures are not verified API DTOs. No compiler or runner executed; type-check results deferred.
+
+
+## Closure A1 — canonical source naming
+
+- Moved types/SuperadminFeatureFlagsControls.types.ts to types/superadmin_feature_flags_controls.types.ts; direct owning imports updated, exported names and data preserved.
+No compatibility re-export facade introduced. Exact role graph checked; external inbound search is bounded, not runtime proof.

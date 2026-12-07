@@ -1,6 +1,6 @@
 'use client';
 import { AlertCircle } from 'lucide-react';
-import type { SuperadminBillingRefundsRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_refunds/types/SuperadminBillingRefunds.types';
+import type { SuperadminBillingRefundsRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_refunds/types/superadmin_billing_refunds.types';
 export function SuperadminBillingRefundsList({ records, onSelect }: { records: readonly SuperadminBillingRefundsRecord[]; onSelect: (record: SuperadminBillingRefundsRecord) => void }) {
   return (
   <div className="flex flex-col h-full">

@@ -2,7 +2,7 @@
 import React from 'react';
 import { Building2 } from 'lucide-react';
 
-import type { SuperadminAnalyticsReportsTopPropertiesProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
+import type { SuperadminAnalyticsReportsTopPropertiesProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/superadmin_analytics_reports.types';
 
 export const SuperadminAnalyticsReportsTopProperties: React.FC<SuperadminAnalyticsReportsTopPropertiesProps> = () => {
   return (

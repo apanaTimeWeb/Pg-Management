@@ -4,7 +4,7 @@ import { Shield, Clock } from 'lucide-react';
 
 import { Pagination } from '@/components/ui/Pagination';
 
-import type { SuperadminAuditLogsTimelineProps } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperadminAuditLogs.types';
+import type { SuperadminAuditLogsTimelineProps } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/superadmin_audit_logs.types';
 
 export const SuperadminAuditLogsTimeline: React.FC<SuperadminAuditLogsTimelineProps> = ({ logs, currentPage, totalPages, setCurrentPage }) => {
   return (
