@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import type { SuperadminAnalyticsReportsHostInput } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/contracts/host-stubs';
 import { BarChart3, Building2, Users, Package, DollarSign, Activity, Calendar, Download, Filter, Search } from 'lucide-react';
 
 import { SuperadminAnalyticsReportsPgPreview } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/components/SuperadminAnalyticsReportsPgPreview';
@@ -10,9 +10,7 @@ import { SuperadminAnalyticsReportsSubscriptionPreview } from '@/app/frontend_su
 import { SuperadminAnalyticsReportsFinancialPreview } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/components/SuperadminAnalyticsReportsFinancialPreview';
 import { SuperadminAnalyticsReportsOperationalPreview } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/components/SuperadminAnalyticsReportsOperationalPreview';
 
-export function SuperadminAnalyticsReportsMain() {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams?.get('tab');
+export function SuperadminAnalyticsReportsMain({ tab: tabQuery }: SuperadminAnalyticsReportsHostInput = {}) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'pg');
 
   useEffect(() => {

@@ -15,6 +15,11 @@ portability_score: "NOT_VERIFIED/8"
 
 Platform analytics is part of the Superadmin role. Existing UI evidence: PG reports; user reports; subscription reports; financial reports; operations reports. Existing component and mock dashboard statistics; reporting API not verified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Next.js page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; the first tab value is passed as an optional string. `SuperadminAnalyticsReportsHostInput` in `contracts/host-stubs.d.ts` is consumed by the workspace and preview. Existing default, local tab state and archive selection remain unchanged.
+- This is a route presentation contract only. Other retained adapters and hooks require independent host dependency review; verified analytics data, reporting, authorization and tenant contracts remain CONTRACT_MISSING. Theme tokens are supplied by host CSS. No API or authentication ambient declaration is fabricated.
+
 ### Physical source inventory
 - `components/SuperadminAnalyticsReportsCharts.tsx`
 - `components/SuperadminAnalyticsReportsHeader.tsx`
@@ -113,7 +118,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminAnalyticsReportsPreviewHarness.tsx`. Regression test: `tests/SuperadminAnalyticsReportsPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_analytics/analytics_reports/tests/SuperadminAnalyticsReportsPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Next.js navigation is supplied by a test-only route shim. Existing chart primitives: `@/components/ui/charts/AreaChart`, `@/components/ui/charts/DonutChart`. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminAnalyticsReportsPreviewHarness.tsx`. Regression test: `tests/SuperadminAnalyticsReportsPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_analytics/analytics_reports/tests/SuperadminAnalyticsReportsPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Route input is explicit; the preview test no longer mocks Next navigation. Existing chart primitives: `@/components/ui/charts/AreaChart`, `@/components/ui/charts/DonutChart`. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
