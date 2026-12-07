@@ -23,6 +23,7 @@ export function SuperadminAuditSecurityMain() {
 
   return (
     <div className="w-full h-full space-y-6">
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Demonstration workspace. Sample values are not live records. Disabled actions require a verified service or completed workflow.</p>
       
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
@@ -87,7 +88,7 @@ export function SuperadminAuditSecurityMain() {
                     <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
                     <input type="text" placeholder="Search by Who, What, PG..." className="pl-9 pr-4 py-2 bg-bg-page border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-info font-medium" />
                   </div>
-                  <button className="p-2 border border-border/50 bg-bg-page rounded-xl text-secondary hover:text-primary transition-colors">
+                  <button disabled type="button" title="Unavailable: verified service or workflow required" className="p-2 border border-border/50 bg-bg-page rounded-xl text-secondary hover:text-primary transition-colors">
                     <Filter className="w-4 h-4" />
                   </button>
                 </div>
@@ -124,7 +125,7 @@ export function SuperadminAuditSecurityMain() {
                         </p>
                       </div>
                       <div className="text-right">
-                        <button className="text-info font-bold text-xs hover:underline flex items-center justify-end gap-1 w-full"><Eye className="w-3 h-3" /> Details</button>
+                        <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-info font-bold text-xs hover:underline flex items-center justify-end gap-1 w-full"><Eye className="w-3 h-3" /> Details</button>
                         <p className="text-[10px] text-secondary mt-1">{log.device} • {log.ip}</p>
                       </div>
                     </div>
@@ -216,7 +217,7 @@ export function SuperadminAuditSecurityMain() {
                         <p className="text-xs text-secondary uppercase font-bold tracking-wider mb-1">Last Active</p>
                         <p className={`text-sm font-bold ${session.lastActive === 'Active Now' ? 'text-success' : 'text-primary'}`}>{session.lastActive}</p>
                       </div>
-                      <button className="bg-danger-bg text-danger hover:bg-danger hover:text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 transition-all shadow-sm text-xs border border-transparent hover:border-danger/30">
+                      <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-danger-bg text-danger hover:bg-danger hover:text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 transition-all shadow-sm text-xs border border-transparent hover:border-danger/30">
                         <UserX className="w-4 h-4" /> Force Logout
                       </button>
                     </div>
@@ -232,7 +233,7 @@ export function SuperadminAuditSecurityMain() {
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-danger-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-danger mb-6 border-b border-danger/20 pb-4 flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2"><ShieldAlert className="w-6 h-6" /> Security Alerts</div>
-                <button className="text-sm font-bold text-danger hover:bg-danger-bg px-3 py-1.5 rounded-lg transition-colors">
+                <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-sm font-bold text-danger hover:bg-danger-bg px-3 py-1.5 rounded-lg transition-colors">
                   Dismiss All
                 </button>
               </h2>
@@ -256,8 +257,8 @@ export function SuperadminAuditSecurityMain() {
                       </div>
                       <p className="text-sm text-primary font-medium">{alert.desc}</p>
                       <div className="mt-4 flex gap-3">
-                        <button className={`px-4 py-1.5 rounded-lg text-xs font-bold ${alert.type === 'Critical' ? 'bg-danger text-white' : alert.type === 'High' ? 'bg-warning text-warning-fg' : 'bg-info text-white'}`}>Investigate</button>
-                        <button className="px-4 py-1.5 rounded-lg text-xs font-bold bg-bg-card border border-border hover:bg-border/50 text-secondary transition-colors">Dismiss</button>
+                        <button disabled type="button" title="Unavailable: verified service or workflow required" className={`px-4 py-1.5 rounded-lg text-xs font-bold ${alert.type === 'Critical' ? 'bg-danger text-white' : alert.type === 'High' ? 'bg-warning text-warning-fg' : 'bg-info text-white'}`}>Investigate</button>
+                        <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-1.5 rounded-lg text-xs font-bold bg-bg-card border border-border hover:bg-border/50 text-secondary transition-colors">Dismiss</button>
                       </div>
                     </div>
                   </div>

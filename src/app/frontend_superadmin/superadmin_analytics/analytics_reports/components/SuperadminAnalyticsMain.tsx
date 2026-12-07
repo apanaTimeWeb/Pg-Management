@@ -24,6 +24,7 @@ export function SuperadminAnalyticsMain() {
 
   return (
     <div className="w-full h-full space-y-6 pb-20">
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Demonstration workspace. Sample values are not live records. Disabled actions require a verified service or completed workflow.</p>
       
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
@@ -65,7 +66,7 @@ export function SuperadminAnalyticsMain() {
               </select>
             </div>
             
-            <button className="bg-white/20 backdrop-blur text-white border border-white/30 px-4 py-2 rounded-xl text-sm font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2">
+            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-white/20 backdrop-blur text-white border border-white/30 px-4 py-2 rounded-xl text-sm font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2">
               <Download className="w-4 h-4" /> Export Report
             </button>
           </div>

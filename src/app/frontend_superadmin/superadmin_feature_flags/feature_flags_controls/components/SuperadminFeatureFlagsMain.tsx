@@ -33,6 +33,7 @@ export function SuperadminFeatureFlagsMain() {
 
   return (
     <div className="w-full h-full space-y-6">
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Demonstration workspace. Sample values are not live records. Disabled actions require a verified service or completed workflow.</p>
       
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
@@ -164,7 +165,7 @@ export function SuperadminFeatureFlagsMain() {
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-success-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2"><Server className="w-6 h-6 text-success" /> System & Versioning</div>
-                <button className="flex items-center gap-2 px-4 py-2 bg-theme-primary text-white text-sm font-bold rounded-xl shadow-md hover:bg-theme-primary-hover transition-colors">
+                <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 px-4 py-2 bg-theme-primary text-white text-sm font-bold rounded-xl shadow-md hover:bg-theme-primary-hover transition-colors">
                   <RotateCw className="w-4 h-4" /> Check for Updates
                 </button>
               </h2>
@@ -198,10 +199,10 @@ export function SuperadminFeatureFlagsMain() {
                   </div>
                   <p className="text-sm text-secondary font-medium mb-4">This update includes the new AI Insights engine and minor UI improvements for the Student Dashboard.</p>
                   <div className="flex items-center gap-4">
-                    <button className="bg-bg-page border border-border hover:border-theme-primary hover:text-theme-primary text-primary px-5 py-2 rounded-xl font-bold flex items-center gap-2 transition-all text-sm">
+                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-bg-page border border-border hover:border-theme-primary hover:text-theme-primary text-primary px-5 py-2 rounded-xl font-bold flex items-center gap-2 transition-all text-sm">
                       <DownloadCloud className="w-4 h-4" /> Download & Install
                     </button>
-                    <button className="text-theme-primary font-bold text-sm hover:underline">Read Changelog</button>
+                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-theme-primary font-bold text-sm hover:underline">Read Changelog</button>
                   </div>
                 </div>
 

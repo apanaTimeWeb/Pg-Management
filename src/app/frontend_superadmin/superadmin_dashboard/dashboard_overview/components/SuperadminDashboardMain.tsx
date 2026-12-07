@@ -36,6 +36,7 @@ export function SuperadminDashboardMain() {
 
   return (
     <div className="w-full h-full space-y-6 pb-20">
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Demonstration workspace. Sample values are not live records. Disabled actions require a verified service or completed workflow.</p>
       
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
@@ -63,10 +64,10 @@ export function SuperadminDashboardMain() {
                <option className="text-black">This Month</option>
                <option className="text-black">This Year</option>
             </select>
-            <button className="bg-white/20 backdrop-blur text-white border border-white/30 p-3 rounded-xl font-bold shadow-md hover:bg-white/30 transition-colors tooltip" title="Refresh Dashboard">
+            <button disabled type="button" className="bg-white/20 backdrop-blur text-white border border-white/30 p-3 rounded-xl font-bold shadow-md hover:bg-white/30 transition-colors tooltip" title="Refresh Dashboard">
               <RefreshCcw className="w-5 h-5" />
             </button>
-            <button className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2">
+            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2">
               <Download className="w-5 h-5" /> Export Report
             </button>
           </div>
