@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Executive dashboard is part of the Superadmin role. Existing UI evidence: KPIs; acquisition chart; latest requests. Existing dashboard adapter reads mock statistics. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `api/SuperadminPlatform.ts`
+- `api/superadmin_dashboard_overview.api.ts`
 - `components/SuperadminDashboardOverviewAcquisitionChart.tsx`
 - `components/SuperadminDashboardOverviewKpiGrid.tsx`
 - `components/SuperadminDashboardOverviewLatestRequestsTable.tsx`
@@ -48,7 +48,7 @@ Domain entry: `/frontend_superadmin/superadmin_dashboard`. Canonical route: `/fr
 
 ## 4. API Contract & UI Data Requirements
 
-Canonical route contract: `config/superadmin_dashboard_overview.url_config.ts`. Existing local adapter files: `api/SuperadminPlatform.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
+Canonical route contract: `config/superadmin_dashboard_overview.url_config.ts`. Existing local adapter files: `api/superadmin_dashboard_overview.api.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
 
 ## 5. Query Key Registry & Server State
 
