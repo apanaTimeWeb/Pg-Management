@@ -1,5 +1,5 @@
 import { describe,expect,it } from 'vitest';
-import { existsSync,readdirSync } from 'node:fs';
+import { existsSync,readdirSync,readFileSync } from 'node:fs';
 import { join } from 'node:path';
 const role=join(process.cwd(),'src/app/frontend_superadmin');
 const capabilities=[
@@ -70,4 +70,25 @@ describe('Phase 2 provisional capability placement',()=>{
   it('has physical route, route config and documentation trio for each extracted boundary',()=>{
     for(const folder of extracted){const name=folder.split('/')[1];expect(existsSync(join(role,folder,'page.tsx'))).toBe(true);expect(existsSync(join(role,folder,'config','superadmin_'+name+'.url_config.ts'))).toBe(true);for(const kind of ['features','forbidden','theme_contract'])expect(existsSync(join(role,folder,'superadmin_'+name+'_'+kind+'.md'))).toBe(true);}
   });
+});
+
+it('has paired English and Hindi locale seeds in each owning capability', () => {
+  for (const folder of capabilities) {
+    const namespace = 'superadmin_'+folder.split('/')[1];
+    const path = join(role,folder,'locales');
+    const en: unknown = JSON.parse(readFileSync(join(path,namespace+'_en.json'),'utf8'));
+    const hi: unknown = JSON.parse(readFileSync(join(path,namespace+'_hi.json'),'utf8'));
+    function messages(value: unknown): Record<string,unknown> {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid locale catalog');
+      const namespaces = value as Record<string,unknown>;
+      expect(Object.keys(namespaces)).toEqual([namespace]);
+      const catalog = namespaces[namespace];
+      if (!catalog || typeof catalog !== 'object' || Array.isArray(catalog)) throw new Error('Invalid locale namespace');
+      return catalog as Record<string,unknown>;
+    }
+    const a = messages(en), b = messages(hi);
+    expect(Object.keys(a).sort(),namespace).toEqual(Object.keys(b).sort());
+    expect(Object.keys(a).length,namespace).toBeGreaterThan(0);
+    for (const value of [...Object.values(a),...Object.values(b)]) expect(typeof value === 'string' && value.trim().length > 0).toBe(true);
+  }
 });

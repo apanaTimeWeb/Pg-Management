@@ -37,3 +37,10 @@ it('keeps invoice actions accessible and unavailable without financial services'
   expect(screen.getByRole('columnheader',{name:'Description'})).toBeTruthy();
   expect((screen.getByRole('button',{name:'Download PDF'}) as HTMLButtonElement).disabled).toBe(true);
 });
+
+it('has a keyboard-focusable labeled financial scroll region and frozen identifier header', () => {
+  render(<SuperadminBillingInvoicesScreen records={SuperadminBillingInvoicesFixture}/>);
+  expect(screen.getByRole('region',{name:'Invoices table scroll area'}).getAttribute('tabindex')).toBe('0');
+  expect(screen.getByRole('table',{name:'Invoices'})).toBeTruthy();
+  expect(screen.getByRole('columnheader',{name:'Invoice Info'}).classList.contains('sticky')).toBe(true);
+});

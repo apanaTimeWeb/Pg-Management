@@ -26,3 +26,10 @@ it('labels preview-only review notes and leaves financial mutations disabled', (
   expect((screen.getByRole('button',{name:'Approve Refund'}) as HTMLButtonElement).disabled).toBe(true);
   expect((screen.getByRole('button',{name:'Reject Request'}) as HTMLButtonElement).disabled).toBe(true);
 });
+
+it('has a keyboard-focusable labeled refund scroll region and frozen identifier header', () => {
+  render(<SuperadminBillingRefundsScreen records={SuperadminBillingRefundsFixture}/>);
+  expect(screen.getByRole('region',{name:'Refund Requests table scroll area'}).getAttribute('tabindex')).toBe('0');
+  expect(screen.getByRole('table',{name:'Refund Requests'})).toBeTruthy();
+  expect(screen.getByRole('columnheader',{name:'Refund ID'}).classList.contains('sticky')).toBe(true);
+});

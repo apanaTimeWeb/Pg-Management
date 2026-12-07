@@ -32,3 +32,19 @@ describe('audit/audit_logs source preview', () => {
     expect(screen.getByText('Changed Plan')).toBeTruthy();
   });
 });
+
+it('preserves the audit search draft when switching between extracted panels', () => {
+  render(<SuperadminAuditLogsMain/>);
+  fireEvent.change(screen.getByRole('searchbox',{name:'Search sample audit logs'}),{target:{value:'Sunshine'}});
+  fireEvent.click(screen.getByRole('button',{name:'Login Activity'}));
+  expect(screen.getByRole('table',{name:'Sample login activity'})).toBeTruthy();
+  expect(screen.getByRole('region',{name:'Login activity table scroll area'}).getAttribute('tabindex')).toBe('0');
+  fireEvent.click(screen.getByRole('button',{name:'Active Sessions'}));
+  expect(screen.getByRole('heading',{name:/Active User Sessions/})).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'Security Alerts'}));
+  expect(screen.getByRole('heading',{name:/Security Alerts/})).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'Audit Logs'}));
+  expect(screen.getByRole('searchbox',{name:'Search sample audit logs'})).toHaveProperty('value','Sunshine');
+  expect(screen.getByText('Deleted Tenant')).toBeTruthy();
+  expect(screen.queryByText('Changed Plan')).toBeNull();
+});

@@ -141,3 +141,8 @@ The existing audit search now filters only the three source sample events by act
 
 Both local audit operations now reject calls before touching shared storage unless running in a development/test browser. Caller-provided actor and meta remain non-authoritative demo data; no production audit evidence or retention guarantee.
 Regression source authored, not executed. The NODE_ENV restriction is build-mode containment, not authentication or tenant enforcement; development/test browser persistence remains an original-rule violation and must not contain real business data. The explicit restriction on production demo behavior is a security decision, not a server replacement.
+
+
+## Phase 4 Batch 2 — panel decomposition
+
+The existing four audit tab views now have four capability-owned components: EventsPanel, LoginActivityPanel, ActiveSessionsPanel and SecurityAlertsPanel. Main retains route/selection state and the search draft; events derives the same filtered local sample array; original fixture values and disabled security controls are preserved. Login activity table has its own accessible name and focusable scroll region. Existing tab tests retained and search-draft regression authored. Theme inventory is scoped; all new child dependencies remain within the capability. No runtime or verified service connected.
