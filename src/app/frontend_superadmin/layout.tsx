@@ -8,17 +8,21 @@ import { SuperAdminRequireSuperAdmin } from '@/app/frontend_superadmin/superadmi
 import { getSession, clearSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminSession';
 import { SuperadminI18nProvider } from '@/app/frontend_superadmin/SuperadminI18n';
 import { SuperadminNavigationShell } from '@/app/frontend_superadmin/superadmin_navigation/components/SuperadminNavigationShell';
+import { SuperadminProfileIdentityProvider } from '@/app/frontend_superadmin/superadmin_profile/profile_account/contracts/SuperadminProfileIdentity';
+import type { SuperadminProfileIdentity } from '@/app/frontend_superadmin/superadmin_profile/profile_account/contracts/SuperadminProfileIdentity';
 import { LogoutModal } from '@/components/ui/LogoutModal';
 
 export default function SuperAdminLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const queryClient = useQueryClient();
-  const [adminName, setAdminName] = useState('');
+  const [identity, setIdentity] = useState<SuperadminProfileIdentity>(null);
   const [logoutOpen, setLogoutOpen] = useState(false);
-  useEffect(() => { const session = getSession(); setAdminName(session?.name ?? ''); }, [pathname]);
+  useEffect(() => { const session = getSession(); setIdentity(session?.role === 'superadmin' ? { name: session.name, email: session.email } : null); }, [pathname]);
   return <SuperAdminRequireSuperAdmin>
     <SuperadminI18nProvider>
-      <SuperadminNavigationShell adminName={adminName} onLogout={() => setLogoutOpen(true)}>{children}</SuperadminNavigationShell>
+      <SuperadminProfileIdentityProvider identity={identity}>
+        <SuperadminNavigationShell adminName={identity?.name ?? ''} onLogout={() => setLogoutOpen(true)}>{children}</SuperadminNavigationShell>
+      </SuperadminProfileIdentityProvider>
       <LogoutModal isOpen={logoutOpen} onClose={() => setLogoutOpen(false)} onConfirm={() => { clearSession(); queryClient.clear(); window.location.href = '/'; }} />
     </SuperadminI18nProvider>
   </SuperAdminRequireSuperAdmin>;

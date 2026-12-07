@@ -1,7 +1,10 @@
 // Source-preserved local view; live service contract is not verified.
 'use client';
+import {useId} from 'react';
+import type {SuperadminProfileIdentity} from '@/app/frontend_superadmin/superadmin_profile/profile_account/contracts/SuperadminProfileIdentity';
 import { User, Mail, Phone, Save } from 'lucide-react';
-export function SuperadminProfileAccountPersonalPanel({session}:{session:{name?:string;email?:string}|null}){
+export function SuperadminProfileAccountPersonalPanel({session}:{session:SuperadminProfileIdentity}){
+ const id=useId();
  return (
   <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500">
     <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2">
@@ -10,30 +13,30 @@ export function SuperadminProfileAccountPersonalPanel({session}:{session:{name?:
     <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
       <div className="flex flex-col gap-6">
         <div className="space-y-2">
-          <label className="text-sm font-bold text-secondary uppercase tracking-wider">Full Name</label>
+          <label htmlFor={id+'-name'} className="text-sm font-bold text-secondary uppercase tracking-wider">Full Name</label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <User className="w-5 h-5 text-secondary" />
             </div>
-            <input type="text" defaultValue={session?.name || 'Super Admin'} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-all font-medium" />
+            <input id={id+'-name'} type="text" defaultValue={session?.name || 'Super Admin'} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-all font-medium" />
           </div>
         </div>
         <div className="space-y-2">
-          <label className="text-sm font-bold text-secondary uppercase tracking-wider">Email Address</label>
+          <label htmlFor={id+'-email'} className="text-sm font-bold text-secondary uppercase tracking-wider">Email Address</label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Mail className="w-5 h-5 text-secondary" />
             </div>
-            <input type="email" defaultValue={session?.email || ''} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-all font-medium" />
+            <input id={id+'-email'} type="email" defaultValue={session?.email || ''} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-all font-medium" />
           </div>
         </div>
         <div className="space-y-2">
-          <label className="text-sm font-bold text-secondary uppercase tracking-wider">Mobile Number</label>
+          <label htmlFor={id+'-phone'} className="text-sm font-bold text-secondary uppercase tracking-wider">Mobile Number</label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Phone className="w-5 h-5 text-secondary" />
             </div>
-            <input type="tel" defaultValue="+91 9876543210" className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-all font-medium" />
+            <input id={id+'-phone'} type="tel" placeholder="Demo: +91 9876543210" className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-all font-medium" />
           </div>
         </div>
       </div>

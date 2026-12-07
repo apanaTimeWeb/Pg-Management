@@ -18,6 +18,7 @@ export default function SuperadminBillingTransactionsLegacyRecords() {
   return (
     <div className="p-6 md:p-8 space-y-8 animate-in fade-in duration-500 max-w-[1600px] mx-auto">
       
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Archived generic demonstration records only. These samples are not payment transactions. Live actions and logs are unavailable.</p>
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -45,6 +46,9 @@ export default function SuperadminBillingTransactionsLegacyRecords() {
         {(['Overview', 'Active', 'Pending Configs', 'Logs'] as const).map(tab => (
           <button
             key={tab}
+            type="button"
+            disabled={tab === 'Logs'}
+            aria-pressed={activeTab === tab}
             onClick={() => setActiveTab(tab)}
             className={`px-5 py-3 text-sm font-bold transition-all whitespace-nowrap relative ${
               activeTab === tab 
@@ -69,7 +73,7 @@ export default function SuperadminBillingTransactionsLegacyRecords() {
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary" />
             <input 
               type="text" 
-              placeholder="Search records or IDs..." 
+              aria-label="Search demonstration records or IDs" placeholder="Search records or IDs..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-primary transition-colors"

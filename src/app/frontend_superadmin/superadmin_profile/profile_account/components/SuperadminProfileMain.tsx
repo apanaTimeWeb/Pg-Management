@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
+import type { SuperadminProfileIdentity } from '@/app/frontend_superadmin/superadmin_profile/profile_account/contracts/SuperadminProfileIdentity';
 import { User, Mail, Phone, Shield, Key, Smartphone, Clock, Monitor, Bell, Lock, AlertTriangle, CheckCircle, Save, LogOut } from 'lucide-react';
 
 import { SuperadminProfileAccountPersonalPanel } from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountPersonalPanel';
@@ -10,7 +11,7 @@ import { SuperadminProfileAccountSecurityPanel } from '@/app/frontend_superadmin
 import { SuperadminProfileAccountSessionsPanel } from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountSessionsPanel';
 import { SuperadminProfileAccountNotificationsPanel } from '@/app/frontend_superadmin/superadmin_profile/profile_account/components/SuperadminProfileAccountNotificationsPanel';
 
-export function SuperadminProfileMain({session}:{session:{name?:string;email?:string}|null}) {
+export function SuperadminProfileMain({session}:{session:SuperadminProfileIdentity}) {
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'personal');
@@ -59,6 +60,8 @@ export function SuperadminProfileMain({session}:{session:{name?:string;email?:st
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              type="button"
+              aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
@@ -78,7 +81,7 @@ export function SuperadminProfileMain({session}:{session:{name?:string;email?:st
         <div className="w-full space-y-6">
           
           {/* PERSONAL INFO TAB */}
-{activeTab === 'personal' && <SuperadminProfileAccountPersonalPanel session={session}/>}
+{activeTab === 'personal' && <SuperadminProfileAccountPersonalPanel key={JSON.stringify([session?.name, session?.email])} session={session}/>}
 
           {/* SECURITY & 2FA TAB */}
 {activeTab === 'security' && <SuperadminProfileAccountSecurityPanel/>}

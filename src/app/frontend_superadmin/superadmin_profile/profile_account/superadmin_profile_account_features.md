@@ -108,3 +108,7 @@ Transfer folder `src/app/frontend_superadmin/superadmin_profile/profile_account`
 ## 22. Deliverables & Version History
 
 2026-12-07: source-preserving directory migration. Portability score: NOT_VERIFIED / 8. No release or final ZIP claim.
+
+
+## Phase 2 identity isolation
+The role host injects optional name/email via `contracts/SuperadminProfileIdentity.tsx`. This is a presentation-only contract, not a backend permission or authentication guarantee. The profile wrapper no longer imports login business/session utilities. The local identity test is authored; execution and standalone compilation remain NOT_VERIFIED. The mobile number sample is a placeholder, not a claimed account value.
