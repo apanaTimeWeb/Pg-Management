@@ -8,7 +8,7 @@ export function SuperadminFeatureFlagsControlsSystemVersionPanel() {
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-success-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-text-primary mb-6 border-b border-border pb-4 flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2"><Server className="w-6 h-6 text-success" /> System & Versioning</div>
-                <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 px-4 py-2 bg-primary-subtle text-text-primary border border-border text-sm font-bold rounded-xl shadow-md hover:bg-overlay motion-safe:transition-colors">
+                <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 px-4 py-2 bg-primary-subtle text-text-primary border border-border text-sm font-bold rounded-xl shadow-md hover:bg-overlay motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
                   <RotateCw className="w-4 h-4" /> Check for Updates
                 </button>
               </h2>
@@ -32,7 +32,7 @@ export function SuperadminFeatureFlagsControlsSystemVersionPanel() {
                 </div>
 
                 {/* Available Update */}
-                <div className="p-6 bg-bg-page border border-border hover:border-border-focus motion-safe:transition-colors rounded-2xl">
+                <div className="p-6 bg-page border border-border hover:border-border-focus motion-safe:transition-colors rounded-2xl">
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-3">
                       <ArrowUpCircle className="w-6 h-6 text-text-primary" />
@@ -42,10 +42,10 @@ export function SuperadminFeatureFlagsControlsSystemVersionPanel() {
                   </div>
                   <p className="text-sm text-text-secondary font-medium mb-4">This update includes the new AI Insights engine and minor UI improvements for the Student Dashboard.</p>
                   <div className="flex items-center gap-4">
-                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-bg-page border border-border hover:border-border-focus hover:text-text-primary text-text-primary px-5 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all text-sm">
+                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-page border border-border hover:border-border-focus hover:text-text-primary text-text-primary px-5 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all text-sm focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
                       <DownloadCloud className="w-4 h-4" /> Download & Install
                     </button>
-                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-text-primary font-bold text-sm hover:underline">Read Changelog</button>
+                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-text-primary font-bold text-sm hover:underline focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">Read Changelog</button>
                   </div>
                 </div>
 

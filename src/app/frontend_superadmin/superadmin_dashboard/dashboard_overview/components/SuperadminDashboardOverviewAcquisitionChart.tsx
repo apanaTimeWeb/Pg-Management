@@ -7,9 +7,9 @@ import type { SuperadminDashboardOverviewAcquisitionChartProps } from '@/app/fro
 
 export const SuperadminDashboardOverviewAcquisitionChart: React.FC<SuperadminDashboardOverviewAcquisitionChartProps> = ({ data }) => {
   return (
-    <div className="bg-card border border rounded-[var(--radius-lg,12px)] shadow-sm p-4 h-full">
-      <h3 className="font-semibold text-primary mb-1">Student Acquisition</h3>
-      <p className="text-xs text-secondary mb-6">Sample student acquisition data.</p>
+    <div className="bg-card border border rounded-lg shadow-sm p-4 h-full">
+      <h3 className="font-semibold text-text-primary mb-1">Student Acquisition</h3>
+      <p className="text-xs text-text-secondary mb-6">Sample student acquisition data.</p>
       <div className="h-[280px]">
         <BarChart 
           data={data} 

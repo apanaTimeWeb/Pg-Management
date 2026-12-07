@@ -1,5 +1,9 @@
 {
   "superadmin_data_governance_duplicates": {
-    "PAGE_TITLE": "डुप्लिकेट रिकॉर्ड प्रबंधन"
+    "PAGE_TITLE": "डुप्लिकेट रिकॉर्ड प्रबंधन",
+    "RENDER_ERROR_DESCRIPTION": "यह दृश्य प्रदर्शित नहीं हो सका। फिर से प्रयास करें। आंतरिक त्रुटि का विवरण नहीं दिखाया जाता है।",
+    "RETRY_ACTION": "फिर से प्रयास करें",
+    "RENDER_ERROR_TITLE": "डुप्लिकेट रिकॉर्ड प्रबंधन उपलब्ध नहीं है",
+    "UNAVAILABLE_MERGE_CONTRACT": "अनुपलब्ध: सत्यापित विलय अनुबंध आवश्यक है"
   }
 }

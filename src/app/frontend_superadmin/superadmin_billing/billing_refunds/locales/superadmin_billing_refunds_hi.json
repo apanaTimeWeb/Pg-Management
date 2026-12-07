@@ -1,5 +1,11 @@
 {
   "superadmin_billing_refunds": {
-    "PAGE_TITLE": "रिफंड अनुरोध"
+    "PAGE_TITLE": "रिफंड अनुरोध",
+    "RENDER_ERROR_DESCRIPTION": "यह दृश्य प्रदर्शित नहीं हो सका। फिर से प्रयास करें। आंतरिक त्रुटि का विवरण नहीं दिखाया जाता है।",
+    "RETRY_ACTION": "फिर से प्रयास करें",
+    "RENDER_ERROR_TITLE": "रिफंड अनुरोध उपलब्ध नहीं है",
+    "ACTION_BACK": "वापस",
+    "COLUMN_STATUS": "स्थिति",
+    "COLUMN_AMOUNT": "राशि"
   }
 }

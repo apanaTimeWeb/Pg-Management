@@ -51,10 +51,10 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
             </p>
           </div>
           <div className="flex gap-3">
-            <button type="button" disabled title="Unavailable: verified service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button type="button" disabled title="Unavailable: verified service required" className="bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
               <Landmark className="w-5 h-5" /> Tax / GST Config
             </button>
-            <button type="button" disabled title="Unavailable: verified service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button type="button" disabled title="Unavailable: verified service required" className="bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
               <Download className="w-5 h-5" /> Export All
             </button>
           </div>
@@ -73,7 +73,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-text-primary shadow-sm' 
-                  : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'
+                  : 'text-text-secondary hover:bg-page hover:text-text-primary'
               }`}
             >
               <div className={`p-1.5 rounded-lg ${activeTab === tab.id ? tab.bg : 'bg-transparent'}`}>
@@ -91,13 +91,13 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
 
 
           {/* SINGLE INVOICE VIEW */}
-{activeTab === 'invoices' && <a href={navigation.invoiceHref} className="block p-4 text-text-primary underline" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.invoiceHref); }}>Open Invoices</a>}
+{activeTab === 'invoices' && <a href={navigation.invoiceHref} className="block p-4 text-text-primary underline focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.invoiceHref); }}>Open Invoices</a>}
 
           {/* REFUNDS SECTION & FLOW */}
 
 
           {/* SINGLE REFUND PROCESSING VIEW (Flow) */}
-{activeTab === 'refunds' && <a href={navigation.refundHref} className="block p-4 text-text-primary underline" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.refundHref); }}>Open Refunds Management</a>}
+{activeTab === 'refunds' && <a href={navigation.refundHref} className="block p-4 text-text-primary underline focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.refundHref); }}>Open Refunds Management</a>}
 
           {/* FALLBACK FOR OTHER TABS */}
           {activeTab !== 'invoices' && activeTab !== 'refunds' && (

@@ -7,10 +7,13 @@ export function SuperadminNavigationMobileDrawer({ open, onClose }: { open: bool
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current;
-    if (!element) return;
-    if (open && !element.open) element.showModal();
-    if (!open && element.open) element.close();
-    return () => { if (element.open) element.close(); };
+    if (!element || !open) return;
+    const previous = document.activeElement;
+    if (!element.open) element.showModal();
+    return () => {
+      if (element.open) element.close();
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
+    };
   }, [open]);
   useEffect(() => {
     if (!open) return;
@@ -20,7 +23,7 @@ export function SuperadminNavigationMobileDrawer({ open, onClose }: { open: bool
     closeOnDesktop();
     return () => media.removeEventListener('change', closeOnDesktop);
   }, [open, onClose]);
-  return <dialog ref={dialog} aria-label="Mobile navigation" onCancel={event => { event.preventDefault(); onClose(); }} className="fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-72 max-w-full border-r border-border bg-sidebar p-0 text-text-primary">
+  return <dialog ref={dialog} aria-modal="true" aria-label="Mobile navigation" onCancel={event => { event.preventDefault(); onClose(); }} className="fixed inset-y-0 start-0 m-0 h-dvh max-h-none w-72 max-w-full border-e border-border bg-sidebar p-0 text-text-primary">
     <SuperadminNavigationSidebar mobile onNavigate={onClose} />
   </dialog>;
 }

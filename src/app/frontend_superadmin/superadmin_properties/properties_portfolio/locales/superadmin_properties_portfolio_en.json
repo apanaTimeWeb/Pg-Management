@@ -1,5 +1,30 @@
 {
   "superadmin_properties_portfolio": {
-    "PAGE_TITLE": "PG / Organization Management"
+    "PAGE_TITLE": "PG / Organization Management",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "ARCHIVED_RECORDS_NOTICE": "Archived generic demonstration records only. These samples are not records of this domain. Live actions and unsupported sample views are unavailable.",
+    "UNAVAILABLE_WORKFLOW": "Unavailable: verified service or workflow required",
+    "ARCHIVED_TABLE_LABEL": "Archived demonstration records",
+    "ACTIVE": "Active",
+    "PENDING": "Pending",
+    "SUSPENDED": "Suspended",
+    "ACTION_CREATE_NEW": "Create New",
+    "ACTION_REFRESH": "Refresh",
+    "ACTION_EXPORT_REPORT": "Export Report",
+    "ACTION_ADVANCED_FILTERS": "Advanced Filters",
+    "ACTION_REJECT": "Reject",
+    "TAB_ALL_RECORDS": "All Records",
+    "COLUMN_ADMIN_ACTIONS": "Admin Actions",
+    "COLUMN_ENTITY_DETAILS": "Entity Details",
+    "COLUMN_CLASSIFICATION": "Classification",
+    "COLUMN_SYSTEM_STATUS": "System Status",
+    "COLUMN_OWNER": "Owner",
+    "COLUMN_ADMIN_OWNER": "Admin / Owner",
+    "COLUMN_DATE_ONBOARDED": "Date Onboarded",
+    "FORM_SEARCH_NAME_ID_OWNER": "Search by name, ID, or owner...",
+    "FORM_SEARCH_DEMO_OWNER": "Search demonstration records by name, ID, or owner",
+    "FILTER_ALL_PGS": "All PGs",
+    "RENDER_ERROR_TITLE": "Property portfolio unavailable"
   }
 }

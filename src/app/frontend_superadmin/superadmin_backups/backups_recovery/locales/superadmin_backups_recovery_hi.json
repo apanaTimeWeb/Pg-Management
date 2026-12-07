@@ -1,5 +1,24 @@
 {
   "superadmin_backups_recovery": {
-    "PAGE_TITLE": "बैकअप और रिकवरी"
+    "PAGE_TITLE": "बैकअप और रिकवरी",
+    "RENDER_ERROR_DESCRIPTION": "यह दृश्य प्रदर्शित नहीं हो सका। फिर से प्रयास करें। आंतरिक त्रुटि का विवरण नहीं दिखाया जाता है।",
+    "RETRY_ACTION": "फिर से प्रयास करें",
+    "ARCHIVED_RECORDS_NOTICE": "केवल संग्रहित सामान्य प्रदर्शन रिकॉर्ड। ये नमूने इस डोमेन के वास्तविक रिकॉर्ड नहीं हैं। लाइव कार्रवाइयाँ और असमर्थित नमूना दृश्य उपलब्ध नहीं हैं।",
+    "UNAVAILABLE_SERVICE": "अनुपलब्ध: सत्यापित सेवा आवश्यक है",
+    "ARCHIVED_TABLE_LABEL": "संग्रहित प्रदर्शन रिकॉर्ड",
+    "ACTIVE": "सक्रिय",
+    "FAILED": "विफल",
+    "SUCCESS": "सफल",
+    "CRITICAL": "गंभीर",
+    "ACTION_REFRESH": "रीफ़्रेश करें",
+    "ACTION_DOWNLOAD": "डाउनलोड करें",
+    "ACTION_CONFIGURE": "कॉन्फ़िगर करें",
+    "ACTION_FILTERS": "फ़िल्टर",
+    "TAB_OVERVIEW": "अवलोकन",
+    "COLUMN_STATUS": "स्थिति",
+    "COLUMN_ACTIONS": "कार्रवाइयाँ",
+    "COLUMN_PRIMARY_METRIC": "प्रमुख मापदंड",
+    "COLUMN_TYPE": "प्रकार",
+    "RENDER_ERROR_TITLE": "बैकअप और पुनर्प्राप्ति उपलब्ध नहीं हैं"
   }
 }

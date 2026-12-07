@@ -12,7 +12,7 @@ export function SuperadminUsersDirectoryPreviewHarness(input: SuperadminUsersDir
   const displayInput: SuperadminUsersDirectoryHostInput = scenario === SUPERADMIN_USERS_DIRECTORY_PREVIEW_SCENARIOS.EMPTY_DATA ? { ...input, records: [] } : input;
   return <section className="min-w-0 space-y-3">
     <label className="flex flex-wrap items-center gap-2 text-sm text-text-secondary">Preview scenario
-      <select aria-label="Preview scenario" className="min-h-11 rounded-md border border-border bg-card px-3 text-text-primary" value={scenario} onChange={event => setScenario(resolvePreviewScenario(event.target.value))}>
+      <select aria-label="Preview scenario" className="min-h-[44px] rounded-md border border-border bg-card px-3 text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" value={scenario} onChange={event => setScenario(resolvePreviewScenario(event.target.value))}>
         <option value={SUPERADMIN_USERS_DIRECTORY_PREVIEW_SCENARIOS.ACTIVE_RECORDS}>ACTIVE_RECORDS</option>
         <option value={SUPERADMIN_USERS_DIRECTORY_PREVIEW_SCENARIOS.EMPTY_DATA}>EMPTY_DATA</option>
       </select>

@@ -52,7 +52,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
               Manage platform issues, communicate with users, and track ticket lifecycles efficiently.
             </p>
           </div>
-          <button type="button" disabled aria-disabled="true" className="bg-card text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
+          <button type="button" disabled aria-disabled="true" className="bg-card text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
             <Plus className="w-5 h-5" /> Create Ticket
           </button>
         </div>
@@ -64,7 +64,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {stats.length === 0 && <p role="status" className="col-span-full rounded-xl border border-border p-5 text-text-secondary">No ticket metrics available.</p>}
             {stats.map((stat, i) => (
-              <div key={i} className={`p-5 rounded-2xl border border-border bg-bg-page flex items-center justify-between hover:border-border motion-safe:transition-colors`}>
+              <div key={i} className={`p-5 rounded-2xl border border-border bg-page flex items-center justify-between hover:border-border motion-safe:transition-colors`}>
                 <div>
                   <p className="text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">{stat.label}</p>
                   <h3 className={`text-2xl font-black ${stat.color}`}>{stat.value}</h3>
@@ -79,7 +79,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
           {/* Ticket List Area */}
           <div className="bg-card border border-border rounded-3xl shadow-sm overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
             <div className="p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex gap-2 bg-bg-page p-1 rounded-xl border border-border">
+              <div className="flex gap-2 bg-page p-1 rounded-xl border border-border">
                 {['All', 'Open', 'In Progress', 'Resolved'].map((tab) => (
                   <button key={tab} type="button" aria-pressed={activeTab === tab.toLowerCase()} onClick={() => setActiveTab(tab.toLowerCase())} className={`px-4 py-1.5 rounded-lg text-sm font-bold motion-safe:transition-colors ${activeTab === tab.toLowerCase() ? 'bg-card shadow-sm text-text-primary border border-border' : 'text-text-secondary hover:text-text-primary'}`}>
                     {tab}
@@ -89,18 +89,16 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
               <div className="flex gap-2">
                 <div className="relative">
                   <Search className="w-4 h-4 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input type="text" aria-label="Search sample tickets" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search tickets..." className="pl-9 pr-4 py-2 bg-bg-page border border-border rounded-xl text-sm focus:ring-2 focus:ring-border-focus font-medium" />
+                  <input type="text" aria-label="Search sample tickets" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search tickets..." className="pl-9 pr-4 py-2 bg-page border border-border rounded-xl text-sm focus:ring-2 focus:ring-border-focus font-medium focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
                 </div>
-                <button type="button" disabled aria-disabled="true" aria-label="Filter unavailable in preview" className="p-2 border border-border bg-bg-page rounded-xl text-text-secondary hover:text-text-primary motion-safe:transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-                  <Filter className="w-4 h-4" />
-                </button>
+                <button type="button" disabled aria-disabled="true" aria-label="Filter unavailable in preview" className="p-2 border border-border bg-page rounded-xl text-text-secondary hover:text-text-primary motion-safe:transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><Filter className="w-4 h-4"  aria-hidden="true"/></button>
               </div>
             </div>
 
             <div className="overflow-x-auto">
               <table aria-label="Support &amp; Helpdesk" className="w-full text-left border-collapse whitespace-nowrap">
                 <thead>
-                  <tr className="bg-bg-page border-b border-border">
+                  <tr className="bg-page border-b border-border">
                     <th scope="col" className="py-4 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider">Ticket Details</th>
                     <th scope="col" className="py-4 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider">Category & Priority</th>
                     <th scope="col" className="py-4 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider">Status</th>
@@ -110,7 +108,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
                 <tbody className="divide-y divide-border">
                   {visibleTickets.length === 0 && <tr><td colSpan={4} className="p-6 text-center text-text-secondary">No matching sample tickets.</td></tr>}
                   {visibleTickets.map(tkt => (
-                    <tr key={tkt.id} className="hover:bg-bg-page motion-safe:transition-colors cursor-pointer group" onClick={() => setSelectedTicketId(tkt.id)}>
+                    <tr key={tkt.id} className="hover:bg-page motion-safe:transition-colors cursor-pointer group" onClick={() => setSelectedTicketId(tkt.id)}>
                       <td className="py-4 px-6">
                         <div className="flex flex-col">
                           <span className="font-bold text-text-primary group-hover:text-text-primary motion-safe:transition-colors">{tkt.subject}</span>
@@ -134,7 +132,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
                         </span>
                       </td>
                       <td className="py-4 px-6 text-right">
-                        <button type="button" onClick={() => setSelectedTicketId(tkt.id)} aria-label={`View ${tkt.id}`} className="text-text-primary font-bold text-sm hover:underline">View</button>
+                        <button type="button" onClick={() => setSelectedTicketId(tkt.id)} aria-label={`View ${tkt.id}`} className="text-text-primary font-bold text-sm hover:underline focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">View</button>
                       </td>
                     </tr>
                   ))}

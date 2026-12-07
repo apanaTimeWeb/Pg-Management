@@ -12,9 +12,9 @@ export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <Search className="w-4 h-4 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input type="search" aria-label="Search users" value={search} onChange={event=>onSearch(event.target.value)} placeholder="Search users by name, mobile, ID..." className="pl-9 pr-4 py-2 w-full max-w-72 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary font-medium" />
+                  <input type="search" aria-label="Search users" value={search} onChange={event=>onSearch(event.target.value)} placeholder="Search users by name, mobile, ID..." className="pl-9 pr-4 py-2 w-full max-w-72 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary font-medium focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
                 </div>
-                <button type="button" disabled title="Unavailable: verified service required" className="p-2 border border-border bg-card rounded-xl text-text-secondary hover:text-text-primary motion-safe:transition-colors tooltip"><Filter className="w-4 h-4" /></button>
+                <button type="button" disabled title="Unavailable: verified service required" className="p-2 border border-border bg-card rounded-xl text-text-secondary hover:text-text-primary motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" aria-label="Unavailable: verified service required"><Filter className="w-4 h-4"  aria-hidden="true"/></button>
               </div>
             </div>
 
@@ -66,17 +66,17 @@ export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,
                       <td className="py-4 px-4 text-sm text-text-secondary font-medium">{usr.lastLogin}</td>
                       <td className="py-4 px-4 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <button type="button" aria-label={`View profile for ${usr.name}`} onClick={() => onSelect(usr)} className="p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip" title="View Profile"><Eye className="w-4 h-4" /></button>
+                          <button type="button" aria-label={`View profile for ${usr.name}`} onClick={() => onSelect(usr)} className="p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="View Profile"><Eye className="w-4 h-4" /></button>
                           <details className="relative text-left">
                             <summary aria-label={`Unavailable account actions for ${usr.name}`} className="cursor-pointer rounded-md border border-border px-2 py-1 text-sm text-text-secondary">Actions</summary>
                             <div className="mt-2 w-48 rounded-lg border border-border bg-card">
                               <div className="p-2 space-y-1">
-                                <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><Edit className="w-4 h-4 text-info"/> Edit User</button>
-                                {usr.status !== 'Active' && <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success"/> Activate</button>}
-                                {usr.status === 'Active' && <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><ShieldAlert className="w-4 h-4 text-danger"/> Suspend</button>}
-                                <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><Key className="w-4 h-4 text-warning"/> Reset Password</button>
-                                <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><PowerOff className="w-4 h-4 text-danger"/> Force Logout</button>
-                                <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><History className="w-4 h-4 text-purple"/> View Activity</button>
+                                <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-page rounded-lg flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><Edit className="w-4 h-4 text-info"/> Edit User</button>
+                                {usr.status !== 'Active' && <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-page rounded-lg flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><CheckCircle className="w-4 h-4 text-success"/> Activate</button>}
+                                {usr.status === 'Active' && <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-page rounded-lg flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><ShieldAlert className="w-4 h-4 text-danger"/> Suspend</button>}
+                                <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-page rounded-lg flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><Key className="w-4 h-4 text-warning"/> Reset Password</button>
+                                <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-page rounded-lg flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><PowerOff className="w-4 h-4 text-danger"/> Force Logout</button>
+                                <button type="button" disabled title="Unavailable: verified service required" className="w-full text-left px-3 py-2 text-sm font-bold text-text-primary hover:bg-page rounded-lg flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><History className="w-4 h-4 text-purple"/> View Activity</button>
                               </div>
                             </div>
                           </details>
@@ -91,9 +91,9 @@ export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,
             <div className="p-4 border-t border-border bg-page flex items-center justify-between text-sm z-10">
               <span className="text-text-secondary font-medium">Showing {filteredUsers.length} matching preview users</span>
               <div className="flex items-center gap-2">
-                 <button className="px-3 py-1 bg-card border border-border rounded-lg text-text-secondary hover:text-text-primary disabled:opacity-50 font-bold" disabled>Prev</button>
-                 <button type="button" disabled title="Unavailable: verified service required" className="px-3 py-1 bg-primary-subtle text-text-primary border border-border rounded-lg font-bold">1</button>
-                 <button className="px-3 py-1 bg-card border border-border rounded-lg text-text-secondary hover:text-text-primary disabled:opacity-50 font-bold" disabled>Next</button>
+                 <button className="px-3 py-1 bg-card border border-border rounded-lg text-text-secondary hover:text-text-primary disabled:opacity-50 font-bold focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" disabled>Prev</button>
+                 <button type="button" disabled title="Unavailable: verified service required" className="px-3 py-1 bg-primary-subtle text-text-primary border border-border rounded-lg font-bold focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">1</button>
+                 <button className="px-3 py-1 bg-card border border-border rounded-lg text-text-secondary hover:text-text-primary disabled:opacity-50 font-bold focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" disabled>Next</button>
               </div>
             </div>
           </div>

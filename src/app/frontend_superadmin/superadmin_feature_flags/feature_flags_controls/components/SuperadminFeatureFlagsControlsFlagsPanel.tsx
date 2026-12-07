@@ -14,7 +14,7 @@ export function SuperadminFeatureFlagsControlsFlagsPanel({ flags, onToggle }: { 
                 <p className="text-text-secondary font-medium mb-6">Change local preview switches only. No feature entitlement or platform configuration is changed.</p>
                 
                 {/* Advanced Reports */}
-                <div className="flex items-center justify-between p-5 bg-bg-page border border-border rounded-2xl hover:border-info motion-safe:transition-colors group">
+                <div className="flex items-center justify-between p-5 bg-page border border-border rounded-2xl hover:border-info motion-safe:transition-colors group">
                   <div className="flex gap-4 items-center">
                     <div className="p-3 bg-info-bg text-info rounded-xl shrink-0"><Zap className="w-6 h-6" /></div>
                     <div>
@@ -23,13 +23,13 @@ export function SuperadminFeatureFlagsControlsFlagsPanel({ flags, onToggle }: { 
                     </div>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input type="checkbox" aria-label="Advanced reports (preview)" className="sr-only peer" role="switch" checked={flags.advReports} onChange={() => onToggle('advReports')} />
-                    <div className="w-14 h-7 bg-bg-card border border-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-border-focus rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-border after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-card after:border-border after:border after:rounded-full after:h-6 after:w-6 motion-safe:after:transition-transform peer-checked:bg-success"></div>
+                    <input type="checkbox" aria-label="Advanced reports (preview)" className="sr-only peer focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" role="switch" checked={flags.advReports} onChange={() => onToggle('advReports')} />
+                    <div className="w-14 h-7 bg-card border border-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-border-focus rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-border after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-card after:border-border after:border after:rounded-full after:h-6 after:w-6 motion-safe:after:transition-transform peer-checked:bg-success"></div>
                   </label>
                 </div>
 
                 {/* WhatsApp Integration */}
-                <div className="flex items-center justify-between p-5 bg-bg-page border border-border rounded-2xl hover:border-success motion-safe:transition-colors group">
+                <div className="flex items-center justify-between p-5 bg-page border border-border rounded-2xl hover:border-success motion-safe:transition-colors group">
                   <div className="flex gap-4 items-center">
                     <div className="p-3 bg-success-bg text-success rounded-xl shrink-0"><MessageSquare className="w-6 h-6" /></div>
                     <div>
@@ -38,13 +38,13 @@ export function SuperadminFeatureFlagsControlsFlagsPanel({ flags, onToggle }: { 
                     </div>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input type="checkbox" aria-label="WhatsApp (preview)" className="sr-only peer" role="switch" checked={flags.whatsapp} onChange={() => onToggle('whatsapp')} />
-                    <div className="w-14 h-7 bg-bg-card border border-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-border-focus rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-border after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-card after:border-border after:border after:rounded-full after:h-6 after:w-6 motion-safe:after:transition-transform peer-checked:bg-success"></div>
+                    <input type="checkbox" aria-label="WhatsApp (preview)" className="sr-only peer focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" role="switch" checked={flags.whatsapp} onChange={() => onToggle('whatsapp')} />
+                    <div className="w-14 h-7 bg-card border border-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-border-focus rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-border after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-card after:border-border after:border after:rounded-full after:h-6 after:w-6 motion-safe:after:transition-transform peer-checked:bg-success"></div>
                   </label>
                 </div>
 
                 {/* Online Payment */}
-                <div className="flex items-center justify-between p-5 bg-bg-page border border-border rounded-2xl hover:border-warning motion-safe:transition-colors group">
+                <div className="flex items-center justify-between p-5 bg-page border border-border rounded-2xl hover:border-warning motion-safe:transition-colors group">
                   <div className="flex gap-4 items-center">
                     <div className="p-3 bg-warning-bg text-warning rounded-xl shrink-0"><CreditCard className="w-6 h-6" /></div>
                     <div>
@@ -53,13 +53,13 @@ export function SuperadminFeatureFlagsControlsFlagsPanel({ flags, onToggle }: { 
                     </div>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input type="checkbox" aria-label="Online payment (preview)" className="sr-only peer" role="switch" checked={flags.onlinePayment} onChange={() => onToggle('onlinePayment')} />
-                    <div className="w-14 h-7 bg-bg-card border border-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-border-focus rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-border after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-card after:border-border after:border after:rounded-full after:h-6 after:w-6 motion-safe:after:transition-transform peer-checked:bg-success"></div>
+                    <input type="checkbox" aria-label="Online payment (preview)" className="sr-only peer focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" role="switch" checked={flags.onlinePayment} onChange={() => onToggle('onlinePayment')} />
+                    <div className="w-14 h-7 bg-card border border-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-border-focus rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-border after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-card after:border-border after:border after:rounded-full after:h-6 after:w-6 motion-safe:after:transition-transform peer-checked:bg-success"></div>
                   </label>
                 </div>
 
                 {/* AI Features */}
-                <div className="flex items-center justify-between p-5 bg-bg-page border border-border rounded-2xl hover:border-purple motion-safe:transition-colors group">
+                <div className="flex items-center justify-between p-5 bg-page border border-border rounded-2xl hover:border-purple motion-safe:transition-colors group">
                   <div className="flex gap-4 items-center">
                     <div className="p-3 bg-purple-bg text-purple rounded-xl shrink-0"><Bot className="w-6 h-6" /></div>
                     <div>
@@ -68,8 +68,8 @@ export function SuperadminFeatureFlagsControlsFlagsPanel({ flags, onToggle }: { 
                     </div>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input type="checkbox" aria-label="AI features (preview)" className="sr-only peer" role="switch" checked={flags.aiFeatures} onChange={() => onToggle('aiFeatures')} />
-                    <div className="w-14 h-7 bg-bg-card border border-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-border-focus rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-border after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-card after:border-border after:border after:rounded-full after:h-6 after:w-6 motion-safe:after:transition-transform peer-checked:bg-success"></div>
+                    <input type="checkbox" aria-label="AI features (preview)" className="sr-only peer focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" role="switch" checked={flags.aiFeatures} onChange={() => onToggle('aiFeatures')} />
+                    <div className="w-14 h-7 bg-card border border-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-border-focus rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-border after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-card after:border-border after:border after:rounded-full after:h-6 after:w-6 motion-safe:after:transition-transform peer-checked:bg-success"></div>
                   </label>
                 </div>
 

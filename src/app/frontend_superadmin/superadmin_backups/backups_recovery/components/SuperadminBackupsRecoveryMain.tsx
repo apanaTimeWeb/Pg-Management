@@ -45,7 +45,7 @@ export function SuperadminBackupsRecoveryMain({ tab: tabQuery, onViewChange }: S
             Manage your database snapshots, file system backups, and disaster recovery strategies.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <div className="inline-flex items-center gap-2 bg-bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
+            <div className="inline-flex items-center gap-2 bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
               <Cloud className="w-4 h-4" /> Storage: 45.2 GB Used (85% Free)
             </div>
             <div className="inline-flex items-center gap-2 bg-success-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-success">
@@ -67,7 +67,7 @@ export function SuperadminBackupsRecoveryMain({ tab: tabQuery, onViewChange }: S
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-text-primary shadow-sm' 
-                  : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'
+                  : 'text-text-secondary hover:bg-page hover:text-text-primary'
               }`}
             >
               <div className={`p-1.5 rounded-lg ${activeTab === tab.id ? 'bg-primary-subtle' : 'bg-transparent'}`}>

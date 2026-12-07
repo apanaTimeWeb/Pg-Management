@@ -30,7 +30,7 @@ export function SuperadminAuditLogsLoginActivityPanel() {
                       { user: 'Vikas (Manager)', event: 'Logout', device: 'Android / Chrome (27.100.x.x)', loc: 'Pune, India', time: '3 hours ago', success: true, neutral: true },
                       { user: 'Unknown', event: 'Failed Login (Invalid User)', device: 'Unknown / Bot (185.12.x.x)', loc: 'Moscow, Russia', time: '5 hours ago', success: false },
                     ].map(log => (
-                      <tr key={`${log.user}-${log.event}-${log.time}`} className="hover:bg-bg-page motion-safe:transition-colors">
+                      <tr key={`${log.user}-${log.event}-${log.time}`} className="hover:bg-page motion-safe:transition-colors">
                         <td className="py-4 px-4 text-sm font-bold text-text-primary">{log.user}</td>
                         <td className="py-4 px-4">
                           <span className={`px-2.5 py-1 rounded-md text-xs font-bold ${log.success && !log.neutral ? 'bg-success-bg text-success' : log.neutral ? 'bg-overlay text-text-secondary' : 'bg-danger-bg text-danger'}`}>

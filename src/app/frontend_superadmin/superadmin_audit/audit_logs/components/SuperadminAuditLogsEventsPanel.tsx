@@ -21,18 +21,16 @@ export function SuperadminAuditLogsEventsPanel({ search, onSearchChange }: { sea
                 <div className="flex flex-wrap gap-2">
                   <div className="relative">
                     <Search className="w-4 h-4 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input type="search" aria-label="Search sample audit logs" value={search} onChange={event => onSearchChange(event.target.value)} placeholder="Search by Who, What, PG..." className="pl-9 pr-4 py-2 bg-bg-page border border-border rounded-xl text-sm focus:ring-2 focus:ring-border-focus font-medium" />
+                    <input type="search" aria-label="Search sample audit logs" value={search} onChange={event => onSearchChange(event.target.value)} placeholder="Search by Who, What, PG..." className="pl-9 pr-4 py-2 bg-page border border-border rounded-xl text-sm focus:ring-2 focus:ring-border-focus font-medium focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
                   </div>
-                  <button disabled type="button" aria-label="Audit log filters unavailable" title="Unavailable: verified service or workflow required" className="p-2 border border-border bg-bg-page rounded-xl text-text-secondary hover:text-text-primary motion-safe:transition-colors">
-                    <Filter className="w-4 h-4" />
-                  </button>
+                  <button disabled type="button" aria-label="Audit log filters unavailable" title="Unavailable: verified service or workflow required" className="p-2 border border-border bg-page rounded-xl text-text-secondary hover:text-text-primary motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><Filter className="w-4 h-4"  aria-hidden="true"/></button>
                 </div>
               </div>
 
               <div className="space-y-4 relative z-10">
                 {visibleLogs.length === 0 && <p role="status" className="rounded-xl border border-border p-6 text-center text-text-secondary">No matching sample audit logs.</p>}
                 {visibleLogs.map(log => (
-                  <div key={`${log.who}-${log.time}-${log.action}`} className="bg-bg-page border border-border rounded-2xl p-5 hover:border-info motion-safe:transition-colors">
+                  <div key={`${log.who}-${log.time}-${log.action}`} className="bg-page border border-border rounded-2xl p-5 hover:border-info motion-safe:transition-colors">
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-3 border-b border-border pb-3">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-info-bg text-info flex items-center justify-center font-bold">{log.who.charAt(0)}</div>
@@ -57,7 +55,7 @@ export function SuperadminAuditLogsEventsPanel({ search, onSearchChange }: { sea
                         </p>
                       </div>
                       <div className="text-right">
-                        <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-info font-bold text-xs hover:underline flex items-center justify-end gap-1 w-full"><Eye className="w-3 h-3" /> Details</button>
+                        <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-info font-bold text-xs hover:underline flex items-center justify-end gap-1 w-full focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><Eye className="w-3 h-3" /> Details</button>
                         <p className="text-[10px] text-text-secondary mt-1">{log.device} • {log.ip}</p>
                       </div>
                     </div>

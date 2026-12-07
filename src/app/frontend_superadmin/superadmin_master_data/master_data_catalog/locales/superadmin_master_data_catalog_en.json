@@ -1,5 +1,24 @@
 {
   "superadmin_master_data_catalog": {
-    "PAGE_TITLE": "Master Data Management"
+    "PAGE_TITLE": "Master Data Management",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "RENDER_ERROR_TITLE": "Master data management unavailable",
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive",
+    "ACTION_CANCEL": "Cancel",
+    "ACTION_DELETE": "Delete",
+    "ACTION_EDIT": "Edit",
+    "ACTION_ADD_NEW": "Add New",
+    "ACTION_UPDATE_RECORD": "Update Record",
+    "ACTION_SAVE_RECORD": "Save Record",
+    "COLUMN_NAME": "Name",
+    "COLUMN_STATUS": "Status",
+    "COLUMN_ACTIONS": "Actions",
+    "COLUMN_CODE": "Code",
+    "FORM_SHORT_CODE": "Short Code",
+    "DIALOG_CLOSE_RECORD": "Close record form",
+    "DIALOG_DELETE_RECORD": "Delete Record?",
+    "LOADING": "Loading..."
   }
 }

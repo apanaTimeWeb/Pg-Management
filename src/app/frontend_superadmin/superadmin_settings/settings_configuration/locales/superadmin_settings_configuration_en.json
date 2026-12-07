@@ -1,5 +1,22 @@
 {
   "superadmin_settings_configuration": {
-    "PAGE_TITLE": "Global Configuration"
+    "PAGE_TITLE": "Global Configuration",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "RENDER_ERROR_TITLE": "Global configuration unavailable",
+    "ARCHIVED_RECORDS_NOTICE": "Archived generic demonstration records only. These samples are not records of this domain. Live actions and unsupported sample views are unavailable.",
+    "DEMONSTRATION_WORKSPACE_NOTICE": "Demonstration workspace. Sample values are not live records. Disabled actions require a verified service or completed workflow.",
+    "UNAVAILABLE_WORKFLOW": "Unavailable: verified service or workflow required",
+    "ARCHIVED_TABLE_LABEL": "Archived demonstration records",
+    "ACTIVE": "Active",
+    "FAILED": "Failed",
+    "CRITICAL": "Critical",
+    "ACTION_REFRESH": "Refresh",
+    "ACTION_CONFIGURE": "Configure",
+    "ACTION_FILTERS": "Filters",
+    "TAB_OVERVIEW": "Overview",
+    "COLUMN_ACTIONS": "Actions",
+    "COLUMN_PRIMARY_METRIC": "Primary Metric",
+    "COLUMN_EMAIL": "Email"
   }
 }

@@ -47,7 +47,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
               Configure commercial PG software tiers, manage PG subscriptions, and define feature access limits.
             </p>
           </div>
-          <button type="button" onClick={() => setShowCreateModal(true)} className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
+          <button type="button" onClick={() => setShowCreateModal(true)} className="bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
             <Package className="w-5 h-5" /> Create New Plan
           </button>
         </div>
@@ -64,7 +64,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery, onViewChange }
           {/* SUBSCRIPTIONS TAB */}
           {activeTab === 'subscriptions' && <SuperadminPlansSubscriptionsActiveSubscriptionsPanel />}
 
-          {activeTab === 'features' && <section className="rounded-lg border border-border bg-card p-6 space-y-3"><h2 className="text-xl font-semibold text-text-primary">Feature Access Control</h2><p role="status" className="text-text-secondary">No verified feature-entitlement service or editing panel exists. Review the existing plan features; no access changes are made.</p><button type="button" onClick={() => onViewChange ? onViewChange('plans') : setActiveTab('plans')} className="min-h-11 rounded-md border border-border px-4 text-text-primary">Open pricing plans</button></section>}
+          {activeTab === 'features' && <section className="rounded-lg border border-border bg-card p-6 space-y-3"><h2 className="text-xl font-semibold text-text-primary">Feature Access Control</h2><p role="status" className="text-text-secondary">No verified feature-entitlement service or editing panel exists. Review the existing plan features; no access changes are made.</p><button type="button" onClick={() => onViewChange ? onViewChange('plans') : setActiveTab('plans')} className="min-h-[44px] rounded-md border border-border px-4 text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">Open pricing plans</button></section>}
           {/* RENEWAL WORKFLOW TAB */}
           {activeTab === 'workflow' && <SuperadminPlansSubscriptionsRenewalPreview />}
 

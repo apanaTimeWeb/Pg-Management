@@ -8,10 +8,10 @@ export default function Loading() {
           <div className="h-7 w-48 bg-skeleton-base motion-safe:animate-pulse rounded-md mb-2"></div>
           <div className="h-4 w-64 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>
         </div>
-        <div className="h-9 w-32 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-md,8px)]"></div>
+        <div className="h-9 w-32 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>
       </div>
 
-      <div className="bg-card border border rounded-[var(--radius-lg,12px)] shadow-sm">
+      <div className="bg-card border border rounded-lg shadow-sm">
         {/* Filters Skeleton */}
         <div className="p-4 border-b border flex gap-4 items-center">
           <div className="flex gap-2 flex-wrap">
@@ -19,7 +19,7 @@ export default function Loading() {
             <div className="h-8 w-20 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-full,999px)]"></div>
             <div className="h-8 w-24 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-full,999px)]"></div>
           </div>
-          <div className="h-9 w-64 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-md,8px)] ml-auto"></div>
+          <div className="h-9 w-64 bg-skeleton-base motion-safe:animate-pulse rounded-md ml-auto"></div>
         </div>
         
         {/* Table Skeleton */}

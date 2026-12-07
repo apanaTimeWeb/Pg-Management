@@ -6,8 +6,8 @@ import type { SuperadminFeatureFlagsControlsHeaderProps } from '@/app/frontend_s
 export const SuperadminFeatureFlagsControlsHeader: React.FC<SuperadminFeatureFlagsControlsHeaderProps> = () => {
   return (
     <div>
-      <h1 className="text-[22px] font-bold text-primary">Feature Flags</h1>
-      <p className="text-secondary text-sm">Manage experimental and premium features per owner.</p>
+      <h1 className="text-[22px] font-bold text-text-primary">Feature Flags</h1>
+      <p className="text-text-secondary text-sm">Manage experimental and premium features per owner.</p>
     </div>
   );
 };

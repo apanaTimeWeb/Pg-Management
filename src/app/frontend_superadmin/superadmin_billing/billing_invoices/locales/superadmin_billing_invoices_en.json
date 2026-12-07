@@ -1,5 +1,14 @@
 {
   "superadmin_billing_invoices": {
-    "PAGE_TITLE": "Invoices"
+    "PAGE_TITLE": "Invoices",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "RENDER_ERROR_TITLE": "Invoices unavailable",
+    "PENDING": "Pending",
+    "ACTION_BACK": "Back",
+    "COLUMN_STATUS": "Status",
+    "COLUMN_ACTIONS": "Actions",
+    "COLUMN_AMOUNT": "Amount",
+    "COLUMN_DESCRIPTION": "Description"
   }
 }

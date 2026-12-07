@@ -1,5 +1,27 @@
 {
   "superadmin_billing_transactions": {
-    "PAGE_TITLE": "बिलिंग और भुगतान"
+    "PAGE_TITLE": "बिलिंग और भुगतान",
+    "RENDER_ERROR_DESCRIPTION": "यह दृश्य प्रदर्शित नहीं हो सका। फिर से प्रयास करें। आंतरिक त्रुटि का विवरण नहीं दिखाया जाता है।",
+    "RETRY_ACTION": "फिर से प्रयास करें",
+    "UNAVAILABLE_SERVICE": "अनुपलब्ध: सत्यापित सेवा आवश्यक है",
+    "ARCHIVED_TABLE_LABEL": "संग्रहित प्रदर्शन रिकॉर्ड",
+    "ACTIVE": "सक्रिय",
+    "PENDING": "लंबित",
+    "FAILED": "विफल",
+    "ACTION_CREATE_NEW": "नया बनाएँ",
+    "ACTION_CONFIGURE": "कॉन्फ़िगर करें",
+    "ACTION_FILTERS": "फ़िल्टर",
+    "TAB_OVERVIEW": "अवलोकन",
+    "TAB_LOGS": "लॉग",
+    "TAB_PENDING_CONFIGS": "लंबित कॉन्फ़िगरेशन",
+    "COLUMN_ACTIONS": "कार्रवाइयाँ",
+    "COLUMN_TIMESTAMP": "समय-मुद्रा",
+    "COLUMN_RECORD_IDENTIFIER": "रिकॉर्ड पहचानकर्ता",
+    "COLUMN_CLASSIFICATION": "वर्गीकरण",
+    "COLUMN_PRIMARY_METRIC": "प्रमुख मापदंड",
+    "COLUMN_SYSTEM_STATUS": "सिस्टम की स्थिति",
+    "FORM_SEARCH_RECORDS_IDS": "रिकॉर्ड या आईडी खोजें...",
+    "FORM_SEARCH_DEMO_RECORDS": "प्रदर्शन रिकॉर्ड या आईडी खोजें",
+    "RENDER_ERROR_TITLE": "बिलिंग लेनदेन उपलब्ध नहीं हैं"
   }
 }

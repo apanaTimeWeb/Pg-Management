@@ -9,7 +9,7 @@ export function SuperadminAuditLogsSecurityAlertsPanel() {
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-danger-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-danger mb-6 border-b border-danger pb-4 flex flex-wrap items-center justify-between gap-3 relative z-10">
                 <div className="flex items-center gap-2"><ShieldAlert className="w-6 h-6" /> Security Alerts</div>
-                <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-sm font-bold text-danger hover:bg-danger-bg px-3 py-1.5 rounded-lg motion-safe:transition-colors">
+                <button disabled type="button" title="Unavailable: verified service or workflow required" className="text-sm font-bold text-danger hover:bg-danger-bg px-3 py-1.5 rounded-lg motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
                   Dismiss All
                 </button>
               </h2>
@@ -34,7 +34,7 @@ export function SuperadminAuditLogsSecurityAlertsPanel() {
                       <p className="text-sm text-text-primary font-medium">{alert.desc}</p>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <button disabled type="button" title="Unavailable: verified service or workflow required" className={`px-4 py-1.5 rounded-lg text-xs font-bold ${alert.type === 'Critical' ? 'bg-danger-bg text-text-primary' : alert.type === 'High' ? 'bg-warning-bg text-text-primary' : 'bg-info-bg text-text-primary'}`}>Investigate</button>
-                        <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-1.5 rounded-lg text-xs font-bold bg-bg-card border border-border hover:bg-overlay text-text-secondary motion-safe:transition-colors">Dismiss</button>
+                        <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-1.5 rounded-lg text-xs font-bold bg-card border border-border hover:bg-overlay text-text-secondary motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">Dismiss</button>
                       </div>
                     </div>
                   </div>

@@ -1,5 +1,24 @@
 {
   "superadmin_master_data_catalog": {
-    "PAGE_TITLE": "मास्टर डेटा प्रबंधन"
+    "PAGE_TITLE": "मास्टर डेटा प्रबंधन",
+    "RENDER_ERROR_DESCRIPTION": "यह दृश्य प्रदर्शित नहीं हो सका। फिर से प्रयास करें। आंतरिक त्रुटि का विवरण नहीं दिखाया जाता है।",
+    "RETRY_ACTION": "फिर से प्रयास करें",
+    "RENDER_ERROR_TITLE": "मास्टर डेटा प्रबंधन उपलब्ध नहीं है",
+    "ACTIVE": "सक्रिय",
+    "INACTIVE": "निष्क्रिय",
+    "ACTION_CANCEL": "रद्द करें",
+    "ACTION_DELETE": "हटाएँ",
+    "ACTION_EDIT": "संपादित करें",
+    "ACTION_ADD_NEW": "नया जोड़ें",
+    "ACTION_UPDATE_RECORD": "रिकॉर्ड अपडेट करें",
+    "ACTION_SAVE_RECORD": "रिकॉर्ड सहेजें",
+    "COLUMN_NAME": "नाम",
+    "COLUMN_STATUS": "स्थिति",
+    "COLUMN_ACTIONS": "कार्रवाइयाँ",
+    "COLUMN_CODE": "कोड",
+    "FORM_SHORT_CODE": "संक्षिप्त कोड",
+    "DIALOG_CLOSE_RECORD": "रिकॉर्ड फ़ॉर्म बंद करें",
+    "DIALOG_DELETE_RECORD": "रिकॉर्ड हटाएँ?",
+    "LOADING": "लोड हो रहा है..."
   }
 }

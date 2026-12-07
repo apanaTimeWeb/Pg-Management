@@ -6,8 +6,8 @@ import type { SuperadminAuditLogsHeaderProps } from '@/app/frontend_superadmin/s
 export const SuperadminAuditLogsHeader: React.FC<SuperadminAuditLogsHeaderProps> = () => {
   return (
     <div className="border-b border-border pb-6">
-      <h1 className="text-3xl font-bold tracking-tight text-primary">System Audit Logs</h1>
-      <p className="text-secondary text-sm mt-1">Chronological record of critical system actions.</p>
+      <h1 className="text-3xl font-bold tracking-tight text-text-primary">System Audit Logs</h1>
+      <p className="text-text-secondary text-sm mt-1">Chronological record of critical system actions.</p>
     </div>
   );
 };

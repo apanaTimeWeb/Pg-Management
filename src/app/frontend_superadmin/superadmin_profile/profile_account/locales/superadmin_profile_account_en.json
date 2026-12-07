@@ -1,5 +1,18 @@
 {
   "superadmin_profile_account": {
-    "IDENTITY_UNAVAILABLE": "Identity unavailable"
+    "IDENTITY_UNAVAILABLE": "Identity unavailable",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "UNAVAILABLE_SERVICE": "Unavailable: verified service required",
+    "FAILED": "Failed",
+    "SUCCESS": "Success",
+    "ACTION_SAVE_CHANGES": "Save Changes",
+    "COLUMN_STATUS": "Status",
+    "COLUMN_EMAIL": "Email",
+    "FORM_FULL_NAME": "Full Name",
+    "FORM_MOBILE_NUMBER": "Mobile Number",
+    "FORM_EMAIL_ADDRESS": "Email Address",
+    "LOADING": "Loading...",
+    "RENDER_ERROR_TITLE": "Profile account unavailable"
   }
 }

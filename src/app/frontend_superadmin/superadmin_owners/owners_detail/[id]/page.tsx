@@ -5,5 +5,5 @@ import { SuperadminOwnersDetailWorkspace } from '@/app/frontend_superadmin/super
 
 export default async function Owner360Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <SuperadminOwnersDetailWorkspace key={id} id={id} backLink={<Link aria-label="Back to owners" href={SUPERADMIN_OWNERS_DETAIL_ROUTES.back} className="p-2 hover:bg-card rounded-[var(--radius-md,8px)] motion-safe:transition-colors border border-transparent hover:border"><ArrowLeft className="w-5 h-5 text-secondary"/></Link>}/>;
+  return <SuperadminOwnersDetailWorkspace key={id} id={id} backLink={<Link aria-label="Back to owners" href={SUPERADMIN_OWNERS_DETAIL_ROUTES.back} className="p-2 hover:bg-card rounded-md motion-safe:transition-colors border border-transparent hover:border focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><ArrowLeft className="w-5 h-5 text-text-secondary"/></Link>}/>;
 }

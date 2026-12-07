@@ -21,7 +21,7 @@ export function SuperadminDashboardOverviewHeader({ filterPeriod, onPeriodChange
           </div>
           <div className="flex gap-3">
             <select 
-               className="bg-bg-page backdrop-blur text-text-primary border border-border px-4 py-3 rounded-xl font-bold outline-none cursor-pointer"
+               className="bg-page backdrop-blur text-text-primary border border-border px-4 py-3 rounded-xl font-bold outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
                aria-label="Preview reporting period"
                aria-describedby="superadmin-dashboard-period-note"
                value={filterPeriod}
@@ -32,10 +32,8 @@ export function SuperadminDashboardOverviewHeader({ filterPeriod, onPeriodChange
                <option className="text-text-primary">This Month</option>
                <option className="text-text-primary">This Year</option>
             </select>
-            <button disabled type="button" className="bg-bg-page backdrop-blur text-text-primary border border-border p-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors tooltip" title="Refresh Dashboard">
-              <RefreshCcw className="w-5 h-5" />
-            </button>
-            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2">
+            <button disabled type="button" className="bg-page backdrop-blur text-text-primary border border-border p-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Refresh Dashboard" aria-label="Refresh Dashboard"><RefreshCcw className="w-5 h-5"  aria-hidden="true"/></button>
+            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
               <Download className="w-5 h-5" /> Export Report
             </button>
           </div>

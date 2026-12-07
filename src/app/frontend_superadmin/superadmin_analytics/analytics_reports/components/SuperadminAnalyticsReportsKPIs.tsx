@@ -6,18 +6,18 @@ import type { SuperadminAnalyticsReportsKPIsProps } from '@/app/frontend_superad
 
 export const SuperadminAnalyticsReportsKPIs: React.FC<SuperadminAnalyticsReportsKPIsProps> = ({ stats }) => {
   const kpis = [
-    { label: 'Network MRR', value: `₹${(stats.mrr/100000).toFixed(2)}L`, trend: '+12.5%', isUp: true, icon: CreditCard, color: 'text-success' },
+    { label: 'Network MRR', value: `₹${(stats.mrr/100000).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}L`, trend: '+12.5%', isUp: true, icon: CreditCard, color: 'text-success' },
     { label: 'Platform Occupancy', value: `${stats.occupancyPercentage}%`, trend: '+2.1%', isUp: true, icon: Activity, color: 'text-primary' },
-    { label: 'Active Students', value: stats.totalStudentsCount.toLocaleString(), trend: '+45', isUp: true, icon: Users, color: 'text-info' },
+    { label: 'Active Students', value: stats.totalStudentsCount.toLocaleString('en-IN'), trend: '+45', isUp: true, icon: Users, color: 'text-info' },
     { label: 'Churn Rate', value: '1.2%', trend: '-0.3%', isUp: false, icon: TrendingUp, color: 'text-danger' } // simulated trend
   ];
 
   return (
     <div aria-label="Sample analytics metrics; trends are simulated" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       {kpis.map((k, i) => (
-        <div key={k.label || i} className="bg-card border border p-5 rounded-[var(--radius-lg,12px)] shadow-sm">
+        <div key={k.label || i} className="bg-card border border p-5 rounded-lg shadow-sm">
           <div className="flex justify-between items-start mb-4">
-            <div className="p-2 bg-page rounded-[var(--radius-md,8px)]">
+            <div className="p-2 bg-page rounded-md">
               <k.icon className={`w-5 h-5 ${k.color}`} />
             </div>
             <div className={`flex items-center gap-1 text-[12px] font-bold px-2 py-1 rounded-full ${k.isUp ? (k.label === 'Churn Rate' ? 'bg-danger-bg text-danger' : 'bg-success-bg text-success') : 'bg-success-bg text-success'}`}>
@@ -25,7 +25,7 @@ export const SuperadminAnalyticsReportsKPIs: React.FC<SuperadminAnalyticsReports
             </div>
           </div>
           <div className="text-[28px] font-bold text-primary">{k.value}</div>
-          <div className="text-[12px] text-secondary font-medium mt-1">{k.label}</div>
+          <div className="text-[12px] text-text-secondary font-medium mt-1">{k.label}</div>
         </div>
       ))}
     </div>

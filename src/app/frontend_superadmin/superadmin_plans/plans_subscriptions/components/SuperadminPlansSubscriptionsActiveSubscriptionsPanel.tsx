@@ -27,7 +27,7 @@ export function SuperadminPlansSubscriptionsActiveSubscriptionsPanel() {
                       { pg: 'Elite Stay Co-ed', owner: 'Amit Singh', plan: 'Enterprise', type: 'Yearly', start: '15 Aug 2025', expiry: '14 Aug 2026', status: 'Grace' },
                       { pg: 'Student Nest PG', owner: 'Vikas Kumar', plan: 'Basic', type: 'Monthly', start: '01 Aug 2026', expiry: '31 Aug 2026', status: 'Suspended' },
                     ].map((sub, i) => (
-                      <tr key={i} className="hover:bg-bg-page motion-safe:transition-colors">
+                      <tr key={i} className="hover:bg-page motion-safe:transition-colors">
                         <td className="py-4 px-4">
                           <div className="font-bold text-text-primary">{sub.pg}</div>
                           <div className="text-xs text-text-secondary font-medium">{sub.owner}</div>
@@ -50,7 +50,7 @@ export function SuperadminPlansSubscriptionsActiveSubscriptionsPanel() {
                           </span>
                         </td>
                         <td className="py-4 px-4 text-right">
-                          <select disabled aria-label={`Manage ${sub.pg} (unavailable)`} className="bg-bg-page border border-border text-sm font-bold text-text-primary px-3 py-1.5 rounded-lg outline-none focus:ring-2 focus:ring-primary">
+                          <select disabled aria-label={`Manage ${sub.pg} (unavailable)`} className="bg-page border border-border text-sm font-bold text-text-primary px-3 py-1.5 rounded-lg outline-none focus:ring-2 focus:ring-primary focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
                              <option>Manage...</option>
                              <option>Upgrade Plan</option>
                              <option>Downgrade Plan</option>

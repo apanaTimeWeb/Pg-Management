@@ -1,5 +1,24 @@
 {
   "superadmin_backups_recovery": {
-    "PAGE_TITLE": "System Backups & Recovery"
+    "PAGE_TITLE": "System Backups & Recovery",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "ARCHIVED_RECORDS_NOTICE": "Archived generic demonstration records only. These samples are not records of this domain. Live actions and unsupported sample views are unavailable.",
+    "UNAVAILABLE_SERVICE": "Unavailable: verified service required",
+    "ARCHIVED_TABLE_LABEL": "Archived demonstration records",
+    "ACTIVE": "Active",
+    "FAILED": "Failed",
+    "SUCCESS": "Success",
+    "CRITICAL": "Critical",
+    "ACTION_REFRESH": "Refresh",
+    "ACTION_DOWNLOAD": "Download",
+    "ACTION_CONFIGURE": "Configure",
+    "ACTION_FILTERS": "Filters",
+    "TAB_OVERVIEW": "Overview",
+    "COLUMN_STATUS": "Status",
+    "COLUMN_ACTIONS": "Actions",
+    "COLUMN_PRIMARY_METRIC": "Primary Metric",
+    "COLUMN_TYPE": "Type",
+    "RENDER_ERROR_TITLE": "Backups and recovery unavailable"
   }
 }

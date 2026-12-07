@@ -1,5 +1,9 @@
 {
   "superadmin_login_authentication": {
-    "PAGE_TITLE": "प्लेटफ़ॉर्म एडमिन"
+    "PAGE_TITLE": "प्लेटफ़ॉर्म एडमिन",
+    "RENDER_ERROR_DESCRIPTION": "यह दृश्य प्रदर्शित नहीं हो सका। फिर से प्रयास करें। आंतरिक त्रुटि का विवरण नहीं दिखाया जाता है।",
+    "RETRY_ACTION": "फिर से प्रयास करें",
+    "LOADING": "लोड हो रहा है...",
+    "RENDER_ERROR_TITLE": "सुपरएडमिन साइन-इन उपलब्ध नहीं है"
   }
 }

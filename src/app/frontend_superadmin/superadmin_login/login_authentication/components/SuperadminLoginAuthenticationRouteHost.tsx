@@ -11,5 +11,5 @@ export function SuperadminLoginAuthenticationRouteHost({ navigation }: { navigat
   const router = useRouter();
   return <SuperadminLoginAuthenticationMain navigation={navigation} signIn={({ email, password }) => {
     authApi.login({ email, password, expectedRole: 'superadmin' });
-  }} onNavigate={href => router.push(href)} themeToggle={<ThemeToggle/>} homeLink={<Link href="/" className="font-bold text-2xl tracking-tight text-text-primary"><span className="text-theme-primary">Smart</span>PG</Link>}/>;
+  }} onNavigate={href => router.push(href)} themeToggle={<ThemeToggle/>} homeLink={<Link href="/" className="font-bold text-2xl tracking-tight text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><span className="text-text-primary">Smart</span>PG</Link>}/>;
 }

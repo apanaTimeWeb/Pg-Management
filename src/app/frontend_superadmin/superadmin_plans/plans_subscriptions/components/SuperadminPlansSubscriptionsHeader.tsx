@@ -6,8 +6,8 @@ import type { SuperadminPlansSubscriptionsHeaderProps } from '@/app/frontend_sup
 export const SuperadminPlansSubscriptionsHeader: React.FC<SuperadminPlansSubscriptionsHeaderProps> = () => {
   return (
     <div>
-      <h1 className="text-[22px] font-bold text-primary">Subscription Plans</h1>
-      <p className="text-secondary text-sm">Manage pricing and limits for SaaS subscriptions.</p>
+      <h1 className="text-[22px] font-bold text-text-primary">Subscription Plans</h1>
+      <p className="text-text-secondary text-sm">Manage pricing and limits for SaaS subscriptions.</p>
     </div>
   );
 };

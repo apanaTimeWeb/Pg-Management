@@ -1,5 +1,24 @@
 {
   "superadmin_feature_flags_controls": {
-    "PAGE_TITLE": "System Configuration"
+    "PAGE_TITLE": "System Configuration",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "ARCHIVED_RECORDS_NOTICE": "Archived generic demonstration records only. These samples are not records of this domain. Live actions and unsupported sample views are unavailable.",
+    "DEMONSTRATION_WORKSPACE_NOTICE": "Demonstration workspace. Sample values are not live records. Disabled actions require a verified service or completed workflow.",
+    "UNAVAILABLE_WORKFLOW": "Unavailable: verified service or workflow required",
+    "ARCHIVED_TABLE_LABEL": "Archived demonstration records",
+    "UNAVAILABLE": "Unavailable",
+    "ACTIVE": "Active",
+    "FAILED": "Failed",
+    "CRITICAL": "Critical",
+    "ACTION_REFRESH": "Refresh",
+    "ACTION_CONFIGURE": "Configure",
+    "ACTION_FILTERS": "Filters",
+    "TAB_OVERVIEW": "Overview",
+    "COLUMN_ACTIONS": "Actions",
+    "COLUMN_PRIMARY_METRIC": "Primary Metric",
+    "COLUMN_OWNER": "Owner",
+    "COLUMN_PLAN": "Plan",
+    "RENDER_ERROR_TITLE": "Feature controls unavailable"
   }
 }

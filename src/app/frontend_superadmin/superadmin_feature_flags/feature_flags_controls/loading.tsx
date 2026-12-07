@@ -11,11 +11,11 @@ export default function Loading() {
         <div className="h-4 w-72 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>
       </div>
 
-      <div className="bg-card border border rounded-[var(--radius-lg,12px)] shadow-sm overflow-hidden">
+      <div className="bg-card border border rounded-lg shadow-sm overflow-hidden">
         {/* Toolbar Skeleton */}
         <div className="p-4 border-b border flex justify-between items-center bg-page">
-          <div className="h-9 w-full sm:w-72 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-md,8px)]"></div>
-          <div className="h-9 w-32 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-md,8px)]"></div>
+          <div className="h-9 w-full sm:w-72 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>
+          <div className="h-9 w-32 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>
         </div>
 
         {/* Table Skeleton */}
@@ -23,14 +23,14 @@ export default function Loading() {
           <table className="w-full text-sm text-left">
             <thead className="bg-card border-b border">
               <tr>
-                <th className="px-6 py-4 sticky left-0 bg-card shadow-[1px_0_0_0_var(--border)] z-10">
+                <th scope="col" className="px-6 py-4 sticky left-0 bg-card shadow-[1px_0_0_0_var(--border)] z-10">
                   <div className="h-4 w-16 bg-skeleton-base motion-safe:animate-pulse rounded"></div>
                 </th>
-                <th className="px-6 py-4">
+                <th scope="col" className="px-6 py-4">
                   <div className="h-4 w-12 bg-skeleton-base motion-safe:animate-pulse rounded mx-auto"></div>
                 </th>
                 {Array.from({ length: mockFeatures }).map((_, i) => (
-                  <th key={i} className="px-6 py-4 border-l border">
+                  <th scope="col" key={i} className="px-6 py-4 border-l border">
                     <div className="h-4 w-20 bg-skeleton-base motion-safe:animate-pulse rounded mx-auto"></div>
                   </th>
                 ))}

@@ -69,7 +69,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-text-primary shadow-sm' 
-                  : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'
+                  : 'text-text-secondary hover:bg-page hover:text-text-primary'
               }`}
             >
               <div className={`p-1.5 rounded-lg ${activeTab === tab.id ? tab.bg : 'bg-transparent'}`}>

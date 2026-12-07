@@ -13,7 +13,7 @@ export function SuperadminDataGovernanceDuplicatesScreen({ initialStage }: Super
     
     <div className="space-y-6 relative z-10">
       {/* Stage Indicators */}
-      <div className="flex flex-wrap gap-2 p-1 bg-bg-page border border-border rounded-xl mb-6">
+      <div className="flex flex-wrap gap-2 p-1 bg-page border border-border rounded-xl mb-6">
         <button type="button" aria-pressed={duplicateStage === 'detect'} onClick={() => showDetect()} className={`flex-1 py-2 text-sm font-bold rounded-lg motion-safe:transition-colors ${duplicateStage === 'detect' ? 'bg-card text-warning shadow-sm border border-border' : 'text-text-secondary hover:text-text-primary'}`}>
           1. Detect
         </button>

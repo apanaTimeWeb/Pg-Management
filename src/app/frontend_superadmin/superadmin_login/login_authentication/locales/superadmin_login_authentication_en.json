@@ -1,5 +1,9 @@
 {
   "superadmin_login_authentication": {
-    "PAGE_TITLE": "Platform Admin"
+    "PAGE_TITLE": "Platform Admin",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "LOADING": "Loading...",
+    "RENDER_ERROR_TITLE": "Superadmin sign-in unavailable"
   }
 }

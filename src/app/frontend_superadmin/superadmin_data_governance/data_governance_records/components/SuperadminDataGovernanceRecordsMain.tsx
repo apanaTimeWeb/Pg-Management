@@ -38,10 +38,10 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
             Preview bulk import, export and duplicate review workflows.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <div className="inline-flex items-center gap-2 bg-bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
+            <div className="inline-flex items-center gap-2 bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
               <Building2 className="w-4 h-4" /> Sample: 1,240 PGs
             </div>
-            <div className="inline-flex items-center gap-2 bg-bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
+            <div className="inline-flex items-center gap-2 bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
               <Users className="w-4 h-4" /> Sample: 45,100 Users
             </div>
             <div className="inline-flex items-center gap-2 bg-warning-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-warning">
@@ -63,7 +63,7 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-text-primary shadow-sm' 
-                  : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'
+                  : 'text-text-secondary hover:bg-page hover:text-text-primary'
               }`}
             >
               <div className={`p-1.5 rounded-lg ${activeTab === tab.id ? tab.bg : 'bg-transparent'}`}>
@@ -84,7 +84,7 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
 {activeTab === 'export' && <SuperadminDataGovernanceRecordsExportPanel/>}
 
           {/* DUPLICATE MANAGEMENT TAB */}
-{activeTab === 'duplicates' && <a href={navigation.duplicatesHref} className="block p-4 underline" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.duplicatesHref); }}>Open Duplicate Management</a>}
+{activeTab === 'duplicates' && <a href={navigation.duplicatesHref} className="block p-4 underline focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.duplicatesHref); }}>Open Duplicate Management</a>}
 
         </div>
       </div>

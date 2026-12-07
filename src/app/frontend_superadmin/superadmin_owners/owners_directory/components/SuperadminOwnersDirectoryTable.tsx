@@ -20,7 +20,7 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
     <>
       <div className="overflow-x-auto max-h-[65vh] custom-scrollbar">
         <table className="w-full text-sm text-left">
-          <thead className="bg-page text-secondary uppercase text-xs sticky top-0 z-10 shadow-sm border-b border-border">
+          <thead className="bg-page text-text-secondary uppercase text-xs sticky top-0 z-10 shadow-sm border-b border-border">
             <tr>
               <th scope="col" className="px-6 py-4 font-semibold">Owner Info</th>
               <th scope="col" className="px-6 py-4 font-semibold">Plan</th>
@@ -33,16 +33,16 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
           <tbody className="divide-y divide-[var(--border)]">
             {loading ? (
               <tr>
-                <td colSpan={6} className="px-6 py-12 text-center text-secondary motion-safe:animate-pulse">
+                <td colSpan={6} className="px-6 py-12 text-center text-text-secondary motion-safe:animate-pulse">
                   Loading owners...
                 </td>
               </tr>
             ) : owners.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-6 py-16 text-center">
-                  <Users className="w-12 h-12 text-secondary opacity-50 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-primary mb-1">No owners found</h3>
-                  <p className="text-secondary text-sm">No owners match your current filters.</p>
+                  <Users className="w-12 h-12 text-text-secondary opacity-50 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-text-primary mb-1">No owners found</h3>
+                  <p className="text-text-secondary text-sm">No owners match your current filters.</p>
                 </td>
               </tr>
             ) : (
@@ -54,15 +54,15 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
                 >
                   <td className="px-6 py-4">
                     <div className="font-bold text-primary truncate max-w-[200px]">{o.name}</div>
-                    <div className="text-secondary truncate max-w-[200px]">{o.businessName}</div>
-                    <div className="text-[11px] text-disabled mt-0.5 truncate max-w-[200px]">{o.email}</div>
+                    <div className="text-text-secondary truncate max-w-[200px]">{o.businessName}</div>
+                    <div className="text-[11px] text-text-disabled mt-0.5 truncate max-w-[200px]">{o.email}</div>
                   </td>
                   <td className="px-6 py-4">
                     <span className="font-medium text-primary capitalize">{o.planId}</span>
                   </td>
                   <td className="px-6 py-4 text-center">
                     <div className="font-medium text-primary">{o.propertiesCount} PGs</div>
-                    <div className="text-secondary text-[12px]">{o.bedsCount} Beds ({o.occupancy}% full)</div>
+                    <div className="text-text-secondary text-[12px]">{o.bedsCount} Beds ({o.occupancy}% full)</div>
                   </td>
                   <td className="px-6 py-4 text-right font-medium text-success">
                     {superadminOwnersDirectoryFormatCurrency(o.collectionThisMonth)}
@@ -73,7 +73,7 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
                   <td className="px-6 py-4 text-right">
                     <div className="motion-safe:transition-opacity">
                       <button 
-                        className="p-2 text-secondary hover:text-danger hover:bg-danger-bg rounded-[var(--radius-md,8px)] motion-safe:transition-colors" 
+                        className="p-2 text-text-secondary hover:text-danger hover:bg-danger-bg rounded-md motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" 
                         type="button"
                         aria-label={`View owner ${o.name}`}
                         title="View owner"

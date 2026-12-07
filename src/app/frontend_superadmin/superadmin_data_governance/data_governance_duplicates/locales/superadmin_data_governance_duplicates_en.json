@@ -1,5 +1,9 @@
 {
   "superadmin_data_governance_duplicates": {
-    "PAGE_TITLE": "Duplicate Management"
+    "PAGE_TITLE": "Duplicate Management",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "RENDER_ERROR_TITLE": "Duplicate management unavailable",
+    "UNAVAILABLE_MERGE_CONTRACT": "Unavailable: verified merge contract required"
   }
 }

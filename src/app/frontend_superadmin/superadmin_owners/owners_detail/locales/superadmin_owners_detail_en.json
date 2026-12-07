@@ -1,5 +1,33 @@
 {
   "superadmin_owners_detail": {
-    "OWNER_PROPERTIES_TITLE": "Owner's PGs"
+    "OWNER_PROPERTIES_TITLE": "Owner's PGs",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "UNAVAILABLE": "Unavailable",
+    "ACTIVE": "Active",
+    "OPEN": "Open",
+    "RESOLVED": "Resolved",
+    "ACTION_CANCEL": "Cancel",
+    "ACTION_RESET_PASSWORD": "Reset Password",
+    "ACTION_CONFIRM_RESET": "Confirm Reset",
+    "ACTION_SAVE_NOTE": "Save Note",
+    "ACTION_SUSPEND_ACCOUNT": "Suspend Account",
+    "ACTION_ACTIVATE_ACCOUNT": "Activate Account",
+    "COLUMN_EMAIL": "Email",
+    "COLUMN_PHONE": "Phone",
+    "COLUMN_ADDRESS": "Address",
+    "COLUMN_PROPERTIES": "Properties",
+    "DIALOG_PASSWORD_RESET_NOTICE": "Password reset is unavailable until the server-authorized service is connected. No password will be changed.",
+    "DIALOG_NO_PASSWORD_NOTICE": "No password entry is required in demonstration mode.",
+    "OWNER_NOT_FOUND": "Owner not found",
+    "OWNER_NOT_FOUND_NOTICE": "No matching owner exists in the current demonstration fixture. No other owner's record will be shown.",
+    "OWNER_DETAIL_NOTICE": "Existing owner detail demonstration; verified account, usage and mutation services are not connected.",
+    "OWNER_LOADING": "Loading 360 view...",
+    "OWNER_CONTACT_INFO": "Contact Info",
+    "OWNER_ADMIN_ACTIONS": "Administrative Actions",
+    "OWNER_INTERNAL_NOTES": "Internal Notes",
+    "OWNER_DRAFT_NOTE": "Draft internal note",
+    "OWNER_DRAFT_NOTE_PLACEHOLDER": "Draft note (not saved in this preview)...",
+    "RENDER_ERROR_TITLE": "Owner detail unavailable"
   }
 }

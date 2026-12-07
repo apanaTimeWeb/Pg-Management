@@ -17,7 +17,7 @@ export function SuperadminNavigationShell({ children, adminName, onLogout }: { c
   if (pathname === SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES.root || pathname.startsWith(SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES.root + '/')) return <>{children}</>;
   return <div className="flex min-h-screen bg-page text-text-primary">
     <aside className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-sidebar md:flex ${collapsed ? 'w-16' : 'w-60'}`}>
-      <button type="button" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed} onClick={() => setCollapsed(value => !value)} className="min-h-11 border-b border-border text-sm">{collapsed ? '»' : 'Collapse'}</button>
+      <button type="button" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed} onClick={() => setCollapsed(value => !value)} className="min-h-[44px] border-b border-border text-sm focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">{collapsed ? '»' : 'Collapse'}</button>
       {!collapsed && <div className="min-h-0 flex-1"><Suspense fallback={<div role="status" className="p-4">Loading navigation…</div>}><SuperadminNavigationSidebar /></Suspense></div>}
     </aside>
     <Suspense fallback={null}><SuperadminNavigationMobileDrawer open={mobileOpen} onClose={closeMobile} /></Suspense>

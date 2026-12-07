@@ -46,7 +46,7 @@ export function SuperadminDashboardOverviewAlertsHealthPanels() {
                   { name: 'Payment Gateway', status: 'Healthy', val: 'Razorpay OK', color: 'text-success', bg: 'bg-success' },
                   { name: 'Notifications (SMS)', status: 'Degraded', val: 'Queue delayed', color: 'text-danger', bg: 'bg-danger' },
                ].map((sys, i) => (
-                  <div key={i} className="flex flex-col gap-2 p-4 bg-bg-page border border-border rounded-2xl">
+                  <div key={i} className="flex flex-col gap-2 p-4 bg-page border border-border rounded-2xl">
                      <div className="flex justify-between items-center">
                         <span className="font-bold text-sm text-text-primary">{sys.name}</span>
                         <div className={`w-2 h-2 rounded-full ${sys.bg} motion-safe:animate-pulse`}></div>

@@ -1,6 +1,20 @@
 {
   "superadmin_properties_onboarding": {
     "PAGE_TITLE": "New PG Onboarding Form",
-    "CANCEL": "Cancel"
+    "CANCEL": "Cancel",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "UNAVAILABLE": "Unavailable",
+    "ACTION_CANCEL": "Cancel",
+    "ACTION_BACK": "Back",
+    "ACTION_NEXT_STEP": "Next Step",
+    "STEP_ORGANIZATION": "Organization Info",
+    "STEP_BUSINESS": "Business Details",
+    "STEP_OWNER": "Owner Account",
+    "STEP_SUBSCRIPTION": "Subscription & Plan",
+    "STEP_DOCUMENTS": "Documents Upload",
+    "STEP_REVIEW": "Final Review",
+    "ONBOARDING_STEPS_LABEL": "Onboarding preview steps",
+    "RENDER_ERROR_TITLE": "Property onboarding unavailable"
   }
 }

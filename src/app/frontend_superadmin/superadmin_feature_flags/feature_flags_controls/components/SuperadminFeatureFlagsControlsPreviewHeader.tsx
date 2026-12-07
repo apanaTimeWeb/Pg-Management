@@ -20,7 +20,7 @@ export function SuperadminFeatureFlagsControlsPreviewHeader({ enabledCount }: { 
             <div className="inline-flex items-center gap-2 bg-success-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-success">
               <ShieldCheck className="w-4 h-4" /> Sample version: v14.6
             </div>
-            <div className="inline-flex items-center gap-2 bg-bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
+            <div className="inline-flex items-center gap-2 bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
               <Zap className="w-4 h-4" /> {enabledCount} preview flags enabled
             </div>
           </div>

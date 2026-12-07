@@ -1,5 +1,18 @@
 {
   "superadmin_profile_account": {
-    "IDENTITY_UNAVAILABLE": "पहचान उपलब्ध नहीं है"
+    "IDENTITY_UNAVAILABLE": "पहचान उपलब्ध नहीं है",
+    "RENDER_ERROR_DESCRIPTION": "यह दृश्य प्रदर्शित नहीं हो सका। फिर से प्रयास करें। आंतरिक त्रुटि का विवरण नहीं दिखाया जाता है।",
+    "RETRY_ACTION": "फिर से प्रयास करें",
+    "UNAVAILABLE_SERVICE": "अनुपलब्ध: सत्यापित सेवा आवश्यक है",
+    "FAILED": "विफल",
+    "SUCCESS": "सफल",
+    "ACTION_SAVE_CHANGES": "बदलाव सहेजें",
+    "COLUMN_STATUS": "स्थिति",
+    "COLUMN_EMAIL": "ईमेल",
+    "FORM_FULL_NAME": "पूरा नाम",
+    "FORM_MOBILE_NUMBER": "मोबाइल नंबर",
+    "FORM_EMAIL_ADDRESS": "ईमेल पता",
+    "LOADING": "लोड हो रहा है...",
+    "RENDER_ERROR_TITLE": "प्रोफ़ाइल खाता उपलब्ध नहीं है"
   }
 }

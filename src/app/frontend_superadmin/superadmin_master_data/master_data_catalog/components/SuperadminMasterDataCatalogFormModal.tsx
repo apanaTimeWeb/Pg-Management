@@ -34,33 +34,31 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
           <h3 id={id+"-title"} className="text-xl font-black text-text-primary">
             {editData ? 'Edit' : 'Add New'} {activeMasterLabel}
           </h3>
-          <button type="button" aria-label="Close record form" onClick={onClose} className="p-2 text-secondary hover:text-danger hover:bg-danger-bg rounded-xl motion-safe:transition-colors">
-            <X className="w-5 h-5" />
-          </button>
+          <button type="button" aria-label="Close record form" onClick={onClose} className="p-2 text-text-secondary hover:text-danger hover:bg-danger-bg rounded-xl motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><X className="w-5 h-5"  aria-hidden="true"/></button>
         </div>
 
         <div className="p-6 space-y-5">
           <div className="space-y-2">
-            <label htmlFor={id+"-name"} className="text-sm font-bold text-secondary">Name <span className="text-danger">*</span></label>
+            <label htmlFor={id+"-name"} className="text-sm font-bold text-text-secondary">Name <span className="text-danger">*</span></label>
             <input 
               type="text" 
               id={id+"-name"} data-initial-focus {...register("name")} aria-required="true" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? id+"-name-error" : undefined}
-              className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl text-text-primary font-medium focus:outline-none focus:ring-2 focus:ring-primary" 
+              className="w-full px-4 py-3 bg-page border border-border rounded-xl text-text-primary font-medium focus:outline-none focus:ring-2 focus:ring-primary focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" 
               placeholder={`Enter ${activeMasterLabel} name`} 
             />
             {errors.name && <p id={id+"-name-error"} role="alert" className="text-sm text-danger">{errors.name.message}</p>}
           </div>
 
           <div className="space-y-2">
-            <label htmlFor={id+"-code"} className="text-sm font-bold text-secondary">Short Code <span className="text-danger">*</span></label>
+            <label htmlFor={id+"-code"} className="text-sm font-bold text-text-secondary">Short Code <span className="text-danger">*</span></label>
             <input 
               type="text" 
               id={id+"-code"} {...register("code")} aria-required="true" aria-invalid={Boolean(errors.code)} aria-describedby={errors.code ? id+"-code-error" : id+"-code-hint"}
-              className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl text-text-primary font-mono focus:outline-none focus:ring-2 focus:ring-primary" 
+              className="w-full px-4 py-3 bg-page border border-border rounded-xl text-text-primary font-mono focus:outline-none focus:ring-2 focus:ring-primary focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" 
               placeholder="e.g. BPG, SAC" 
             />
             {errors.code && <p id={id+"-code-error"} role="alert" className="text-sm text-danger">{errors.code.message}</p>}
-            <p id={id+"-code-hint"} className="text-xs text-secondary font-medium flex items-center gap-1 mt-1">
+            <p id={id+"-code-hint"} className="text-xs text-text-secondary font-medium flex items-center gap-1 mt-1">
               <AlertCircle className="w-3 h-3" /> Unique short identifier (2-4 chars)
             </p>
           </div>
@@ -72,7 +70,7 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
                 <input 
                   type="radio" 
                   {...register("status")} value="Active" 
-                  className="accent-success"
+                  className="accent-success focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
                 />
                 <span className="text-sm font-bold text-text-primary">Active</span>
               </label>
@@ -80,7 +78,7 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
                 <input 
                   type="radio" 
                   {...register("status")} value="Inactive" 
-                  className="accent-danger"
+                  className="accent-danger focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
                 />
                 <span className="text-sm font-bold text-primary">Inactive</span>
               </label>
@@ -88,13 +86,13 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
           </fieldset>
         </div>
 
-        <div className="p-6 border-t border-border bg-page flex justify-end gap-3">
-          <button type="button" onClick={onClose} className="px-5 py-2.5 rounded-xl font-bold text-secondary hover:bg-card border border-border motion-safe:transition-colors">
+        <div className="p-6 border-t border-border bg-page flex flex-wrap justify-end gap-3">
+          <button type="button" onClick={onClose} className="px-5 py-2.5 rounded-xl font-bold text-text-secondary hover:bg-card border border-border motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
             Cancel
           </button>
           <button 
             type="submit"
-            className="px-5 py-2.5 rounded-xl font-bold text-text-primary bg-primary-subtle border border-border hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-5 py-2.5 rounded-xl font-bold text-text-primary bg-primary-subtle border border-border hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
           >
             <Save className="w-4 h-4" />
             {editData ? 'Update Record' : 'Save Record'}

@@ -1,5 +1,19 @@
 {
   "superadmin_data_governance_records": {
-    "PAGE_TITLE": "Data Management Center"
+    "PAGE_TITLE": "Data Management Center",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "UNAVAILABLE_SERVICE": "Unavailable: verified service required",
+    "UNAVAILABLE_WORKFLOW": "Unavailable: verified service or workflow required",
+    "ACTIVE": "Active",
+    "FAILED": "Failed",
+    "CRITICAL": "Critical",
+    "ACTION_REFRESH": "Refresh",
+    "ACTION_CONFIGURE": "Configure",
+    "ACTION_FILTERS": "Filters",
+    "TAB_OVERVIEW": "Overview",
+    "COLUMN_ACTIONS": "Actions",
+    "COLUMN_PRIMARY_METRIC": "Primary Metric",
+    "RENDER_ERROR_TITLE": "Data management unavailable"
   }
 }

@@ -7,7 +7,7 @@ export const SuperadminFeatureFlagsControlsTable: React.FC<SuperadminFeatureFlag
   return (
     <div className="overflow-x-auto">
       <table aria-label="Owner feature entitlement preview" className="w-full text-sm text-left">
-        <thead className="bg-card border-b border text-secondary text-[12px] uppercase">
+        <thead className="bg-card border-b border text-text-secondary text-[12px] uppercase">
           <tr>
             <th scope="col" className="px-6 py-4 font-semibold sticky left-0 bg-card z-10 border-r border-border">Owner</th>
             <th scope="col" className="px-6 py-4 font-semibold text-center">Plan</th>
@@ -23,10 +23,10 @@ export const SuperadminFeatureFlagsControlsTable: React.FC<SuperadminFeatureFlag
             <tr key={o.id} className="hover:bg-overlay motion-safe:transition-colors">
               <td className="px-6 py-4 sticky left-0 bg-card z-10 border-r border-border">
                 <div className="font-bold text-primary line-clamp-1">{o.businessName}</div>
-                <div className="text-[11px] text-secondary">{o.id}</div>
+                <div className="text-[11px] text-text-secondary">{o.id}</div>
               </td>
               <td className="px-6 py-4 text-center">
-                <span className="px-2 py-1 bg-page border border rounded text-[11px] font-bold text-secondary uppercase">
+                <span className="px-2 py-1 bg-page border border rounded text-[11px] font-bold text-text-secondary uppercase">
                   {o.planId}
                 </span>
               </td>

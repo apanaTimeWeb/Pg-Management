@@ -74,9 +74,9 @@ export function SuperadminPlansSubscriptionsPricingPlansPanel() {
                     </div>
                     
                     <div className="mt-8 pt-4 border-t border-border flex gap-2">
-                      <button type="button" disabled aria-disabled="true" className="flex-1 p-2 bg-bg-page hover:bg-primary-subtle text-text-primary rounded-xl font-bold motion-safe:transition-colors tooltip flex justify-center items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Edit Plan"><Edit className="w-4 h-4" /> Edit</button>
-                      <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-info-bg text-info rounded-xl font-bold motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Duplicate"><Copy className="w-4 h-4" /></button>
-                      <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-warning-bg text-warning rounded-xl font-bold motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Archive"><Archive className="w-4 h-4" /></button>
+                      <button type="button" disabled aria-disabled="true" className="flex-1 p-2 bg-page hover:bg-primary-subtle text-text-primary rounded-xl font-bold motion-safe:transition-colors tooltip flex justify-center items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Edit Plan"><Edit className="w-4 h-4" /> Edit</button>
+                      <button type="button" disabled aria-disabled="true" className="p-2 bg-page hover:bg-info-bg text-info rounded-xl font-bold motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Duplicate" aria-label="Duplicate"><Copy className="w-4 h-4"  aria-hidden="true"/></button>
+                      <button type="button" disabled aria-disabled="true" className="p-2 bg-page hover:bg-warning-bg text-warning rounded-xl font-bold motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Archive" aria-label="Archive"><Archive className="w-4 h-4"  aria-hidden="true"/></button>
                     </div>
                   </div>
                 ))}

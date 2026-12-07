@@ -60,7 +60,7 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeMaster === tab.id 
                   ? 'bg-primary-subtle text-text-primary shadow-sm' 
-                  : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'
+                  : 'text-text-secondary hover:bg-page hover:text-text-primary'
               }`}
             >
               <div className={`p-1.5 rounded-lg ${activeMaster === tab.id ? 'bg-primary-subtle' : 'bg-transparent'}`}>
@@ -73,7 +73,7 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
 
         {/* Data Table */}
         <div className="flex-1 w-full bg-card border border-border rounded-3xl shadow-sm flex flex-col h-[700px] overflow-hidden relative">
-          <div className="p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-bg-page z-10">
+          <div className="p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-page z-10">
             <div className="flex items-center gap-3">
                <div className="p-2 rounded-xl bg-primary-subtle text-text-primary"><ActiveIcon className="w-6 h-6" /></div>
                <h2 className="text-xl font-black text-text-primary">{activeMasterDetails?.label}</h2>
@@ -86,10 +86,10 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
                   placeholder={`Search ${activeMasterDetails?.label}...`} 
-                  className="pl-9 pr-4 py-2 w-48 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-border-focus font-medium" 
+                  className="pl-9 pr-4 py-2 w-48 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-border-focus font-medium focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" 
                 />
               </div>
-              <button type="button" onClick={() => { setEditRecord(null); setIsFormOpen(true); }} className="bg-primary-subtle hover:bg-overlay text-text-primary px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors text-sm shadow-sm">
+              <button type="button" onClick={() => { setEditRecord(null); setIsFormOpen(true); }} className="bg-primary-subtle hover:bg-overlay text-text-primary px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors text-sm shadow-sm focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
                 <Plus className="w-4 h-4" /> Add New
               </button>
             </div>
@@ -99,17 +99,17 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
             <table aria-label="Master Data Management" className="w-full text-left border-collapse whitespace-nowrap">
               <thead className="sticky top-0 bg-card shadow-sm">
                 <tr>
-                  <th className="py-3 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider">Name</th>
-                  <th className="py-3 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider">Code</th>
-                  <th className="py-3 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider">Status</th>
-                  <th className="py-3 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider text-right">Actions</th>
+                  <th scope="col" className="py-3 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider">Name</th>
+                  <th scope="col" className="py-3 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider">Code</th>
+                  <th scope="col" className="py-3 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider">Status</th>
+                  <th scope="col" className="py-3 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {currentData.map((row) => (
-                  <tr key={row.id} className="hover:bg-bg-page motion-safe:transition-colors group">
+                  <tr key={row.id} className="hover:bg-page motion-safe:transition-colors group">
                     <td className="py-4 px-6 text-sm font-bold text-text-primary group-hover:text-text-primary motion-safe:transition-colors">{row.name}</td>
-                    <td className="py-4 px-6 text-sm font-mono text-text-secondary"><span className="bg-bg-page rounded px-2">{row.code}</span></td>
+                    <td className="py-4 px-6 text-sm font-mono text-text-secondary"><span className="bg-page rounded px-2">{row.code}</span></td>
                     <td className="py-4 px-6">
                       <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold ${row.status === 'Active' ? 'bg-success-bg text-success' : 'bg-danger-bg text-danger'}`}>
                         {row.status === 'Active' ? <Power className="w-3 h-3" /> : <PowerOff className="w-3 h-3" />}
@@ -118,11 +118,11 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
                     </td>
                     <td className="py-4 px-6 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <button type="button" onClick={() => { setEditRecord(row); setIsFormOpen(true); }} className="p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip" title="Edit Record" aria-label={`Edit ${row.name}`}><Edit className="w-4 h-4" /></button>
+                        <button type="button" onClick={() => { setEditRecord(row); setIsFormOpen(true); }} className="p-1.5 text-text-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Edit Record" aria-label={`Edit ${row.name}`}><Edit className="w-4 h-4" /></button>
                         <button onClick={() => toggleStatus(row)} className={`p-1.5 ${row.status === 'Active' ? 'text-warning hover:bg-warning-bg' : 'text-success hover:bg-success-bg'} rounded-lg motion-safe:transition-colors tooltip`} title={row.status === 'Active' ? 'Deactivate' : 'Activate'} aria-label={`${row.status === 'Active' ? 'Deactivate' : 'Activate'} ${row.name}`}>
                            {row.status === 'Active' ? <PowerOff className="w-4 h-4" /> : <Power className="w-4 h-4" />}
                         </button>
-                        <button type="button" aria-label={`Delete ${row.name}`} onClick={() => { if (isDeleteOpen) return; setDeleteRecord(row); setIsDeleteOpen(true); }} className="p-1.5 text-danger hover:bg-danger-bg rounded-lg motion-safe:transition-colors tooltip" title="Delete Permanently"><Trash2 className="w-4 h-4" /></button>
+                        <button type="button" aria-label={`Delete ${row.name}`} onClick={() => { if (isDeleteOpen) return; setDeleteRecord(row); setIsDeleteOpen(true); }} className="p-1.5 text-danger hover:bg-danger-bg rounded-lg motion-safe:transition-colors tooltip focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Delete Permanently"><Trash2 className="w-4 h-4" /></button>
                       </div>
                     </td>
                   </tr>

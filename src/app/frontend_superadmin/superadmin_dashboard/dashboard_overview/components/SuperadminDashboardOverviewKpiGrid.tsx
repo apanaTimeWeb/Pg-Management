@@ -8,11 +8,11 @@ import type { SuperadminDashboardOverviewKpiGridProps } from '@/app/frontend_sup
 
 export const SuperadminDashboardOverviewKpiGrid: React.FC<SuperadminDashboardOverviewKpiGridProps> = ({ data }) => {
   const kpis = [
-    { label: 'Total Owners', value: data.totalOwners, icon: Users, route: SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES.owners, color: 'text-info', bg: 'bg-info-bg', hover: 'hover:border-info/50' },
-    { label: 'Total Properties', value: data.totalProperties, icon: Building2, route: null, color: 'text-success', bg: 'bg-success-bg', hover: 'hover:border-success/50' },
-    { label: 'Total Rooms', value: data.totalRooms, icon: DoorOpen, route: null, color: 'text-warning', bg: 'bg-warning-bg', hover: 'hover:border-warning/50' },
-    { label: 'Total Beds', value: data.totalBeds, icon: Bed, route: null, color: 'text-purple', bg: 'bg-purple-bg', hover: 'hover:border-purple/50' },
-    { label: 'Total Students', value: data.totalStudents, icon: UserCircle, route: null, color: 'text-danger', bg: 'bg-danger-bg', hover: 'hover:border-danger/50' },
+    { label: 'Total Owners', value: data.totalOwners, icon: Users, route: SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES.owners, color: 'text-info', bg: 'bg-info-bg', hover: 'hover:border-info' },
+    { label: 'Total Properties', value: data.totalProperties, icon: Building2, route: null, color: 'text-success', bg: 'bg-success-bg', hover: 'hover:border-success' },
+    { label: 'Total Rooms', value: data.totalRooms, icon: DoorOpen, route: null, color: 'text-warning', bg: 'bg-warning-bg', hover: 'hover:border-warning' },
+    { label: 'Total Beds', value: data.totalBeds, icon: Bed, route: null, color: 'text-purple', bg: 'bg-purple-bg', hover: 'hover:border-purple' },
+    { label: 'Total Students', value: data.totalStudents, icon: UserCircle, route: null, color: 'text-danger', bg: 'bg-danger-bg', hover: 'hover:border-danger' },
     { label: 'Occupancy', value: `${data.occupancyPercentage}%`, icon: Activity, route: null, color: 'text-text-primary', bg: 'bg-primary-subtle', hover: 'hover:border-border-focus' },
   ];
 
@@ -30,7 +30,7 @@ export const SuperadminDashboardOverviewKpiGrid: React.FC<SuperadminDashboardOve
                 </div>
               </div>
               <div className="mt-auto">
-                <span className="text-xs font-bold text-secondary uppercase tracking-widest leading-tight mb-1 block">
+                <span className="text-xs font-bold text-text-secondary uppercase tracking-widest leading-tight mb-1 block">
                   {kpi.label}
                 </span>
                 <div className="text-3xl sm:text-4xl font-black leading-none tracking-tight text-primary">
@@ -41,7 +41,7 @@ export const SuperadminDashboardOverviewKpiGrid: React.FC<SuperadminDashboardOve
           </>
         );
 
-        const className = `bg-card border border-border/50 rounded-3xl p-6 shadow-sm min-h-[160px] relative overflow-hidden group motion-safe:transition-all motion-safe:duration-slow hover:shadow-xl motion-safe:hover:-translate-y-1 ${kpi.hover}`;
+        const className = `bg-card border border-border rounded-3xl p-6 shadow-sm min-h-[160px] relative overflow-hidden group motion-safe:transition-all motion-safe:duration-slow hover:shadow-xl motion-safe:hover:-translate-y-1 ${kpi.hover}`;
 
         if (kpi.route) {
           return (

@@ -41,11 +41,11 @@ export default function SuperadminInfrastructureHealthLegacyRecords() {
           <p className="text-text-secondary text-sm mt-2 font-medium">Real-time server metrics, CPU/RAM usage, and database status.</p>
         </div>
         
-        <div className="flex items-center gap-3">
-          <button type="button" disabled className="flex items-center gap-2 bg-card hover:bg-page border border-border text-text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50">
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" disabled className="flex items-center gap-2 bg-card hover:bg-page border border-border text-text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
             <Activity className="w-4 h-4" /> Run Diagnostics
           </button>
-          <button type="button" disabled className="flex items-center gap-2 bg-overlay text-text-secondary border border-border px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="button" disabled className="flex items-center gap-2 bg-overlay text-text-secondary border border-border px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
             <ShieldAlert className="w-4 h-4 text-danger" /> Admin Action
           </button>
         </div>
@@ -86,16 +86,14 @@ export default function SuperadminInfrastructureHealthLegacyRecords() {
               aria-label="Search demonstration components or logs" placeholder="Search components or logs..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-border-focus focus:ring-1 focus:ring-primary text-text-primary motion-safe:transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-border-focus focus:ring-1 focus:ring-primary text-text-primary motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
             />
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" disabled className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary hover:bg-page motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" disabled className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary hover:bg-page motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
               <SlidersHorizontal className="w-4 h-4" /> Filters
             </button>
-            <button type="button" disabled className="p-2.5 bg-input border border-border rounded-xl text-text-secondary hover:text-text-primary hover:bg-page motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="Refresh">
-              <RefreshCw className="w-4 h-4" />
-            </button>
+            <button type="button" disabled className="p-2.5 bg-input border border-border rounded-xl text-text-secondary hover:text-text-primary hover:bg-page motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Refresh" aria-label="Refresh"><RefreshCw className="w-4 h-4"  aria-hidden="true"/></button>
           </div>
         </div>
 
@@ -133,8 +131,8 @@ export default function SuperadminInfrastructureHealthLegacyRecords() {
                   </td>
                   <td className="p-5 text-right">
                     <div className="flex items-center justify-end gap-2 motion-safe:transition-opacity">
-                      <button type="button" disabled className="p-2 text-info hover:text-text-primary bg-info-bg hover:bg-info-bg rounded-lg border border-info motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="View Logs"><Eye className="w-4 h-4" /></button>
-                      <button type="button" disabled className="p-2 text-text-secondary hover:text-text-primary bg-overlay hover:bg-overlay rounded-lg border border-border motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="Configure"><Settings className="w-4 h-4" /></button>
+                      <button type="button" disabled className="p-2 text-info hover:text-text-primary bg-info-bg hover:bg-info-bg rounded-lg border border-info motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="View Logs" aria-label="View Logs"><Eye className="w-4 h-4"  aria-hidden="true"/></button>
+                      <button type="button" disabled className="p-2 text-text-secondary hover:text-text-primary bg-overlay hover:bg-overlay rounded-lg border border-border motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" title="Configure" aria-label="Configure"><Settings className="w-4 h-4"  aria-hidden="true"/></button>
                     </div>
                   </td>
                 </tr>

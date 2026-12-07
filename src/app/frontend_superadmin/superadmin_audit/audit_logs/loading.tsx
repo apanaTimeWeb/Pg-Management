@@ -8,7 +8,7 @@ export default function Loading() {
         <div className="h-4 w-72 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>
       </div>
 
-      <div className="bg-card border border rounded-[var(--radius-lg,12px)] shadow-sm">
+      <div className="bg-card border border rounded-lg shadow-sm">
         {/* Filters Skeleton */}
         <div className="p-4 border-b border flex flex-col sm:flex-row gap-4 justify-between items-center bg-card rounded-t-[var(--radius-lg,12px)]">
           <div className="flex gap-2">
@@ -16,7 +16,7 @@ export default function Loading() {
               <div key={`fallback-${i}`} className="h-8 w-16 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-full,999px)]"></div>
             ))}
           </div>
-          <div className="w-full sm:w-72 h-9 bg-skeleton-base motion-safe:animate-pulse rounded-[var(--radius-md,8px)]"></div>
+          <div className="w-full sm:w-72 h-9 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>
         </div>
 
         {/* Timeline Skeleton */}
@@ -25,7 +25,7 @@ export default function Loading() {
             {[1, 2, 3, 4, 5].map(i => (
               <div key={`fallback-${i}`} className="relative pl-8">
                 <span className="absolute -left-[17px] top-1 bg-card border-[3px] border-skeleton-base w-[32px] h-[32px] rounded-full motion-safe:animate-pulse"></span>
-                <div className="bg-page border border rounded-[var(--radius-md,8px)] p-4 h-24 flex flex-col justify-between">
+                <div className="bg-page border border rounded-md p-4 h-24 flex flex-col justify-between">
                   <div className="flex justify-between items-start">
                     <div className="h-4 w-32 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>
                     <div className="h-3 w-24 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>

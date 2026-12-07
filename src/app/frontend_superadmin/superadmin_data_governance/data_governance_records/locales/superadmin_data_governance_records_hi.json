@@ -1,5 +1,19 @@
 {
   "superadmin_data_governance_records": {
-    "PAGE_TITLE": "डेटा प्रबंधन केंद्र"
+    "PAGE_TITLE": "डेटा प्रबंधन केंद्र",
+    "RENDER_ERROR_DESCRIPTION": "यह दृश्य प्रदर्शित नहीं हो सका। फिर से प्रयास करें। आंतरिक त्रुटि का विवरण नहीं दिखाया जाता है।",
+    "RETRY_ACTION": "फिर से प्रयास करें",
+    "UNAVAILABLE_SERVICE": "अनुपलब्ध: सत्यापित सेवा आवश्यक है",
+    "UNAVAILABLE_WORKFLOW": "अनुपलब्ध: सत्यापित सेवा या कार्यप्रवाह आवश्यक है",
+    "ACTIVE": "सक्रिय",
+    "FAILED": "विफल",
+    "CRITICAL": "गंभीर",
+    "ACTION_REFRESH": "रीफ़्रेश करें",
+    "ACTION_CONFIGURE": "कॉन्फ़िगर करें",
+    "ACTION_FILTERS": "फ़िल्टर",
+    "TAB_OVERVIEW": "अवलोकन",
+    "COLUMN_ACTIONS": "कार्रवाइयाँ",
+    "COLUMN_PRIMARY_METRIC": "प्रमुख मापदंड",
+    "RENDER_ERROR_TITLE": "डेटा प्रबंधन उपलब्ध नहीं है"
   }
 }

@@ -15,7 +15,7 @@ export default function SuperAdminNotFound() {
       </p>
       <Link 
         href={SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES.screen} 
-        className="bg-primary-subtle text-text-primary border border-border inline-flex min-h-11 items-center justify-center px-6 py-2.5 rounded-md font-medium hover:bg-overlay focus-visible:ring-2 focus-visible:ring-border-focus motion-safe:transition-colors"
+        className="bg-primary-subtle text-text-primary border border-border inline-flex min-h-[44px] items-center justify-center px-6 py-2.5 rounded-md font-medium hover:bg-overlay focus-visible:ring-2 focus-visible:ring-border-focus motion-safe:transition-colors"
       >
         Return to Dashboard
       </Link>

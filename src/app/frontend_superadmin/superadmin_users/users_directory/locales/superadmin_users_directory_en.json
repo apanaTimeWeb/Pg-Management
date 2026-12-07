@@ -1,5 +1,34 @@
 {
   "superadmin_users_directory": {
-    "PAGE_TITLE": "User Management"
+    "PAGE_TITLE": "User Management",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "ARCHIVED_RECORDS_NOTICE": "Archived generic demonstration records only. These samples are not records of this domain. Live actions and unsupported sample views are unavailable.",
+    "UNAVAILABLE_SERVICE": "Unavailable: verified service required",
+    "ARCHIVED_TABLE_LABEL": "Archived demonstration records",
+    "UNAVAILABLE": "Unavailable",
+    "ACTIVE": "Active",
+    "PENDING": "Pending",
+    "SUSPENDED": "Suspended",
+    "ACTION_CREATE_NEW": "Create New",
+    "ACTION_REFRESH": "Refresh",
+    "ACTION_EXPORT_REPORT": "Export Report",
+    "ACTION_ADVANCED_FILTERS": "Advanced Filters",
+    "ACTION_BACK": "Back",
+    "ACTION_NEXT": "Next",
+    "ACTION_RESET_PASSWORD": "Reset Password",
+    "TAB_ALL_RECORDS": "All Records",
+    "COLUMN_STATUS": "Status",
+    "COLUMN_ACTIONS": "Actions",
+    "COLUMN_ADMIN_ACTIONS": "Admin Actions",
+    "COLUMN_ENTITY_DETAILS": "Entity Details",
+    "COLUMN_CLASSIFICATION": "Classification",
+    "COLUMN_SYSTEM_STATUS": "System Status",
+    "COLUMN_ADMIN_OWNER": "Admin / Owner",
+    "COLUMN_DATE_ONBOARDED": "Date Onboarded",
+    "COLUMN_EMAIL": "Email",
+    "FORM_SEARCH_NAME_ID_OWNER": "Search by name, ID, or owner...",
+    "FORM_SEARCH_DEMO_OWNER": "Search demonstration records by name, ID, or owner",
+    "RENDER_ERROR_TITLE": "User directory unavailable"
   }
 }

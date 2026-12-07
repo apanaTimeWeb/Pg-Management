@@ -1,5 +1,14 @@
 {
   "superadmin_billing_invoices": {
-    "PAGE_TITLE": "चालान"
+    "PAGE_TITLE": "चालान",
+    "RENDER_ERROR_DESCRIPTION": "यह दृश्य प्रदर्शित नहीं हो सका। फिर से प्रयास करें। आंतरिक त्रुटि का विवरण नहीं दिखाया जाता है।",
+    "RETRY_ACTION": "फिर से प्रयास करें",
+    "RENDER_ERROR_TITLE": "चालान उपलब्ध नहीं है",
+    "PENDING": "लंबित",
+    "ACTION_BACK": "वापस",
+    "COLUMN_STATUS": "स्थिति",
+    "COLUMN_ACTIONS": "कार्रवाइयाँ",
+    "COLUMN_AMOUNT": "राशि",
+    "COLUMN_DESCRIPTION": "विवरण"
   }
 }

@@ -12,12 +12,12 @@ export function SuperadminProfileAccountSessionsPanel(){
         <div className="flex items-center gap-2">
           <Monitor className="w-6 h-6 text-info" /> Active Sessions
         </div>
-        <button type="button" disabled title="Unavailable: verified service required" className="text-sm font-bold text-danger hover:bg-danger-bg px-3 py-1.5 rounded-lg motion-safe:transition-colors">
+        <button type="button" disabled title="Unavailable: verified service required" className="text-sm font-bold text-danger hover:bg-danger-bg px-3 py-1.5 rounded-lg motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
           Logout All Other Devices
         </button>
       </h2>
       <div className="space-y-4">
-        <div className="flex items-center justify-between p-4 bg-info-bg border border-info/30 rounded-2xl">
+        <div className="flex items-center justify-between p-4 bg-info-bg border border-info rounded-2xl">
           <div className="flex items-center gap-4">
             <div className="p-2 bg-info-bg text-info rounded-lg"><Monitor className="w-5 h-5" /></div>
             <div>
@@ -29,7 +29,7 @@ export function SuperadminProfileAccountSessionsPanel(){
             <CheckCircle className="w-3 h-3" /> Sample current session
           </span>
         </div>
-        <div className="flex items-center justify-between p-4 bg-bg-page border border-border rounded-2xl">
+        <div className="flex items-center justify-between p-4 bg-page border border-border rounded-2xl">
           <div className="flex items-center gap-4">
             <div className="p-2 bg-card border border-border text-text-secondary rounded-lg"><Smartphone className="w-5 h-5" /></div>
             <div>
@@ -37,7 +37,7 @@ export function SuperadminProfileAccountSessionsPanel(){
               <p className="text-xs text-text-secondary font-medium mt-0.5">IP: 112.196.25.10 • Delhi, India</p>
             </div>
           </div>
-          <button type="button" disabled title="Unavailable: verified service required" className="text-xs font-bold text-danger hover:bg-danger-bg px-3 py-1 rounded-full motion-safe:transition-colors border border-transparent hover:border-danger/30 flex items-center gap-1">
+          <button type="button" disabled title="Unavailable: verified service required" className="text-xs font-bold text-danger hover:bg-danger-bg px-3 py-1 rounded-full motion-safe:transition-colors border border-transparent hover:border-danger flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
             <LogOut className="w-3 h-3" /> Revoke
           </button>
         </div>

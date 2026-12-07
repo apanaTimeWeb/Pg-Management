@@ -1,5 +1,33 @@
 {
   "superadmin_owners_detail": {
-    "OWNER_PROPERTIES_TITLE": "मालिक के पीजी"
+    "OWNER_PROPERTIES_TITLE": "मालिक के पीजी",
+    "RENDER_ERROR_DESCRIPTION": "यह दृश्य प्रदर्शित नहीं हो सका। फिर से प्रयास करें। आंतरिक त्रुटि का विवरण नहीं दिखाया जाता है।",
+    "RETRY_ACTION": "फिर से प्रयास करें",
+    "UNAVAILABLE": "अनुपलब्ध",
+    "ACTIVE": "सक्रिय",
+    "OPEN": "खुला",
+    "RESOLVED": "समाधान हुआ",
+    "ACTION_CANCEL": "रद्द करें",
+    "ACTION_RESET_PASSWORD": "पासवर्ड रीसेट करें",
+    "ACTION_CONFIRM_RESET": "रीसेट की पुष्टि करें",
+    "ACTION_SAVE_NOTE": "नोट सहेजें",
+    "ACTION_SUSPEND_ACCOUNT": "खाता निलंबित करें",
+    "ACTION_ACTIVATE_ACCOUNT": "खाता सक्रिय करें",
+    "COLUMN_EMAIL": "ईमेल",
+    "COLUMN_PHONE": "फ़ोन",
+    "COLUMN_ADDRESS": "पता",
+    "COLUMN_PROPERTIES": "प्रॉपर्टी",
+    "DIALOG_PASSWORD_RESET_NOTICE": "सर्वर-अधिकृत सेवा जुड़ने तक पासवर्ड रीसेट उपलब्ध नहीं है। कोई पासवर्ड नहीं बदलेगा।",
+    "DIALOG_NO_PASSWORD_NOTICE": "प्रदर्शन मोड में पासवर्ड दर्ज करना आवश्यक नहीं है।",
+    "OWNER_NOT_FOUND": "मालिक नहीं मिला",
+    "OWNER_NOT_FOUND_NOTICE": "वर्तमान प्रदर्शन नमूने में मिलान करने वाला मालिक नहीं है। किसी अन्य मालिक का रिकॉर्ड नहीं दिखाया जाएगा।",
+    "OWNER_DETAIL_NOTICE": "मौजूदा मालिक विवरण का प्रदर्शन; सत्यापित खाता, उपयोग और परिवर्तन सेवाएँ जुड़ी नहीं हैं।",
+    "OWNER_LOADING": "समग्र दृश्य लोड हो रहा है...",
+    "OWNER_CONTACT_INFO": "संपर्क जानकारी",
+    "OWNER_ADMIN_ACTIONS": "प्रशासनिक कार्रवाइयाँ",
+    "OWNER_INTERNAL_NOTES": "आंतरिक नोट",
+    "OWNER_DRAFT_NOTE": "आंतरिक नोट का मसौदा",
+    "OWNER_DRAFT_NOTE_PLACEHOLDER": "नोट का मसौदा (इस पूर्वावलोकन में सहेजा नहीं जाता)...",
+    "RENDER_ERROR_TITLE": "मालिक का विवरण उपलब्ध नहीं है"
   }
 }

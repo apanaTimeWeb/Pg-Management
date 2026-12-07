@@ -13,9 +13,9 @@ export function SuperadminDataGovernanceRecordsImportPanel(){
     
     <div className="space-y-8 relative z-10">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <label className="flex items-start justify-between p-4 bg-bg-page rounded-2xl border border-border hover:border-border-focus cursor-pointer motion-safe:transition-colors group">
+        <label className="flex items-start justify-between p-4 bg-page rounded-2xl border border-border hover:border-border-focus cursor-pointer motion-safe:transition-colors group">
           <div className="flex items-start gap-4">
-            <input type="radio" name={groupId} defaultChecked className="mt-1 w-5 h-5 rounded-full border-border text-text-primary focus:ring-primary bg-bg-card" />
+            <input type="radio" name={groupId} defaultChecked className="mt-1 w-5 h-5 rounded-full border-border text-text-primary focus:ring-primary bg-card focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
             <div>
               <p className="font-bold text-text-primary group-hover:text-text-primary motion-safe:transition-colors flex items-center gap-2"><Building2 className="w-4 h-4 text-info" /> PG Import</p>
               <p className="text-xs text-text-secondary font-medium mt-1">Bulk create PG properties and assignments.</p>
@@ -23,9 +23,9 @@ export function SuperadminDataGovernanceRecordsImportPanel(){
           </div>
         </label>
         
-        <label className="flex items-start justify-between p-4 bg-bg-page rounded-2xl border border-border hover:border-border-focus cursor-pointer motion-safe:transition-colors group">
+        <label className="flex items-start justify-between p-4 bg-page rounded-2xl border border-border hover:border-border-focus cursor-pointer motion-safe:transition-colors group">
           <div className="flex items-start gap-4">
-            <input type="radio" name={groupId} className="mt-1 w-5 h-5 rounded-full border-border text-text-primary focus:ring-primary bg-bg-card" />
+            <input type="radio" name={groupId} className="mt-1 w-5 h-5 rounded-full border-border text-text-primary focus:ring-primary bg-card focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
             <div>
               <p className="font-bold text-text-primary group-hover:text-text-primary motion-safe:transition-colors flex items-center gap-2"><Users className="w-4 h-4 text-success" /> Users Import</p>
               <p className="text-xs text-text-secondary font-medium mt-1">Bulk onboard Owners, Managers, Cooks, and Students.</p>
@@ -37,7 +37,7 @@ export function SuperadminDataGovernanceRecordsImportPanel(){
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-bold text-text-secondary uppercase tracking-wider">Upload File (CSV or Excel)</h3>
-          <button type="button" disabled title="Unavailable: verified service required" className="text-xs font-bold text-text-primary hover:underline flex items-center gap-1"><DownloadCloud className="w-3 h-3" /> Download Template</button>
+          <button type="button" disabled title="Unavailable: verified service required" className="text-xs font-bold text-text-primary hover:underline flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><DownloadCloud className="w-3 h-3" /> Download Template</button>
         </div>
         <div className="border-2 border-dashed border-border rounded-2xl p-10 text-center">
            <FileSpreadsheet className="w-12 h-12 text-text-secondary group-hover:text-info mx-auto mb-3 motion-safe:transition-colors" />
@@ -55,7 +55,7 @@ export function SuperadminDataGovernanceRecordsImportPanel(){
       </div>
 
       <div className="flex justify-end pt-4 border-t border-border mt-8">
-        <button type="button" disabled title="Unavailable: verified service required" className="bg-primary-subtle text-text-primary border border-border hover:bg-overlay px-6 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all shadow-md hover:shadow-lg">
+        <button type="button" disabled title="Unavailable: verified service required" className="bg-primary-subtle text-text-primary border border-border hover:bg-overlay px-6 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all shadow-md hover:shadow-lg focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
           <UploadCloud className="w-5 h-5" /> Start Import Process
         </button>
       </div>

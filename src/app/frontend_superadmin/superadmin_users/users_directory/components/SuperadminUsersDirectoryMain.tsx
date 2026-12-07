@@ -25,7 +25,7 @@ export function SuperadminUsersDirectoryMain({ tab, records: suppliedRecords }: 
             </p>
           </div>
           <div className="flex gap-3">
-            <button type="button" disabled title="Unavailable: verified export service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button type="button" disabled title="Unavailable: verified export service required" className="bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
               <Download className="w-5 h-5" /> Export Data
             </button>
           </div>

@@ -1,5 +1,11 @@
 {
   "superadmin_billing_refunds": {
-    "PAGE_TITLE": "Refund Requests"
+    "PAGE_TITLE": "Refund Requests",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "RENDER_ERROR_TITLE": "Refund requests unavailable",
+    "ACTION_BACK": "Back",
+    "COLUMN_STATUS": "Status",
+    "COLUMN_AMOUNT": "Amount"
   }
 }

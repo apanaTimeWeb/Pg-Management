@@ -11,7 +11,7 @@ export default function Loading() {
         <div className="h-9 w-36 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>
       </div>
 
-      <div className="bg-card border border rounded-[var(--radius-lg,12px)] shadow-sm">
+      <div className="bg-card border border rounded-lg shadow-sm">
         <div className="p-4 border-b border">
           <div className="h-9 w-full sm:w-72 bg-skeleton-base motion-safe:animate-pulse rounded-md"></div>
         </div>

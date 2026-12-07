@@ -31,11 +31,11 @@ export default function SuperadminBillingTransactionsLegacyRecords() {
           <p className="text-text-secondary text-sm mt-2 font-medium">Monitor platform revenue, settlement reports, and payment gateways.</p>
         </div>
         
-        <div className="flex items-center gap-3">
-          <button type="button" disabled title="Unavailable: verified service required" className="flex items-center gap-2 bg-card hover:bg-page border border-border text-text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors">
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" disabled title="Unavailable: verified service required" className="flex items-center gap-2 bg-card hover:bg-page border border-border text-text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
             <Settings className="w-4 h-4" /> Configure
           </button>
-          <button type="button" disabled title="Unavailable: verified service required" className="flex items-center gap-2 bg-overlay text-text-secondary border border-border px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors">
+          <button type="button" disabled title="Unavailable: verified service required" className="flex items-center gap-2 bg-overlay text-text-secondary border border-border px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
             <Plus className="w-4 h-4" /> Create New
           </button>
         </div>
@@ -76,16 +76,14 @@ export default function SuperadminBillingTransactionsLegacyRecords() {
               aria-label="Search demonstration records or IDs" placeholder="Search records or IDs..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-border-focus focus:ring-1 focus:ring-primary text-text-primary motion-safe:transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-border-focus focus:ring-1 focus:ring-primary text-text-primary motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
             />
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" disabled title="Unavailable: verified service required" className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary hover:bg-page motion-safe:transition-colors">
+            <button type="button" disabled title="Unavailable: verified service required" className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary hover:bg-page motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
               <SlidersHorizontal className="w-4 h-4" /> Filters
             </button>
-            <button type="button" disabled title="Unavailable: verified service required" className="p-2.5 bg-input border border-border rounded-xl text-text-secondary hover:text-text-primary hover:bg-page motion-safe:transition-colors">
-              <RefreshCw className="w-4 h-4" />
-            </button>
+            <button type="button" disabled title="Unavailable: verified service required" className="p-2.5 bg-input border border-border rounded-xl text-text-secondary hover:text-text-primary hover:bg-page motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" aria-label="Unavailable: verified service required"><RefreshCw className="w-4 h-4"  aria-hidden="true"/></button>
           </div>
         </div>
 
@@ -123,9 +121,9 @@ export default function SuperadminBillingTransactionsLegacyRecords() {
                   </td>
                   <td className="p-5 text-right">
                     <div className="flex items-center justify-end gap-2 motion-safe:transition-opacity">
-                      <button type="button" disabled title="Unavailable: verified service required" className="p-2 text-info hover:text-text-primary bg-info-bg hover:bg-info-bg rounded-lg border border-info motion-safe:transition-colors"><Eye className="w-4 h-4" /></button>
-                      <button type="button" disabled title="Unavailable: verified service required" className="p-2 text-purple hover:text-text-primary bg-purple-bg hover:bg-purple-bg rounded-lg border border-purple motion-safe:transition-colors"><Edit3 className="w-4 h-4" /></button>
-                      <button type="button" disabled title="Unavailable: verified service required" className="p-2 text-danger hover:text-text-primary bg-danger-bg hover:bg-danger-bg rounded-lg border border-danger motion-safe:transition-colors"><Trash2 className="w-4 h-4" /></button>
+                      <button type="button" disabled title="Unavailable: verified service required" className="p-2 text-info hover:text-text-primary bg-info-bg hover:bg-info-bg rounded-lg border border-info motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" aria-label="Unavailable: verified service required"><Eye className="w-4 h-4"  aria-hidden="true"/></button>
+                      <button type="button" disabled title="Unavailable: verified service required" className="p-2 text-purple hover:text-text-primary bg-purple-bg hover:bg-purple-bg rounded-lg border border-purple motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" aria-label="Unavailable: verified service required"><Edit3 className="w-4 h-4"  aria-hidden="true"/></button>
+                      <button type="button" disabled title="Unavailable: verified service required" className="p-2 text-danger hover:text-text-primary bg-danger-bg hover:bg-danger-bg rounded-lg border border-danger motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" aria-label="Unavailable: verified service required"><Trash2 className="w-4 h-4"  aria-hidden="true"/></button>
                     </div>
                   </td>
                 </tr>

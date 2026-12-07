@@ -6,8 +6,8 @@ import type { SuperadminAnalyticsReportsHeaderProps } from '@/app/frontend_super
 export const SuperadminAnalyticsReportsHeader: React.FC<SuperadminAnalyticsReportsHeaderProps> = () => {
   return (
     <div>
-      <h1 className="text-[22px] font-bold text-primary">Platform Analytics</h1>
-      <p className="text-secondary text-sm">Demonstration aggregate network performance.</p>
+      <h1 className="text-[22px] font-bold text-text-primary">Platform Analytics</h1>
+      <p className="text-text-secondary text-sm">Demonstration aggregate network performance.</p>
     </div>
   );
 };

@@ -1,5 +1,26 @@
 {
   "superadmin_audit_logs": {
-    "PAGE_TITLE": "Audit & Security"
+    "PAGE_TITLE": "Audit & Security",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "ARCHIVED_RECORDS_NOTICE": "Archived generic demonstration records only. These samples are not records of this domain. Live actions and unsupported sample views are unavailable.",
+    "DEMONSTRATION_WORKSPACE_NOTICE": "Demonstration workspace. Sample values are not live records. Disabled actions require a verified service or completed workflow.",
+    "UNAVAILABLE_WORKFLOW": "Unavailable: verified service or workflow required",
+    "ARCHIVED_TABLE_LABEL": "Archived demonstration records",
+    "ACTIVE": "Active",
+    "FAILED": "Failed",
+    "MEDIUM": "Medium",
+    "HIGH": "High",
+    "CRITICAL": "Critical",
+    "ACTION_REFRESH": "Refresh",
+    "ACTION_CONFIGURE": "Configure",
+    "ACTION_FILTERS": "Filters",
+    "TAB_OVERVIEW": "Overview",
+    "TAB_DETAILS": "Details",
+    "COLUMN_ACTIONS": "Actions",
+    "COLUMN_PRIMARY_METRIC": "Primary Metric",
+    "COLUMN_OWNER": "Owner",
+    "NOT_APPLICABLE": "N/A",
+    "RENDER_ERROR_TITLE": "Audit and security unavailable"
   }
 }

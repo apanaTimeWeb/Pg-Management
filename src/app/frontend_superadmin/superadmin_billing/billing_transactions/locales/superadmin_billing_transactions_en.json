@@ -1,5 +1,27 @@
 {
   "superadmin_billing_transactions": {
-    "PAGE_TITLE": "Billing & Payments"
+    "PAGE_TITLE": "Billing & Payments",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "UNAVAILABLE_SERVICE": "Unavailable: verified service required",
+    "ARCHIVED_TABLE_LABEL": "Archived demonstration records",
+    "ACTIVE": "Active",
+    "PENDING": "Pending",
+    "FAILED": "Failed",
+    "ACTION_CREATE_NEW": "Create New",
+    "ACTION_CONFIGURE": "Configure",
+    "ACTION_FILTERS": "Filters",
+    "TAB_OVERVIEW": "Overview",
+    "TAB_LOGS": "Logs",
+    "TAB_PENDING_CONFIGS": "Pending Configs",
+    "COLUMN_ACTIONS": "Actions",
+    "COLUMN_TIMESTAMP": "Timestamp",
+    "COLUMN_RECORD_IDENTIFIER": "Record Identifier",
+    "COLUMN_CLASSIFICATION": "Classification",
+    "COLUMN_PRIMARY_METRIC": "Primary Metric",
+    "COLUMN_SYSTEM_STATUS": "System Status",
+    "FORM_SEARCH_RECORDS_IDS": "Search records or IDs...",
+    "FORM_SEARCH_DEMO_RECORDS": "Search demonstration records or IDs",
+    "RENDER_ERROR_TITLE": "Billing transactions unavailable"
   }
 }

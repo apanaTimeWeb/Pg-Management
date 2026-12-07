@@ -1,5 +1,17 @@
 {
   "superadmin_dashboard_overview": {
-    "PAGE_TITLE": "Platform Overview"
+    "PAGE_TITLE": "Platform Overview",
+    "RENDER_ERROR_DESCRIPTION": "This view could not be displayed. Try again. Internal error details are not shown.",
+    "RETRY_ACTION": "Try again",
+    "RENDER_ERROR_TITLE": "Platform overview unavailable",
+    "DEMONSTRATION_WORKSPACE_NOTICE": "Demonstration workspace. Sample values are not live records. Disabled actions require a verified service or completed workflow.",
+    "UNAVAILABLE_WORKFLOW": "Unavailable: verified service or workflow required",
+    "PENDING": "Pending",
+    "ACTION_EXPORT_REPORT": "Export Report",
+    "COLUMN_NAME": "Name",
+    "COLUMN_STATUS": "Status",
+    "FILTER_THIS_YEAR": "This Year",
+    "FILTER_ACTIVE_PGS": "Active PGs",
+    "FILTER_SUSPENDED_PGS": "Suspended PGs"
   }
 }

@@ -15,7 +15,7 @@ export function SuperadminDashboardOverviewSubscriptionFinancialPanels({ subWidg
                <div className="grid grid-cols-2 gap-4 relative z-10">
                   {subWidgets.length === 0 && <p role="status" className="col-span-full p-4 text-sm text-text-secondary">No subscription metrics available.</p>}
                   {subWidgets.map((w, i) => (
-                     <div key={i} className="bg-bg-page border border-border p-4 rounded-2xl">
+                     <div key={i} className="bg-page border border-border p-4 rounded-2xl">
                         <div className="text-2xl font-black text-text-primary mb-1 flex items-center gap-2">
                            {w.value} {w.alert && <AlertCircle className="w-4 h-4 text-warning" />}
                         </div>
@@ -37,7 +37,7 @@ export function SuperadminDashboardOverviewSubscriptionFinancialPanels({ subWidg
                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 h-[calc(100%-2rem)] relative z-10">
                   {revenueWidgets.length === 0 && <p role="status" className="col-span-full p-4 text-sm text-text-secondary">No financial metrics available.</p>}
                   {revenueWidgets.map((w, i) => (
-                     <div key={i} className="bg-bg-page border border-border p-4 rounded-2xl flex flex-col justify-center">
+                     <div key={i} className="bg-page border border-border p-4 rounded-2xl flex flex-col justify-center">
                         <div className={`text-xl md:text-2xl font-black mb-1 ${w.color}`}>{w.value}</div>
                         <div className="text-xs font-bold text-text-primary">{w.title}</div>
                         <div className="text-[10px] font-bold text-text-secondary uppercase mt-1">{w.label}</div>

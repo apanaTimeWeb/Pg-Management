@@ -4,9 +4,9 @@ import type { SuperadminBillingInvoicesRecord } from '@/app/frontend_superadmin/
 export function SuperadminBillingInvoicesDetail({ selectedInvoice, onBack }: { selectedInvoice: SuperadminBillingInvoicesRecord; onBack: () => void }) {
   return (
   <div className="flex flex-col h-full motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-slow">
-    <div className="p-6 border-b border-border flex flex-wrap items-center justify-between gap-4 bg-bg-page">
+    <div className="p-6 border-b border-border flex flex-wrap items-center justify-between gap-4 bg-page">
       <div className="flex items-center gap-4">
-        <button type="button" onClick={() => onBack()} className="px-3 py-1.5 border border-border bg-card rounded-xl text-sm font-bold text-secondary hover:text-text-primary motion-safe:transition-colors">Back</button>
+        <button type="button" onClick={() => onBack()} className="px-3 py-1.5 border border-border bg-card rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">Back</button>
         <div>
           <h2 className="text-xl font-black text-text-primary">Invoice: {selectedInvoice.id}</h2>
           <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold mt-1 ${
@@ -19,11 +19,11 @@ export function SuperadminBillingInvoicesDetail({ selectedInvoice, onBack }: { s
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
-         <button type="button" disabled title="Unavailable: backend contract not verified" className="bg-info-bg text-info px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors text-sm"><Download className="w-4 h-4"/> Download PDF</button>
-         <button type="button" disabled title="Unavailable: backend contract not verified" className="bg-primary-subtle text-text-primary px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors text-sm"><Send className="w-4 h-4"/> Resend Email</button>
+         <button type="button" disabled title="Unavailable: backend contract not verified" className="bg-info-bg text-info px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors text-sm focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><Download className="w-4 h-4"/> Download PDF</button>
+         <button type="button" disabled title="Unavailable: backend contract not verified" className="bg-primary-subtle text-text-primary px-4 py-2 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-colors text-sm focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"><Send className="w-4 h-4"/> Resend Email</button>
       </div>
     </div>
-    <div className="flex-1 overflow-auto p-8 bg-bg-page flex justify-center">
+    <div className="flex-1 overflow-auto p-8 bg-page flex justify-center">
        {/* Invoice Document Layout */}
        <div className="bg-card w-full min-w-0 max-w-3xl rounded-xl shadow-lg border border-border p-4 sm:p-10 flex flex-col text-text-primary">
           <div className="flex flex-wrap justify-between items-start gap-4 border-b border-border pb-6">
@@ -71,7 +71,7 @@ export function SuperadminBillingInvoicesDetail({ selectedInvoice, onBack }: { s
           </div>
           <div className="pt-6 border-t flex justify-end">
              <div className="w-full sm:w-1/2">
-                <div className="flex justify-between items-center bg-bg-page p-4 rounded-lg">
+                <div className="flex justify-between items-center bg-page p-4 rounded-lg">
                    <span className="font-bold text-text-secondary">Total Amount</span>
                    <span className="text-2xl font-black text-text-primary">{selectedInvoice.total}</span>
                 </div>

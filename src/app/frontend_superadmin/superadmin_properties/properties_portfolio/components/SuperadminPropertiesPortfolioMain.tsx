@@ -34,10 +34,10 @@ export function SuperadminPropertiesPortfolioMain({ navigation, tab, onNavigate,
             </p>
           </div>
           <div className="flex gap-3">
-            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2">
+            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
               <Download className="w-5 h-5" /> Export Data
             </button>
-            <button type="button" onClick={() => onNavigate(navigation.onboardingHref)} className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2">
+            <button type="button" onClick={() => onNavigate(navigation.onboardingHref)} className="bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
               <Plus className="w-5 h-5" /> Add New PG
             </button>
           </div>
@@ -47,7 +47,7 @@ export function SuperadminPropertiesPortfolioMain({ navigation, tab, onNavigate,
       {!selectedPG && activeTab !== 'add' && <SuperadminPropertiesPortfolioList activeTab={activeTab} setActiveTab={setActiveTab} openOnboarding={() => onNavigate(navigation.onboardingHref)} search={search} setSearch={setSearch} filteredPGs={filteredPGs} setSelectedPG={setSelectedPG} />}
 
       {/* ADD NEW PG FLOW */}
-{activeTab === 'add' && <a href={navigation.onboardingHref} className="block p-4 underline" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.onboardingHref); }}>Open property onboarding</a>}
+{activeTab === 'add' && <a href={navigation.onboardingHref} className="block p-4 underline focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.onboardingHref); }}>Open property onboarding</a>}
 
       {/* SINGLE PG DETAILED OVERVIEW */}
       {selectedPG && <SuperadminPropertiesPortfolioSelected selectedPG={selectedPG} setSelectedPG={setSelectedPG} />}

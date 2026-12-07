@@ -50,29 +50,29 @@ export function SuperadminAnalyticsReportsMain({ tab: tabQuery, onViewChange }: 
           
           {/* Global Filters & Export */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 bg-bg-page p-1.5 rounded-xl backdrop-blur-md border border-border">
-              <select aria-label="Preview report period" aria-describedby="superadmin-analytics-filter-note" className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1">
+            <div className="flex items-center gap-2 bg-page p-1.5 rounded-xl backdrop-blur-md border border-border">
+              <select aria-label="Preview report period" aria-describedby="superadmin-analytics-filter-note" className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
                 <option className="text-text-primary">Last 30 Days</option>
                 <option className="text-text-primary">This Year</option>
                 <option disabled className="text-text-primary">Custom Date (unavailable)</option>
               </select>
             </div>
-            <div className="flex items-center gap-2 bg-bg-page p-1.5 rounded-xl backdrop-blur-md border border-border">
-              <select aria-label="Preview property status" aria-describedby="superadmin-analytics-filter-note" className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1">
+            <div className="flex items-center gap-2 bg-page p-1.5 rounded-xl backdrop-blur-md border border-border">
+              <select aria-label="Preview property status" aria-describedby="superadmin-analytics-filter-note" className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
                 <option className="text-text-primary">All PGs</option>
                 <option className="text-text-primary">Active PGs</option>
                 <option className="text-text-primary">Suspended PGs</option>
               </select>
             </div>
-            <div className="flex items-center gap-2 bg-bg-page p-1.5 rounded-xl backdrop-blur-md border border-border">
-              <select aria-label="Preview subscription plan" aria-describedby="superadmin-analytics-filter-note" className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1">
+            <div className="flex items-center gap-2 bg-page p-1.5 rounded-xl backdrop-blur-md border border-border">
+              <select aria-label="Preview subscription plan" aria-describedby="superadmin-analytics-filter-note" className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
                 <option className="text-text-primary">All Plans</option>
                 <option className="text-text-primary">Pro Plan</option>
                 <option className="text-text-primary">Basic Plan</option>
               </select>
             </div>
             
-            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-4 py-2 rounded-xl text-sm font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2">
+            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-page backdrop-blur text-text-primary border border-border px-4 py-2 rounded-xl text-sm font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
               <Download className="w-4 h-4" /> Export Report
             </button>
           </div>
@@ -93,7 +93,7 @@ export function SuperadminAnalyticsReportsMain({ tab: tabQuery, onViewChange }: 
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-text-primary shadow-sm' 
-                  : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'
+                  : 'text-text-secondary hover:bg-page hover:text-text-primary'
               }`}
             >
               <div className={`p-1.5 rounded-lg ${activeTab === tab.id ? tab.bg : 'bg-transparent'}`}>
