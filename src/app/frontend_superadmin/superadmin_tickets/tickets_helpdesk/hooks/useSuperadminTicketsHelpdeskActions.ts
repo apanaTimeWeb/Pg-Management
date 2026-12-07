@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 
-import { ticketsApi } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/api/SuperadminTickets';
+import { ticketsApi } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/api/superadmin_tickets_helpdesk.api';
 import { DEFAULT_CREATE_TICKET_FORM_DATA } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/utils/SuperadminTicketsHelpdesk.constants';
 
 import type { CreateTicketFormData } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';

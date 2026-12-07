@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Support helpdesk is part of the Superadmin role. Existing UI evidence: Ticket list; categories/status filters; detail; creation and actions. Existing local ticket adapter and UI; backend lifecycle and retention contracts unverified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `api/SuperadminTickets.ts`
+- `api/superadmin_tickets_helpdesk.api.ts`
 - `components/SuperadminTicketsHelpdeskCreateModal.tsx`
 - `components/SuperadminTicketsHelpdeskHeader.tsx`
 - `components/SuperadminTicketsHelpdeskTable.tsx`
@@ -50,7 +50,7 @@ Domain entry: `/frontend_superadmin/superadmin_tickets`. Canonical route: `/fron
 
 ## 4. API Contract & UI Data Requirements
 
-Canonical route contract: `config/superadmin_tickets_helpdesk.url_config.ts`. Existing local adapter files: `api/SuperadminTickets.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
+Canonical route contract: `config/superadmin_tickets_helpdesk.url_config.ts`. Existing local adapter files: `api/superadmin_tickets_helpdesk.api.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
 
 ## 5. Query Key Registry & Server State
 
