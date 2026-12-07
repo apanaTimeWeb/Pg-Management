@@ -36,6 +36,7 @@
     "FORM_EMAIL_ADDRESS": "Email Address",
     "FORM_SEARCH_NAME_ID_OWNER": "Search by name, ID, or owner...",
     "FORM_SEARCH_DEMO_OWNER": "Search demonstration records by name, ID, or owner",
-    "RENDER_ERROR_TITLE": "Owner directory unavailable"
+    "RENDER_ERROR_TITLE": "Owner directory unavailable",
+    "EMPTY_PENDING_SAMPLES": "No pending sample requests."
   }
 }

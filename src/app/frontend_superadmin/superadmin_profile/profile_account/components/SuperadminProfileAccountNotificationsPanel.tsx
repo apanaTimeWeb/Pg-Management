@@ -1,14 +1,23 @@
 // Source-preserved local view; live service contract is not verified.
 'use client';
+import { useEffect, useState } from 'react';
 import { Bell, Save } from 'lucide-react';
-export function SuperadminProfileAccountNotificationsPanel(){
+export function SuperadminProfileAccountNotificationsPanel({onDirtyChange}:{onDirtyChange?:(dirty:boolean)=>void}={}){
+ const [dirty,setDirty]=useState(false);
+ useEffect(()=>{onDirtyChange?.(dirty);return()=>onDirtyChange?.(false);},[dirty,onDirtyChange]);
+ useEffect(()=>{
+   if(!dirty)return;
+   const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};
+   window.addEventListener('beforeunload',warn);
+   return()=>window.removeEventListener('beforeunload',warn);
+ },[dirty]);
  return (
   <div className="bg-card border border-border rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow">
     <h2 className="text-xl font-black text-text-primary mb-6 border-b border-border pb-4 flex items-center gap-2">
       <Bell className="w-6 h-6 text-purple" /> Notification Preferences
     </h2>
     
-    <div className="space-y-6">
+    <form className="space-y-6" onSubmit={event=>event.preventDefault()} onChange={event=>setDirty(Array.from(event.currentTarget.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')).some(input=>input.checked!==input.defaultChecked))} onReset={()=>setDirty(false)}>
       <p role="status" className="text-sm text-text-secondary">These switches edit the unsaved preview only. No notifications are sent and preferences are not persisted.</p>
       {[
         { title: 'Security Alerts', desc: 'Get notified about new logins, password changes, and security events.', email: true, push: true, sms: true },
@@ -39,12 +48,13 @@ export function SuperadminProfileAccountNotificationsPanel(){
         </div>
       ))}
       
-      <div className="flex justify-end pt-4 border-t border-border mt-8">
+      <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-border mt-8">
+        <button type="reset" disabled={!dirty} className="min-h-[44px] rounded-lg border border-border px-4 focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-50">Reset draft</button>
         <button disabled title="Unavailable: verified service required" type="button" className="bg-primary-subtle text-text-primary border border-border hover:bg-overlay px-6 py-3 rounded-xl font-bold flex items-center gap-2 motion-safe:transition-all shadow-md hover:shadow-lg focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
           <Save className="w-5 h-5" /> Save Preferences
         </button>
       </div>
-    </div>
+    </form>
   </div>
  );
 }

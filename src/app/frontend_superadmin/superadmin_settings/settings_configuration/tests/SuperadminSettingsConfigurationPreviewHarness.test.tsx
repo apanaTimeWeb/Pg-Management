@@ -21,3 +21,10 @@ describe('settings/settings_configuration source preview', () => {
     expect(screen.getByRole('heading',{name:"Security & Access Controls"})).toBeTruthy();
   });
 });
+
+it('gives each notification preview checkbox a distinct accessible name',()=>{
+ render(<SuperadminSettingsConfigurationPreviewHarness tab="notifications"/>);
+ expect(screen.getByRole('checkbox',{name:'New PG Registration: Email'})).toBeTruthy();
+ expect(screen.getByRole('checkbox',{name:'New PG Registration: SMS'})).toBeTruthy();
+ expect(screen.getByRole('checkbox',{name:'PG Approval: WhatsApp'})).toBeTruthy();
+});

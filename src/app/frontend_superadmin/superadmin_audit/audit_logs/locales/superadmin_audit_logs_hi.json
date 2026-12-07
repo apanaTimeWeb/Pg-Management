@@ -21,6 +21,8 @@
     "COLUMN_PRIMARY_METRIC": "प्रमुख मापदंड",
     "COLUMN_OWNER": "मालिक",
     "NOT_APPLICABLE": "लागू नहीं",
-    "RENDER_ERROR_TITLE": "ऑडिट और सुरक्षा उपलब्ध नहीं हैं"
+    "RENDER_ERROR_TITLE": "ऑडिट और सुरक्षा उपलब्ध नहीं हैं",
+    "SAMPLE_SESSION_COUNT": "{count} नमूना सत्र",
+    "SAMPLE_SESSIONS_NOTICE": "केवल उदाहरण सत्र; ऑनलाइन उपयोगकर्ताओं की वास्तविक संख्या और आईपी पते उपलब्ध नहीं हैं।"
   }
 }

@@ -39,4 +39,11 @@ describe('owners/owners_directory source preview', () => {
     expect(screen.getByText('rahul@sunshine.com')).toBeTruthy();
     expect(screen.getByText('+91 9876543210')).toBeTruthy();
   });
+  it('redacts contact fields in pending request cards',()=>{
+    render(<SuperadminOwnersDirectoryPreviewHarness tab="pending"/>);
+    expect(screen.getByText('•••• 7776')).toBeTruthy();
+    expect(screen.getByText('••••@greenvalley.com')).toBeTruthy();
+    expect(screen.queryByText('priya@greenvalley.com')).toBeNull();
+    expect(screen.queryByText('+91 9998887776')).toBeNull();
+  });
 });

@@ -59,3 +59,10 @@ it('matches legacy fixture categories against existing action names', () => {
   act(() => result.current.setSearch('  NEHA  '));
   expect(result.current.paginatedData.map(row => row.id)).toEqual(['log1']);
 });
+
+it('labels the active sessions count as a sample and renders masked example IPs',()=>{
+ render(<SuperadminAuditLogsPreviewHarness tab="activeSessions"/>);
+ expect(screen.getByText('3 sample sessions')).toBeTruthy();
+ expect(screen.getByText(/IP: 192\.0\.x\.x/)).toBeTruthy();
+ expect(screen.queryByText(/45\.112\.89\.2/)).toBeNull();
+});

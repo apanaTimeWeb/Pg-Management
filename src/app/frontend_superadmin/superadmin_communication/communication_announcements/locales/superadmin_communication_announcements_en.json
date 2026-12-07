@@ -30,6 +30,8 @@
     "COLUMN_SYSTEM_STATUS": "System Status",
     "COLUMN_EMAIL": "Email",
     "FORM_SEARCH_RECORDS_IDS": "Search records or IDs...",
-    "FORM_SEARCH_DEMO_RECORDS": "Search demonstration records or IDs"
+    "FORM_SEARCH_DEMO_RECORDS": "Search demonstration records or IDs",
+    "DELIVERY_LOGS_SAMPLE_TABLE": "Sample message delivery logs",
+    "DELIVERY_LOGS_REDACTED_NOTICE": "Sample delivery records only. Recipient details are redacted."
   }
 }

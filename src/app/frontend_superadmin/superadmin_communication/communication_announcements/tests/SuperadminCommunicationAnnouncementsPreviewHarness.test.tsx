@@ -21,3 +21,11 @@ describe('communication/communication_announcements source preview', () => {
     expect(screen.getByRole('heading',{name:"Notification Templates"})).toBeTruthy();
   });
 });
+
+it('shows redacted sample recipients without displaying complete addresses',()=>{
+ render(<SuperadminCommunicationAnnouncementsPreviewHarness tab="logs"/>);
+ expect(screen.getAllByText('••••@example.test')).toHaveLength(2);
+ expect(screen.getByText('•••• 0100')).toBeTruthy();
+ expect(screen.queryByText('rahul@gmail.com')).toBeNull();
+ expect(screen.queryByText('+91 9876543210')).toBeNull();
+});

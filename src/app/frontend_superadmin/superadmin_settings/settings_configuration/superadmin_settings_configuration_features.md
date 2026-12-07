@@ -229,3 +229,17 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 ### A3 targeted behavior and limitations
 
 Existing local read, save and backup/restore notifications have stable capability-local IDs. Host toast wrapper, backup authorization and transactional service remain unavailable. Tests are NOT_RUN.
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Legacy local settings form gets dirty-only unload protection and explicit reset to the last supplied settings; notification preview table gets named checkboxes, stable keys, accessible table name, semantic divider and explicit unsaved-preview notice. Host tab/router guard and actual notification persistence remain missing.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminSettingsConfigurationForm.tsx` — 6f6a4a109b5cc17576f014e3395ffd3249ed4f69
+- `components/SuperadminSettingsConfigurationNotificationsPreview.tsx` — 9bf74e0b84d4b0d87565f681eb5a3b097f63c020
+- `locales/superadmin_settings_configuration_en.json` — cb8fcfe14464c00cf5721784d73372241c8f64bc
+- `locales/superadmin_settings_configuration_hi.json` — 6c3e06e9e1380ecc2e481ae8ae8642d359cac413
+- `tests/SuperadminSettingsConfigurationLegacyForm.test.tsx` — ed5d7b8bd0b627a9900a7124cca985409fce63d8
+- `tests/SuperadminSettingsConfigurationPreviewHarness.test.tsx` — 372aa833d39cfdf4db43ecfc7bf95068099c0256
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

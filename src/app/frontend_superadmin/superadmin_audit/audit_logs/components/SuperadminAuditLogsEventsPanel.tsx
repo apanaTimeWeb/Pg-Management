@@ -6,9 +6,9 @@ import { History, Search, Filter, Eye } from 'lucide-react';
 export function SuperadminAuditLogsEventsPanel({ search, onSearchChange }: { search: string; onSearchChange: (value: string) => void }) {
   const query = search.trim().toLowerCase();
   const visibleLogs = [
-                  { who: 'Superadmin (Rahul)', action: 'Changed Plan', pg: 'ABC Hostel', old: 'Basic', new: 'Pro', time: '02 Oct 2026, 10:32 PM', ip: '45.112.x.x', device: 'Windows / Chrome' },
-                  { who: 'Owner (Amit Singh)', action: 'Deleted Tenant', pg: 'Sunshine PG', old: 'Tenant ID: 145', new: 'Deleted', time: '02 Oct 2026, 09:15 PM', ip: '102.45.x.x', device: 'iPhone / Safari' },
-                  { who: 'Manager (Vikas)', action: 'Updated Rent', pg: 'Blue Lagoon', old: '₹5,000', new: '₹5,500', time: '01 Oct 2026, 11:45 AM', ip: '27.100.x.x', device: 'Android / Chrome' },
+                  { who: 'Superadmin (Rahul)', action: 'Changed Plan', pg: 'ABC Hostel', old: 'Basic', new: 'Pro', time: '02 Oct 2026, 10:32 PM', ip: '192.0.x.x', device: 'Windows / Chrome' },
+                  { who: 'Owner (Amit Singh)', action: 'Deleted Tenant', pg: 'Sunshine PG', old: 'Tenant ID: 145', new: 'Deleted', time: '02 Oct 2026, 09:15 PM', ip: '198.51.x.x', device: 'iPhone / Safari' },
+                  { who: 'Manager (Vikas)', action: 'Updated Rent', pg: 'Blue Lagoon', old: '₹5,000', new: '₹5,500', time: '01 Oct 2026, 11:45 AM', ip: '203.0.x.x', device: 'Android / Chrome' },
                 ].filter(log => [log.who, log.action, log.pg].some(value => value.toLowerCase().includes(query)));
   return (
     <div className="bg-card border border-border rounded-3xl p-4 sm:p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-xslow relative overflow-hidden">

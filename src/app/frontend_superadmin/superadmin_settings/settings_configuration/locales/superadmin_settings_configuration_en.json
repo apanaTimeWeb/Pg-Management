@@ -17,6 +17,13 @@
     "TAB_OVERVIEW": "Overview",
     "COLUMN_ACTIONS": "Actions",
     "COLUMN_PRIMARY_METRIC": "Primary Metric",
-    "COLUMN_EMAIL": "Email"
+    "COLUMN_EMAIL": "Email",
+    "RESET_DRAFT": "Reset draft",
+    "NOTIFICATION_RULES_PREVIEW_LABEL": "Notification event rules preview",
+    "NOTIFICATION_RULES_PREVIEW_NOTICE": "Changes are local preview only; no notification rule is saved or sent.",
+    "NOTIFICATION_EVENT_EMAIL": "{event}: Email",
+    "NOTIFICATION_EVENT_SMS": "{event}: SMS",
+    "NOTIFICATION_EVENT_WHATSAPP": "{event}: WhatsApp",
+    "NOTIFICATION_EVENT_INAPP": "{event}: In-App"
   }
 }

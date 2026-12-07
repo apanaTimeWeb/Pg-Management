@@ -28,6 +28,7 @@
     "OWNER_INTERNAL_NOTES": "आंतरिक नोट",
     "OWNER_DRAFT_NOTE": "आंतरिक नोट का मसौदा",
     "OWNER_DRAFT_NOTE_PLACEHOLDER": "नोट का मसौदा (इस पूर्वावलोकन में सहेजा नहीं जाता)...",
-    "RENDER_ERROR_TITLE": "मालिक का विवरण उपलब्ध नहीं है"
+    "RENDER_ERROR_TITLE": "मालिक का विवरण उपलब्ध नहीं है",
+    "CLEAR_DRAFT_NOTE": "नोट का मसौदा साफ़ करें"
   }
 }

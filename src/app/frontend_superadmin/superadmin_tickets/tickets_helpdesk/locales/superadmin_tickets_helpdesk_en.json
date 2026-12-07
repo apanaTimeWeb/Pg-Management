@@ -53,6 +53,9 @@
     "DIALOG_CREATE_TICKET_ON_BEHALF": "Create Ticket on Behalf",
     "DIALOG_TICKET_PREVIEW_NOTICE": "Local demonstration only. No live support request is sent.",
     "FILTER_ALL": "All",
-    "RENDER_ERROR_TITLE": "Support helpdesk unavailable"
+    "RENDER_ERROR_TITLE": "Support helpdesk unavailable",
+    "DISCARD_DRAFT_PROMPT": "Discard unsaved changes?",
+    "KEEP_EDITING": "Keep editing",
+    "DISCARD_CHANGES": "Discard changes"
   }
 }

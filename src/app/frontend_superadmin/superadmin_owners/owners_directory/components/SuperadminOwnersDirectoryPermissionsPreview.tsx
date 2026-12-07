@@ -36,7 +36,7 @@ export function SuperadminOwnersDirectoryPermissionsPreview() {
                         <th scope="col" className="py-3 px-6 text-xs font-bold text-text-secondary uppercase tracking-wider text-center">Delete</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-border/30">
+                    <tbody className="divide-y divide-border">
                       {[
                         { module: 'Student Module', view: true, add: true, edit: true, del: false },
                         { module: 'Fees / Payments', view: true, add: true, edit: true, del: false },

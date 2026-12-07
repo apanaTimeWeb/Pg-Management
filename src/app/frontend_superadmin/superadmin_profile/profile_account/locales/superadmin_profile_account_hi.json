@@ -13,6 +13,11 @@
     "FORM_MOBILE_NUMBER": "मोबाइल नंबर",
     "FORM_EMAIL_ADDRESS": "ईमेल पता",
     "LOADING": "लोड हो रहा है...",
-    "RENDER_ERROR_TITLE": "प्रोफ़ाइल खाता उपलब्ध नहीं है"
+    "RENDER_ERROR_TITLE": "प्रोफ़ाइल खाता उपलब्ध नहीं है",
+    "RESET_DRAFT": "मसौदा रीसेट करें",
+    "DEMO_PHONE_PLACEHOLDER": "नमूना फ़ोन नंबर",
+    "DISCARD_PROFILE_VIEW_PROMPT": "दृश्य बदलने से पहले प्रोफ़ाइल के न सहेजे गए बदलाव छोड़ें?",
+    "KEEP_EDITING": "संपादन जारी रखें",
+    "DISCARD_CHANGES": "बदलाव छोड़ें"
   }
 }

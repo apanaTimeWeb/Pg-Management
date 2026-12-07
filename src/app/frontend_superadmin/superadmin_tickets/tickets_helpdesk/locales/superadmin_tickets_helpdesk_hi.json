@@ -53,6 +53,9 @@
     "DIALOG_CREATE_TICKET_ON_BEHALF": "किसी की ओर से टिकट बनाएँ",
     "DIALOG_TICKET_PREVIEW_NOTICE": "केवल स्थानीय प्रदर्शन। कोई लाइव सहायता अनुरोध नहीं भेजा जाता।",
     "FILTER_ALL": "सभी",
-    "RENDER_ERROR_TITLE": "सहायता केंद्र उपलब्ध नहीं है"
+    "RENDER_ERROR_TITLE": "सहायता केंद्र उपलब्ध नहीं है",
+    "DISCARD_DRAFT_PROMPT": "न सहेजे गए बदलाव छोड़ें?",
+    "KEEP_EDITING": "संपादन जारी रखें",
+    "DISCARD_CHANGES": "बदलाव छोड़ें"
   }
 }

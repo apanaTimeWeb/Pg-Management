@@ -36,6 +36,7 @@
     "FORM_EMAIL_ADDRESS": "ईमेल पता",
     "FORM_SEARCH_NAME_ID_OWNER": "नाम, आईडी या मालिक से खोजें...",
     "FORM_SEARCH_DEMO_OWNER": "प्रदर्शन रिकॉर्ड नाम, आईडी या मालिक से खोजें",
-    "RENDER_ERROR_TITLE": "मालिक निर्देशिका उपलब्ध नहीं है"
+    "RENDER_ERROR_TITLE": "मालिक निर्देशिका उपलब्ध नहीं है",
+    "EMPTY_PENDING_SAMPLES": "कोई लंबित नमूना अनुरोध नहीं है।"
   }
 }

@@ -17,6 +17,13 @@
     "TAB_OVERVIEW": "अवलोकन",
     "COLUMN_ACTIONS": "कार्रवाइयाँ",
     "COLUMN_PRIMARY_METRIC": "प्रमुख मापदंड",
-    "COLUMN_EMAIL": "ईमेल"
+    "COLUMN_EMAIL": "ईमेल",
+    "RESET_DRAFT": "मसौदा रीसेट करें",
+    "NOTIFICATION_RULES_PREVIEW_LABEL": "अधिसूचना नियमों का पूर्वावलोकन",
+    "NOTIFICATION_RULES_PREVIEW_NOTICE": "बदलाव केवल स्थानीय पूर्वावलोकन में हैं; कोई अधिसूचना नियम सहेजा या भेजा नहीं जाता।",
+    "NOTIFICATION_EVENT_EMAIL": "{event}: ईमेल",
+    "NOTIFICATION_EVENT_SMS": "{event}: एसएमएस",
+    "NOTIFICATION_EVENT_WHATSAPP": "{event}: व्हाट्सऐप",
+    "NOTIFICATION_EVENT_INAPP": "{event}: ऐप में"
   }
 }

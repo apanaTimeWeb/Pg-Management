@@ -8,8 +8,9 @@ export function SuperadminCommunicationAnnouncementsLogsPanel(){
       <Send className="w-6 h-6 text-success" /> Message Delivery Logs
     </h2>
     
+    <p role="status" className="mb-4 text-sm text-text-secondary">Sample delivery records only. Recipient details are redacted.</p>
     <div className="overflow-x-auto">
-      <table className="w-full text-left border-collapse whitespace-nowrap">
+      <table aria-label="Sample message delivery logs" className="w-full text-left border-collapse whitespace-nowrap">
         <thead>
           <tr className="border-b border-border">
             <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">Recipient</th>
@@ -19,12 +20,12 @@ export function SuperadminCommunicationAnnouncementsLogsPanel(){
             <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">Time</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/30">
+        <tbody className="divide-y divide-border">
           {[
-            { to: 'rahul@gmail.com', ch: 'Email', tpl: 'Invoice Generated', status: 'Delivered', time: '2 mins ago', icon: Mail, color: 'text-info' },
-            { to: '+91 9876543210', ch: 'WhatsApp', tpl: 'PG Approval', status: 'Read', time: '15 mins ago', icon: MessageSquare, color: 'text-success' },
-            { to: '+91 9123456789', ch: 'SMS', tpl: 'OTP Verification', status: 'Failed', time: '1 hour ago', icon: Smartphone, color: 'text-danger', error: true },
-            { to: 'amit@sunshinepg.com', ch: 'Email', tpl: 'Subscription Expiry', status: 'Sent', time: '3 hours ago', icon: Mail, color: 'text-info' },
+            { to: '••••@example.test', ch: 'Email', tpl: 'Invoice Generated', status: 'Delivered', time: '2 mins ago', icon: Mail, color: 'text-info' },
+            { to: '•••• 0100', ch: 'WhatsApp', tpl: 'PG Approval', status: 'Read', time: '15 mins ago', icon: MessageSquare, color: 'text-success' },
+            { to: '•••• 0101', ch: 'SMS', tpl: 'OTP Verification', status: 'Failed', time: '1 hour ago', icon: Smartphone, color: 'text-danger', error: true },
+            { to: '••••@example.test', ch: 'Email', tpl: 'Subscription Expiry', status: 'Sent', time: '3 hours ago', icon: Mail, color: 'text-info' },
           ].map((log, i) => (
             <tr key={i} className="hover:bg-page motion-safe:transition-colors">
               <td className="py-4 px-4 text-sm font-bold text-text-primary">{log.to}</td>

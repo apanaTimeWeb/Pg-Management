@@ -242,3 +242,15 @@ A4 current business-source count: 16; all existing route/config/contract paths u
 - `components/SuperadminTicketsHelpdeskTable.tsx` — a1433dbb2444ae4875505a3ee6ad5ba1a5c98283
 
 Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Ticket modal guards dirty close/Escape, includes explicit keep/discard and dirty-only unload protection. Existing owner validation and submit behavior unchanged. No server lifecycle or external router guard inferred.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminTicketsHelpdeskCreateModal.tsx` — 99f62f6fe61d69cf65ff9ca537bb7101fb7b1d84
+- `locales/superadmin_tickets_helpdesk_en.json` — 0e9a25b3e569e16a67e7ac6d7d56f68a57d4c068
+- `locales/superadmin_tickets_helpdesk_hi.json` — 7c4d55ea7c8b7f56c42bf145f34008681674658a
+- `tests/SuperadminTicketsHelpdeskLegacyModal.test.tsx` — e0d12c4086566fcbf3d0fe02ddebb337ff4e88e2
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

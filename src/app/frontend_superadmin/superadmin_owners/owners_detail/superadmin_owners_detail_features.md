@@ -197,3 +197,15 @@ A4 current business-source count: 9; all existing route/config/contract paths un
 - `components/SuperadminOwnersDetailHeader.tsx` — 9edc94b9d16ef615dd0bb52450442c27f0389b67
 
 Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Unsaved note text survives the existing unavailable save path; dirty-only unload protection and explicit clear action added. Status control focus ring restored. Host navigation and note authority not verified.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminOwnersDetailSidebar.tsx` — a8b8cc8d63d45d08b205a5da8a8f146842b14972
+- `locales/superadmin_owners_detail_en.json` — 0c5b78b0deec2879ad367d2794734f9bde31b21b
+- `locales/superadmin_owners_detail_hi.json` — de7234f8d690bd7aa2b4580e9b0534ebbc7a9b2b
+- `tests/SuperadminOwnersDetailPreviewHarness.test.tsx` — db7e1f6c07f99875183148c24f523f88d0dd478c
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

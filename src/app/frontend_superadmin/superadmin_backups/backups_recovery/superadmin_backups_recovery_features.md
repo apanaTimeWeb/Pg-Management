@@ -151,3 +151,12 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 
 ### Local source boundaries
 - `api/superadmin_backups_recovery.query_keys.ts`
+
+## Closure A5/A6 — combined residual static checkpoint
+
+History table divider now uses the host semantic divider token.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminBackupsRecoveryHistoryPanel.tsx` — 6e26868c2393c336611c107bc315f4ead9278768
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

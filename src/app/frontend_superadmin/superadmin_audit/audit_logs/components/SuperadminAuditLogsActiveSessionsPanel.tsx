@@ -10,15 +10,16 @@ export function SuperadminAuditLogsActiveSessionsPanel() {
               <h2 className="text-xl font-black text-text-primary mb-6 border-b border-border pb-4 flex flex-wrap items-center justify-between gap-3 relative z-10">
                 <div className="flex items-center gap-2"><Monitor className="w-6 h-6 text-text-primary" /> Active User Sessions</div>
                 <div className="flex items-center gap-2 text-sm font-bold text-text-primary bg-primary-subtle px-3 py-1.5 rounded-xl border border-primary">
-                   1,245 Online Now
+                   3 sample sessions
                 </div>
               </h2>
               
+              <p role="status" className="relative z-10 mb-4 text-sm text-text-secondary">Illustrative sessions only; actual online counts and IP addresses are unavailable.</p>
               <div className="grid grid-cols-1 gap-4 relative z-10">
                 {[
-                  { user: 'Rahul Sharma (Owner)', role: 'Owner', device: 'Windows 11 / Chrome', ip: '45.112.89.2', loginTime: 'Today, 10:00 AM', lastActive: '2 mins ago' },
-                  { user: 'Neha Verma (Student)', role: 'Student', device: 'iPhone 13 / App', ip: '112.196.25.10', loginTime: 'Today, 08:30 AM', lastActive: 'Active Now' },
-                  { user: 'Vikas Kumar (Manager)', role: 'Manager', device: 'MacBook Air / Safari', ip: '27.100.45.12', loginTime: 'Yesterday, 09:00 AM', lastActive: '5 mins ago' },
+                  { user: 'Rahul Sharma (Owner)', role: 'Owner', device: 'Windows 11 / Chrome', ip: '192.0.x.x', loginTime: 'Today, 10:00 AM', lastActive: '2 mins ago' },
+                  { user: 'Neha Verma (Student)', role: 'Student', device: 'iPhone 13 / App', ip: '198.51.x.x', loginTime: 'Today, 08:30 AM', lastActive: 'Active Now' },
+                  { user: 'Vikas Kumar (Manager)', role: 'Manager', device: 'MacBook Air / Safari', ip: '203.0.x.x', loginTime: 'Yesterday, 09:00 AM', lastActive: '5 mins ago' },
                 ].map(session => (
                   <div key={`${session.user}-${session.loginTime}`} className="p-5 bg-page border border-border rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary motion-safe:transition-colors">
                     <div className="flex items-center gap-4">

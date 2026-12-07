@@ -150,3 +150,12 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 
 ### Local source boundaries
 - `api/superadmin_infrastructure_health.query_keys.ts`
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Log table divider uses the host token without opacity.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminInfrastructureHealthLogsPanel.tsx` — f36309d7168bc69d1397e1f65f817be3b2365c73
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

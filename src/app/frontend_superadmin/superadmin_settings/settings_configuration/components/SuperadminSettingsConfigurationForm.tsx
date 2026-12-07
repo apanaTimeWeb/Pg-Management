@@ -9,8 +9,15 @@ import type { SuperadminSettingsConfigurationFormProps, SuperadminSettingsConfig
 
 export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsConfigurationFormProps> = ({ settings, handleSave, saving }) => {
   const id = useId();
-  const { register, reset, handleSubmit, formState: {errors, isSubmitting} } = useForm<SuperadminSettingsConfigurationLegacyDraft>({resolver:zodResolver(superadminSettingsConfigurationLegacyDraftSchema),defaultValues:settings});
+  const { register, reset, handleSubmit, formState: {errors, isSubmitting, isDirty} } = useForm<SuperadminSettingsConfigurationLegacyDraft>({resolver:zodResolver(superadminSettingsConfigurationLegacyDraftSchema),defaultValues:settings});
   useEffect(()=>reset(settings),[settings,reset]);
+  useEffect(()=>{
+    if(!isDirty)return;
+    const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};
+    window.addEventListener('beforeunload',warn);
+    return()=>window.removeEventListener('beforeunload',warn);
+  },[isDirty]);
+
   return (
     <form noValidate onSubmit={handleSubmit(handleSave)} className="space-y-6">
       <p role="status" className="text-sm text-text-secondary">Local settings demonstration only. Server enforcement, messaging and policy changes are not connected.</p>
@@ -105,10 +112,11 @@ export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsCon
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-6 border-t border-border mt-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-6 border-t border-border mt-8">
         <div className="flex items-center gap-2 text-text-secondary text-sm">
           <Info className="w-4 h-4" /> Only the legacy local demonstration is updated.
         </div>
+        <button type="button" disabled={!isDirty||saving||isSubmitting} onClick={()=>reset(settings)} className="min-h-[44px] rounded-lg border border-border px-4 focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-50">Reset draft</button>
         <button 
           type="submit" 
           disabled={saving||isSubmitting} 

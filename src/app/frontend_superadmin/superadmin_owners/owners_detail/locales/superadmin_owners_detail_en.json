@@ -28,6 +28,7 @@
     "OWNER_INTERNAL_NOTES": "Internal Notes",
     "OWNER_DRAFT_NOTE": "Draft internal note",
     "OWNER_DRAFT_NOTE_PLACEHOLDER": "Draft note (not saved in this preview)...",
-    "RENDER_ERROR_TITLE": "Owner detail unavailable"
+    "RENDER_ERROR_TITLE": "Owner detail unavailable",
+    "CLEAR_DRAFT_NOTE": "Clear draft note"
   }
 }

@@ -150,3 +150,16 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 
 ### Local source boundaries
 - `api/superadmin_communication_announcements.query_keys.ts`
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Expired announcement uses semantic page background; delivery-log table uses named divider, accessible name, redacted example recipient literals and explicit sample notice. No delivery or sending contract added.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminCommunicationAnnouncementsAnnouncementsPanel.tsx` — 69318e8d9b9fefef62b7f04bf9d69af7eecab638
+- `components/SuperadminCommunicationAnnouncementsLogsPanel.tsx` — 43591a70840f664cab5d7b746d68a1b37e21f198
+- `locales/superadmin_communication_announcements_en.json` — 5cc3e626f247435552cde0c26e265efd730cd6a4
+- `locales/superadmin_communication_announcements_hi.json` — 89f1d291daa7b332004109fd6e0f6b569f85a898
+- `tests/SuperadminCommunicationAnnouncementsPreviewHarness.test.tsx` — 4b02f18303c2acbae905b145b63a90cf782e5790
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

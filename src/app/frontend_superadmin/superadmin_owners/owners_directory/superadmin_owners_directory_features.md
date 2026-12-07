@@ -245,3 +245,17 @@ A4 current business-source count: 21; all existing route/config/contract paths u
 - `utils/superadmin_owners_directory_contact.utils.ts` — 8826e040af9b69519fc798994e0ecd0d9d59ce68
 
 Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Pending request cards mask contact fields using the A4 owning helper, stable record keys, wrapping and empty state; permissions and detail borders use semantic tokens. Owner Directory remains at 21 business files, above the target of 20; do not split solely to satisfy an inventory count.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminOwnersDirectoryPendingList.tsx` — 3d1d7ee0b25b211ad6b8b657b9685e621aba6c82
+- `components/SuperadminOwnersDirectoryPermissionsPreview.tsx` — 8bbd094a3eca688f55156c9173aa0e68546af8d0
+- `components/SuperadminOwnersDirectorySelected.tsx` — 4a2c96bd9eefb1930d13f2363f452fdbdd56b8b7
+- `locales/superadmin_owners_directory_en.json` — ef12e91620690f8e4c92d25ce827df4edab03033
+- `locales/superadmin_owners_directory_hi.json` — 0d8c9e4cb252fa5f08c4dc5336fba21d6bbfec84
+- `tests/SuperadminOwnersDirectoryPreviewHarness.test.tsx` — 728ea6fc412e579c406fc9ab509ad2f8b99c8f34
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

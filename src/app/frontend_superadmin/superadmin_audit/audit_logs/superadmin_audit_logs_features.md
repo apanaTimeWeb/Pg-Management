@@ -209,3 +209,17 @@ A4 current business-source count: 15; all existing route/config/contract paths u
 - `loading.tsx` — b06e1e2b89353cb41cd71f7f1ee5de651377bc8b
 
 Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Active sessions report three illustrative samples instead of an unsupported live online count; explicit sample notice and masked documentation-range address examples in active sessions, event and login activity panels. Regression source verifies sample count and masked IP.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminAuditLogsActiveSessionsPanel.tsx` — c4b7849b499aea2f19aa48e00b0f68ee4a3a4e01
+- `components/SuperadminAuditLogsEventsPanel.tsx` — 3332771c178937ccdb5c50d637c230135bbb019d
+- `components/SuperadminAuditLogsLoginActivityPanel.tsx` — b11b8e797b1b03f362c2a1b8cac4f678aa03a97d
+- `locales/superadmin_audit_logs_en.json` — e4c224b95a92bfd250d0665f58beb0d1d343190b
+- `locales/superadmin_audit_logs_hi.json` — d2bb9c3a8ae7228de065abcb6bfce188f69b1307
+- `tests/SuperadminAuditLogsPreviewHarness.test.tsx` — d467c177542c26731e9372b10d1e2a374ba57796
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

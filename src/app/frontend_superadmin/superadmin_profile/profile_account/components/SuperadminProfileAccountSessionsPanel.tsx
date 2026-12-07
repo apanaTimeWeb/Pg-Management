@@ -22,7 +22,7 @@ export function SuperadminProfileAccountSessionsPanel(){
             <div className="p-2 bg-info-bg text-info rounded-lg"><Monitor className="w-5 h-5" /></div>
             <div>
               <p className="font-bold text-text-primary">Windows 11 • Chrome Browser</p>
-              <p className="text-xs text-text-secondary font-medium mt-0.5">IP: 192.168.1.45 • Mumbai, India</p>
+              <p className="text-xs text-text-secondary font-medium mt-0.5">IP: 192.0.x.x • Mumbai, India</p>
             </div>
           </div>
           <span className="text-xs font-bold text-success bg-success-bg px-3 py-1 rounded-full flex items-center gap-1">
@@ -34,7 +34,7 @@ export function SuperadminProfileAccountSessionsPanel(){
             <div className="p-2 bg-card border border-border text-text-secondary rounded-lg"><Smartphone className="w-5 h-5" /></div>
             <div>
               <p className="font-bold text-text-primary">iPhone 14 Pro • Safari</p>
-              <p className="text-xs text-text-secondary font-medium mt-0.5">IP: 112.196.25.10 • Delhi, India</p>
+              <p className="text-xs text-text-secondary font-medium mt-0.5">IP: 198.51.x.x • Delhi, India</p>
             </div>
           </div>
           <button type="button" disabled title="Unavailable: verified service required" className="text-xs font-bold text-danger hover:bg-danger-bg px-3 py-1 rounded-full motion-safe:transition-colors border border-transparent hover:border-danger flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page">
@@ -61,10 +61,10 @@ export function SuperadminProfileAccountSessionsPanel(){
           </thead>
           <tbody className="divide-y divide-border">
             {[
-              { time: 'Today, 10:35 AM', device: 'Windows 11 • Chrome', ip: '192.168.1.45', status: 'Success' },
-              { time: 'Yesterday, 08:15 PM', device: 'iPhone 14 Pro • Safari', ip: '112.196.25.10', status: 'Success' },
-              { time: '2 Oct 2026, 11:20 AM', device: 'MacBook Pro • Firefox', ip: '45.112.89.2', status: 'Failed', alert: true },
-              { time: '1 Oct 2026, 09:00 AM', device: 'Windows 11 • Chrome', ip: '192.168.1.45', status: 'Success' },
+              { time: 'Today, 10:35 AM', device: 'Windows 11 • Chrome', ip: '192.0.x.x', status: 'Success' },
+              { time: 'Yesterday, 08:15 PM', device: 'iPhone 14 Pro • Safari', ip: '198.51.x.x', status: 'Success' },
+              { time: '2 Oct 2026, 11:20 AM', device: 'MacBook Pro • Firefox', ip: '203.0.x.x', status: 'Failed', alert: true },
+              { time: '1 Oct 2026, 09:00 AM', device: 'Windows 11 • Chrome', ip: '192.0.x.x', status: 'Success' },
             ].map((log, i) => (
               <tr key={i} className="hover:bg-page motion-safe:transition-colors group">
                 <td className="py-3 px-4 text-sm font-medium text-text-primary">{log.time}</td>

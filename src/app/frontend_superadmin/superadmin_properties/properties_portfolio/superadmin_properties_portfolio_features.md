@@ -209,3 +209,15 @@ A4 current business-source count: 14; all existing route/config/contract paths u
 - `utils/superadmin_properties_portfolio_occupancy.utils.ts` — c04a95ef4ab6267812f44be46633fd3c9437a755
 
 Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Masks mobile numbers in the property sample list using a capability-owned utility with unit and integration test source. Search, selection, occupancy and route behavior retained. Physical business source count becomes 15.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminPropertiesPortfolioList.tsx` — e588c919edf67b5a69e4ffb982b69e891f32d2f4
+- `tests/SuperadminPropertiesPortfolioFilter.test.ts` — 07621b5a5531092d098326c6431a38e5ce46898e
+- `tests/SuperadminPropertiesPortfolioPreviewHarness.test.tsx` — 96441081755bbc05a28237b177fff0c2407aad79
+- `utils/superadmin_properties_portfolio_contact.utils.ts` — 27f5535d1f259fe9428f511c7c1629d3309ec4cb
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

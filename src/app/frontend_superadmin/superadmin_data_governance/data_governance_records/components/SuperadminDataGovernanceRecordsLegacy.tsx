@@ -110,7 +110,7 @@ export default function SuperAdminDataGovernancePage() {
                 <th scope="col" className="p-5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/50">
+            <tbody className="divide-y divide-border">
               {filteredData.map((item) => (
                 <tr key={item.id} className="hover:bg-page motion-safe:transition-colors group">
                   <td className="p-5">

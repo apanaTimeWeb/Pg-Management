@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useId } from 'react';
 import type { SuperadminProfileAccountHostInput } from '@/app/frontend_superadmin/superadmin_profile/profile_account/contracts/host-stubs';
 import { User, Mail, Phone, Shield, Key, Smartphone, Clock, Monitor, Bell, Lock, AlertTriangle, CheckCircle, Save, LogOut } from 'lucide-react';
 
@@ -18,9 +18,24 @@ export function SuperadminProfileAccountHost({ session, tab: tabQuery }: Superad
   ];
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'personal';
   const [activeTab, setActiveTab] = useState(resolvedTab);
+  const [dirty,setDirty]=useState(false);
+  const [pendingTab,setPendingTab]=useState<string|null>(null);
+  const keepEditingRef=useRef<HTMLButtonElement>(null);
+  const confirmationId=useId();
+  const priorFocus=useRef<HTMLElement|null>(null);
+  const requestTab=(tab:string)=>{
+    if(tab===activeTab)return;
+    if(!dirty){setActiveTab(tab);return;}
+    priorFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    setPendingTab(tab);
+  };
+  const keepEditing=()=>{setPendingTab(null);if(priorFocus.current?.isConnected)priorFocus.current.focus();};
+  useEffect(()=>{if(pendingTab)keepEditingRef.current?.focus();},[pendingTab]);
 
   useEffect(() => {
     setActiveTab(resolvedTab);
+    setDirty(false);
+    setPendingTab(null);
   }, [resolvedTab, tabQuery]);
 
 
@@ -60,7 +75,7 @@ export function SuperadminProfileAccountHost({ session, tab: tabQuery }: Superad
               key={tab.id}
               type="button"
               aria-pressed={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => requestTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold motion-safe:transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-text-primary shadow-sm' 
@@ -75,11 +90,18 @@ export function SuperadminProfileAccountHost({ session, tab: tabQuery }: Superad
           ))}
         </div>
 
+        {pendingTab && <div role="group" aria-labelledby={confirmationId} className="rounded-lg border border-border bg-card p-4">
+          <p role="alert" id={confirmationId} className="font-semibold">Discard unsaved profile changes before switching views?</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button ref={keepEditingRef} type="button" onClick={keepEditing} className="min-h-[44px] rounded-lg border border-border px-4 focus-visible:ring-2 focus-visible:ring-border-focus">Keep editing</button>
+            <button type="button" onClick={()=>{setActiveTab(pendingTab);setPendingTab(null);setDirty(false);}} className="min-h-[44px] rounded-lg border border-danger bg-danger-bg px-4 focus-visible:ring-2 focus-visible:ring-border-focus">Discard changes</button>
+          </div>
+        </div>}
         {/* Tab Content Area */}
         <div className="w-full space-y-6">
           
           {/* PERSONAL INFO TAB */}
-{activeTab === 'personal' && <SuperadminProfileAccountPersonalPanel key={JSON.stringify([session?.name, session?.email])} session={session}/>}
+{activeTab === 'personal' && <SuperadminProfileAccountPersonalPanel key={JSON.stringify([session?.name, session?.email])} session={session} onDirtyChange={setDirty}/>}
 
           {/* SECURITY & 2FA TAB */}
 {activeTab === 'security' && <SuperadminProfileAccountSecurityPanel/>}
@@ -88,7 +110,7 @@ export function SuperadminProfileAccountHost({ session, tab: tabQuery }: Superad
 {activeTab === 'sessions' && <SuperadminProfileAccountSessionsPanel/>}
 
           {/* NOTIFICATIONS TAB */}
-{activeTab === 'notifications' && <SuperadminProfileAccountNotificationsPanel/>}
+{activeTab === 'notifications' && <SuperadminProfileAccountNotificationsPanel onDirtyChange={setDirty}/>}
 
         </div>
       </div>

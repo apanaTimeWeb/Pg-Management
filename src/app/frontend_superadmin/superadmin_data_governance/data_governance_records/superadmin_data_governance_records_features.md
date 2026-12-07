@@ -169,3 +169,12 @@ A4 current business-source count: 7; all existing route/config/contract paths un
 - `components/SuperadminDataGovernanceRecordsLegacy.tsx` — 967fb1f33fda7b3273ada755dc73eb9515571021
 
 Tests are source only, NOT_RUN. Previous unresolved findings retain their classifications; this is not release certification.
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Legacy table divider uses the verified host border token without opacity.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminDataGovernanceRecordsLegacy.tsx` — 52ba7bc61a50ac6f248ad67bfcd3973204672661
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

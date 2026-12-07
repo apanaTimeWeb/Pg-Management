@@ -228,3 +228,15 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 ### A3 targeted behavior and limitations
 
 Existing local validation, save, audit-failure and error notifications have stable capability-local IDs. Host toast wrapper and transactional service remain unavailable. Tests are NOT_RUN.
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Existing local edit dialog guards dirty close/Escape, provides keep/discard controls and dirty-only unload protection. Existing validation and save contract retained. External edit target or router transitions not intercepted.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminPlansSubscriptionsEditModal.tsx` — 08485ac81ca417fd4654b5b54c6744f928bc5a13
+- `locales/superadmin_plans_subscriptions_en.json` — 74b95869a0e74afcfc7bfc7d3cd993b7b94e8d0a
+- `locales/superadmin_plans_subscriptions_hi.json` — cd979935c909cac66f145a0803ba75588968fa9f
+- `tests/SuperadminPlansSubscriptionsLegacyModal.test.tsx` — fac797f5b5aa6d675302a55222fc2cd0aa66ced9
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

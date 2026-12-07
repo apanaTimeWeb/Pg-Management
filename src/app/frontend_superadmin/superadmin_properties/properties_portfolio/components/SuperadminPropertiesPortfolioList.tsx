@@ -1,6 +1,7 @@
 'use client';
 import { Building2, UserCheck, ShieldAlert, History, Plus, Search, Filter, Eye, MoreVertical, ArrowRightLeft, CheckCircle, XCircle, FileText, Edit, Package, Trash2 } from 'lucide-react';
 import { superadminPropertiesPortfolioOccupancyPercent } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/utils/superadmin_properties_portfolio_occupancy.utils';
+import { maskSuperadminPropertiesPortfolioPhone } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/utils/superadmin_properties_portfolio_contact.utils';
 import type { SuperadminPropertiesPortfolioListProps } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/superadmin_properties_portfolio_preview.types';
 export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, openOnboarding, search, setSearch, filteredPGs, setSelectedPG }: SuperadminPropertiesPortfolioListProps) {
   const tabs = [
@@ -81,7 +82,7 @@ export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, ope
                       </td>
                       <td className="py-4 px-4">
                         <div className="font-bold text-primary">{pg.owner}</div>
-                        <div className="text-xs text-text-secondary font-medium">{pg.mobile}</div>
+                        <div className="text-xs text-text-secondary font-medium">{maskSuperadminPropertiesPortfolioPhone(pg.mobile)}</div>
                       </td>
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-2">

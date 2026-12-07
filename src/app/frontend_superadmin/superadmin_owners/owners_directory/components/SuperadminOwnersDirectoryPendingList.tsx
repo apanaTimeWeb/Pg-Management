@@ -1,5 +1,6 @@
 'use client';
 import { Clock, CheckCircle, XCircle } from 'lucide-react';
+import { maskSuperadminOwnersDirectoryPhone, maskSuperadminOwnersDirectoryEmail } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/superadmin_owners_directory_contact.utils';
 import type { SuperadminOwnersDirectoryPendingListProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/superadmin_owners_directory_preview.types';
 export function SuperadminOwnersDirectoryPendingList({ dummyPending }: SuperadminOwnersDirectoryPendingListProps) {
   return (
@@ -9,15 +10,16 @@ export function SuperadminOwnersDirectoryPendingList({ dummyPending }: Superadmi
               </h2>
               
               <div className="space-y-4">
-                {dummyPending.map((req, i) => (
-                  <div key={i} className="bg-page border border-border rounded-2xl p-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                {dummyPending.length === 0 && <p role="status" className="text-sm text-text-secondary">No pending sample requests.</p>}
+                {dummyPending.map(req => (
+                  <div key={req.id} className="bg-page border border-border rounded-2xl p-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-full bg-warning-bg text-warning flex items-center justify-center font-black text-xl">{req.name.charAt(0)}</div>
                       <div>
                         <h3 className="font-bold text-text-primary text-lg">{req.name} <span className="text-sm text-text-primary ml-2">• {req.pg}</span></h3>
-                        <div className="text-sm text-text-secondary font-medium mt-1 flex gap-4">
-                          <span>{req.mobile}</span>
-                          <span>{req.email}</span>
+                        <div className="text-sm text-text-secondary font-medium mt-1 flex flex-wrap gap-4">
+                          <span>{maskSuperadminOwnersDirectoryPhone(req.mobile)}</span>
+                          <span>{maskSuperadminOwnersDirectoryEmail(req.email)}</span>
                           <span>Req: {req.requestDate}</span>
                         </div>
                       </div>

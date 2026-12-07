@@ -1,5 +1,5 @@
 // RESPONSIBILITY: Renders the SuperadminOwnersDetailSidebar component.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Key, Power } from 'lucide-react';
 
 import type { Owner360Data } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/types/superadmin_owners_detail.types';
@@ -19,6 +19,14 @@ export const SuperadminOwnersDetailSidebar: React.FC<SidebarProps> = ({
 }) => {
   const [note, setNote] = useState('');
   const { owner, user } = data;
+  const isDirty=note.length>0;
+  useEffect(()=>{
+    if(!isDirty)return;
+    const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};
+    window.addEventListener('beforeunload',warn);
+    return()=>window.removeEventListener('beforeunload',warn);
+  },[isDirty]);
+
 
   const handleNoteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +64,7 @@ export const SuperadminOwnersDetailSidebar: React.FC<SidebarProps> = ({
           </button>
           <button 
             type="button" onClick={onToggleStatus} 
-            className={`w-full flex items-center justify-center gap-2 p-3 text-sm font-medium border rounded-md motion-safe:transition-colors ${
+            className={`w-full flex items-center justify-center gap-2 p-3 text-sm font-medium border rounded-md motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page ${
               user?.status === 'Active' 
                 ? 'text-text-primary bg-danger-bg border-danger hover:bg-overlay' 
                 : 'text-text-primary bg-success-bg border-success hover:bg-overlay'
@@ -78,6 +86,7 @@ export const SuperadminOwnersDetailSidebar: React.FC<SidebarProps> = ({
             onChange={e => setNote(e.target.value)} 
             required
           />
+          <button type="button" disabled={!isDirty} onClick={()=>setNote('')} className="w-full min-h-[44px] border border-border rounded-md focus-visible:ring-2 focus-visible:ring-border-focus disabled:opacity-50">Clear draft note</button>
           <button 
             type="submit" 
             className="w-full py-2 bg-page border border text-text-primary font-medium rounded-md text-sm hover:bg-border motion-safe:transition-colors focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"

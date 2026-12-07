@@ -33,3 +33,15 @@ it('opens the named reset preview, cancels without mutation and retains the unav
   expect(screen.queryByRole('dialog',{name:'Reset Password'})).toBeNull();
   expect(screen.getByText(/Password reset is unavailable until the authorized Superadmin backend contract is verified/)).toBeTruthy();
 });
+
+it('retains an unavailable internal note draft and clears it only explicitly',()=>{
+  render(<SuperadminOwnersDetailPreviewHarness/>);
+  const draft=screen.getByLabelText('Draft internal note');
+  fireEvent.change(draft,{target:{value:'Local draft'}});
+  fireEvent.click(screen.getByRole('button',{name:'Save Note'}));
+  expect(screen.getByText(/Internal note is unavailable/)).toBeTruthy();
+  expect(draft).toHaveProperty('value','Local draft');
+  const dirty=new Event('beforeunload',{cancelable:true});window.dispatchEvent(dirty);expect(dirty.defaultPrevented).toBe(true);
+  fireEvent.click(screen.getByRole('button',{name:'Clear draft note'}));
+  expect(draft).toHaveProperty('value','');
+});

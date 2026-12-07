@@ -27,7 +27,7 @@ export function SuperadminInfrastructureHealthLogsPanel(){
             <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider text-right">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/30">
+        <tbody className="divide-y divide-border">
           {[
             { time: '2 mins ago', type: 'Payment Error', msg: 'Webhook verification failed for sub_123', alert: 'text-danger', bg: 'bg-danger-bg' },
             { time: '1 hour ago', type: 'Notification Error', msg: 'Failed to send WhatsApp template to +91...', alert: 'text-warning', bg: 'bg-warning-bg' },

@@ -37,6 +37,9 @@
     "FORM_SEARCH_DEMO_RECORDS": "प्रदर्शन रिकॉर्ड या आईडी खोजें",
     "DIALOG_CLOSE_PLAN": "योजना संपादक बंद करें",
     "DIALOG_PLAN_PREVIEW_NOTICE": "केवल स्थानीय प्रदर्शन। यह फ़ॉर्म लाइव सदस्यताएँ नहीं बदलता।",
-    "RENDER_ERROR_TITLE": "सदस्यता योजनाएँ उपलब्ध नहीं हैं"
+    "RENDER_ERROR_TITLE": "सदस्यता योजनाएँ उपलब्ध नहीं हैं",
+    "DISCARD_DRAFT_PROMPT": "न सहेजे गए बदलाव छोड़ें?",
+    "KEEP_EDITING": "संपादन जारी रखें",
+    "DISCARD_CHANGES": "बदलाव छोड़ें"
   }
 }

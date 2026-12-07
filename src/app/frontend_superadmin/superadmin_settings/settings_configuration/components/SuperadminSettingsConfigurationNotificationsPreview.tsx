@@ -9,8 +9,9 @@ export function SuperadminSettingsConfigurationNotificationsPreview() {
                 <Bell className="w-6 h-6 text-warning" /> Notification Event Rules
               </h2>
               
+              <p role="status" className="relative z-10 mb-4 text-sm text-text-secondary">Changes are local preview only; no notification rule is saved or sent.</p>
               <div className="relative z-10 overflow-x-auto">
-                <table className="w-full text-left border-collapse whitespace-nowrap">
+                <table aria-label="Notification event rules preview" className="w-full text-left border-collapse whitespace-nowrap">
                   <thead>
                     <tr className="border-b border-border">
                       <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider">Event Name</th>
@@ -20,7 +21,7 @@ export function SuperadminSettingsConfigurationNotificationsPreview() {
                       <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider text-center">In-App</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border/30">
+                  <tbody className="divide-y divide-border">
                     {[
                       { name: 'New PG Registration', email: true, sms: false, wa: false, inapp: true },
                       { name: 'PG Approval', email: true, sms: true, wa: true, inapp: true },
@@ -31,20 +32,20 @@ export function SuperadminSettingsConfigurationNotificationsPreview() {
                       { name: 'Password Reset', email: true, sms: true, wa: false, inapp: false },
                       { name: 'Support Ticket', email: true, sms: false, wa: false, inapp: true },
                       { name: 'System Announcement', email: true, sms: false, wa: false, inapp: true },
-                    ].map((event, i) => (
-                      <tr key={i} className="hover:bg-page motion-safe:transition-colors">
+                    ].map(event => (
+                      <tr key={event.name} className="hover:bg-page motion-safe:transition-colors">
                         <td className="py-4 px-4 text-sm font-bold text-text-primary">{event.name}</td>
                         <td className="py-4 px-4 text-center">
-                          <input type="checkbox" defaultChecked={event.email} className="w-5 h-5 rounded border-border text-warning focus:ring-warning bg-page focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
+                          <input type="checkbox" aria-label={`${event.name}: Email`} defaultChecked={event.email} className="w-5 h-5 rounded border-border text-warning focus:ring-warning bg-page focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
                         </td>
                         <td className="py-4 px-4 text-center">
-                          <input type="checkbox" defaultChecked={event.sms} className="w-5 h-5 rounded border-border text-warning focus:ring-warning bg-page focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
+                          <input type="checkbox" aria-label={`${event.name}: SMS`} defaultChecked={event.sms} className="w-5 h-5 rounded border-border text-warning focus:ring-warning bg-page focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
                         </td>
                         <td className="py-4 px-4 text-center">
-                          <input type="checkbox" defaultChecked={event.wa} className="w-5 h-5 rounded border-border text-warning focus:ring-warning bg-page focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
+                          <input type="checkbox" aria-label={`${event.name}: WhatsApp`} defaultChecked={event.wa} className="w-5 h-5 rounded border-border text-warning focus:ring-warning bg-page focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
                         </td>
                         <td className="py-4 px-4 text-center">
-                          <input type="checkbox" defaultChecked={event.inapp} className="w-5 h-5 rounded border-border text-warning focus:ring-warning bg-page focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
+                          <input type="checkbox" aria-label={`${event.name}: In-App`} defaultChecked={event.inapp} className="w-5 h-5 rounded border-border text-warning focus:ring-warning bg-page focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page" />
                         </td>
                       </tr>
                     ))}

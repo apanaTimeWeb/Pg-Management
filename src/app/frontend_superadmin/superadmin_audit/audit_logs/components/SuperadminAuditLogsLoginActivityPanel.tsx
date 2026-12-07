@@ -25,10 +25,10 @@ export function SuperadminAuditLogsLoginActivityPanel() {
                   </thead>
                   <tbody className="divide-y divide-border">
                     {[
-                      { user: 'Rahul Sharma (Owner)', event: 'Successful Login', device: 'Windows 11 / Chrome (45.112.x.x)', loc: 'Mumbai, India', time: '10 mins ago', success: true },
-                      { user: 'Amit Singh (Owner)', event: 'Failed Login (Wrong Password)', device: 'iPhone 14 / Safari (102.45.x.x)', loc: 'Delhi, India', time: '1 hour ago', success: false },
-                      { user: 'Vikas (Manager)', event: 'Logout', device: 'Android / Chrome (27.100.x.x)', loc: 'Pune, India', time: '3 hours ago', success: true, neutral: true },
-                      { user: 'Unknown', event: 'Failed Login (Invalid User)', device: 'Unknown / Bot (185.12.x.x)', loc: 'Moscow, Russia', time: '5 hours ago', success: false },
+                      { user: 'Rahul Sharma (Owner)', event: 'Successful Login', device: 'Windows 11 / Chrome (192.0.x.x)', loc: 'Mumbai, India', time: '10 mins ago', success: true },
+                      { user: 'Amit Singh (Owner)', event: 'Failed Login (Wrong Password)', device: 'iPhone 14 / Safari (198.51.x.x)', loc: 'Delhi, India', time: '1 hour ago', success: false },
+                      { user: 'Vikas (Manager)', event: 'Logout', device: 'Android / Chrome (203.0.x.x)', loc: 'Pune, India', time: '3 hours ago', success: true, neutral: true },
+                      { user: 'Unknown', event: 'Failed Login (Invalid User)', device: 'Unknown / Bot (192.0.x.x)', loc: 'Moscow, Russia', time: '5 hours ago', success: false },
                     ].map(log => (
                       <tr key={`${log.user}-${log.event}-${log.time}`} className="hover:bg-page motion-safe:transition-colors">
                         <td className="py-4 px-4 text-sm font-bold text-text-primary">{log.user}</td>

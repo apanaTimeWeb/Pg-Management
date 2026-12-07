@@ -21,6 +21,8 @@
     "COLUMN_PRIMARY_METRIC": "Primary Metric",
     "COLUMN_OWNER": "Owner",
     "NOT_APPLICABLE": "N/A",
-    "RENDER_ERROR_TITLE": "Audit and security unavailable"
+    "RENDER_ERROR_TITLE": "Audit and security unavailable",
+    "SAMPLE_SESSION_COUNT": "{count} sample sessions",
+    "SAMPLE_SESSIONS_NOTICE": "Illustrative sessions only; actual online counts and IP addresses are unavailable."
   }
 }

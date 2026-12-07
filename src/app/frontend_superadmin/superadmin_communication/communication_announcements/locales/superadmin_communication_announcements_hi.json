@@ -30,6 +30,8 @@
     "COLUMN_SYSTEM_STATUS": "सिस्टम की स्थिति",
     "COLUMN_EMAIL": "ईमेल",
     "FORM_SEARCH_RECORDS_IDS": "रिकॉर्ड या आईडी खोजें...",
-    "FORM_SEARCH_DEMO_RECORDS": "प्रदर्शन रिकॉर्ड या आईडी खोजें"
+    "FORM_SEARCH_DEMO_RECORDS": "प्रदर्शन रिकॉर्ड या आईडी खोजें",
+    "DELIVERY_LOGS_SAMPLE_TABLE": "नमूना संदेश वितरण लॉग",
+    "DELIVERY_LOGS_REDACTED_NOTICE": "केवल नमूना वितरण रिकॉर्ड। प्राप्तकर्ताओं की जानकारी छिपाई गई है।"
   }
 }

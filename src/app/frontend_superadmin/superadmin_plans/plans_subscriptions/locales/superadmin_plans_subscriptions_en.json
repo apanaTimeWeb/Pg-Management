@@ -37,6 +37,9 @@
     "FORM_SEARCH_DEMO_RECORDS": "Search demonstration records or IDs",
     "DIALOG_CLOSE_PLAN": "Close plan editor",
     "DIALOG_PLAN_PREVIEW_NOTICE": "Local demonstration only. This form does not change live subscriptions.",
-    "RENDER_ERROR_TITLE": "Subscription plans unavailable"
+    "RENDER_ERROR_TITLE": "Subscription plans unavailable",
+    "DISCARD_DRAFT_PROMPT": "Discard unsaved changes?",
+    "KEEP_EDITING": "Keep editing",
+    "DISCARD_CHANGES": "Discard changes"
   }
 }

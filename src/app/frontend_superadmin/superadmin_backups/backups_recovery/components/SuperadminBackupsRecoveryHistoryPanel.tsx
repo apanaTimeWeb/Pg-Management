@@ -18,7 +18,7 @@ export function SuperadminBackupsRecoveryHistoryPanel(){
             <th scope="col" className="py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wider text-right">Action</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/30">
+        <tbody className="divide-y divide-border">
           {[
             { time: 'Today, 00:00 AM', type: 'Full System (Auto)', size: '6.5 GB', status: 'Success' },
             { time: 'Yesterday, 00:00 AM', type: 'Full System (Auto)', size: '6.4 GB', status: 'Success' },

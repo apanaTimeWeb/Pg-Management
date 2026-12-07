@@ -23,7 +23,7 @@ export default function Loading() {
           <table className="w-full text-sm text-left">
             <thead className="bg-card border-b border">
               <tr>
-                <th scope="col" className="px-6 py-4 sticky left-0 bg-card shadow-[1px_0_0_0_var(--border)] z-10">
+                <th scope="col" className="px-6 py-4 sticky left-0 bg-card border-r border-border z-10">
                   <div className="h-4 w-16 bg-skeleton-base motion-safe:animate-pulse rounded"></div>
                 </th>
                 <th scope="col" className="px-6 py-4">
@@ -39,7 +39,7 @@ export default function Loading() {
             <tbody className="divide-y divide-border">
               {Array.from({ length: mockRows }).map((_, rIdx) => (
                 <tr key={rIdx}>
-                  <td className="px-6 py-4 sticky left-0 bg-card shadow-[1px_0_0_0_var(--border)] z-10">
+                  <td className="px-6 py-4 sticky left-0 bg-card border-r border-border z-10">
                     <div className="h-4 w-32 bg-skeleton-base motion-safe:animate-pulse rounded mb-2"></div>
                     <div className="h-3 w-20 bg-skeleton-base motion-safe:animate-pulse rounded"></div>
                   </td>

@@ -13,6 +13,11 @@
     "FORM_MOBILE_NUMBER": "Mobile Number",
     "FORM_EMAIL_ADDRESS": "Email Address",
     "LOADING": "Loading...",
-    "RENDER_ERROR_TITLE": "Profile account unavailable"
+    "RENDER_ERROR_TITLE": "Profile account unavailable",
+    "RESET_DRAFT": "Reset draft",
+    "DEMO_PHONE_PLACEHOLDER": "Demo phone number",
+    "DISCARD_PROFILE_VIEW_PROMPT": "Discard unsaved profile changes before switching views?",
+    "KEEP_EDITING": "Keep editing",
+    "DISCARD_CHANGES": "Discard changes"
   }
 }

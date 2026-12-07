@@ -152,3 +152,18 @@ This dated checkpoint supersedes earlier physical counts, paths and readiness de
 
 ### Local source boundaries
 - `api/superadmin_profile_account.query_keys.ts`
+
+## Closure A5/A6 — combined residual static checkpoint
+
+Local personal/notification drafts are resettable, guarded on unload, and require explicit discard before local tab changes. Profile/password/session backend remains unverified; external route/session prop changes retain prior behavior. Session displays use masked example IPs.
+
+Candidate source/catalog blob evidence:
+- `components/SuperadminProfileAccountHost.tsx` — bfe714d4c6f787eb66541e6ca81279ead97b148f
+- `components/SuperadminProfileAccountNotificationsPanel.tsx` — a976a653be65eb65d05385480bc04ab29530bcfe
+- `components/SuperadminProfileAccountPersonalPanel.tsx` — ba90319708b5392e4c747719aa1cf3c456a04ac2
+- `components/SuperadminProfileAccountSessionsPanel.tsx` — ba40000198e78a342bf89f70c699f81f7a364c56
+- `locales/superadmin_profile_account_en.json` — 7131ce2d6d1361fd0280e823716852b425d1adc9
+- `locales/superadmin_profile_account_hi.json` — 4c6155f4a7dc87ac631802b62ec2805564f78f5a
+- `tests/SuperadminProfileAccountPreviewHarness.test.tsx` — 8b72ed0d00040eea13a6fd78c512315ddbf4ee09
+
+See CLOSURE_A5_A6_FINAL_STATIC_HANDOFF.md and the cumulative ledgers. Tests NOT_RUN. Previous findings remain open except where an explicit targeted repair supersedes them. No final qualification or release freeze.

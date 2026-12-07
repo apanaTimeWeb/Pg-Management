@@ -57,4 +57,9 @@ describe('properties/properties_portfolio source preview', () => {
     fireEvent.change(screen.getByRole('searchbox',{name:'Search properties'}),{target:{value:'no-matching-property'}});
     expect(await screen.findByText('No matching sample properties.')).toBeTruthy();
   });
+  it('does not display full owner contact numbers in the property list',()=>{
+    render(<SuperadminPropertiesPortfolioPreviewHarness onNavigate={vi.fn()}/>);
+    expect(screen.getByText('•••• 3210')).toBeTruthy();
+    expect(screen.queryByText('+91 9876543210')).toBeNull();
+  });
 });

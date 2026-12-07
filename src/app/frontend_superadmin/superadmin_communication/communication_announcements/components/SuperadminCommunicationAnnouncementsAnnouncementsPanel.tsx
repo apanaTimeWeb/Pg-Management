@@ -66,7 +66,7 @@ export function SuperadminCommunicationAnnouncementsAnnouncementsPanel(){
             <div className="flex flex-col">
               <span className="font-bold text-primary text-sm flex items-center gap-2">
                 {ann.title} 
-                {ann.active ? <span className="bg-success-bg text-success px-2 py-0.5 rounded text-[10px]">Active</span> : <span className="bg-secondary/10 text-text-secondary px-2 py-0.5 rounded text-[10px]">Expired</span>}
+                {ann.active ? <span className="bg-success-bg text-success px-2 py-0.5 rounded text-[10px]">Active</span> : <span className="bg-page text-text-secondary px-2 py-0.5 rounded text-[10px]">Expired</span>}
               </span>
               <span className="text-xs text-text-secondary font-medium mt-1">Audience: {ann.audience} | Priority: {ann.priority}</span>
             </div>
