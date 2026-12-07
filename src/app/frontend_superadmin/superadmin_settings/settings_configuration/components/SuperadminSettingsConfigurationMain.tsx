@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import type { SuperadminSettingsConfigurationHostInput } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/contracts/host-stubs';
 import { Settings, Globe, Building, Bell, ShieldCheck, HardDrive, Save } from 'lucide-react';
 
 import { SuperadminSettingsConfigurationPlatformPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationPlatformPreview';
@@ -10,9 +10,7 @@ import { SuperadminSettingsConfigurationNotificationsPreview } from '@/app/front
 import { SuperadminSettingsConfigurationSecurityPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationSecurityPreview';
 import { SuperadminSettingsConfigurationStoragePreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationStoragePreview';
 
-export function SuperadminSettingsConfigurationMain() {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams?.get('tab');
+export function SuperadminSettingsConfigurationMain({ tab: tabQuery }: SuperadminSettingsConfigurationHostInput = {}) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'platform');
 
   useEffect(() => {

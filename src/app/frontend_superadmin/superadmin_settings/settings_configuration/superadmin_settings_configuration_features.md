@@ -15,6 +15,11 @@ portability_score: "NOT_VERIFIED/8"
 
 Platform settings is part of the Superadmin role. Existing UI evidence: Platform defaults; PG settings; notification rules; security policy; storage. Legacy settings adapter includes browser-storage import/export; unsafe for production. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Next.js page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; the first tab value is passed as an optional string. `SuperadminSettingsConfigurationHostInput` in `contracts/host-stubs.d.ts` is consumed by the workspace and preview. Existing default, local tab state and archive selection remain unchanged.
+- This is a route presentation contract only. Other retained adapters and hooks require independent host dependency review; verified settings, notification, security policy, authorization and persistence contracts remain CONTRACT_MISSING. Theme tokens are supplied by host CSS. No API or authentication ambient declaration is fabricated.
+
 ### Physical source inventory
 - `api/superadmin_settings_configuration.api.ts`
 - `components/SuperadminSettingsConfigurationDataSync.tsx`
@@ -111,7 +116,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminSettingsConfigurationPreviewHarness.tsx`. Regression test: `tests/SuperadminSettingsConfigurationPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_settings/settings_configuration/tests/SuperadminSettingsConfigurationPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; Next.js navigation is supplied by a test-only route shim. Legacy storage adapter remains a host dependency. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminSettingsConfigurationPreviewHarness.tsx`. Regression test: `tests/SuperadminSettingsConfigurationPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_settings/settings_configuration/tests/SuperadminSettingsConfigurationPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; Route input is explicit; the preview test no longer mocks Next navigation. Legacy storage adapter remains a host dependency. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
