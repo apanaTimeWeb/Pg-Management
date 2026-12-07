@@ -7,8 +7,10 @@ import { CreditCard, Receipt, Activity, CheckCircle, XCircle, AlertCircle, Refre
 
 
 import type { SuperadminBillingTransactionsHostInput } from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/contracts/host-stubs';
-export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, onNavigate }: SuperadminBillingTransactionsHostInput) {
-  const [activeTab, setActiveTab] = useState(tabQuery || 'transactions');
+export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, onNavigate, onViewChange }: SuperadminBillingTransactionsHostInput) {
+  const resolvedTab = tabQuery || 'transactions';
+  const [localActiveTab, setActiveTab] = useState(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(tabQuery || 'transactions');
@@ -65,7 +67,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
             <button
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
-              onClick={() => { if (tab.id === 'invoices') onNavigate(navigation.invoiceHref); else if (tab.id === 'refunds') onNavigate(navigation.refundHref); else setActiveTab(tab.id); }}
+              onClick={() => { if (tab.id === 'invoices') onNavigate(navigation.invoiceHref); else if (tab.id === 'refunds') onNavigate(navigation.refundHref); else if (onViewChange) onViewChange(tab.id); else setActiveTab(tab.id); }}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 

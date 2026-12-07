@@ -9,8 +9,10 @@ import { SuperadminDataGovernanceRecordsExportPanel } from '@/app/frontend_super
 
 import {SuperadminDataGovernanceRecordsViews} from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/constants/SuperadminDataGovernanceRecordsViews';
 import type { SuperadminDataGovernanceRecordsHostInput } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/contracts/host-stubs';
-export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery, onNavigate }: SuperadminDataGovernanceRecordsHostInput) {
-  const [activeTab, setActiveTab] = useState<(typeof SuperadminDataGovernanceRecordsViews)[number]['id']>(SuperadminDataGovernanceRecordsViews.find(v=>v.id===tabQuery)?.id??'import');
+export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery, onNavigate, onViewChange }: SuperadminDataGovernanceRecordsHostInput) {
+  const resolvedTab = SuperadminDataGovernanceRecordsViews.find(v=>v.id===tabQuery)?.id??'import';
+  const [localActiveTab, setActiveTab] = useState<(typeof SuperadminDataGovernanceRecordsViews)[number]['id']>(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(SuperadminDataGovernanceRecordsViews.find(v=>v.id===tabQuery)?.id??'import');
@@ -58,7 +60,7 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
             <button
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
-              onClick={() => tab.id === 'duplicates' ? onNavigate(navigation.duplicatesHref) : setActiveTab(tab.id)}
+              onClick={() => tab.id === 'duplicates' ? onNavigate(navigation.duplicatesHref) : onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-text-primary shadow-sm' 
