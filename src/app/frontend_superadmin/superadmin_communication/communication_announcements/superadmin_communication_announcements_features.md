@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Communications is part of the Superadmin role. Existing UI evidence: Announcements; notification templates; delivery logs; provider status. Provider configuration overlaps integrations; delivery contract unverified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `components/SuperadminCommunicationMain.tsx`
+- `components/SuperadminCommunicationAnnouncementsMain.tsx`
 - `config/superadmin_communication_announcements.url_config.ts`
 - `page.tsx`
 
@@ -26,7 +26,7 @@ Route: `/frontend_superadmin/superadmin_communication/communication_announcement
 
 Observed capabilities: Announcements; notification templates; delivery logs; provider status
 
-- `components/SuperadminCommunicationMain.tsx`
+- `components/SuperadminCommunicationAnnouncementsMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows

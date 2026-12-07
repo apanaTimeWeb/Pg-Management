@@ -10,7 +10,7 @@ import { SuperadminCommunicationAnnouncementsTemplatesPanel } from '@/app/fronte
 import { SuperadminCommunicationAnnouncementsLogsPanel } from '@/app/frontend_superadmin/superadmin_communication/communication_announcements/components/SuperadminCommunicationAnnouncementsLogsPanel';
 import { SuperadminCommunicationAnnouncementsProvidersPanel } from '@/app/frontend_superadmin/superadmin_communication/communication_announcements/components/SuperadminCommunicationAnnouncementsProvidersPanel';
 
-export function SuperadminCommunicationMain() {
+export function SuperadminCommunicationAnnouncementsMain() {
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'announcements');
