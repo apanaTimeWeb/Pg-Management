@@ -7,7 +7,7 @@ import { Package, Check, X, Shield, Users, Building, Activity, Copy, Edit, Archi
 
 import { SuperadminPlansSubscriptionsRenewalPreview } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsRenewalPreview';
 
-export function SuperadminSubscriptionPlansMain() {
+export function SuperadminPlansSubscriptionsMain() {
   const searchParams = useSearchParams();
   const tabQuery = searchParams?.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'plans');

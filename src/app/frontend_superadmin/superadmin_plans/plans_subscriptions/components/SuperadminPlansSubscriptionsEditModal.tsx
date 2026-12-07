@@ -1,11 +1,11 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminPlansEditModal component.
+// RESPONSIBILITY: Renders the SuperadminPlansSubscriptionsEditModal component.
 import React from 'react';
 import { X, Save } from 'lucide-react';
 
-import type { SuperAdminPlansEditModalProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperAdminPlans.types';
+import type { SuperadminPlansSubscriptionsEditModalProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
 
-export const SuperAdminPlansEditModal: React.FC<SuperAdminPlansEditModalProps> = ({ editPlan, setEditPlan, onSave }) => {
+export const SuperadminPlansSubscriptionsEditModal: React.FC<SuperadminPlansSubscriptionsEditModalProps> = ({ editPlan, setEditPlan, onSave }) => {
   if (!editPlan) return null;
 
   return (

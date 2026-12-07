@@ -1,15 +1,15 @@
 // @ts-nocheck
-// DATA FLOW: [AI_TODO: Document data flow direction for SuperadminUseSuperAdminPlansActions.ts]
+// DATA FLOW: [AI_TODO: Document data flow direction for useSuperadminPlansSubscriptionsActions.ts]
 'use client';
 
 import { useState } from 'react';
 
 import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/SuperadminPlans';
 
-import type { SuperAdminPlan } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperAdminPlans.types';
+import type { SuperadminPlansSubscriptionsPlan } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
 
-export function SuperadminUseSuperAdminPlansActions(refetch: () => void) {
-  const [editPlan, setEditPlan] = useState<SuperAdminPlan | null>(null);
+export function useSuperadminPlansSubscriptionsActions(refetch: () => void) {
+  const [editPlan, setEditPlan] = useState<SuperadminPlansSubscriptionsPlan | null>(null);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();

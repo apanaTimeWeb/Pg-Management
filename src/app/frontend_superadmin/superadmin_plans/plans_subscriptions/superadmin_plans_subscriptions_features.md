@@ -17,19 +17,19 @@ Subscription plans is part of the Superadmin role. Existing UI evidence: Pricing
 
 ### Physical source inventory
 - `api/SuperadminPlans.ts`
-- `components/SuperAdminPlansCard.tsx`
-- `components/SuperAdminPlansEditModal.tsx`
-- `components/SuperAdminPlansGrid.tsx`
-- `components/SuperAdminPlansHeader.tsx`
-- `components/SuperadminSubscriptionPlansMain.tsx`
+- `components/SuperadminPlansSubscriptionsCard.tsx`
+- `components/SuperadminPlansSubscriptionsEditModal.tsx`
+- `components/SuperadminPlansSubscriptionsGrid.tsx`
+- `components/SuperadminPlansSubscriptionsHeader.tsx`
+- `components/SuperadminPlansSubscriptionsMain.tsx`
 - `config/superadmin_plans_subscriptions.url_config.ts`
 - `error.tsx`
-- `hooks/SuperadminUseSuperAdminPlansActions.ts`
-- `hooks/SuperadminUseSuperAdminPlansData.ts`
+- `hooks/useSuperadminPlansSubscriptionsActions.ts`
+- `hooks/useSuperadminPlansSubscriptionsData.ts`
 - `loading.tsx`
 - `mocks/superadmin_plans_subscriptions_mock_plans.ts`
 - `page.tsx`
-- `types/SuperAdminPlans.types.ts`
+- `types/SuperadminPlansSubscriptions.types.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -37,11 +37,11 @@ Route: `/frontend_superadmin/superadmin_plans/plans_subscriptions`.
 
 Observed capabilities: Pricing plans; active subscriptions; feature access; renewal workflows
 
-- `components/SuperAdminPlansCard.tsx`
-- `components/SuperAdminPlansEditModal.tsx`
-- `components/SuperAdminPlansGrid.tsx`
-- `components/SuperAdminPlansHeader.tsx`
-- `components/SuperadminSubscriptionPlansMain.tsx`
+- `components/SuperadminPlansSubscriptionsCard.tsx`
+- `components/SuperadminPlansSubscriptionsEditModal.tsx`
+- `components/SuperadminPlansSubscriptionsGrid.tsx`
+- `components/SuperadminPlansSubscriptionsHeader.tsx`
+- `components/SuperadminPlansSubscriptionsMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
@@ -54,7 +54,7 @@ Canonical route contract: `config/superadmin_plans_subscriptions.url_config.ts`.
 
 ## 5. Query Key Registry & Server State
 
-Existing hooks: `hooks/SuperadminUseSuperAdminPlansActions.ts`, `hooks/SuperadminUseSuperAdminPlansData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
+Existing hooks: `hooks/useSuperadminPlansSubscriptionsActions.ts`, `hooks/useSuperadminPlansSubscriptionsData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
 
 ## 6. Mutation Inventory & Lifecycle Operations
 

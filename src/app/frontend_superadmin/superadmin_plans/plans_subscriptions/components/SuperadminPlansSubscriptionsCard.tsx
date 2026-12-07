@@ -1,11 +1,11 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminPlansCard component.
+// RESPONSIBILITY: Renders the SuperadminPlansSubscriptionsCard component.
 import React from 'react';
 import { Check } from 'lucide-react';
 
-import type { SuperAdminPlansCardProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperAdminPlans.types';
+import type { SuperadminPlansSubscriptionsCardProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
 
-export const SuperAdminPlansCard: React.FC<SuperAdminPlansCardProps> = ({ plan, onEditClick }) => {
+export const SuperadminPlansSubscriptionsCard: React.FC<SuperadminPlansSubscriptionsCardProps> = ({ plan, onEditClick }) => {
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm flex flex-col hover:shadow-lg transition-shadow">
       <div className={`p-6 border-b border text-center ${plan.id === 'platinum' ? 'bg-[rgba(99,102,241,0.05)]' : ''}`}>

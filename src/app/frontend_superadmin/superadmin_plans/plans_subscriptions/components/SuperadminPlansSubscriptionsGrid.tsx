@@ -1,12 +1,12 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminPlansGrid component.
+// RESPONSIBILITY: Renders the SuperadminPlansSubscriptionsGrid component.
 import React from 'react';
 
-import { SuperAdminPlansCard } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperAdminPlansCard';
+import { SuperadminPlansSubscriptionsCard } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsCard';
 
-import type { SuperAdminPlansGridProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperAdminPlans.types';
+import type { SuperadminPlansSubscriptionsGridProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
 
-export const SuperAdminPlansGrid: React.FC<SuperAdminPlansGridProps> = ({ plans, loading, onEditClick }) => {
+export const SuperadminPlansSubscriptionsGrid: React.FC<SuperadminPlansSubscriptionsGridProps> = ({ plans, loading, onEditClick }) => {
   if (loading) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -31,7 +31,7 @@ export const SuperAdminPlansGrid: React.FC<SuperAdminPlansGridProps> = ({ plans,
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       {plans.map(plan => (
-        <SuperAdminPlansCard 
+        <SuperadminPlansSubscriptionsCard 
           key={plan.id} 
           plan={plan} 
           onEditClick={onEditClick} 
