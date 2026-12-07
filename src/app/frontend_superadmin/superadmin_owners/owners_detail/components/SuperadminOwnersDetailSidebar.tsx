@@ -1,5 +1,5 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminOwnerProfileSidebar component.
+// RESPONSIBILITY: Renders the SuperadminOwnersDetailSidebar component.
 import React, { useState } from 'react';
 import { Key, Power } from 'lucide-react';
 
@@ -12,7 +12,7 @@ interface SidebarProps {
   onAddNote: (note: string) => void;
 }
 
-export const SuperAdminOwnerProfileSidebar: React.FC<SidebarProps> = ({ 
+export const SuperadminOwnersDetailSidebar: React.FC<SidebarProps> = ({ 
   data, 
   onResetPasswordClick, 
   onToggleStatus, 

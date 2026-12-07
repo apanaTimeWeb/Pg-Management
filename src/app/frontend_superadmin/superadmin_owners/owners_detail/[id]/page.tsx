@@ -4,18 +4,18 @@
 import React from 'react';
 import { useParams } from 'next/navigation';
 
-import { SuperadminUseSuperAdminOwnerProfileData } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/hooks/SuperadminUseSuperAdminOwnerProfileData';
-import { SuperadminUseSuperAdminOwnerProfileActions } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/hooks/SuperadminUseSuperAdminOwnerProfileActions';
-import { SuperAdminOwnerProfileHeader } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/components/SuperAdminOwnerProfileHeader';
-import { SuperAdminOwnerProfileSidebar } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/components/SuperAdminOwnerProfileSidebar';
-import { SuperAdminOwnerProfileMain } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/components/SuperAdminOwnerProfileMain';
+import { useSuperadminOwnersDetailData } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/hooks/useSuperadminOwnersDetailData';
+import { useSuperadminOwnersDetailActions } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/hooks/useSuperadminOwnersDetailActions';
+import { SuperadminOwnersDetailHeader } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/components/SuperadminOwnersDetailHeader';
+import { SuperadminOwnersDetailSidebar } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/components/SuperadminOwnersDetailSidebar';
+import { SuperadminOwnersDetailMain } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/components/SuperadminOwnersDetailMain';
 
 export default function Owner360Page() {
   const params = useParams();
   const id = params.id as string;
 
-  const { data, loading, refetch } = SuperadminUseSuperAdminOwnerProfileData(id);
-  const actionsHook = SuperadminUseSuperAdminOwnerProfileActions(id, refetch, data?.user?.status);
+  const { data, loading, refetch } = useSuperadminOwnersDetailData(id);
+  const actionsHook = useSuperadminOwnersDetailActions(id, refetch, data?.user?.status);
 
   if (loading) {
     return (
@@ -30,12 +30,12 @@ export default function Owner360Page() {
     <div className="w-full space-y-6 pb-20">
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Existing owner detail demonstration; verified account, usage and mutation services are not connected.</p>
       {actionsHook.notice && <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-primary">{actionsHook.notice}</p>}
-      <SuperAdminOwnerProfileHeader data={data} />
+      <SuperadminOwnersDetailHeader data={data} />
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Col: Actions & Contact */}
         <div className="lg:col-span-1">
-          <SuperAdminOwnerProfileSidebar 
+          <SuperadminOwnersDetailSidebar 
             data={data}
             onResetPasswordClick={() => actionsHook.setResetModal(true)}
             onToggleStatus={actionsHook.handleToggleStatus}
@@ -45,7 +45,7 @@ export default function Owner360Page() {
 
         {/* Right Col: Usage & Lists */}
         <div className="lg:col-span-2">
-          <SuperAdminOwnerProfileMain data={data} />
+          <SuperadminOwnersDetailMain data={data} />
         </div>
       </div>
 

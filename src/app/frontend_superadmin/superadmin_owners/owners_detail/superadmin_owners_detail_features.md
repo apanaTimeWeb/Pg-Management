@@ -18,11 +18,11 @@ Owner detail / 360 view is part of the Superadmin role. Existing UI evidence: Ow
 ### Physical source inventory
 - `[id]/loading.tsx`
 - `[id]/page.tsx`
-- `components/SuperAdminOwnerProfileHeader.tsx`
-- `components/SuperAdminOwnerProfileMain.tsx`
-- `components/SuperAdminOwnerProfileSidebar.tsx`
-- `hooks/SuperadminUseSuperAdminOwnerProfileActions.ts`
-- `hooks/SuperadminUseSuperAdminOwnerProfileData.ts`
+- `components/SuperadminOwnersDetailHeader.tsx`
+- `components/SuperadminOwnersDetailMain.tsx`
+- `components/SuperadminOwnersDetailSidebar.tsx`
+- `hooks/useSuperadminOwnersDetailActions.ts`
+- `hooks/useSuperadminOwnersDetailData.ts`
 - `mocks/superadmin_owners_detail_mock_dashboard_stats.ts`
 - `mocks/superadmin_owners_detail_mock_owners.ts`
 - `mocks/superadmin_owners_detail_mock_plans.ts`
@@ -35,9 +35,9 @@ Route: `/frontend_superadmin/superadmin_owners/owners_detail/[id]`.
 
 Observed capabilities: Owner profile, usage and lists; password reset request, status controls and notes.
 
-- `components/SuperAdminOwnerProfileHeader.tsx`
-- `components/SuperAdminOwnerProfileMain.tsx`
-- `components/SuperAdminOwnerProfileSidebar.tsx`
+- `components/SuperadminOwnersDetailHeader.tsx`
+- `components/SuperadminOwnersDetailMain.tsx`
+- `components/SuperadminOwnersDetailSidebar.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
@@ -50,7 +50,7 @@ Canonical route contract: `config/superadmin_owners_detail.url_config.ts`. No mo
 
 ## 5. Query Key Registry & Server State
 
-Existing hooks: `hooks/SuperadminUseSuperAdminOwnerProfileActions.ts`, `hooks/SuperadminUseSuperAdminOwnerProfileData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
+Existing hooks: `hooks/useSuperadminOwnersDetailActions.ts`, `hooks/useSuperadminOwnersDetailData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
 
 ## 6. Mutation Inventory & Lifecycle Operations
 
