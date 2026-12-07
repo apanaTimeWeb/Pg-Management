@@ -66,3 +66,30 @@ it('blocks all legacy business storage operations in production before storage a
     expect(write).not.toHaveBeenCalled();
   } finally { read.mockRestore(); storageRead.mockRestore(); write.mockRestore(); vi.unstubAllEnvs(); }
 });
+
+
+it('rejects malformed or duplicate local records rather than displaying or seeding over them', () => {
+  const valid = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',createdBy:'system',updatedBy:'system',isDeleted:false,name:'Demo',businessName:'Demo PG',email:'demo@example.test',phone:'0000000000',city:'Demo',pgCount:1,bedCount:20,status:'Pending'};
+  const list = vi.spyOn(db,'getAll').mockReturnValue([valid,{...valid}]);
+  const insert = vi.spyOn(db,'insert');
+  try {
+    expect(() => ownerRequestsApi.list()).toThrow('Invalid or duplicate local demonstration records.');
+    list.mockReturnValue([{...valid,createdAt:'invalid-date'}]);
+    expect(() => ownerRequestsApi.list()).toThrow('Invalid or duplicate local demonstration records.');
+    list.mockReturnValue([{...valid,pgCount:0}]);
+    expect(() => ownerRequestsApi.list()).toThrow('Invalid local demonstration record.');
+    expect(insert).not.toHaveBeenCalled();
+  } finally { list.mockRestore(); insert.mockRestore(); }
+});
+
+it('normalizes the source legacy beds alias without rewriting storage and rejects conflicts', () => {
+  const record = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false,name:'Demo',businessName:'Demo PG',email:'demo@example.test',phone:'0000000000',city:'Demo',pgCount:1,beds:20,status:'Pending'};
+  const list = vi.spyOn(db,'getAll').mockReturnValue([record]);
+  const update = vi.spyOn(db,'update');
+  try {
+    expect(ownerRequestsApi.list()[0]?.bedCount).toBe(20);
+    expect(update).not.toHaveBeenCalled();
+    list.mockReturnValue([{...record,bedCount:21}]);
+    expect(() => ownerRequestsApi.list()).toThrow('Conflicting local owner request bed counts.');
+  } finally { list.mockRestore(); update.mockRestore(); }
+});

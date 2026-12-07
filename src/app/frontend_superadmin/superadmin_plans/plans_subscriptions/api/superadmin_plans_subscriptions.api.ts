@@ -1,3 +1,4 @@
+import { superadminPlansSubscriptionsStoredRowSchema, superadminPlansSubscriptionsStoredRowsSchema, superadminPlansSubscriptionsStoredRecordSchema } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/schemas/superadmin_plans_subscriptions_stored_record.schemas';
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
@@ -40,16 +41,38 @@ function assertPlanDemoStorageAvailable(): void {
   }
 }
 
+/** Validate local records before exposing them or selecting a mutation target. */
+function readStoredRecord(value: unknown): Plan {
+  const parsed = superadminPlansSubscriptionsStoredRecordSchema.safeParse(value);
+  if (!parsed.success) throw new Error('Invalid local demonstration record.');
+  return parsed.data;
+}
+
+function readStoredRows(value: unknown) {
+  const parsed = superadminPlansSubscriptionsStoredRowsSchema.safeParse(value);
+  if (!parsed.success) throw new Error('Invalid or duplicate local demonstration records.');
+  return parsed.data;
+}
+
+function readStoredTarget(value: unknown, id: string): Plan | null {
+  if (value === null) return null;
+  const parsed = superadminPlansSubscriptionsStoredRowSchema.safeParse(value);
+  if (!parsed.success || parsed.data.id !== id) throw new Error('Invalid local demonstration record identity.');
+  return parsed.data.isDeleted ? null : readStoredRecord(parsed.data);
+}
+
 export const plansApi = {
   listPlans(): Plan[] {
     assertPlanDemoStorageAvailable();
-    const records = db.getAll<Plan>(STORAGE_KEYS.PLANS);
+    const records = readStoredRows(db.getAll<Plan>(STORAGE_KEYS.PLANS));
     if (records.length === 0) {
       // Seed them
-      SEEDED_PLANS.forEach(p => db.insert(STORAGE_KEYS.PLANS, { ...p, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: 'system', updatedBy: 'system', isDeleted: false }));
-      return SEEDED_PLANS;
+      const timestamp = new Date().toISOString();
+      const seeds = SEEDED_PLANS.map(p => ({ ...p, features: [...p.features], createdAt: timestamp, updatedAt: timestamp }));
+      // Return the same records that are persisted, not stale module-initialization snapshots.
+      return seeds.map(p => db.insert(STORAGE_KEYS.PLANS, p));
     }
-    return records.filter(record => !record.isDeleted);
+    return records.filter(record => !record.isDeleted).map(readStoredRecord);
   },
   
   updatePlan(id: string, data: Partial<Plan>) {
@@ -57,8 +80,9 @@ export const plansApi = {
     // Only the existing editable price/limit fields may cross this demonstration boundary.
     const parsed = superadminPlansSubscriptionsLegacyDraftSchema.partial().strict().safeParse(data);
     if (!parsed.success || Object.keys(parsed.data).length === 0 || Object.values(parsed.data).some(value => value === undefined)) throw new Error('Invalid local plan update.');
-    const current = db.getById<Plan>(STORAGE_KEYS.PLANS, id);
-    if (!current || current.isDeleted) throw new Error('Plan not found.');
+    if (typeof id !== 'string' || !id.trim()) throw new Error('Invalid local plan identity.');
+    const current = readStoredTarget(db.getById<Plan>(STORAGE_KEYS.PLANS, id), id);
+    if (!current) throw new Error('Plan not found.');
     const updated = db.update<Plan>(STORAGE_KEYS.PLANS, id, parsed.data);
     if (!updated) throw new Error('Plan not found.');
     

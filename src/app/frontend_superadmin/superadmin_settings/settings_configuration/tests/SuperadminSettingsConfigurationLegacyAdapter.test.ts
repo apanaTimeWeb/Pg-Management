@@ -27,7 +27,7 @@ describe('legacy settings adapter mutation boundary', () => {
 });
 
 it('distinguishes a persisted local update from a subsequent audit write failure', () => {
-  const record = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false,defaultNoticeDays:10};
+  const record = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false,createdBy:'system',updatedBy:'system',otpEnabled:false,defaultNightEntryTime:'22:00',defaultNoticeDays:10,supportPhone:'0000000000',maintenanceMode:false,whatsappEnabled:false};
   const read = vi.spyOn(db, 'getAll').mockReturnValue([record]);
   const update = vi.spyOn(db, 'update').mockReturnValue(record);
   const insert = vi.spyOn(db, 'insert').mockImplementation(() => { throw new Error('storage unavailable'); });
@@ -51,4 +51,27 @@ it('blocks all legacy business storage operations in production before storage a
     expect(storageRead).not.toHaveBeenCalled();
     expect(write).not.toHaveBeenCalled();
   } finally { read.mockRestore(); storageRead.mockRestore(); write.mockRestore(); vi.unstubAllEnvs(); }
+});
+
+
+it('rejects malformed or duplicate local records rather than displaying or seeding over them', () => {
+  const valid = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',createdBy:'system',updatedBy:'system',isDeleted:false,otpEnabled:false,defaultNightEntryTime:'22:00',defaultNoticeDays:10,supportPhone:'0000000000',maintenanceMode:false,whatsappEnabled:false};
+  const list = vi.spyOn(db,'getAll').mockReturnValue([valid,{...valid}]);
+  const insert = vi.spyOn(db,'insert');
+  try {
+    expect(() => settingsApi.getSettings()).toThrow('Invalid or duplicate local demonstration records.');
+    list.mockReturnValue([{...valid,createdAt:'invalid-date'}]);
+    expect(() => settingsApi.getSettings()).toThrow('Invalid or duplicate local demonstration records.');
+    list.mockReturnValue([{...valid,defaultNoticeDays:-1}]);
+    expect(() => settingsApi.getSettings()).toThrow('Invalid local demonstration record.');
+    expect(insert).not.toHaveBeenCalled();
+  } finally { list.mockRestore(); insert.mockRestore(); }
+});
+
+it('rejects two distinct active singleton records before writing', () => {
+  const valid = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',createdBy:'system',updatedBy:'system',isDeleted:false,otpEnabled:false,defaultNightEntryTime:'22:00',defaultNoticeDays:10,supportPhone:'0000000000',maintenanceMode:false,whatsappEnabled:false};
+  const read = vi.spyOn(db,'getAll').mockReturnValue([valid,{...valid,id:'other'}]);
+  const update = vi.spyOn(db,'update');
+  try { expect(() => settingsApi.updateSettings({defaultNoticeDays:10})).toThrow('Ambiguous local settings singleton.'); expect(update).not.toHaveBeenCalled(); }
+  finally { read.mockRestore(); update.mockRestore(); }
 });

@@ -1,3 +1,4 @@
+import { superadminSettingsConfigurationStoredRowsSchema, superadminSettingsConfigurationStoredRecordSchema } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/schemas/superadmin_settings_configuration_stored_record.schemas';
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
@@ -36,12 +37,27 @@ function assertSettingsDemoStorageAvailable(): void {
   }
 }
 
+/** Validate local records before exposing them or selecting a mutation target. */
+function readStoredRecord(value: unknown): PlatformSettings {
+  const parsed = superadminSettingsConfigurationStoredRecordSchema.safeParse(value);
+  if (!parsed.success) throw new Error('Invalid local demonstration record.');
+  return parsed.data;
+}
+
+function readStoredRows(value: unknown) {
+  const parsed = superadminSettingsConfigurationStoredRowsSchema.safeParse(value);
+  if (!parsed.success) throw new Error('Invalid or duplicate local demonstration records.');
+  return parsed.data;
+}
+
 export const settingsApi = {
   getSettings(): PlatformSettings {
     assertSettingsDemoStorageAvailable();
-    const records = db.getAll<PlatformSettings>(SETTINGS_STORAGE_KEY);
-    const first = records.find(record => !record.isDeleted);
-    if (first) return first;
+    const records = readStoredRows(db.getAll<PlatformSettings>(SETTINGS_STORAGE_KEY));
+    const active = records.filter(record => !record.isDeleted);
+    if (active.length > 1) throw new Error('Ambiguous local settings singleton.');
+    const first = active[0];
+    if (first) return readStoredRecord(first);
     // Never resurrect a deleted singleton by seeding another record with the same ID.
     if (records.length > 0) throw new Error('Settings record not found.');
     // Default SuperadminSettings if not seeded

@@ -1,3 +1,4 @@
+import { superadminTicketsHelpdeskStoredRowSchema, superadminTicketsHelpdeskStoredRowsSchema, superadminTicketsHelpdeskStoredRecordSchema } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/schemas/superadmin_tickets_helpdesk_stored_record.schemas';
 import { db } from '@/lib/storage/db';
 import { createId } from '@/lib/utils/id';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
@@ -25,11 +26,32 @@ function assertTicketDemoStorageAvailable(): void {
   }
 }
 
+/** Validate local records before exposing them or selecting a mutation target. */
+function readStoredRecord(value: unknown): Ticket {
+  const parsed = superadminTicketsHelpdeskStoredRecordSchema.safeParse(value);
+  if (!parsed.success) throw new Error('Invalid local demonstration record.');
+  return parsed.data;
+}
+
+function readStoredRows(value: unknown) {
+  const parsed = superadminTicketsHelpdeskStoredRowsSchema.safeParse(value);
+  if (!parsed.success) throw new Error('Invalid or duplicate local demonstration records.');
+  return parsed.data;
+}
+
+function readStoredTarget(value: unknown, id: string): Ticket | null {
+  if (value === null) return null;
+  const parsed = superadminTicketsHelpdeskStoredRowSchema.safeParse(value);
+  if (!parsed.success || parsed.data.id !== id) throw new Error('Invalid local demonstration record identity.');
+  return parsed.data.isDeleted ? null : readStoredRecord(parsed.data);
+}
+
 export const ticketsApi = {
   listTickets() {
     assertTicketDemoStorageAvailable();
-    let SuperadminTickets = db.getAll<Ticket>(STORAGE_KEYS.TICKETS);
-    if (SuperadminTickets.length === 0) {
+    const records = readStoredRows(db.getAll<Ticket>(STORAGE_KEYS.TICKETS));
+    let SuperadminTickets = records.filter(ticket => !ticket.isDeleted).map(readStoredRecord);
+    if (records.length === 0) {
       // Seed dummy SuperadminTickets
       const dummy: Ticket[] = [
         { id: createId('tkt'), title: 'App not loading on mobile', description: 'Students are complaining app is stuck on white screen.', status: 'Open', priority: 'High', ownerId: 'own_1', createdBy: 'system', updatedBy: 'system', isDeleted: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
@@ -72,8 +94,9 @@ export const ticketsApi = {
   updateTicketStatus(id: string, status: string) {
     assertTicketDemoStorageAvailable();
     if (status !== 'Open' && status !== 'In Progress' && status !== 'Resolved') throw new Error('Invalid ticket status.');
-    const current = db.getById<Ticket>(STORAGE_KEYS.TICKETS, id);
-    if (!current || current.isDeleted) throw new Error('Ticket not found.');
+    if (typeof id !== 'string' || !id.trim()) throw new Error('Invalid local ticket identity.');
+    const current = readStoredTarget(db.getById<Ticket>(STORAGE_KEYS.TICKETS, id), id);
+    if (!current) throw new Error('Ticket not found.');
     const updated = db.update<Ticket>(STORAGE_KEYS.TICKETS, id, { status });
     if (!updated) throw new Error('Ticket not found.');
   }

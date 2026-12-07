@@ -1,3 +1,4 @@
+import { superadminOwnersDirectoryStoredRowSchema, superadminOwnersDirectoryStoredRowsSchema, superadminOwnersDirectoryStoredRecordSchema } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/schemas/superadmin_owners_directory_stored_record.schemas';
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
@@ -28,6 +29,30 @@ function assertOwnerRequestDemoStorageAvailable(): void {
   if ((process.env.NODE_ENV !== 'development' && process.env.NODE_ENV !== 'test') || typeof window === 'undefined') {
     throw new Error('Local demonstration storage is unavailable. A verified server service is required.');
   }
+}
+
+/** Validate local records before exposing them or selecting a mutation target. */
+function readStoredRecord(value: unknown): OwnerRequest {
+  const parsed = superadminOwnersDirectoryStoredRecordSchema.safeParse(value);
+  if (!parsed.success) throw new Error('Invalid local demonstration record.');
+  const { bedCount, beds } = parsed.data;
+  if (bedCount !== undefined && beds !== undefined && bedCount !== beds) throw new Error('Conflicting local owner request bed counts.');
+  const count = bedCount ?? beds;
+  if (count === undefined) throw new Error('Invalid local demonstration record.');
+  return { ...parsed.data, bedCount: count };
+}
+
+function readStoredRows(value: unknown) {
+  const parsed = superadminOwnersDirectoryStoredRowsSchema.safeParse(value);
+  if (!parsed.success) throw new Error('Invalid or duplicate local demonstration records.');
+  return parsed.data;
+}
+
+function readStoredTarget(value: unknown, id: string): OwnerRequest | null {
+  if (value === null) return null;
+  const parsed = superadminOwnersDirectoryStoredRowSchema.safeParse(value);
+  if (!parsed.success || parsed.data.id !== id) throw new Error('Invalid local demonstration record identity.');
+  return parsed.data.isDeleted ? null : readStoredRecord(parsed.data);
 }
 
 export const ownerRequestsApi = {
@@ -61,25 +86,27 @@ export const ownerRequestsApi = {
   
   list() {
     assertOwnerRequestDemoStorageAvailable();
-    return db.query<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, r => !r.isDeleted)
+    return readStoredRows(db.getAll<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS)).filter(r => !r.isDeleted).map(readStoredRecord)
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   },
   
   getById(id: string) {
     assertOwnerRequestDemoStorageAvailable();
-    const record = db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id);
-    return record && !record.isDeleted ? record : null;
+    if (typeof id !== 'string' || !id.trim()) throw new Error('Invalid local request identity.');
+    return readStoredTarget(db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id), id);
   },
   
   updateStatus(id: string, status: 'Approved' | 'Rejected' | 'Hold', reason?: string) {
     assertOwnerRequestDemoStorageAvailable();
     if (status !== 'Approved' && status !== 'Rejected' && status !== 'Hold') throw new Error('Invalid owner request status.');
     if (reason !== undefined && typeof reason !== 'string') throw new Error('Invalid owner request reason.');
-    const current = db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id);
-    if (!current || current.isDeleted) return null;
+    if (typeof id !== 'string' || !id.trim()) throw new Error('Invalid local request identity.');
+    const current = readStoredTarget(db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id), id);
+    if (!current) return null;
     const patch: Partial<OwnerRequest> = { status };
     if (reason) patch.message = reason; // Storing reject reason in message for now
-    return db.update<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id, patch);
+    const updated = db.update<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id, patch);
+    return updated ? readStoredRecord(updated) : null;
   }
 };
 

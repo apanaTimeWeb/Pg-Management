@@ -44,3 +44,18 @@ it('blocks all legacy business storage operations in production before storage a
     expect(write).not.toHaveBeenCalled();
   } finally { read.mockRestore(); storageRead.mockRestore(); write.mockRestore(); vi.unstubAllEnvs(); }
 });
+
+
+it('rejects malformed or duplicate local records rather than displaying or seeding over them', () => {
+  const valid = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',createdBy:'system',updatedBy:'system',isDeleted:false,propertyId:'demo',name:'Demo',startMonth:1,endMonth:2,adjustmentType:'fixed',adjustmentValue:10};
+  const list = vi.spyOn(db,'getAll').mockReturnValue([valid,{...valid}]);
+  const insert = vi.spyOn(db,'insert');
+  try {
+    expect(() => pricingApi.listByProperty('demo')).toThrow('Invalid or duplicate local demonstration records.');
+    list.mockReturnValue([{...valid,createdAt:'invalid-date'}]);
+    expect(() => pricingApi.listByProperty('demo')).toThrow('Invalid or duplicate local demonstration records.');
+    list.mockReturnValue([{...valid,startMonth:13}]);
+    expect(() => pricingApi.listByProperty('demo')).toThrow('Invalid local demonstration record.');
+    expect(insert).not.toHaveBeenCalled();
+  } finally { list.mockRestore(); insert.mockRestore(); }
+});

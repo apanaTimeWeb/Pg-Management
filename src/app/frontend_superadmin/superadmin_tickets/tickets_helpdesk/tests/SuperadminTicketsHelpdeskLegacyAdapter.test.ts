@@ -4,7 +4,7 @@ import { db } from '@/lib/storage/db';
 
 describe('legacy ticket adapter validation', () => {
   it('excludes deleted tickets from local lists and refuses status writes to deleted or missing records', () => {
-    const active = {id:'active', createdAt:'2026-01-01', updatedAt:'2026-01-01', isDeleted:false};
+    const active = {id:'active', createdAt:'2026-01-01', updatedAt:'2026-01-01', isDeleted:false,createdBy:'system',updatedBy:'system',title:'Demo',description:'Description',status:'Open',priority:'Low'};
     const deleted = {...active, id:'deleted', isDeleted:true};
     const list = vi.spyOn(db, 'getAll').mockReturnValue([active, deleted]);
     const read = vi.spyOn(db, 'getById').mockReturnValue(deleted);
@@ -55,4 +55,19 @@ it('blocks all legacy business storage operations in production before storage a
     expect(storageRead).not.toHaveBeenCalled();
     expect(write).not.toHaveBeenCalled();
   } finally { read.mockRestore(); storageRead.mockRestore(); write.mockRestore(); vi.unstubAllEnvs(); }
+});
+
+
+it('rejects malformed or duplicate local records rather than displaying or seeding over them', () => {
+  const valid = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',createdBy:'system',updatedBy:'system',isDeleted:false,title:'Demo',description:'Description',status:'Open',priority:'Low'};
+  const list = vi.spyOn(db,'getAll').mockReturnValue([valid,{...valid}]);
+  const insert = vi.spyOn(db,'insert');
+  try {
+    expect(() => ticketsApi.listTickets()).toThrow('Invalid or duplicate local demonstration records.');
+    list.mockReturnValue([{...valid,createdAt:'invalid-date'}]);
+    expect(() => ticketsApi.listTickets()).toThrow('Invalid or duplicate local demonstration records.');
+    list.mockReturnValue([{...valid,status:'unknown'}]);
+    expect(() => ticketsApi.listTickets()).toThrow('Invalid local demonstration record.');
+    expect(insert).not.toHaveBeenCalled();
+  } finally { list.mockRestore(); insert.mockRestore(); }
 });

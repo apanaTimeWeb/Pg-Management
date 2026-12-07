@@ -1,4 +1,12 @@
 'use client';
-export default function Error({ reset }: { error: Error; reset: () => void }) {
-  return <div role="alert" className="p-8 text-danger"><h2 className="text-xl font-semibold">Something went wrong!</h2><button type="button" onClick={() => reset()} className="mt-4 min-h-11 bg-primary-subtle text-text-primary border border-border px-4 py-2 rounded-md hover:bg-overlay">Try again</button></div>;
+
+// Render failures only; a verified query/transport error must use its own inline state.
+export default function SuperadminOwnersDirectoryError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  return (
+    <section role="alert" className="flex min-h-40 flex-col items-start gap-4 rounded-lg border border-border bg-card p-4 sm:p-6">
+      <h2 className="text-xl font-semibold text-text-primary">Owner directory unavailable</h2>
+      <p className="text-sm text-text-secondary">This view could not be displayed. Try again. Internal error details are not shown.</p>
+      <button type="button" onClick={() => reset()} className="min-h-11 rounded-md border border-border bg-primary-subtle px-4 py-2 text-text-primary hover:bg-overlay focus-visible:ring-2 focus-visible:ring-border-focus">Try again</button>
+    </section>
+  );
 }
