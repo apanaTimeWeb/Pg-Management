@@ -2,12 +2,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import type { SuperadminFeatureFlagsControlsHostInput } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/contracts/host-stubs';
 import { ToggleLeft, Zap, MessageSquare, CreditCard, Bot, Server, ShieldCheck, DownloadCloud, RotateCw, GitBranch, ArrowUpCircle } from 'lucide-react';
 
-export function SuperadminFeatureFlagsControlsMain() {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams.get('tab');
+export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: SuperadminFeatureFlagsControlsHostInput = {}) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'flags');
 
   useEffect(() => {

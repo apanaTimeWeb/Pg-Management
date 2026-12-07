@@ -15,6 +15,11 @@ portability_score: "NOT_VERIFIED/8"
 
 Feature controls is part of the Superadmin role. Existing UI evidence: Feature flags; system version. Existing mock-driven feature state; actual flag mutation contract unverified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Next.js page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; the first tab value is passed as an optional string. `SuperadminFeatureFlagsControlsHostInput` in `contracts/host-stubs.d.ts` is consumed by the workspace and preview. Existing default, local tab state and archive selection remain unchanged.
+- This is a route presentation contract only. Other retained adapters and hooks require independent host dependency review; verified feature-flag entitlement, authorization and persistence contracts remain CONTRACT_MISSING. Theme tokens are supplied by host CSS. No API or authentication ambient declaration is fabricated.
+
 ### Physical source inventory
 - `components/SuperadminFeatureFlagsControlsHeader.tsx`
 - `components/SuperadminFeatureFlagsControlsTable.tsx`
@@ -110,7 +115,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminFeatureFlagsControlsPreviewHarness.tsx`. Regression test: `tests/SuperadminFeatureFlagsControlsPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/tests/SuperadminFeatureFlagsControlsPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Next.js navigation is supplied by a test-only route shim.  No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminFeatureFlagsControlsPreviewHarness.tsx`. Regression test: `tests/SuperadminFeatureFlagsControlsPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/tests/SuperadminFeatureFlagsControlsPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Route input is explicit; the preview test no longer mocks Next navigation.  No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
