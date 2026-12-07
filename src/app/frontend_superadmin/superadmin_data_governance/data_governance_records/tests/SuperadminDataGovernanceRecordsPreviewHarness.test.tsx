@@ -26,4 +26,17 @@ describe('data_governance/data_governance_records source preview', () => {
     expect(screen.getByRole('combobox',{name:'Format for User Data'})).toBeTruthy();
     expect(screen.getByRole('button',{name:'Export User Data'})).toHaveProperty('disabled',true);
   });
+  it('delegates local view navigation to its host while leaving extracted navigation independent', () => {
+    const onViewChange = vi.fn();
+    const onNavigate = vi.fn();
+    const { rerender } = render(<SuperadminDataGovernanceRecordsPreviewHarness tab="import" onNavigate={onNavigate} onViewChange={onViewChange}/>);
+    const viewButton = screen.getByRole('button',{name:"Export Data"});
+    fireEvent.click(viewButton);
+    expect(onViewChange).toHaveBeenCalledWith("export");
+    expect(onNavigate).not.toHaveBeenCalled();
+    expect(viewButton.getAttribute('aria-pressed')).toBe('false');
+    rerender(<SuperadminDataGovernanceRecordsPreviewHarness tab="export" onNavigate={onNavigate} onViewChange={onViewChange}/>);
+    expect(screen.getByRole('button',{name:"Export Data"}).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading',{name:'Export Data'})).toBeTruthy();
+  });
 });

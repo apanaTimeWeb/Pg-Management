@@ -14,7 +14,21 @@ describe('properties/properties_portfolio source preview', () => {
   it('requests onboarding navigation without creating a property', () => {
     const onNavigate = vi.fn();
     render(<SuperadminPropertiesPortfolioPreviewHarness onNavigate={onNavigate}/>);
-    fireEvent.click(screen.getByRole('button', { name: 'Add New PG' }));
+    for (const button of screen.getAllByRole('button', { name: 'Add New PG' })) fireEvent.click(button);
     expect(onNavigate).toHaveBeenCalledWith('/frontend_superadmin/superadmin_properties/properties_onboarding');
+  });
+  it('delegates local view navigation to its host while leaving extracted navigation independent', () => {
+    const onViewChange = vi.fn();
+    const onNavigate = vi.fn();
+    const { rerender } = render(<SuperadminPropertiesPortfolioPreviewHarness tab="all" onNavigate={onNavigate} onViewChange={onViewChange}/>);
+    const viewButton = screen.getByRole('button',{name:"Pending PGs"});
+    fireEvent.click(viewButton);
+    expect(onViewChange).toHaveBeenCalledWith("pending");
+    expect(onNavigate).not.toHaveBeenCalled();
+    expect(viewButton.getAttribute('aria-pressed')).toBe('false');
+    rerender(<SuperadminPropertiesPortfolioPreviewHarness tab="pending" onNavigate={onNavigate} onViewChange={onViewChange}/>);
+    expect(screen.getByRole('button',{name:"Pending PGs"}).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('Green Valley PG')).toBeTruthy();
+    expect(screen.queryByText('Sunshine Boys PG')).toBeNull();
   });
 });

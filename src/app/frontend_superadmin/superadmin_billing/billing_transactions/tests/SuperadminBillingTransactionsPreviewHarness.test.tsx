@@ -18,4 +18,16 @@ describe('billing/billing_transactions source preview', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Refunds Management' }));
     expect(onNavigate).toHaveBeenCalledWith('/frontend_superadmin/superadmin_billing/billing_refunds');
   });
+  it('delegates local view navigation to its host while leaving extracted navigation independent', () => {
+    const onViewChange = vi.fn();
+    const onNavigate = vi.fn();
+    const { rerender } = render(<SuperadminBillingTransactionsPreviewHarness tab="transactions" onNavigate={onNavigate} onViewChange={onViewChange}/>);
+    const viewButton = screen.getByRole('button',{name:"Failed Payments"});
+    fireEvent.click(viewButton);
+    expect(onViewChange).toHaveBeenCalledWith("failed");
+    expect(onNavigate).not.toHaveBeenCalled();
+    expect(viewButton.getAttribute('aria-pressed')).toBe('false');
+    rerender(<SuperadminBillingTransactionsPreviewHarness tab="failed" onNavigate={onNavigate} onViewChange={onViewChange}/>);
+    expect(screen.getByRole('button',{name:"Failed Payments"}).getAttribute('aria-pressed')).toBe('true');
+  });
 });
