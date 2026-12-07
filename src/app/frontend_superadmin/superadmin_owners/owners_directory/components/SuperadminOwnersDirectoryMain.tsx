@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import type { SuperadminOwnersDirectoryHostInput } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/contracts/host-stubs';
 import { UserPlus, Shield, Users, Clock } from 'lucide-react';
 import type { SuperadminOwnersDirectorySample } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
 import { SuperadminOwnersDirectoryList } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryList';
@@ -10,9 +10,7 @@ import { SuperadminOwnersDirectoryPendingList } from '@/app/frontend_superadmin/
 import { SuperadminOwnersDirectoryCreatePreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryCreatePreview';
 import { SuperadminOwnersDirectoryPermissionsPreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryPermissionsPreview';
 
-export function SuperadminOwnersDirectoryMain() {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams?.get('tab');
+export function SuperadminOwnersDirectoryMain({ tab: tabQuery }: SuperadminOwnersDirectoryHostInput = {}) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'all');
 
   useEffect(() => {
