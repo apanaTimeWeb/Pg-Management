@@ -1,5 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { authApi } from '@/app/frontend_superadmin/superadmin_login/login_authentication/api/superadmin_login_authentication.api';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { SuperadminLoginAuthenticationMain } from '@/app/frontend_superadmin/superadmin_login/login_authentication/components/SuperadminLoginAuthenticationMain';
@@ -10,5 +11,5 @@ export function SuperadminLoginAuthenticationRouteHost({ navigation }: { navigat
   const router = useRouter();
   return <SuperadminLoginAuthenticationMain navigation={navigation} signIn={({ email, password }) => {
     authApi.login({ email, password, expectedRole: 'superadmin' });
-  }} onNavigate={href => router.push(href)} themeToggle={<ThemeToggle/>}/>;
+  }} onNavigate={href => router.push(href)} themeToggle={<ThemeToggle/>} homeLink={<Link href="/" className="font-bold text-2xl tracking-tight text-text-primary"><span className="text-theme-primary">Smart</span>PG</Link>}/>;
 }

@@ -5,10 +5,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { superadminLoginAuthenticationCredentialsSchema } from '@/app/frontend_superadmin/superadmin_login/login_authentication/schemas/superadmin_login_authentication_credentials.schemas';
 import type { SuperadminLoginAuthenticationCredentials } from '@/app/frontend_superadmin/superadmin_login/login_authentication/schemas/superadmin_login_authentication_credentials.schemas';
 import { Shield, Eye, EyeOff } from 'lucide-react';
-import Link from 'next/link';
 
 import type { SuperadminLoginAuthenticationHostInput } from '@/app/frontend_superadmin/superadmin_login/login_authentication/contracts/host-stubs';
-export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNavigate, themeToggle }: SuperadminLoginAuthenticationHostInput) {
+export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNavigate, themeToggle, homeLink }: SuperadminLoginAuthenticationHostInput) {
   const { register, handleSubmit, resetField, formState: { errors, isSubmitting } } = useForm<SuperadminLoginAuthenticationCredentials>({
     resolver: zodResolver(superadminLoginAuthenticationCredentialsSchema),
     defaultValues: { email: '', password: '' },
@@ -37,9 +36,7 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
         
         <div className="absolute top-8 right-8 lg:hidden">{themeToggle}</div>
         <div className="absolute top-8 left-8 lg:left-16">
-          <Link href="/" className="font-bold text-2xl tracking-tight text-text-primary">
-            <span className="text-theme-primary">Smart</span>PG
-          </Link>
+          {homeLink ?? <a href="/" className="font-bold text-2xl tracking-tight text-text-primary"><span className="text-theme-primary">Smart</span>PG</a>}
         </div>
 
         <div className="w-full max-w-md mx-auto mt-16">

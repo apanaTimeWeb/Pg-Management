@@ -17,7 +17,7 @@ Superadmin authentication is part of the Superadmin role. Existing UI evidence: 
 
 ### Approved External Dependencies & Expected Host Contract
 
-- `SuperadminLoginAuthenticationHostInput` in `contracts/host-stubs.d.ts` defines the actual synchronous demonstration sign-in input `{ email: string; password: string }`, a void callback that may throw, an explicit dashboard destination, an onNavigate callback, and a ReactNode theme control. The client route host is the only workspace composition point importing the existing browser-storage adapter, session writer, Next router, homepage CSS and shared ThemeToggle. The role guard and retained adapter/utilities still require a separate security/portability audit.
+- `SuperadminLoginAuthenticationHostInput` in `contracts/host-stubs.d.ts` defines the actual synchronous demonstration sign-in input `{ email: string; password: string }`, a void callback that may throw, an explicit dashboard destination, an onNavigate callback, and a ReactNode theme control. The client route host is the only workspace composition point importing the existing browser-storage adapter, session writer, Next router and shared ThemeToggle. The role guard and retained adapter/utilities still require a separate security/portability audit.
 - The standalone preview injects a fail-closed sign-in function and explicit navigation callback; it neither reads nor writes browser credentials or sessions. The live route preserves the existing demonstration flow and warning. Production auth, server sessions, tenant scope, credential security and authorization are CONTRACT_MISSING; existing browser persistence remains P0. This is not a verified server authentication contract.
 
 ### Physical source inventory
@@ -138,3 +138,8 @@ The role host and guard now observe the same validated demonstration session sna
 ## Residual Batch 13
 
 Demonstration login adapter only selects active non-deleted Superadmin identities and refuses foreign expectedRole; currentUser filters to this role. Role host uses a separate query cache lifetime keyed by parsed session snapshot. Plaintext shared browser credentials and client claims remain P0, not trusted authentication. External consumers and actual host lifecycle remain unverified. Regression source updated, not executed.
+
+
+## Phase 3 — first portability repair
+
+Home navigation is now a host-injected optional ReactNode with a native anchor fallback. The actual route host retains the original Next Link to /, while the preview supplies an anchor routed through the existing navigation callback. The isolated login form no longer imports next/link. No change to authentication semantics, session storage, permissions, routes or server service. Regression source added, unexecuted. Full role guard/adapter portability and production authentication remain open.

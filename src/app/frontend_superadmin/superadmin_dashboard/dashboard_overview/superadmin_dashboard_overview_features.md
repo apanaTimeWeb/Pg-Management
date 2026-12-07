@@ -136,3 +136,8 @@ Legacy dashboard snapshot referenced two undefined fixture identifiers. Exact or
 ## Residual Batch 10
 
 Legacy automatic browser-wide aggregate reading is unavailable until an authorized source exists. Existing active dashboard fixture and explicit presentation snapshot remain; corrected stale owner links using the observed route config. This is a security containment, not new aggregate service functionality. Regression source authored, not executed.
+
+
+## Phase 3 — first UI data contract repair
+
+Existing optional KPI fixture arrays retain their source-backed types and default samples. Explicit empty platform/subscription/financial metrics now render three honest empty states, rather than blank grids. Reporting period remains an editable presentation choice, explicitly identified as not affecting the sample values. Decorative alert cards without an action no longer suggest clickability. No new reporting API, metric semantics, or permissions invented. Regression source extended, unexecuted. Backend reporting contract remains CONTRACT_MISSING.

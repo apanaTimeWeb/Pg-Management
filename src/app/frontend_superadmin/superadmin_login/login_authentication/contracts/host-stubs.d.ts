@@ -6,4 +6,6 @@ export interface SuperadminLoginAuthenticationHostInput {
   signIn: (credentials: { email: string; password: string }) => void;
   onNavigate: (href: string) => void;
   themeToggle: ReactNode;
+  // Optional host-owned home navigation control; preview fallback is a native link.
+  homeLink?: ReactNode;
 }

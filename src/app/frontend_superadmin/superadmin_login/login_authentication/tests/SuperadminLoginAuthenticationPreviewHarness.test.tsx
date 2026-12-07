@@ -28,4 +28,12 @@ describe('login/login_authentication source preview', () => {
     expect(screen.getByLabelText('Admin Password')).toHaveProperty('value', '');
     expect(onNavigate).not.toHaveBeenCalled();
   });
+  it('exposes the existing public home link through the isolated navigation callback', () => {
+    const onNavigate = vi.fn();
+    render(<SuperadminLoginAuthenticationPreviewHarness onNavigate={onNavigate}/>);
+    const link = screen.getByRole('link', {name:'SmartPG'});
+    expect(link.getAttribute('href')).toBe('/');
+    fireEvent.click(link);
+    expect(onNavigate).toHaveBeenCalledWith('/');
+  });
 });

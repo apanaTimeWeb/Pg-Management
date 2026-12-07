@@ -57,6 +57,8 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
           <div className="flex gap-3">
             <select 
                className="bg-bg-page backdrop-blur text-text-primary border border-border px-4 py-3 rounded-xl font-bold outline-none cursor-pointer"
+               aria-label="Preview reporting period"
+               aria-describedby="superadmin-dashboard-period-note"
                value={filterPeriod}
                onChange={(e) => setFilterPeriod(e.target.value)}
             >
@@ -75,8 +77,11 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
         </div>
       </div>
 
+      <p id="superadmin-dashboard-period-note" className="text-sm text-text-secondary">Reporting period is a preview selection only; sample metrics do not change because a reporting service is not connected.</p>
+
       {/* Main KPI Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+         {mainWidgets.length === 0 && <p role="status" className="col-span-full rounded-xl border border-border bg-card p-6 text-text-secondary">No platform metrics available.</p>}
          {mainWidgets.map((w, i) => (
             <div key={i} className="bg-card border border-border/50 p-6 rounded-3xl shadow-sm hover:border-theme-primary/30 hover:shadow-md motion-safe:transition-all group">
                <div className="flex justify-between items-start mb-4">
@@ -102,6 +107,7 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
                <div className="absolute top-0 right-0 p-4 opacity-5"><Package className="w-24 h-24"/></div>
                <h3 className="text-sm font-bold text-secondary uppercase tracking-wider mb-4">Subscription Overview</h3>
                <div className="grid grid-cols-2 gap-4 relative z-10">
+                  {subWidgets.length === 0 && <p role="status" className="col-span-full p-4 text-sm text-text-secondary">No subscription metrics available.</p>}
                   {subWidgets.map((w, i) => (
                      <div key={i} className="bg-bg-page border border-border/50 p-4 rounded-2xl">
                         <div className="text-2xl font-black text-primary mb-1 flex items-center gap-2">
@@ -123,6 +129,7 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
                   Financial Overview <span className="text-xs font-bold text-theme-primary lowercase bg-primary-subtle px-2 py-0.5 rounded">This Month</span>
                </h3>
                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 h-[calc(100%-2rem)] relative z-10">
+                  {revenueWidgets.length === 0 && <p role="status" className="col-span-full p-4 text-sm text-text-secondary">No financial metrics available.</p>}
                   {revenueWidgets.map((w, i) => (
                      <div key={i} className="bg-bg-page border border-border/50 p-4 rounded-2xl flex flex-col justify-center">
                         <div className={`text-xl md:text-2xl font-black mb-1 ${w.color}`}>{w.value}</div>
@@ -142,21 +149,21 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
          <div className="lg:col-span-1 bg-card border border-border/50 p-6 rounded-3xl shadow-sm flex flex-col">
             <h3 className="text-sm font-bold text-secondary uppercase tracking-wider mb-6 flex items-center gap-2"><Bell className="w-4 h-4" /> Action Alerts</h3>
             <div className="space-y-4 flex-1">
-               <div className="flex items-start gap-4 p-4 bg-warning-bg border border-warning/20 rounded-2xl cursor-pointer hover:bg-warning-bg motion-safe:transition-colors">
+               <div className="flex items-start gap-4 p-4 bg-warning-bg border border-warning/20 rounded-2xl">
                   <div className="w-10 h-10 rounded-xl bg-white text-warning flex items-center justify-center font-bold shadow-sm shrink-0"><Building2 className="w-5 h-5"/></div>
                   <div>
                      <h4 className="font-bold text-primary text-sm">15 New PG Registrations</h4>
                      <p className="text-xs text-secondary font-medium mt-1">Pending approval and verification.</p>
                   </div>
                </div>
-               <div className="flex items-start gap-4 p-4 bg-danger-bg border border-danger/20 rounded-2xl cursor-pointer hover:bg-danger-bg motion-safe:transition-colors">
+               <div className="flex items-start gap-4 p-4 bg-danger-bg border border-danger/20 rounded-2xl">
                   <div className="w-10 h-10 rounded-xl bg-white text-danger flex items-center justify-center font-bold shadow-sm shrink-0"><Ticket className="w-5 h-5"/></div>
                   <div>
                      <h4 className="font-bold text-primary text-sm">24 Open Support Tickets</h4>
                      <p className="text-xs text-secondary font-medium mt-1">Require immediate administrative attention.</p>
                   </div>
                </div>
-               <div className="flex items-start gap-4 p-4 bg-purple-bg border border-purple/20 rounded-2xl cursor-pointer hover:bg-purple-bg motion-safe:transition-colors">
+               <div className="flex items-start gap-4 p-4 bg-purple-bg border border-purple/20 rounded-2xl">
                   <div className="w-10 h-10 rounded-xl bg-white text-purple flex items-center justify-center font-bold shadow-sm shrink-0"><Users className="w-5 h-5"/></div>
                   <div>
                      <h4 className="font-bold text-primary text-sm">New Owner Registrations</h4>
