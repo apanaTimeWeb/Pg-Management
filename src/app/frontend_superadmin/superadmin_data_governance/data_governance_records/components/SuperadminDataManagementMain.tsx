@@ -2,10 +2,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import { SUPERADMIN_DATA_GOVERNANCE_DUPLICATES_ROUTES } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_duplicates/config/superadmin_data_governance_duplicates.url_config';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Database, UploadCloud, DownloadCloud, CopyX, FileSpreadsheet, FileText, CheckCircle, AlertTriangle, Eye, Merge, XCircle, Search, Users, Building2, Receipt, Activity, Save } from 'lucide-react';
 
 export function SuperadminDataManagementMain() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'import');
@@ -13,7 +16,7 @@ export function SuperadminDataManagementMain() {
   useEffect(() => {
     setActiveTab(tabQuery || 'import');
   }, [tabQuery]);
-  const [duplicateStage, setDuplicateStage] = useState<'detect' | 'review' | 'resolved'>('detect');
+
 
   const tabs = [
     { id: 'import', label: 'Import Data', icon: UploadCloud, color: 'text-info', bg: 'bg-info-bg' },
@@ -58,7 +61,7 @@ export function SuperadminDataManagementMain() {
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => tab.id === 'duplicates' ? router.push(SUPERADMIN_DATA_GOVERNANCE_DUPLICATES_ROUTES.root) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 
@@ -175,114 +178,7 @@ export function SuperadminDataManagementMain() {
           )}
 
           {/* DUPLICATE MANAGEMENT TAB */}
-          {activeTab === 'duplicates' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
-              <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-warning-bg rounded-full blur-3xl"></div>
-              <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center justify-between relative z-10">
-                <div className="flex items-center gap-2"><CopyX className="w-6 h-6 text-warning" /> Duplicate Management</div>
-              </h2>
-              
-              <div className="space-y-6 relative z-10">
-                {/* Stage Indicators */}
-                <div className="flex gap-2 p-1 bg-bg-page border border-border/50 rounded-xl mb-6">
-                  <button onClick={() => setDuplicateStage('detect')} className={`flex-1 py-2 text-sm font-bold rounded-lg transition-colors ${duplicateStage === 'detect' ? 'bg-card text-warning shadow-sm border border-border/50' : 'text-secondary hover:text-primary'}`}>
-                    1. Detect
-                  </button>
-                  <button onClick={() => setDuplicateStage('review')} className={`flex-1 py-2 text-sm font-bold rounded-lg transition-colors ${duplicateStage === 'review' ? 'bg-card text-warning shadow-sm border border-border/50' : 'text-secondary hover:text-primary'}`}>
-                    2. Review & Merge
-                  </button>
-                </div>
-
-                {duplicateStage === 'detect' && (
-                  <div className="space-y-6 animate-in fade-in">
-                    <div className="p-8 text-center border-2 border-dashed border-warning/30 bg-warning/5 rounded-2xl">
-                      <Search className="w-12 h-12 text-warning mx-auto mb-4 animate-pulse" />
-                      <h3 className="text-xl font-bold text-primary mb-2">Scan for Duplicates</h3>
-                      <p className="text-sm text-secondary font-medium max-w-md mx-auto mb-6">Run an AI-powered scan across your entire database to find duplicate PGs, Users, Mobile Numbers, and Emails.</p>
-                      <button onClick={() => setDuplicateStage('review')} className="bg-warning text-warning-fg hover:bg-warning/90 px-8 py-3 rounded-xl font-bold inline-flex items-center gap-2 transition-all shadow-md">
-                        <Search className="w-5 h-5" /> Run Global Scan
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {duplicateStage === 'review' && (
-                  <div className="space-y-6 animate-in slide-in-from-right-4">
-                    <div className="flex items-center justify-between bg-warning-bg border border-warning/20 p-4 rounded-xl">
-                      <div className="flex items-center gap-3">
-                        <AlertTriangle className="w-5 h-5 text-warning" />
-                        <span className="font-bold text-warning text-sm">Found 1 Potential Duplicate Set</span>
-                      </div>
-                    </div>
-
-                    {/* Duplicate Set Card */}
-                    <div className="bg-bg-page border border-border/50 rounded-2xl p-6">
-                      <div className="flex items-center justify-between border-b border-border/50 pb-4 mb-4">
-                        <h3 className="font-bold text-primary flex items-center gap-2"><Users className="w-5 h-5 text-info" /> User Duplicate (Mobile Number Clash)</h3>
-                        <span className="bg-danger-bg text-danger text-xs font-bold px-3 py-1 rounded-full">High Confidence (98%)</span>
-                      </div>
-                      
-                      <div className="flex flex-col gap-6">
-                        {/* Record A */}
-                        <div className="bg-card border border-border/50 p-4 rounded-xl">
-                          <div className="flex items-center justify-between mb-3">
-                            <span className="text-xs font-bold text-secondary bg-bg-page px-2 py-1 rounded">Record A (Master)</span>
-                            <span className="text-xs text-secondary">Created: 1 Oct 2026</span>
-                          </div>
-                          <div className="space-y-2">
-                            <div className="flex justify-between border-b border-border/30 pb-1">
-                              <span className="text-sm text-secondary">Name:</span>
-                              <span className="text-sm font-bold text-primary">Rahul Sharma</span>
-                            </div>
-                            <div className="flex justify-between border-b border-danger/30 pb-1 bg-danger/5 px-1 -mx-1 rounded">
-                              <span className="text-sm text-secondary">Mobile:</span>
-                              <span className="text-sm font-bold text-danger">+91 9876543210</span>
-                            </div>
-                            <div className="flex justify-between border-b border-border/30 pb-1">
-                              <span className="text-sm text-secondary">Email:</span>
-                              <span className="text-sm font-bold text-primary">rahul.s@gmail.com</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Record B */}
-                        <div className="bg-card border border-border/50 p-4 rounded-xl">
-                          <div className="flex items-center justify-between mb-3">
-                            <span className="text-xs font-bold text-secondary bg-bg-page px-2 py-1 rounded">Record B (Duplicate)</span>
-                            <span className="text-xs text-secondary">Created: 3 Oct 2026</span>
-                          </div>
-                          <div className="space-y-2">
-                            <div className="flex justify-between border-b border-border/30 pb-1">
-                              <span className="text-sm text-secondary">Name:</span>
-                              <span className="text-sm font-bold text-primary">Rahul K. Sharma</span>
-                            </div>
-                            <div className="flex justify-between border-b border-danger/30 pb-1 bg-danger/5 px-1 -mx-1 rounded">
-                              <span className="text-sm text-secondary">Mobile:</span>
-                              <span className="text-sm font-bold text-danger">+91 9876543210</span>
-                            </div>
-                            <div className="flex justify-between border-b border-border/30 pb-1">
-                              <span className="text-sm text-secondary">Email:</span>
-                              <span className="text-sm font-bold text-primary">None</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Actions */}
-                      <div className="flex items-center gap-4 mt-6 pt-4 border-t border-border/50">
-                        <button onClick={() => setDuplicateStage('detect')} className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all flex-1 shadow-md">
-                          <Merge className="w-5 h-5" /> Merge into Record A
-                        </button>
-                        <button onClick={() => setDuplicateStage('detect')} className="bg-danger-bg hover:bg-danger hover:text-white text-danger px-6 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all flex-1">
-                          <XCircle className="w-5 h-5" /> Reject Duplicate
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
+{activeTab === 'duplicates' && <Link href={SUPERADMIN_DATA_GOVERNANCE_DUPLICATES_ROUTES.root} className="block p-4 underline">Open Duplicate Management</Link>}
 
         </div>
       </div>

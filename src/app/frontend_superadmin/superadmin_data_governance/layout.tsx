@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import type {ReactNode} from 'react';
+import { SUPERADMIN_DATA_GOVERNANCE_RECORDS_ROUTES } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/config/superadmin_data_governance_records.url_config';
+import { SUPERADMIN_DATA_GOVERNANCE_DUPLICATES_ROUTES } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_duplicates/config/superadmin_data_governance_duplicates.url_config';
+export default function SuperadminDataGovernanceLayout({children}:{children:ReactNode}){return <section className="space-y-4"><nav aria-label="Data governance capabilities" className="flex flex-wrap gap-2 border-b border-border pb-2"><Link className="flex min-h-11 items-center rounded-md px-3 hover:bg-overlay" href={SUPERADMIN_DATA_GOVERNANCE_RECORDS_ROUTES.screen}>Import and export</Link><Link className="flex min-h-11 items-center rounded-md px-3 hover:bg-overlay" href={SUPERADMIN_DATA_GOVERNANCE_DUPLICATES_ROUTES.root}>Duplicate management</Link></nav>{children}</section>;}

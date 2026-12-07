@@ -119,3 +119,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_owners/owners_detail`; r
 ## 22. Deliverables & Version History
 
 2026-12-07: source-preserving directory migration. Portability score: NOT_VERIFIED / 8. No release or final ZIP claim.
+
+
+## Phase 2 checkpoint
+Owner detail now uses local types and exact fixture identity; unknown IDs return not-found instead of a different owner. Cross-role mutation adapter removed; reset/status/note actions unavailable pending authorized contract. Source-derived preview only; no live account service.
+See role qualification matrix; G4/G5 and runtime not verified.

@@ -15,3 +15,8 @@ The listed source modules are the first source-preserving migration boundary. Di
 ## Known limitations
 Existing duplicate workflow and import/export controls require verified server contracts.
 No feature has been marked release-ready. No backend endpoint or lifecycle has been invented.
+
+
+## Phase 2 checkpoint
+data_governance_duplicates extracted as provisional independent preview route; detection and review remain internal; import/export contracts unresolved.
+See role qualification matrix; G4/G5 and runtime not verified.

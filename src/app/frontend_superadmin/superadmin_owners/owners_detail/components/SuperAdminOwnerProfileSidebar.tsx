@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Key, Power } from 'lucide-react';
 
-import type { Owner360Data } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperAdminOwners.types';
+import type { Owner360Data } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/types/SuperadminOwnersDetail.types';
 
 interface SidebarProps {
   data: Owner360Data;

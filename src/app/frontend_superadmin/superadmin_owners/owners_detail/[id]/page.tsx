@@ -17,7 +17,7 @@ export default function Owner360Page() {
   const { data, loading, refetch } = SuperadminUseSuperAdminOwnerProfileData(id);
   const actionsHook = SuperadminUseSuperAdminOwnerProfileActions(id, refetch, data?.user?.status);
 
-  if (loading || !data) {
+  if (loading) {
     return (
       <div className="flex items-center justify-center h-64 text-secondary">
         Loading 360 view...
@@ -25,8 +25,11 @@ export default function Owner360Page() {
     );
   }
 
+  if (!data) return <section role="status" className="rounded-lg border border-border bg-card p-6"><h1 className="text-xl font-semibold text-text-primary">Owner not found</h1><p className="text-sm text-text-secondary">No matching owner exists in the current demonstration fixture. No other owner's record will be shown.</p></section>;
   return (
     <div className="w-full space-y-6 pb-20">
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Existing owner detail demonstration; verified account, usage and mutation services are not connected.</p>
+      {actionsHook.notice && <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-primary">{actionsHook.notice}</p>}
       <SuperAdminOwnerProfileHeader data={data} />
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -51,19 +54,12 @@ export default function Owner360Page() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
           <div className="bg-overlay border border rounded-[var(--radius-xl,16px)] p-7 max-w-sm w-full shadow-2xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95">
             <h3 className="text-lg font-bold text-primary mb-2">Reset Password</h3>
-            <p className="text-sm text-secondary mb-4">Set a temporary password. The owner will be forced to change it on their next login.</p>
+            <p className="text-sm text-secondary mb-4">Password reset is unavailable until the server-authorized service is connected. No password will be changed.</p>
             <form onSubmit={(e) => {
               e.preventDefault();
-              const formData = new FormData(e.currentTarget);
-              actionsHook.handleResetPassword((formData as any).get('newPass') as string);
+              actionsHook.handleResetPassword('');
             }}>
-              <input 
-                type="text" 
-                name="newPass"
-                className="w-full bg-input border border rounded-[var(--radius-md,8px)] p-3 text-primary text-sm mb-5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-mono"
-                placeholder="New Temporary Password"
-                required
-              />
+              <p className="text-sm text-text-secondary">No password entry is required in demonstration mode.</p>
               <div className="flex gap-3 justify-end">
                 <button 
                   type="button" 

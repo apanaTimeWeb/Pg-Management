@@ -2,10 +2,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import { SUPERADMIN_PROPERTIES_ONBOARDING_ROUTES } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/config/superadmin_properties_onboarding.url_config';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Building2, Search, Filter, Download, Plus, Eye, Edit, ShieldAlert, PowerOff, History, MoreVertical, CheckCircle, XCircle, FileText, ChevronRight, MapPin, Users, Bed, Package, Trash2, ArrowRightLeft, UserCheck, AlertTriangle } from 'lucide-react';
 
 export function SuperadminPGManagementMain() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'all');
@@ -14,7 +17,7 @@ export function SuperadminPGManagementMain() {
     setActiveTab(tabQuery || 'all');
   }, [tabQuery]);
   const [selectedPG, setSelectedPG] = useState<any | null>(null);
-  const [formStep, setFormStep] = useState(1);
+
 
   const tabs = [
     { id: 'all', label: 'All PGs (Active)', icon: Building2, color: 'text-info', bg: 'bg-info-bg' },
@@ -63,7 +66,7 @@ export function SuperadminPGManagementMain() {
             <button className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/30 transition-colors flex items-center gap-2">
               <Download className="w-5 h-5" /> Export Data
             </button>
-            <button onClick={() => { setActiveTab('add'); setSelectedPG(null); }} className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2">
+            <button onClick={() => router.push(SUPERADMIN_PROPERTIES_ONBOARDING_ROUTES.root)} className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2">
               <Plus className="w-5 h-5" /> Add New PG
             </button>
           </div>
@@ -78,7 +81,7 @@ export function SuperadminPGManagementMain() {
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => tab.id === 'add' ? router.push(SUPERADMIN_PROPERTIES_ONBOARDING_ROUTES.root) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 
@@ -203,92 +206,7 @@ export function SuperadminPGManagementMain() {
       )}
 
       {/* ADD NEW PG FLOW */}
-      {activeTab === 'add' && (
-         <div className="bg-card border border-border/50 rounded-3xl shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden p-8 flex flex-col h-[800px]">
-            <h2 className="text-xl font-black text-primary mb-8 border-b border-border/50 pb-4 flex items-center justify-between relative z-10">
-               <span className="flex items-center gap-2"><Plus className="w-6 h-6 text-success" /> New PG Onboarding Form</span>
-               <button onClick={() => setActiveTab('all')} className="text-sm text-secondary hover:text-primary transition-colors font-bold">Cancel</button>
-            </h2>
-
-            <div className="flex-1 flex flex-col gap-8">
-               {/* Top Flow Steps */}
-               <div className="w-full flex items-center justify-between relative px-4 mt-2">
-                 <div className="absolute top-[15px] left-[50px] right-[50px] h-0.5 bg-border/50 -z-10"></div>
-                 {[
-                   { num: 1, title: 'Organization Info' },
-                   { num: 2, title: 'Business Details' },
-                   { num: 3, title: 'Owner Account' },
-                   { num: 4, title: 'Subscription & Plan' },
-                   { num: 5, title: 'Documents Upload' },
-                   { num: 6, title: 'Final Review' },
-                 ].map((s) => (
-                    <div key={s.num} className="flex flex-col items-center gap-2 relative z-10 w-28">
-                       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-card ${
-                         formStep > s.num ? 'bg-success text-white' : 
-                         formStep === s.num ? 'bg-theme-primary text-white ring-4 ring-theme-primary/20' : 'bg-bg-page border border-border/50 text-secondary'
-                       }`}>
-                          {formStep > s.num ? <CheckCircle className="w-4 h-4"/> : s.num}
-                       </div>
-                       <span className={`font-bold text-xs text-center leading-tight ${formStep === s.num ? 'text-primary' : 'text-secondary'}`}>{s.title}</span>
-                    </div>
-                 ))}
-               </div>
-
-               {/* Form Area */}
-               <div className="flex-1 bg-bg-page/50 border border-border/50 rounded-2xl p-8 flex flex-col">
-                  <div className="flex-1 overflow-auto pr-4 space-y-6">
-                    {formStep === 1 && (
-                       <>
-                         <h3 className="font-black text-lg text-primary mb-4">Organization Information</h3>
-                         <div className="flex flex-col gap-6">
-                           <div className="space-y-2"><label className="text-xs font-bold text-secondary uppercase">PG Name *</label><input type="text" className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary" placeholder="e.g. Royal Residency"/></div>
-                           <div className="space-y-2"><label className="text-xs font-bold text-secondary uppercase">PG Code (Auto/Manual)</label><input type="text" className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary" placeholder="e.g. PG-007"/></div>
-                           <div className="space-y-2"><label className="text-xs font-bold text-secondary uppercase">Registration / License Number</label><input type="text" className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary" placeholder="Enter reg number if available"/></div>
-                           <div className="space-y-2"><label className="text-xs font-bold text-secondary uppercase">Complete Address</label><textarea rows={3} className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary resize-none" placeholder="Full address line"></textarea></div>
-                           <div className="space-y-2"><label className="text-xs font-bold text-secondary uppercase">City</label><input type="text" className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary"/></div>
-                           <div className="space-y-2"><label className="text-xs font-bold text-secondary uppercase">State</label><input type="text" className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary"/></div>
-                         </div>
-                       </>
-                    )}
-                    {/* Only mapping Step 1 visually to show the structure for brevity, logic allows up to 6 */}
-                    {formStep > 1 && formStep < 6 && (
-                       <div className="flex flex-col items-center justify-center h-full text-secondary gap-4 opacity-50">
-                          <Package className="w-16 h-16" />
-                          <p className="font-bold">Form elements for Step {formStep} will appear here.</p>
-                       </div>
-                    )}
-                    {formStep === 6 && (
-                       <div className="flex flex-col items-center justify-center h-full gap-6">
-                          <CheckCircle className="w-20 h-20 text-success" />
-                          <h3 className="text-2xl font-black text-primary">Ready to activate this PG</h3>
-                          
-                          <div className="bg-card border border-border/50 p-6 rounded-2xl w-full max-w-md">
-                             <div className="flex items-center gap-2 text-sm font-bold text-secondary mb-3"><AlertTriangle className="w-4 h-4 text-warning"/> System Flow</div>
-                             <ul className="text-sm font-medium text-primary space-y-2">
-                                <li className="flex items-center gap-2"><ArrowRightLeft className="w-4 h-4 text-theme-primary"/> Save as Draft or Submit</li>
-                                <li className="flex items-center gap-2"><ArrowRightLeft className="w-4 h-4 text-theme-primary"/> Owner Account activated instantly</li>
-                                <li className="flex items-center gap-2"><ArrowRightLeft className="w-4 h-4 text-theme-primary"/> Welcome notification sent to Owner email/mobile</li>
-                             </ul>
-                          </div>
-                       </div>
-                    )}
-                  </div>
-                  
-                  <div className="pt-6 border-t border-border/50 flex justify-between mt-auto">
-                     <button onClick={() => setFormStep(prev => Math.max(1, prev - 1))} disabled={formStep === 1} className="px-6 py-2.5 rounded-xl font-bold bg-card border border-border/50 text-primary disabled:opacity-50 hover:bg-bg-page transition-colors">Back</button>
-                     {formStep < 6 ? (
-                        <button onClick={() => setFormStep(prev => Math.min(6, prev + 1))} className="px-6 py-2.5 rounded-xl font-bold bg-theme-primary text-white hover:bg-theme-primary-hover shadow-md transition-colors flex items-center gap-2">Next Step <ChevronRight className="w-4 h-4"/></button>
-                     ) : (
-                        <div className="flex gap-3">
-                           <button className="px-6 py-2.5 rounded-xl font-bold bg-card border border-border/50 text-primary hover:bg-bg-page transition-colors">Save Draft</button>
-                           <button className="px-6 py-2.5 rounded-xl font-bold bg-success text-white hover:bg-success/90 shadow-md transition-colors">Activate PG Now</button>
-                        </div>
-                     )}
-                  </div>
-               </div>
-            </div>
-         </div>
-      )}
+{activeTab === 'add' && <Link href={SUPERADMIN_PROPERTIES_ONBOARDING_ROUTES.root} className="block p-4 underline">Open property onboarding</Link>}
 
       {/* SINGLE PG DETAILED OVERVIEW */}
       {selectedPG && (

@@ -1,41 +1,14 @@
-// @ts-nocheck
-// DATA FLOW: [AI_TODO: Document data flow direction for SuperadminUseSuperAdminOwnerProfileActions.ts]
 'use client';
-
 import { useState } from 'react';
-
-import { ownersApi } from '@/app/frontend_owner/owner_lib/owner_api/owners';
-
-export function SuperadminUseSuperAdminOwnerProfileActions(id: string, refetch: () => void, currentStatus?: string) {
-  const [resetModal, setResetModal] = useState(false);
-
-  const handleResetPassword = (newPass: string) => {
-    if (!newPass) return;
-    ownersApi.resetPassword(id, newPass);
-    setResetModal(false);
-    alert('Password reset successfully and audit log created.');
-  };
-
-  const handleToggleStatus = () => {
-    if (!currentStatus) return;
-    const newStatus = currentStatus === 'Active' ? 'Suspended' : 'Active';
-    if(confirm(`Are you sure you want to ${newStatus === 'Suspended' ? 'suspend' : 'activate'} this owner?`)) {
-      ownersApi.updateStatus(id, newStatus);
-      refetch();
-    }
-  };
-
-  const handleAddNote = (note: string) => {
-    if (!note) return;
-    ownersApi.addInternalNote(id, note);
-    alert('Internal note added to audit logs.');
-  };
-
-  return {
-    resetModal,
-    setResetModal,
-    handleResetPassword,
-    handleToggleStatus,
-    handleAddNote
-  };
+// Existing actions previously imported another role's browser-storage adapter.
+// CONTRACT_MISSING: server-authorized password reset, status change and internal audit note.
+// Keep controls visible without mutating another role or claiming success.
+export function SuperadminUseSuperAdminOwnerProfileActions(_id:string,_refetch:()=>void,_currentStatus?:string){
+ const [resetModal,setResetModal]=useState(false);
+ const [notice,setNotice]=useState('');
+ const unavailable=(operation:string)=>setNotice(operation+' is unavailable until the authorized Superadmin backend contract is verified. No changes were made.');
+ const handleResetPassword=(_newPass:string)=>{setResetModal(false);unavailable('Password reset');};
+ const handleToggleStatus=()=>unavailable('Owner status change');
+ const handleAddNote=(_note:string)=>unavailable('Internal note');
+ return {resetModal,setResetModal,handleResetPassword,handleToggleStatus,handleAddNote,notice};
 }

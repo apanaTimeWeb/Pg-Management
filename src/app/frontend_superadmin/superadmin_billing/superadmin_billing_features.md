@@ -15,3 +15,8 @@ The listed source modules are the first source-preserving migration boundary. Di
 ## Known limitations
 Existing main has hardcoded invoices/refunds; settlement and gateway sidebar tabs require reconciliation.
 No feature has been marked release-ready. No backend endpoint or lifecycle has been invented.
+
+
+## Phase 2 checkpoint
+billing_invoices and billing_refunds extracted as provisional independent preview routes; transaction/settlement/gateway and revenue ownership unresolved.
+See role qualification matrix; G4/G5 and runtime not verified.

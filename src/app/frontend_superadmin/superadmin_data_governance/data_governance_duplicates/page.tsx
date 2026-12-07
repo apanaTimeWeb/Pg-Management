@@ -1,0 +1,2 @@
+import { SuperadminDataGovernanceDuplicatesScreen } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_duplicates/components/SuperadminDataGovernanceDuplicatesScreen';
+export default function SuperadminDataGovernanceDuplicatesPage(){return <SuperadminDataGovernanceDuplicatesScreen/>;}

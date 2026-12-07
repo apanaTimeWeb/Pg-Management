@@ -1,0 +1,80 @@
+# Phase 2 — Deterministic submodule qualification
+
+Status: **PARTIAL / REPAIR_REQUIRED**, not a freeze or release. Baseline commit: `e7d6f5d26fa2c05ef65e143437aaffd8f78e65a4`. Rules: Architecture V1 deterministic 5-Gate matrix (lines 744–765), Navigation Shell Isolation (1078–1081), UI/UX 3a domain navigation. Original sources are authoritative; this is a source-level screen/lifecycle audit, not proof of backend or runtime behavior.
+
+Y = source-supported, N = not independent, U = NOT_VERIFIED / CONTRACT_MISSING. A secondary tab by itself is not sufficient evidence of full autonomy. G3 counts exclude routes, docs, mocks, tests and configs. Do not fabricate files/endpoints to reach a target. G4 and G5 are not closed for any new candidate; the four new physical boundaries are provisional. Existing under-sized capabilities are recorded, not waived.
+
+| Domain | Baseline source evidence (line numbers where available) | Candidate / view | G1 navigation | G2 independence | G3 executable evidence | G4 standalone | G5 backend lifecycle | Decision |
+|---|---|---|---|---|---|---|---|---|
+| affiliates | SuperadminAffiliatesMain.tsx: 16–47, 90 | partners/payouts/settings | Y | U | 1 common placeholder + legacy view | U | U | Keep partners container; payouts/settings placeholders. Separate commission and program lifecycle contracts required. |
+| analytics | SuperadminAnalyticsMain.tsx: 16–25; PG, user, subscription, financial, operational JSX | pg/users/subscriptions/financial/operational | Y | Y (read-only preview) | One combined report component; 9 existing business files total | U | U | Distinct reporting candidates, not five empty folders; needs dataset/query/export ownership and independent harness. |
+| audit | SuperadminAuditSecurityMain.tsx: 17–22, 77–264 | auditLogs/loginActivity/activeSessions/securityAlerts | Y | Y (preview) | 8 existing files collectively | U | U | Audit events, login activity, session revocation and security alert lifecycle contract needed; personal sessions separate. |
+| backups | SuperadminBackupsMain.tsx: 17–23, 78–310 | database/files/scheduled/history/restore | Y | Y (preview) | 2 existing executable files total | U | U | No job/schedule/artifact/restore DTO or persistence; preserve previews; destructive restore cannot be treated as executable. |
+| billing | SuperadminBillingPaymentsMain.tsx: 17–39, 95–236, 239–364, 367–372 | invoices/refunds | Y | Y (local typed selection) | 5 each after extraction | U | U | Implemented two provisional route-backed capabilities; financial actions visible but unavailable. |
+| billing | Same source: 17–26, 367–372; previous page.tsx | transactions/subscriptions/failed/outstanding/reports/settlements/gateways | Y | U | Shared placeholder/legacy records | U | U | Retain transaction views; failed status filter; settlement/report and gateway ownership require contracts (provider config belongs to integration if verified). |
+| communication | SuperadminCommunicationMain.tsx: 17–22, 74–280 | announcements/templates/logs/providers | Y | Y (preview) | 2 total existing | U | U | Different candidates; no delivery/template/broadcast contracts. Provider status monitoring distinct from configuration. |
+| dashboard | SuperadminDashboardMain.tsx: 9–45, KPI and alert sections | overview/KPIs/period filter | Y | Y | 8 existing | U | U | One overview; period/filter/KPI cards are internal, not modules. |
+| data_governance | SuperadminDataManagementMain.tsx: 16–23, 178–283 | duplicates | Y | Y (local stage) | 5 after extraction | U | U | Implemented provisional duplicate capability; detect/review internal steps; merge/reject unavailable. |
+| data_governance | Same source: 80–175 | import/export | Y | Y (preview) | 2 remaining | U | U | Separate potential job workflows; missing import/export job, retention and download contracts. |
+| feature_flags | SuperadminFeatureFlagsMain.tsx: 17–34, 87–232 | flags/system | Y | Y (local flag state) | 7 total existing | U | U | Keep controls; version rollout ownership unresolved with infrastructure, no invented flag mutation. |
+| infrastructure | SuperadminSystemManagementMain.tsx: 16–23, 80–282 | health/logs/jobs/maintenance | Y | Y (preview/local toggle) | 2 total existing | U | U | Monitoring, job and maintenance boundaries require verified server services; local toggle not production maintenance. |
+| integrations | SuperadminIntegrationsMain.tsx: 16–47, 97 | payment/sms/biometric/webhooks | Y | U | Shared placeholder, 2 total | U | U | Keep provider views; no invented credentials or provider lifecycle. |
+| login | login_authentication/page.tsx and existing guard/session/API | sign-in/guard/session | Y | Y (client only) | 4 existing | U | U | One auth boundary; P0 server authentication/authorization and session lifecycle missing. |
+| marketing | SuperadminMarketingMain.tsx: 16–40, 90 | leads/seo/promotions | Y | U | Shared placeholder, 2 total | U | U | No lead funnel, SEO or campaign lifecycle service; no empty modules. |
+| master_data | SuperadminMasterDataMain.tsx: 17–105 | 16 reference categories; create/edit/delete | Y (category selector) | N (shared in-memory CRUD state) | 3 existing | U | U | Keep catalog categories as local resource views; forms/modals internal. Reconsider only with distinct backend aggregates. |
+| owners | SuperadminOwnerManagementMain.tsx: 17–35, 196–346; SuperadminOwnerRequests.ts | all/pending/create/permissions | Y | Y (preview) | 8 total existing | U | U | Directory retained; approval/provisioning/permissions potential candidates. Local request adapter is not a verified server contract. |
+| owners | owners_detail/[id]/page.tsx; profile hooks/components | owner detail | Y | Y (exact ID fixture) | 6 after local type extraction | U | U | Retain existing deep-link capability; fix cross-role action adapter and wrong-owner fallback. Row-selected view stays internal in directory. |
+| plans | SuperadminSubscriptionPlansMain.tsx: 17–44, 76–265 | plans/subscriptions/features/workflow | Y | Y (preview) | 10 total existing | U | U | Plan catalog and subscription lifecycle candidates; feature access tab has no panel, renewal actions incomplete. No fabricated entitlements. |
+| profile | SuperadminProfileMain.tsx: 10–29, 82–323 | personal/security/sessions/notifications | Y | Y (preview) | 1 existing | U | U | Account boundary retained; personal security/session/preferences contracts needed. Not platform-wide audit. |
+| properties | SuperadminPGManagementMain.tsx: 17–42, 99–200, selected detail | all/pending/suspended/archived | Y (status views) | N (same property list/status lifecycle) | 3 remaining | U | U | Keep portfolio status filters and selected detail internal; no separate modules per status. |
+| properties | Same source: 206–297 | add | Y | Y (local wizard draft) | 5 after extraction | U | U | Implemented provisional onboarding capability; six steps internal; steps 2–5 missing; no activation. |
+| settings | SuperadminGlobalConfigMain.tsx: 17–23, 75–368 | platform/pg/notifications/security/storage | Y | Y (preview) | 9 total existing | U | U | Preserve setting views; determine independent policy/setting resource contracts; browser-storage adapter not production. |
+| tickets | SuperadminSupportHelpdeskMain.tsx: 9–25, 70–278 | helpdesk/status filters/detail/create | Y (helpdesk) | N for internal row/filter | 10 existing | U | U | One ticket lifecycle; keep create/detail and status filters within capability; ticket persistence and retention unverified. |
+| users | SuperadminUserManagementMain.tsx: 19–42, 77–290 | all/students/managers/cooks/pending/suspended | Y (role/status filters) | N (same list identity state) | 2 existing | U | U | Retain single directory; separate lifecycle only with verified role-specific API. |
+
+## Physical capability ledger
+
+| Folder | Executable business files | G3 classification | Status |
+|---|---:|---|---|
+| `superadmin_affiliates/affiliates_partners` | 2 | under-sized; repair required | retained; full autonomy unverified |
+| `superadmin_analytics/analytics_reports` | 9 | target range | retained; full autonomy unverified |
+| `superadmin_audit/audit_logs` | 8 | target range | retained; full autonomy unverified |
+| `superadmin_backups/backups_recovery` | 2 | under-sized; repair required | retained; full autonomy unverified |
+| `superadmin_billing/billing_invoices` | 5 | target range | new provisional route |
+| `superadmin_billing/billing_refunds` | 5 | target range | new provisional route |
+| `superadmin_billing/billing_transactions` | 2 | under-sized; repair required | retained; full autonomy unverified |
+| `superadmin_communication/communication_announcements` | 2 | under-sized; repair required | retained; full autonomy unverified |
+| `superadmin_dashboard/dashboard_overview` | 8 | target range | retained; full autonomy unverified |
+| `superadmin_data_governance/data_governance_duplicates` | 5 | target range | new provisional route |
+| `superadmin_data_governance/data_governance_records` | 2 | under-sized; repair required | retained; full autonomy unverified |
+| `superadmin_feature_flags/feature_flags_controls` | 7 | target range | retained; full autonomy unverified |
+| `superadmin_infrastructure/infrastructure_health` | 2 | under-sized; repair required | retained; full autonomy unverified |
+| `superadmin_integrations/integrations_providers` | 2 | under-sized; repair required | retained; full autonomy unverified |
+| `superadmin_login/login_authentication` | 4 | below target; repair required | retained; full autonomy unverified |
+| `superadmin_marketing/marketing_leads` | 2 | under-sized; repair required | retained; full autonomy unverified |
+| `superadmin_master_data/master_data_catalog` | 3 | below target; repair required | retained; full autonomy unverified |
+| `superadmin_owners/owners_detail` | 6 | target range | retained; full autonomy unverified |
+| `superadmin_owners/owners_directory` | 8 | target range | retained; full autonomy unverified |
+| `superadmin_plans/plans_subscriptions` | 10 | target range | retained; full autonomy unverified |
+| `superadmin_profile/profile_account` | 1 | under-sized; repair required | retained; full autonomy unverified |
+| `superadmin_properties/properties_onboarding` | 5 | target range | new provisional route |
+| `superadmin_properties/properties_portfolio` | 3 | below target; repair required | retained; full autonomy unverified |
+| `superadmin_settings/settings_configuration` | 9 | target range | retained; full autonomy unverified |
+| `superadmin_tickets/tickets_helpdesk` | 10 | target range | retained; full autonomy unverified |
+| `superadmin_users/users_directory` | 2 | under-sized; repair required | retained; full autonomy unverified |
+
+## Scope and unresolved findings
+
+- Exactly 21 feature domain roots plus mandatory navigation. No domain promotion without verified aggregate lifecycle evidence and user approval. 26 physical capability folders; not 26 fully qualified modules.
+- Existing generic route record screens retained as local components; existing workflow previews accessible through explicit views, preserving default records routes. Duplicate screen reconciliation is still open. Four extracted workflows have distinct route paths, local state/types and documentation trios; old tab links dispatch to those routes. Local mock values are not live data. Financial, onboarding, and duplicate merge actions without an authorized service are unavailable; original UI concepts remain visible. Existing other legacy controls remain incomplete and must be audited before production.
+- Owner detail now matches only requested fixture identity, removes cross-role storage actions and sibling type dependency. Missing password-reset, status and note contracts are explicitly unavailable; server authorization still required.
+- Existing owner-detail header says Superadmin does not create properties there, while property onboarding source presents a creation preview; do not resolve permission ownership by guessing. Confirm backend policy and domain owner.
+- Platform provider config vs billing gateway config; financial analytics vs billing reports; audit vs profile sessions; subscription entitlements vs feature flags; system version vs infrastructure; communication provider status vs integration configuration: ownership gaps remain.
+- P0: production auth/session, server authorization, tenant isolation, unsafe legacy local-storage business services, missing DTOs, real financial/destructive operation contracts. No production release or actual backend enforcement claimed.
+- Standalone MSW harness, canonical mock scenarios, host stubs, behavioral tests, complete docs, file naming, component size, accessibility and Gold tokens remain open. Existing business source imports not modified in this checkpoint are outside the changed-code import check. All runtime tests are unexecuted; local Git clone DNS failed.
+
+## Verification evidence
+
+- Recursive Git tree was non-truncated. 99 changed TypeScript/TSX files checked by static literal absolute import resolution against physical Git paths; no missing targets in that limited scan. First batch also checked literal relative imports; no claim of complete relative/dynamic import verification, symbol resolution or compiler pass.
+- No baseline file path removed in staged source tree; legacy route screens moved into component copies while route entry files rewritten. Source preservation is not a behavioral equivalence claim. No outside-Superadmin changes in this phase.
+- Full build, lint, tsc, Vitest, E2E and standalone tests: NOT_EXECUTED. No gate falsely marked passed.

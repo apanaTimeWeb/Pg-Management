@@ -1,3 +1,7 @@
+import { SUPERADMIN_BILLING_INVOICES_ROUTES } from '@/app/frontend_superadmin/superadmin_billing/billing_invoices/config/superadmin_billing_invoices.url_config';
+import { SUPERADMIN_BILLING_REFUNDS_ROUTES } from '@/app/frontend_superadmin/superadmin_billing/billing_refunds/config/superadmin_billing_refunds.url_config';
+import { SUPERADMIN_PROPERTIES_ONBOARDING_ROUTES } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/config/superadmin_properties_onboarding.url_config';
+import { SUPERADMIN_DATA_GOVERNANCE_DUPLICATES_ROUTES } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_duplicates/config/superadmin_data_governance_duplicates.url_config';
 // RESPONSIBILITY: Role navigation metadata, consuming only feature route contracts.
 import { LayoutDashboard, BarChart3, Building2, Shield, Users, Package, CreditCard, Database, Ticket, MessageSquare, Server, ToggleLeft, ShieldCheck, Settings } from 'lucide-react';
 import type { SuperadminNavigationGroup } from '@/app/frontend_superadmin/superadmin_navigation/types/SuperadminNavigation.types';
@@ -41,7 +45,7 @@ export const superadminNavigationGroups: readonly SuperadminNavigationGroup[] = 
             { key: 'pgs_pending', name: 'Pending Onboarding', href: SUPERADMIN_PGS_NAV_ROUTES.pending },
             { key: 'pgs_suspended', name: 'Suspended Accounts', href: SUPERADMIN_PGS_NAV_ROUTES.suspended },
             { key: 'pgs_archived', name: 'Archived Entities', href: SUPERADMIN_PGS_NAV_ROUTES.archived },
-            { key: 'pgs_add', name: 'Onboard Property', href: SUPERADMIN_PGS_NAV_ROUTES.add }
+            { key: 'pgs_add', name: 'Onboard Property', href: SUPERADMIN_PROPERTIES_ONBOARDING_ROUTES.root }
           ]
         },
         { 
@@ -90,6 +94,8 @@ export const superadminNavigationGroups: readonly SuperadminNavigationGroup[] = 
           icon: CreditCard,
           subItems: [
             { key: 'billing_transactions', name: 'Transaction Ledger', href: SUPERADMIN_BILLING_NAV_ROUTES.transactions },
+            { key: 'billing_invoices', name: 'Invoices', href: SUPERADMIN_BILLING_INVOICES_ROUTES.root },
+            { key: 'billing_refunds', name: 'Refunds', href: SUPERADMIN_BILLING_REFUNDS_ROUTES.root },
             { key: 'billing_settlements', name: 'Settlement Reports', href: SUPERADMIN_BILLING_NAV_ROUTES.settlements },
             { key: 'billing_gateways', name: 'Payment Gateways Config', href: SUPERADMIN_BILLING_NAV_ROUTES.gateways }
           ]
@@ -129,7 +135,7 @@ export const superadminNavigationGroups: readonly SuperadminNavigationGroup[] = 
         { key: 'auditLogs', name: 'Audit & Compliance Logs', href: SUPERADMIN_AUDIT_LOGS_NAV_ROUTES.root, icon: ShieldCheck },
         { key: 'settings', name: 'Environment Settings', href: SUPERADMIN_SETTINGS_NAV_ROUTES.root, icon: Settings },
         { key: 'systemManagement', name: 'Infrastructure Health', href: SUPERADMIN_SYSTEM_MANAGEMENT_NAV_ROUTES.root, icon: Server },
-        { key: 'dataManagement', name: 'Data Governance', href: SUPERADMIN_DATA_MANAGEMENT_NAV_ROUTES.root, icon: Database },
+        { key: 'dataManagement', name: 'Data Governance', href: SUPERADMIN_DATA_MANAGEMENT_NAV_ROUTES.root, icon: Database, subItems: [{key:'data_duplicates',name:'Duplicate Management',href:SUPERADMIN_DATA_GOVERNANCE_DUPLICATES_ROUTES.root}] },
         { key: 'backups', name: 'Disaster Recovery', href: SUPERADMIN_BACKUPS_NAV_ROUTES.root, icon: Database },
       ]
     }

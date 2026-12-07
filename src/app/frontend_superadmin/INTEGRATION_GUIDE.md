@@ -202,3 +202,12 @@ npm run build
 ```
 
 CI currently runs on main pushes and pull requests targeting main, not a direct review branch push. Local Git clone failed DNS resolution in the working environment. Runtime, build, browser and standalone verification remain NOT_VERIFIED / DEFERRED_TO_HOST_RUNTIME. Do not merge this partial checkpoint as a completed release.
+
+
+## Phase 2 route integration
+
+- `superadmin_billing?tab=invoices` and `billing_transactions?tab=invoices` redirect to `billing_invoices`; similarly refunds to `billing_refunds`.
+- `superadmin_data_governance?tab=duplicates` and `data_governance_records?tab=duplicates` redirect to `data_governance_duplicates`.
+- `superadmin_properties?tab=add` and `properties_portfolio?tab=add` redirect to `properties_onboarding`.
+- Other query parameters are retained by these dispatchers. Existing generic record views remain available, and local preview views are exposed through explicit view links. Source-level only; verify direct navigation, back/forward, redirects, old aliases and actual host runtime.
+- Four new candidates are previews, not live services; see qualification matrix and per-capability docs. Existing security and contract gaps remain open. Do not merge before host and contract verification.

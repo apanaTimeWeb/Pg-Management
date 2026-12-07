@@ -61,3 +61,9 @@ Status: PARTIAL / REPAIR_REQUIRED. No final-release or complete-phase claim.
 - P0/P1: Independent capability qualification for secondary tabs, source-level duplicate/unused page reconciliation, naming, micro-modularization, strict sibling business import audit, full host contract stubs.
 - P1: Existing placeholders, mocks, forms, confirmations, accessibility, token mapping, localization, tests, E2E and standalone portability. Preserve and repair rather than remove.
 - Scope: only Superadmin source, with one host route alias integration change. Do not proceed to release on this checkpoint.
+
+
+---
+## Phase 2 checkpoint (supersedes earlier counts, preserves findings)
+
+Status: PARTIAL / REPAIR_REQUIRED. See [PHASE_2_QUALIFICATION_MATRIX.md](./PHASE_2_QUALIFICATION_MATRIX.md) for all 21 domain decisions and 26 physical capability rows. 4 new provisional boundaries, 22 root folders retained. Changed-code literal import target scan: 99 files; no missing absolute paths in scan. G4/G5 open, host runtime NOT_EXECUTED. Owner detail exact-ID fallback and cross-role mutation defects repaired at preview level; server authorization remains P0. No closure of previous unresolved findings unless explicit. Do not merge as a completed phase or release.
