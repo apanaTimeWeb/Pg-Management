@@ -31,7 +31,7 @@ Use four larger bounded batches; each has one final cumulative static checkpoint
 | 1 | All entry-screen inventory; actionable presentation/host navigation and preview-state corrections, regression source and static readback | BOUNDED_SOURCE_SCOPE_DELIVERED |
 | 2 | All 26 standalone preview dependency closures, host ports, harness isolation and source-backed scenario coverage | BOUNDED_STATIC_SCOPE_DELIVERED; full portability not certified |
 | 3 | Legacy adapter contracts, remaining lifecycle/validation/security source repairs, backend endpoint/DTO and MSW alignment against authoritative evidence only | BOUNDED_STATIC_SCOPE_DELIVERED / CONTRACT_MISSING; no server compliance certification |
-| 4 | Cumulative rule-by-rule static verification, duplicate/inbound integration findings, documentation and conditional handoff | Pending |
+| 4 | Cumulative rule-by-rule static verification, duplicate/inbound integration findings, documentation and conditional handoff | BOUNDED_STATIC_HANDOFF_DELIVERED / REPAIR_REQUIRED; freeze blocked |
 
 ### Batch 1 completed source scope
 
@@ -141,3 +141,8 @@ Compared Batch 2 baseline `3613121a142c6855b65ae325c5c3f236dbbe8575` with immuta
 ### Handoff
 
 Batch 3 is closed for the bounded source-backed static work described here, not for every server-dependent requirement. Batch 4: cumulative rule-by-rule static audit, duplicate/inbound compatibility checks, structural and preview dependency verification, explicit remaining G2/G4/G5 and security findings, documentation and conditional handoff. No contract, runtime, accessibility, security or release certification is implied. Retain the unresolved backend contracts, server auth/tenant/cache isolation, idempotency, real MSW parity, legacy browser persistence, nontransactional audit, incomplete product workflows and portability findings until independently resolved. No main merge.
+
+
+## Batch 4 — final bounded handoff
+
+Source/document candidate `40cc75a97a9ebff55f74839c336edaad86e56875`, baseline `257f0053a7492e65a3f4b8ac65a1a2cdc9ae3fef`. Original uploaded Architecture V1 and UI/UX bytes recovered. 26 physical candidates, 26 lexical preview graphs by 19 unchanged capability trees + seven re-read graphs, 26 unchanged empty API maps; 9 TS/TSX repairs/test sources, 5 owning maps updated, 14 exact candidate readbacks, 11 resolved literal repository imports. See `PHASE_3_FINAL_STATIC_HANDOFF.md` for the 26-row matrix, original rule disposition index, 14 freeze gates, specific inbound blockers, limitations and next-phase proposal. Four planned bounded batches delivered. REPAIR_REQUIRED / FINAL_RELEASE_BLOCKED; not complete prompt compliance. No runtime or release. No outside-role edits.

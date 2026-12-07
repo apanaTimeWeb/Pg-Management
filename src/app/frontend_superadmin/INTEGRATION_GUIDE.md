@@ -261,3 +261,8 @@ Source checkpoint `3323c303057e1ce4ea957c046c65834dc2624270`. See PHASE_2_BATCH_
 ## Final consolidated Batch 16 — current checkpoint
 
 **CONSOLIDATED_PLAN_DELIVERED / STATIC_HANDOFF_READY / FULL_PHASE_2_ACCEPTANCE_BLOCKED.** See [PHASE_2_FINAL_CONSOLIDATED_HANDOFF.md](PHASE_2_FINAL_CONSOLIDATED_HANDOFF.md) for the current 26-row matrix, actual source checks, historical path inventory and unresolved acceptance conditions. Source commit `d77da1d929d74cd972a4b836c8f2d4dc444b71ce`, tree `a4429506da0f8508511ef8258bd670777a00ee8f`. 631 role files, 480 TS/TSX/declaration paths, 66 test files; 26 candidate groups, 5–16 business files. G1 physical routes and G3 size pass; G2 provisional, G4 partial, G5 contract missing. 26 URL configs and preview harnesses, 31 contract files read; 26 API maps empty. Prior tables and findings are historical, not current status. No runtime/build/test execution or full semantic equivalence certification. No next repair batch is opened by this report.
+
+
+## Phase 3 Batch 4 — conditional integration handoff
+
+Source candidate `40cc75a97a9ebff55f74839c336edaad86e56875`; no route removed, valid aliases retained. Repeated view query now suppresses ambiguous tab in role-host resolver. Invoice/refund details and tables repaired without live financial actions. See `PHASE_3_FINAL_STATIC_HANDOFF.md` for exact static evidence, remaining source work and outside-role integration blockers (generic login, public owner request and proxy). Host verification required when permitted: install/typecheck/lint/RTL/Playwright, source security/contract tests, real token and responsive/WCAG verification, authoritative server authentication and tenant lifecycle checks. These commands/tests have NOT been run. No release or merge.
