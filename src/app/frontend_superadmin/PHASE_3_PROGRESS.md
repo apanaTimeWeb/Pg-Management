@@ -30,7 +30,7 @@ Use four larger bounded batches; each has one final cumulative static checkpoint
 |---|---|---|
 | 1 | All entry-screen inventory; actionable presentation/host navigation and preview-state corrections, regression source and static readback | BOUNDED_SOURCE_SCOPE_DELIVERED |
 | 2 | All 26 standalone preview dependency closures, host ports, harness isolation and source-backed scenario coverage | BOUNDED_STATIC_SCOPE_DELIVERED; full portability not certified |
-| 3 | Legacy adapter contracts, remaining lifecycle/validation/security source repairs, backend endpoint/DTO and MSW alignment against authoritative evidence only | Pending / CONTRACT_MISSING where external requirements absent |
+| 3 | Legacy adapter contracts, remaining lifecycle/validation/security source repairs, backend endpoint/DTO and MSW alignment against authoritative evidence only | IN_PROGRESS / CONTRACT_MISSING where external requirements absent |
 | 4 | Cumulative rule-by-rule static verification, duplicate/inbound integration findings, documentation and conditional handoff | Pending |
 
 ### Batch 1 completed source scope
@@ -97,3 +97,18 @@ Source repairs:
 - superadmin_dashboard/dashboard_overview: Harness now selects ACTIVE_RECORDS (existing input/default fixtures) or EMPTY_DATA (explicit empty metric arrays). Changing scenario resets the presentation state without live data requests; HTTP failure/permission/timeout parity remains CONTRACT_MISSING.
 - superadmin_tickets/tickets_helpdesk: Harness now selects ACTIVE_RECORDS (existing input/default fixtures) or EMPTY_DATA (explicit empty tickets and metrics). Changing scenario resets selection without a live request. No fabricated HTTP responses.
 - superadmin_users/users_directory: Harness now selects ACTIVE_RECORDS (existing input/default fixture) or EMPTY_DATA (explicit empty user records). Changing scenario resets selection without implying authentication or live data.
+
+
+## Batch 3 — Business logic and API contracts (partial checkpoint)
+Status: IN_PROGRESS / STATIC_ONLY / CONTRACT_MISSING. Baseline `3613121a142c6855b65ae325c5c3f236dbbe8575`; immutable source candidate `a3544bb3577d2119d405cfcaecfbf79ceed1b409`, tree `05187f8b95db44a23e4922b79f362e150b6bf212`.
+
+Reviewed all eight existing capability-local API adapters (audit, dashboard, login, owner requests, plans, property pricing, settings, tickets), the common browser DB and HTTP client, selected lifecycle hooks and validation regression sources. Authentication login/verify and admin analytics/pgs Next API route handlers are TODO placeholder responses, not authoritative authentication, authorization, persistence or response DTO implementations. Repository tree has no Superadmin-specific backend route implementation or OpenAPI/Swagger filename detected; this does not establish absence of external backend contracts. Do not use placeholder success responses, invent URLs, or fabricate MSW parity.
+
+Source changes (six existing files, three capabilities):
+- Login local demonstration adapter rejects malformed direct-call input and uses existing credential form schema before reading storage; preserves email case/whitespace lookup normalization, existing role restrictions and password behavior. Regression case checks malformed input does not touch storage.
+- Owners directory local request adapter rejects non-text optional lifecycle reasons before storage access. Existing accepted status values, missing/deleted record behavior and legacy string reason/message semantics unchanged. Regression case covers null, numeric and object reasons.
+- Property portfolio pricing draft schema rejects whitespace-only property identifier/name without rewriting valid values or inventing seasonal ordering, adjustment limits or authorization policy. Existing adapter regression case extended.
+
+Physical readback: complete non-truncated candidate tree; six modified TS files fetched at immutable commit and blob hashes matched; 19 literal repository import occurrences resolved, zero missing; compare shows six modifications, no added/deleted files or outside-role changes. Two new regression cases and one expanded case are source-only, not executed. No install, compiler, build, lint, runtime, test runner, CI dispatch or deployment.
+
+Remaining in Batch 3: per-capability URL/contract map review, further lifecycle/integration and security source repairs, authoritative backend contracts including tenant authorization and auth/session, existing non-transactional plan/settings audit writes, browser-storage dependencies, owner request reason/message conflation, genuine DTO/error semantics and transport MSW coverage. Do not infer status transition policy or server identity from demo fields. No unconditional batch completion or release approval. Batch 4 not started.
