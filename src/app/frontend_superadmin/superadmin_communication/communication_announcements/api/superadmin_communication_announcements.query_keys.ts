@@ -19,6 +19,12 @@ function scopeKey(scope: QueryTenantScope) {
 }
 
 function snapshotFilters(filters: QueryKeyFilters): QueryKeyFilters {
+  // Reject non-record inputs before serialization can collapse them into the same cache key.
+  if (typeof filters !== 'object' || filters === null) throw new Error('Invalid query key filter record.');
+  const prototype = Object.getPrototypeOf(filters);
+  if ((prototype !== Object.prototype && prototype !== null) || Reflect.ownKeys(filters).length !== Object.keys(filters).length) {
+    throw new Error('Invalid query key filter record.');
+  }
   const entries = Object.entries(filters);
   if (entries.some(([, value]) => value !== null && typeof value !== 'string' && typeof value !== 'boolean' && !(typeof value === 'number' && Number.isFinite(value)))) {
     throw new Error('Invalid query key filter.');

@@ -23,4 +23,11 @@ describe('superadmin_billing_transactions reserved query keys', () => {
     expect(key).toEqual([...keys.lists(scope), { page: 1 }]);
     expect(Object.isFrozen(key[key.length - 1])).toBe(true);
   });
+  it('rejects non-record filters and keys omitted by JSON serialization', () => {
+    type Filters = Parameters<typeof keys.list>[1];
+    for (const value of [null, [], new Date(), { [Symbol('hidden')]: 1 }, Object.defineProperty({}, 'hidden', { value: 1 })]) {
+      expect(() => keys.list(scope, value as unknown as Filters)).toThrow('Invalid query key filter record.');
+    }
+    expect(keys.list(scope, {})).toEqual([...keys.lists(scope), {}]);
+  });
 });
