@@ -46,6 +46,7 @@ export function SuperadminSubscriptionPlansMain() {
   return (
     <div className="w-full h-full space-y-6 pb-20">
       
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Sample plans and subscriptions only. Create, edit, duplicate, archive and save are not connected to verified services.</p>
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
@@ -123,9 +124,9 @@ export function SuperadminSubscriptionPlansMain() {
                     </div>
                     
                     <div className="mt-8 pt-4 border-t border-border/50 flex gap-2">
-                      <button className="flex-1 p-2 bg-bg-page hover:bg-primary-subtle text-theme-primary rounded-xl font-bold transition-colors tooltip flex justify-center items-center gap-1" title="Edit Plan"><Edit className="w-4 h-4" /> Edit</button>
-                      <button className="p-2 bg-bg-page hover:bg-info-bg text-info rounded-xl font-bold transition-colors tooltip" title="Duplicate"><Copy className="w-4 h-4" /></button>
-                      <button className="p-2 bg-bg-page hover:bg-warning-bg text-warning rounded-xl font-bold transition-colors tooltip" title="Archive"><Archive className="w-4 h-4" /></button>
+                      <button type="button" disabled aria-disabled="true" className="flex-1 p-2 bg-bg-page hover:bg-primary-subtle text-theme-primary rounded-xl font-bold transition-colors tooltip flex justify-center items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" title="Edit Plan"><Edit className="w-4 h-4" /> Edit</button>
+                      <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-info-bg text-info rounded-xl font-bold transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Duplicate"><Copy className="w-4 h-4" /></button>
+                      <button type="button" disabled aria-disabled="true" className="p-2 bg-bg-page hover:bg-warning-bg text-warning rounded-xl font-bold transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Archive"><Archive className="w-4 h-4" /></button>
                     </div>
                   </div>
                 ))}
@@ -296,7 +297,7 @@ export function SuperadminSubscriptionPlansMain() {
 
             <div className="flex justify-end gap-3 pt-4 border-t border-border/50">
                <button onClick={() => setShowCreateModal(false)} className="px-6 py-3 rounded-xl font-bold text-secondary hover:bg-bg-page transition-colors">Cancel</button>
-               <button className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors shadow-md">
+               <button type="button" disabled aria-disabled="true" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
                  <Check className="w-5 h-5" /> Save Plan
                </button>
             </div>

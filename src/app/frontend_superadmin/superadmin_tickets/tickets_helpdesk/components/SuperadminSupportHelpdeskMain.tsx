@@ -6,6 +6,7 @@ import { Ticket, Search, Filter, Plus, MessageSquare, Paperclip, MoreVertical, A
 
 export function SuperadminSupportHelpdeskMain() {
   const [activeTab, setActiveTab] = useState('all');
+  const [search, setSearch] = useState('');
   const [selectedTicket, setSelectedTicket] = useState<any | null>(null);
 
   const stats = [
@@ -23,9 +24,15 @@ export function SuperadminSupportHelpdeskMain() {
     { id: 'TKT-1038', subject: 'Bug in Subscription Renewal', category: 'Bug', priority: 'High', status: 'Resolved', user: 'System Alert', date: '2 days ago' },
   ];
 
+  const query = search.trim().toLowerCase();
+  const visibleTickets = tickets.filter(ticket =>
+    (activeTab === 'all' || ticket.status.toLowerCase() === activeTab) &&
+    [ticket.id, ticket.subject, ticket.category, ticket.user].some(value => value.toLowerCase().includes(query))
+  );
   return (
     <div className="w-full h-full space-y-6 pb-20">
       
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Demonstration tickets only. Creation, replies, escalation, resolution, attachments and other live changes require a verified service.</p>
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
@@ -41,7 +48,7 @@ export function SuperadminSupportHelpdeskMain() {
               Manage platform issues, communicate with users, and track ticket lifecycles efficiently.
             </p>
           </div>
-          <button className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2 whitespace-nowrap">
+          <button type="button" disabled aria-disabled="true" className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
             <Plus className="w-5 h-5" /> Create Ticket
           </button>
         </div>
@@ -69,7 +76,7 @@ export function SuperadminSupportHelpdeskMain() {
             <div className="p-6 border-b border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex gap-2 bg-bg-page p-1 rounded-xl border border-border/50">
                 {['All', 'Open', 'In Progress', 'Resolved'].map((tab) => (
-                  <button key={tab} onClick={() => setActiveTab(tab.toLowerCase())} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-colors ${activeTab === tab.toLowerCase() ? 'bg-card shadow-sm text-theme-primary border border-border/50' : 'text-secondary hover:text-primary'}`}>
+                  <button key={tab} type="button" aria-pressed={activeTab === tab.toLowerCase()} onClick={() => setActiveTab(tab.toLowerCase())} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-colors ${activeTab === tab.toLowerCase() ? 'bg-card shadow-sm text-theme-primary border border-border/50' : 'text-secondary hover:text-primary'}`}>
                     {tab}
                   </button>
                 ))}
@@ -77,9 +84,9 @@ export function SuperadminSupportHelpdeskMain() {
               <div className="flex gap-2">
                 <div className="relative">
                   <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input type="text" placeholder="Search tickets..." className="pl-9 pr-4 py-2 bg-bg-page border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
+                  <input type="text" aria-label="Search sample tickets" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search tickets..." className="pl-9 pr-4 py-2 bg-bg-page border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
                 </div>
-                <button className="p-2 border border-border/50 bg-bg-page rounded-xl text-secondary hover:text-primary transition-colors">
+                <button type="button" disabled aria-disabled="true" className="p-2 border border-border/50 bg-bg-page rounded-xl text-secondary hover:text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                   <Filter className="w-4 h-4" />
                 </button>
               </div>
@@ -96,8 +103,9 @@ export function SuperadminSupportHelpdeskMain() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/30">
-                  {tickets.map((tkt, i) => (
-                    <tr key={i} className="hover:bg-bg-page/50 transition-colors cursor-pointer group" onClick={() => setSelectedTicket(tkt)}>
+                  {visibleTickets.length === 0 && <tr><td colSpan={4} className="p-6 text-center text-secondary">No matching sample tickets.</td></tr>}
+                  {visibleTickets.map(tkt => (
+                    <tr key={tkt.id} className="hover:bg-bg-page/50 transition-colors cursor-pointer group" onClick={() => setSelectedTicket(tkt)}>
                       <td className="py-4 px-6">
                         <div className="flex flex-col">
                           <span className="font-bold text-primary group-hover:text-theme-primary transition-colors">{tkt.subject}</span>
@@ -121,7 +129,7 @@ export function SuperadminSupportHelpdeskMain() {
                         </span>
                       </td>
                       <td className="py-4 px-6 text-right">
-                        <button className="text-theme-primary font-bold text-sm hover:underline">View</button>
+                        <button type="button" onClick={() => setSelectedTicket(tkt)} aria-label={`View ${tkt.id}`} className="text-theme-primary font-bold text-sm hover:underline">View</button>
                       </td>
                     </tr>
                   ))}
@@ -148,8 +156,8 @@ export function SuperadminSupportHelpdeskMain() {
                 </div>
               </div>
               <div className="flex gap-2">
-                <button className="p-2 text-success hover:bg-success-bg rounded-xl transition-colors tooltip" title="Resolve Ticket"><CheckCircle className="w-5 h-5" /></button>
-                <button className="p-2 text-danger hover:bg-danger-bg rounded-xl transition-colors tooltip" title="Escalate"><ArrowRightCircle className="w-5 h-5" /></button>
+                <button type="button" disabled aria-disabled="true" className="p-2 text-success hover:bg-success-bg rounded-xl transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Resolve Ticket"><CheckCircle className="w-5 h-5" /></button>
+                <button type="button" disabled aria-disabled="true" className="p-2 text-danger hover:bg-danger-bg rounded-xl transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Escalate"><ArrowRightCircle className="w-5 h-5" /></button>
               </div>
             </div>
 
@@ -191,13 +199,13 @@ export function SuperadminSupportHelpdeskMain() {
                  <textarea rows={3} placeholder="Type your reply here... (Use @ to mention staff)" className="w-full bg-transparent border-none focus:ring-0 text-sm p-2 text-primary resize-none"></textarea>
                  <div className="flex items-center justify-between pt-2 border-t border-border/30 px-2 mt-2">
                     <div className="flex items-center gap-3">
-                      <button className="text-secondary hover:text-primary transition-colors"><Paperclip className="w-4 h-4" /></button>
+                      <button type="button" disabled aria-disabled="true" className="text-secondary hover:text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"><Paperclip className="w-4 h-4" /></button>
                       <label className="flex items-center gap-1.5 text-xs font-bold text-warning cursor-pointer">
                         <input type="checkbox" className="rounded border-border bg-bg-page text-warning focus:ring-warning" />
                         Internal Note
                       </label>
                     </div>
-                    <button className="bg-theme-primary hover:bg-theme-primary-hover text-white px-5 py-2 rounded-xl font-bold flex items-center gap-2 shadow-md transition-colors text-sm">
+                    <button type="button" disabled aria-disabled="true" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-5 py-2 rounded-xl font-bold flex items-center gap-2 shadow-md transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed">
                       <Send className="w-4 h-4" /> Send Reply
                     </button>
                  </div>

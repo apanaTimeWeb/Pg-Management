@@ -14,6 +14,7 @@ export function SuperadminOwnerManagementMain() {
     setActiveTab(tabQuery || 'all');
   }, [tabQuery]);
   const [selectedOwner, setSelectedOwner] = useState<any | null>(null);
+  const [search, setSearch] = useState('');
 
   const tabs = [
     { id: 'all', label: 'All Admins / Owners', icon: Users, color: 'text-info', bg: 'bg-info-bg' },
@@ -35,9 +36,12 @@ export function SuperadminOwnerManagementMain() {
 
   const createFlowSteps = ['Create Account', 'Assign PG', 'Assign Plan', 'Set Status', 'Send Credentials'];
 
+  const query = search.trim().toLowerCase();
+  const visibleOwners = dummyOwners.filter(owner => [owner.id, owner.name, owner.pg, owner.email].some(value => value.toLowerCase().includes(query)));
   return (
     <div className="w-full h-full space-y-6 pb-20">
       
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Demonstration accounts only. Account changes, approvals, invitations, password resets and permission persistence are unavailable until verified services exist.</p>
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
@@ -71,9 +75,9 @@ export function SuperadminOwnerManagementMain() {
                 <div className="flex items-center gap-3">
                   <div className="relative">
                     <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input type="text" placeholder="Search Admins by name, PG, email..." className="pl-9 pr-4 py-2 w-72 bg-card border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
+                    <input type="text" aria-label="Search sample owners" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search Admins by name, PG, email..." className="pl-9 pr-4 py-2 w-72 bg-card border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
                   </div>
-                  <button className="p-2 border border-border/50 bg-card rounded-xl text-secondary hover:text-primary transition-colors tooltip" title="Advanced Filter"><Filter className="w-4 h-4" /></button>
+                  <button type="button" disabled aria-disabled="true" className="p-2 border border-border/50 bg-card rounded-xl text-secondary hover:text-primary transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Advanced Filter"><Filter className="w-4 h-4" /></button>
                 </div>
               </div>
 
@@ -89,8 +93,9 @@ export function SuperadminOwnerManagementMain() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/30">
-                    {dummyOwners.map((own, i) => (
-                      <tr key={i} className="hover:bg-bg-page/50 transition-colors">
+                    {visibleOwners.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-secondary">No matching sample owners.</td></tr>}
+                    {visibleOwners.map(own => (
+                      <tr key={own.id} className="hover:bg-bg-page/50 transition-colors">
                         <td className="py-4 px-4">
                           <div className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded-full bg-info-bg text-info flex items-center justify-center font-bold text-sm">
@@ -117,18 +122,18 @@ export function SuperadminOwnerManagementMain() {
                         <td className="py-4 px-4 text-right">
                           <div className="flex items-center justify-end gap-2">
                             <button onClick={() => setSelectedOwner(own)} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg transition-colors tooltip" title="View Profile"><Eye className="w-4 h-4" /></button>
-                            <button className="p-1.5 text-info hover:bg-info-bg rounded-lg transition-colors tooltip" title="Edit Admin"><Edit className="w-4 h-4" /></button>
-                            <button className="p-1.5 text-danger hover:bg-danger-bg rounded-lg transition-colors tooltip" title="Delete Admin"><Trash2 className="w-4 h-4" /></button>
+                            <button type="button" disabled aria-disabled="true" className="p-1.5 text-info hover:bg-info-bg rounded-lg transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Edit Admin"><Edit className="w-4 h-4" /></button>
+                            <button type="button" disabled aria-disabled="true" className="p-1.5 text-danger hover:bg-danger-bg rounded-lg transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Delete Admin"><Trash2 className="w-4 h-4" /></button>
                             <div className="relative group/menu">
-                              <button className="p-1.5 text-secondary hover:bg-bg-page rounded-lg transition-colors"><MoreVertical className="w-4 h-4" /></button>
+                              <button type="button" disabled aria-disabled="true" className="p-1.5 text-secondary hover:bg-bg-page rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"><MoreVertical className="w-4 h-4" /></button>
                               <div className="absolute right-0 mt-2 w-48 bg-card border border-border/50 rounded-xl shadow-xl opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible transition-all z-50">
                                 <div className="p-2 space-y-1 text-left">
-                                  {own.status !== 'Active' && <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success"/> Activate</button>}
-                                  {own.status === 'Active' && <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><ShieldAlert className="w-4 h-4 text-danger"/> Suspend</button>}
-                                  <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><Key className="w-4 h-4 text-warning"/> Reset Password</button>
-                                  <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><PowerOff className="w-4 h-4 text-danger"/> Force Logout</button>
-                                  <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><Mail className="w-4 h-4 text-purple"/> Verify Email/Mobile</button>
-                                  <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><History className="w-4 h-4 text-secondary"/> Login History</button>
+                                  {own.status !== 'Active' && <button type="button" disabled aria-disabled="true" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"><CheckCircle className="w-4 h-4 text-success"/> Activate</button>}
+                                  {own.status === 'Active' && <button type="button" disabled aria-disabled="true" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"><ShieldAlert className="w-4 h-4 text-danger"/> Suspend</button>}
+                                  <button type="button" disabled aria-disabled="true" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"><Key className="w-4 h-4 text-warning"/> Reset Password</button>
+                                  <button type="button" disabled aria-disabled="true" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"><PowerOff className="w-4 h-4 text-danger"/> Force Logout</button>
+                                  <button type="button" disabled aria-disabled="true" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"><Mail className="w-4 h-4 text-purple"/> Verify Email/Mobile</button>
+                                  <button type="button" disabled aria-disabled="true" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"><History className="w-4 h-4 text-secondary"/> Login History</button>
                                 </div>
                               </div>
                             </div>
@@ -177,14 +182,14 @@ export function SuperadminOwnerManagementMain() {
                     <div className="bg-bg-page border border-border/50 p-6 rounded-3xl">
                        <h4 className="text-xs font-bold text-secondary uppercase tracking-wider mb-4">Quick Administrative Actions</h4>
                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                          <button className="flex flex-col items-center gap-2 p-4 bg-card border border-info/30 rounded-2xl hover:bg-info-bg text-info font-bold text-sm"><Edit className="w-5 h-5"/> Edit Profile</button>
-                          {selectedOwner.status !== 'Active' && <button className="flex flex-col items-center gap-2 p-4 bg-card border border-success/30 rounded-2xl hover:bg-success-bg text-success font-bold text-sm"><CheckCircle className="w-5 h-5"/> Activate</button>}
-                          {selectedOwner.status === 'Active' && <button className="flex flex-col items-center gap-2 p-4 bg-card border border-warning/30 rounded-2xl hover:bg-warning-bg text-warning font-bold text-sm"><ShieldAlert className="w-5 h-5"/> Suspend</button>}
-                          <button className="flex flex-col items-center gap-2 p-4 bg-card border border-danger/30 rounded-2xl hover:bg-danger-bg text-danger font-bold text-sm"><Trash2 className="w-5 h-5"/> Delete Admin</button>
-                          <button className="flex flex-col items-center gap-2 p-4 bg-card border border-purple/30 rounded-2xl hover:bg-purple-bg text-purple font-bold text-sm"><Key className="w-5 h-5"/> Reset Password</button>
-                          <button className="flex flex-col items-center gap-2 p-4 bg-card border border-secondary/30 rounded-2xl hover:bg-bg-page text-secondary font-bold text-sm"><PowerOff className="w-5 h-5"/> Force Logout</button>
-                          <button className="flex flex-col items-center gap-2 p-4 bg-card border border-success/30 rounded-2xl hover:bg-success-bg text-success font-bold text-sm"><Mail className="w-5 h-5"/> Verify Contact</button>
-                          <button className="flex flex-col items-center gap-2 p-4 bg-card border border-theme-primary/30 rounded-2xl hover:bg-primary-subtle text-theme-primary font-bold text-sm"><History className="w-5 h-5"/> View Activity</button>
+                          <button type="button" disabled aria-disabled="true" className="flex flex-col items-center gap-2 p-4 bg-card border border-info/30 rounded-2xl hover:bg-info-bg text-info font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed"><Edit className="w-5 h-5"/> Edit Profile</button>
+                          {selectedOwner.status !== 'Active' && <button type="button" disabled aria-disabled="true" className="flex flex-col items-center gap-2 p-4 bg-card border border-success/30 rounded-2xl hover:bg-success-bg text-success font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed"><CheckCircle className="w-5 h-5"/> Activate</button>}
+                          {selectedOwner.status === 'Active' && <button type="button" disabled aria-disabled="true" className="flex flex-col items-center gap-2 p-4 bg-card border border-warning/30 rounded-2xl hover:bg-warning-bg text-warning font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed"><ShieldAlert className="w-5 h-5"/> Suspend</button>}
+                          <button type="button" disabled aria-disabled="true" className="flex flex-col items-center gap-2 p-4 bg-card border border-danger/30 rounded-2xl hover:bg-danger-bg text-danger font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed"><Trash2 className="w-5 h-5"/> Delete Admin</button>
+                          <button type="button" disabled aria-disabled="true" className="flex flex-col items-center gap-2 p-4 bg-card border border-purple/30 rounded-2xl hover:bg-purple-bg text-purple font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed"><Key className="w-5 h-5"/> Reset Password</button>
+                          <button type="button" disabled aria-disabled="true" className="flex flex-col items-center gap-2 p-4 bg-card border border-secondary/30 rounded-2xl hover:bg-bg-page text-secondary font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed"><PowerOff className="w-5 h-5"/> Force Logout</button>
+                          <button type="button" disabled aria-disabled="true" className="flex flex-col items-center gap-2 p-4 bg-card border border-success/30 rounded-2xl hover:bg-success-bg text-success font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed"><Mail className="w-5 h-5"/> Verify Contact</button>
+                          <button type="button" disabled aria-disabled="true" className="flex flex-col items-center gap-2 p-4 bg-card border border-theme-primary/30 rounded-2xl hover:bg-primary-subtle text-theme-primary font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed"><History className="w-5 h-5"/> View Activity</button>
                        </div>
                     </div>
                  </div>
@@ -224,9 +229,9 @@ export function SuperadminOwnerManagementMain() {
                       </div>
                     </div>
                     <div className="flex gap-2">
-                       <button className="bg-success hover:bg-success/90 text-white px-4 py-2 rounded-xl text-sm font-bold transition-colors">Approve</button>
-                       <button className="bg-danger-bg hover:bg-danger-bg text-danger px-4 py-2 rounded-xl text-sm font-bold transition-colors">Reject</button>
-                       <button className="bg-card border border-border/50 hover:bg-bg-page px-4 py-2 rounded-xl text-sm font-bold text-primary transition-colors">Resend Invite</button>
+                       <button type="button" disabled aria-disabled="true" className="bg-success hover:bg-success/90 text-white px-4 py-2 rounded-xl text-sm font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Approve</button>
+                       <button type="button" disabled aria-disabled="true" className="bg-danger-bg hover:bg-danger-bg text-danger px-4 py-2 rounded-xl text-sm font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Reject</button>
+                       <button type="button" disabled aria-disabled="true" className="bg-card border border-border/50 hover:bg-bg-page px-4 py-2 rounded-xl text-sm font-bold text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Resend Invite</button>
                     </div>
                   </div>
                 ))}
@@ -275,7 +280,7 @@ export function SuperadminOwnerManagementMain() {
                     </div>
                   </div>
                   <div className="flex justify-end pt-4">
-                    <button className="bg-theme-primary hover:bg-theme-primary-hover text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors shadow-md">
+                    <button type="button" disabled aria-disabled="true" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
                       Next Step <ChevronRight className="w-5 h-5" />
                     </button>
                   </div>
@@ -299,7 +304,7 @@ export function SuperadminOwnerManagementMain() {
                 {/* Roles Selector */}
                 <div className="flex gap-2">
                    {['Superadmin', 'Admin/Owner', 'Manager', 'Cook', 'Student'].map((role, i) => (
-                      <button key={i} className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${role === 'Admin/Owner' ? 'bg-purple-bg text-purple border border-purple/30' : 'bg-bg-page border border-border/50 text-secondary hover:text-primary'}`}>
+                      <button key={i} type="button" disabled className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${role === 'Admin/Owner' ? 'bg-purple-bg text-purple border border-purple/30' : 'bg-bg-page border border-border/50 text-secondary hover:text-primary'}`}>
                         {role}
                       </button>
                    ))}
@@ -339,7 +344,7 @@ export function SuperadminOwnerManagementMain() {
                     </tbody>
                   </table>
                   <div className="p-4 border-t border-border/50 flex justify-end bg-card">
-                     <button className="bg-theme-primary text-white px-6 py-2 rounded-xl text-sm font-bold shadow-md hover:bg-theme-primary-hover">Save Permissions</button>
+                     <button type="button" disabled aria-disabled="true" className="bg-theme-primary text-white px-6 py-2 rounded-xl text-sm font-bold shadow-md hover:bg-theme-primary-hover disabled:opacity-50 disabled:cursor-not-allowed">Save Permissions</button>
                   </div>
                 </div>
 
