@@ -4,6 +4,19 @@ import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 
 describe('legacy owner-request input preservation', () => {
+  it('does not expose or mutate deleted requests and rejects unknown status values', () => {
+    const read = vi.spyOn(db, 'getById').mockReturnValue({ id:'deleted', createdAt:'2026-01-01', updatedAt:'2026-01-01', isDeleted:true });
+    const update = vi.spyOn(db, 'update');
+    try {
+      expect(ownerRequestsApi.getById('deleted')).toBeNull();
+      expect(ownerRequestsApi.updateStatus('deleted','Approved')).toBeNull();
+      read.mockReturnValue(null);
+      expect(ownerRequestsApi.updateStatus('missing','Hold')).toBeNull();
+      // Deliberately exercise the runtime boundary with an invalid external input.
+      expect(() => Reflect.apply(ownerRequestsApi.updateStatus, ownerRequestsApi, ['demo','invalid'])).toThrow('Invalid owner request status.');
+      expect(update).not.toHaveBeenCalled();
+    } finally { read.mockRestore(); update.mockRestore(); }
+  });
   it('keeps submitted source fields and generates lifecycle metadata', () => {
     const insert = vi.spyOn(db, 'insert').mockImplementation((_key, item) => item);
     try {

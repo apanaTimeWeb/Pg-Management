@@ -2,6 +2,7 @@
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
+import { superadminPropertiesPortfolioPricingDraftSchema } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/schemas/superadmin_properties_portfolio_pricing_draft.schemas';
 
 import type { PricingRule } from '@/lib/types/contract';
 
@@ -11,8 +12,10 @@ export const pricingApi = {
   },
 
   create: (data: Pick<PricingRule, 'propertyId' | 'name' | 'startMonth' | 'endMonth' | 'adjustmentType' | 'adjustmentValue'>, actorId: string): PricingRule => {
+    const parsed = superadminPropertiesPortfolioPricingDraftSchema.safeParse(data);
+    if (!parsed.success || typeof actorId !== 'string' || !actorId.trim()) throw new Error('Invalid local pricing rule.');
     const newRule: PricingRule = {
-      ...data,
+      ...parsed.data,
       id: createId('prc'),
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -25,10 +28,14 @@ export const pricingApi = {
   },
 
   delete: (id: string, actorId: string) => {
-    db.update<PricingRule>(STORAGE_KEYS.PRICING_RULES, id, { 
+    if (typeof actorId !== 'string' || !actorId.trim()) throw new Error('Invalid local pricing actor.');
+    const current = db.getById<PricingRule>(STORAGE_KEYS.PRICING_RULES, id);
+    if (!current || current.isDeleted) throw new Error('Pricing rule not found.');
+    const updated = db.update<PricingRule>(STORAGE_KEYS.PRICING_RULES, id, { 
       isDeleted: true,
       updatedAt: new Date().toISOString(),
       updatedBy: actorId
     });
+    if (!updated) throw new Error('Pricing rule not found.');
   }
 };

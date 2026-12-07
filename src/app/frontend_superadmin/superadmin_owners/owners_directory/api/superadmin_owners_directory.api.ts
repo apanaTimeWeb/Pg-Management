@@ -53,10 +53,14 @@ export const ownerRequestsApi = {
   },
   
   getById(id: string) {
-    return db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id);
+    const record = db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id);
+    return record && !record.isDeleted ? record : null;
   },
   
   updateStatus(id: string, status: 'Approved' | 'Rejected' | 'Hold', reason?: string) {
+    if (status !== 'Approved' && status !== 'Rejected' && status !== 'Hold') throw new Error('Invalid owner request status.');
+    const current = db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id);
+    if (!current || current.isDeleted) return null;
     const patch: Partial<OwnerRequest> = { status };
     if (reason) patch.message = reason; // Storing reject reason in message for now
     return db.update<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id, patch);
