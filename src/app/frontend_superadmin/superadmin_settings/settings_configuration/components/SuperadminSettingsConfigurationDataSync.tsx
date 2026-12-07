@@ -1,11 +1,11 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminSettingsDataSync component.
+// RESPONSIBILITY: Renders the SuperadminSettingsConfigurationDataSync component.
 import React from 'react';
 import { Database, Download, Upload, AlertTriangle } from 'lucide-react';
 
-import type { SuperAdminSettingsDataSyncProps } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperAdminSettings.types';
+import type { SuperadminSettingsConfigurationDataSyncProps } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
 
-export const SuperAdminSettingsDataSync: React.FC<SuperAdminSettingsDataSyncProps> = ({ handleExport, handleImport, isImporting }) => {
+export const SuperadminSettingsConfigurationDataSync: React.FC<SuperadminSettingsConfigurationDataSyncProps> = ({ handleExport, handleImport, isImporting }) => {
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm mt-8">
       <div className="bg-page border-b border p-4 flex items-center gap-2">

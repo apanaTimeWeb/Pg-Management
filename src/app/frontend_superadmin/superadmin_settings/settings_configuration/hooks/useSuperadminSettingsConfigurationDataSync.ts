@@ -1,5 +1,5 @@
 // @ts-nocheck
-// DATA FLOW: [AI_TODO: Document data flow direction for SuperadminUseSuperAdminSettingsDataSync.ts]
+// DATA FLOW: [AI_TODO: Document data flow direction for useSuperadminSettingsConfigurationDataSync.ts]
 'use client';
 
 import { useState } from 'react';
@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 
 import { settingsApi } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/api/SuperadminSettings';
 
-export function SuperadminUseSuperAdminSettingsDataSync() {
+export function useSuperadminSettingsConfigurationDataSync() {
   const [isImporting, setIsImporting] = useState(false);
   
 

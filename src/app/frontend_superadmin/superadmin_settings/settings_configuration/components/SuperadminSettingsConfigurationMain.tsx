@@ -10,7 +10,7 @@ import { SuperadminSettingsConfigurationNotificationsPreview } from '@/app/front
 import { SuperadminSettingsConfigurationSecurityPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationSecurityPreview';
 import { SuperadminSettingsConfigurationStoragePreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationStoragePreview';
 
-export function SuperadminGlobalConfigMain() {
+export function SuperadminSettingsConfigurationMain() {
   const searchParams = useSearchParams();
   const tabQuery = searchParams?.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'platform');

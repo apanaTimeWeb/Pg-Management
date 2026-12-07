@@ -17,17 +17,17 @@ Platform settings is part of the Superadmin role. Existing UI evidence: Platform
 
 ### Physical source inventory
 - `api/SuperadminSettings.ts`
-- `components/SuperAdminSettingsDataSync.tsx`
-- `components/SuperAdminSettingsForm.tsx`
-- `components/SuperAdminSettingsHeader.tsx`
-- `components/SuperadminGlobalConfigMain.tsx`
+- `components/SuperadminSettingsConfigurationDataSync.tsx`
+- `components/SuperadminSettingsConfigurationForm.tsx`
+- `components/SuperadminSettingsConfigurationHeader.tsx`
+- `components/SuperadminSettingsConfigurationMain.tsx`
 - `config/superadmin_settings_configuration.url_config.ts`
 - `error.tsx`
-- `hooks/SuperadminUseSuperAdminSettingsData.ts`
-- `hooks/SuperadminUseSuperAdminSettingsDataSync.ts`
+- `hooks/useSuperadminSettingsConfigurationData.ts`
+- `hooks/useSuperadminSettingsConfigurationDataSync.ts`
 - `loading.tsx`
 - `page.tsx`
-- `types/SuperAdminSettings.types.ts`
+- `types/SuperadminSettingsConfiguration.types.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -35,10 +35,10 @@ Route: `/frontend_superadmin/superadmin_settings/settings_configuration`.
 
 Observed capabilities: Platform defaults; PG settings; notification rules; security policy; storage
 
-- `components/SuperAdminSettingsDataSync.tsx`
-- `components/SuperAdminSettingsForm.tsx`
-- `components/SuperAdminSettingsHeader.tsx`
-- `components/SuperadminGlobalConfigMain.tsx`
+- `components/SuperadminSettingsConfigurationDataSync.tsx`
+- `components/SuperadminSettingsConfigurationForm.tsx`
+- `components/SuperadminSettingsConfigurationHeader.tsx`
+- `components/SuperadminSettingsConfigurationMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
@@ -51,7 +51,7 @@ Canonical route contract: `config/superadmin_settings_configuration.url_config.t
 
 ## 5. Query Key Registry & Server State
 
-Existing hooks: `hooks/SuperadminUseSuperAdminSettingsData.ts`, `hooks/SuperadminUseSuperAdminSettingsDataSync.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
+Existing hooks: `hooks/useSuperadminSettingsConfigurationData.ts`, `hooks/useSuperadminSettingsConfigurationDataSync.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
 
 ## 6. Mutation Inventory & Lifecycle Operations
 

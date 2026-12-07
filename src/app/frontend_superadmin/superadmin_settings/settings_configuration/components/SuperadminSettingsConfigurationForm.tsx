@@ -1,11 +1,11 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminSettingsForm component.
+// RESPONSIBILITY: Renders the SuperadminSettingsConfigurationForm component.
 import React from 'react';
 import { ShieldAlert, Clock, Smartphone, Info, Save } from 'lucide-react';
 
-import type { SuperAdminSettingsFormProps } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperAdminSettings.types';
+import type { SuperadminSettingsConfigurationFormProps } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
 
-export const SuperAdminSettingsForm: React.FC<SuperAdminSettingsFormProps> = ({ settings, setSettings, handleSave, saving }) => {
+export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsConfigurationFormProps> = ({ settings, setSettings, handleSave, saving }) => {
   return (
     <form onSubmit={handleSave} className="space-y-6">
       {/* Security & Access */}

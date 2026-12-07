@@ -1,5 +1,5 @@
 // @ts-nocheck
-export interface SuperAdminSettingsData {
+export interface SuperadminSettingsConfigurationData {
   id: string;
   otpEnabled: boolean;
   defaultNightEntryTime: string;
@@ -14,16 +14,16 @@ export interface SuperAdminSettingsData {
   isDeleted: boolean;
 }
 
-export interface SuperAdminSettingsHeaderProps {}
+export interface SuperadminSettingsConfigurationHeaderProps {}
 
-export interface SuperAdminSettingsFormProps {
-  settings: SuperAdminSettingsData;
-  setSettings: (settings: SuperAdminSettingsData) => void;
+export interface SuperadminSettingsConfigurationFormProps {
+  settings: SuperadminSettingsConfigurationData;
+  setSettings: (settings: SuperadminSettingsConfigurationData) => void;
   handleSave: (e: React.FormEvent) => void;
   saving: boolean;
 }
 
-export interface SuperAdminSettingsDataSyncProps {
+export interface SuperadminSettingsConfigurationDataSyncProps {
   handleExport: () => void;
   handleImport: (e: React.ChangeEvent<HTMLInputElement>) => void;
   isImporting: boolean;
