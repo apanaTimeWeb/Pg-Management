@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Property portfolio is part of the Superadmin role. Existing UI evidence: All PGs; pending; suspended/expired; archived; onboarding; details. Existing generic route and PG management component retained; status filters are not automatically independent aggregates. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `api/SuperadminPricing.ts`
+- `api/superadmin_properties_portfolio.api.ts`
 - `components/SuperadminPropertiesPortfolioMain.tsx`
 - `config/superadmin_properties_portfolio.url_config.ts`
 - `page.tsx`
@@ -36,7 +36,7 @@ Domain entry: `/frontend_superadmin/superadmin_properties`. Canonical route: `/f
 
 ## 4. API Contract & UI Data Requirements
 
-Canonical route contract: `config/superadmin_properties_portfolio.url_config.ts`. Existing local adapter files: `api/SuperadminPricing.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
+Canonical route contract: `config/superadmin_properties_portfolio.url_config.ts`. Existing local adapter files: `api/superadmin_properties_portfolio.api.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
 
 ## 5. Query Key Registry & Server State
 
