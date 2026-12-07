@@ -15,6 +15,12 @@ portability_score: "NOT_VERIFIED/8"
 
 Identity management is part of the Superadmin role. Existing UI evidence: Residents; managers; cooks; verification queue; restricted accounts; user profile. Existing user status/role filters; authoritative identity and permission API unverified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Route page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; it passes the first tab value as an explicit optional string. Existing workspace/archive selection is unchanged.
+- `SuperadminUsersDirectoryHostInput` in `contracts/host-stubs.d.ts` is the workspace and preview input. Existing view selection, default all-user fixture filter, debounced search and detail selection reset remain local. No Next navigation hook is required inside the workspace/harness.
+- React, lucide-react and Next.js (page only for routing) retain their package types. Host CSS tokens remain the theme contract. Fixtures are not authoritative user records; verified user API, tenant scope, mutations and authorization remain CONTRACT_MISSING.
+
 ### Physical source inventory
 - `components/SuperadminUsersDirectoryMain.tsx`
 - `config/superadmin_users_directory.url_config.ts`
@@ -99,7 +105,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminUsersDirectoryPreviewHarness.tsx`. Regression test: `tests/SuperadminUsersDirectoryPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_users/users_directory/tests/SuperadminUsersDirectoryPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; Next.js navigation is supplied by a test-only route shim.  No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminUsersDirectoryPreviewHarness.tsx`. Regression test: `tests/SuperadminUsersDirectoryPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_users/users_directory/tests/SuperadminUsersDirectoryPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; Route selection is injected through the typed host input; no navigation mock is needed.  No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
