@@ -1,18 +1,18 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminTicketsTable component.
+// RESPONSIBILITY: Renders the SuperadminTicketsHelpdeskTable component.
 import React from 'react';
 import { Search } from 'lucide-react';
 
 import { StatusBadge } from '@/components/ui/statusBadgeConfig';
 import { Pagination } from '@/components/ui/Pagination';
-import { type SuperAdminTicketsTableProps, type SuperAdminTicket } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperAdminTickets.types';
+import { type SuperadminTicketsHelpdeskTableProps, type SuperadminTicketsHelpdeskTicket } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';
 
 const PriorityBadge = ({ p }: { p: string }) => {
   const color = p === 'High' ? 'text-danger' : p === 'Medium' ? 'text-warning' : 'text-success';
   return <span className={`text-[12px] font-medium ${color}`}>{p}</span>;
 };
 
-export const SuperAdminTicketsTable: React.FC<SuperAdminTicketsTableProps> = ({
+export const SuperadminTicketsHelpdeskTable: React.FC<SuperadminTicketsHelpdeskTableProps> = ({
   tickets,
   owners,
   loading,
@@ -63,7 +63,7 @@ export const SuperAdminTicketsTable: React.FC<SuperAdminTicketsTableProps> = ({
                 </td>
               </tr>
             ) : (
-              tickets.map((t: SuperAdminTicket) => {
+              tickets.map((t: SuperadminTicketsHelpdeskTicket) => {
                 const owner = owners.find(o => o.id === t.ownerId);
                 return (
                   <tr key={t.id} className="h-12 even:bg-page hover:bg-[var(--primary-subtle)] transition-colors">

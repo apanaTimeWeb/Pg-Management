@@ -1,15 +1,15 @@
 // @ts-nocheck
-// DATA FLOW: [AI_TODO: Document data flow direction for SuperadminUseSuperAdminTicketsActions.ts]
+// DATA FLOW: [AI_TODO: Document data flow direction for useSuperadminTicketsHelpdeskActions.ts]
 'use client';
 
 import { useState } from 'react';
 
 import { ticketsApi } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/api/SuperadminTickets';
-import { DEFAULT_CREATE_TICKET_FORM_DATA } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/utils/SuperAdminTickets.constants';
+import { DEFAULT_CREATE_TICKET_FORM_DATA } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/utils/SuperadminTicketsHelpdesk.constants';
 
-import type { CreateTicketFormData } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperAdminTickets.types';
+import type { CreateTicketFormData } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';
 
-export function SuperadminUseSuperAdminTicketsActions(refetch: () => void) {
+export function useSuperadminTicketsHelpdeskActions(refetch: () => void) {
   const [createModal, setCreateModal] = useState(false);
   const [formData, setFormData] = useState<CreateTicketFormData>(DEFAULT_CREATE_TICKET_FORM_DATA);
 

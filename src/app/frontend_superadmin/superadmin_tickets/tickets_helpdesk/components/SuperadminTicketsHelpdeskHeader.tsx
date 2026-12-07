@@ -1,11 +1,11 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminTicketsHeader component.
+// RESPONSIBILITY: Renders the SuperadminTicketsHelpdeskHeader component.
 import React from 'react';
 import { Plus } from 'lucide-react';
 
-import type { SuperAdminTicketsHeaderProps } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperAdminTickets.types';
+import type { SuperadminTicketsHelpdeskHeaderProps } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';
 
-export const SuperAdminTicketsHeader: React.FC<SuperAdminTicketsHeaderProps> = ({ onCreateClick }) => {
+export const SuperadminTicketsHelpdeskHeader: React.FC<SuperadminTicketsHelpdeskHeaderProps> = ({ onCreateClick }) => {
   return (
     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-border pb-6">
       <div>

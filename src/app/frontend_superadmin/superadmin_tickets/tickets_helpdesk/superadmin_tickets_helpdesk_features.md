@@ -17,20 +17,20 @@ Support helpdesk is part of the Superadmin role. Existing UI evidence: Ticket li
 
 ### Physical source inventory
 - `api/SuperadminTickets.ts`
-- `components/SuperAdminTicketsCreateModal.tsx`
-- `components/SuperAdminTicketsHeader.tsx`
-- `components/SuperAdminTicketsTable.tsx`
-- `components/SuperadminSupportHelpdeskMain.tsx`
+- `components/SuperadminTicketsHelpdeskCreateModal.tsx`
+- `components/SuperadminTicketsHelpdeskHeader.tsx`
+- `components/SuperadminTicketsHelpdeskTable.tsx`
+- `components/SuperadminTicketsHelpdeskMain.tsx`
 - `config/superadmin_tickets_helpdesk.url_config.ts`
 - `error.tsx`
-- `hooks/SuperadminUseSuperAdminTicketsActions.ts`
-- `hooks/SuperadminUseSuperAdminTicketsData.ts`
+- `hooks/useSuperadminTicketsHelpdeskActions.ts`
+- `hooks/useSuperadminTicketsHelpdeskData.ts`
 - `loading.tsx`
 - `mocks/superadmin_tickets_helpdesk_mock_owners.ts`
 - `mocks/superadmin_tickets_helpdesk_mock_tickets.ts`
 - `page.tsx`
-- `types/SuperAdminTickets.types.ts`
-- `utils/SuperAdminTickets.constants.ts`
+- `types/SuperadminTicketsHelpdesk.types.ts`
+- `utils/SuperadminTicketsHelpdesk.constants.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -38,10 +38,10 @@ Route: `/frontend_superadmin/superadmin_tickets/tickets_helpdesk`.
 
 Observed capabilities: Ticket list; categories/status filters; detail; creation and actions
 
-- `components/SuperAdminTicketsCreateModal.tsx`
-- `components/SuperAdminTicketsHeader.tsx`
-- `components/SuperAdminTicketsTable.tsx`
-- `components/SuperadminSupportHelpdeskMain.tsx`
+- `components/SuperadminTicketsHelpdeskCreateModal.tsx`
+- `components/SuperadminTicketsHelpdeskHeader.tsx`
+- `components/SuperadminTicketsHelpdeskTable.tsx`
+- `components/SuperadminTicketsHelpdeskMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
@@ -54,7 +54,7 @@ Canonical route contract: `config/superadmin_tickets_helpdesk.url_config.ts`. Ex
 
 ## 5. Query Key Registry & Server State
 
-Existing hooks: `hooks/SuperadminUseSuperAdminTicketsActions.ts`, `hooks/SuperadminUseSuperAdminTicketsData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
+Existing hooks: `hooks/useSuperadminTicketsHelpdeskActions.ts`, `hooks/useSuperadminTicketsHelpdeskData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
 
 ## 6. Mutation Inventory & Lifecycle Operations
 

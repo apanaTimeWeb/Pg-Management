@@ -1,5 +1,5 @@
 // @ts-nocheck
-export interface SuperAdminTicket {
+export interface SuperadminTicketsHelpdeskTicket {
   id: string;
   title: string;
   description: string;
@@ -27,12 +27,12 @@ export interface CreateTicketFormData {
 }
 
 // Component Props Interfaces
-export interface SuperAdminTicketsHeaderProps {
+export interface SuperadminTicketsHelpdeskHeaderProps {
   onCreateClick: () => void;
 }
 
-export interface SuperAdminTicketsTableProps {
-  tickets: SuperAdminTicket[];
+export interface SuperadminTicketsHelpdeskTableProps {
+  tickets: SuperadminTicketsHelpdeskTicket[];
   owners: TicketOwnerContext[];
   loading: boolean;
   search: string;
@@ -43,7 +43,7 @@ export interface SuperAdminTicketsTableProps {
   onStatusChange: (id: string, newStatus: string) => void;
 }
 
-export interface SuperAdminTicketsCreateModalProps {
+export interface SuperadminTicketsHelpdeskCreateModalProps {
   isOpen: boolean;
   onClose: () => void;
   owners: TicketOwnerContext[];

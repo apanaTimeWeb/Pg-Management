@@ -1,10 +1,10 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminTicketsCreateModal component.
+// RESPONSIBILITY: Renders the SuperadminTicketsHelpdeskCreateModal component.
 import React from 'react';
 
-import type { SuperAdminTicketsCreateModalProps } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperAdminTickets.types';
+import type { SuperadminTicketsHelpdeskCreateModalProps } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';
 
-export const SuperAdminTicketsCreateModal: React.FC<SuperAdminTicketsCreateModalProps> = ({
+export const SuperadminTicketsHelpdeskCreateModal: React.FC<SuperadminTicketsHelpdeskCreateModalProps> = ({
   isOpen,
   onClose,
   owners,

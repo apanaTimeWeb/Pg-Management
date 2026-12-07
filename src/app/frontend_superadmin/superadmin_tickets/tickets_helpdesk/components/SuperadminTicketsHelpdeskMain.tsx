@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import { Ticket, Search, Filter, Plus, MessageSquare, Paperclip, MoreVertical, AlertCircle, CheckCircle, Clock, User, Send, ArrowRightCircle } from 'lucide-react';
 
-export function SuperadminSupportHelpdeskMain() {
+export function SuperadminTicketsHelpdeskMain() {
   const [activeTab, setActiveTab] = useState('all');
   const [search, setSearch] = useState('');
   const [selectedTicket, setSelectedTicket] = useState<any | null>(null);
