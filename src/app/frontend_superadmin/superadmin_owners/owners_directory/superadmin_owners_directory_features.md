@@ -137,3 +137,8 @@ Source checkpoint `d8e14a87ee14ba7841a75f3412777c62c826a0f4`: 14 executable busi
 - `components/SuperadminOwnersDirectorySelected.tsx`
 
 This user-approved static-only continuation does not execute runtime tests or build. The local preview harness remains, while complete standalone host contracts, canonical MSW transport coverage and backend lifecycle alignment are not established. See role-level PHASE_2_STATIC_HANDOFF.md for measured evidence and outstanding source findings.
+
+
+## Residual repair 7A
+
+Existing owner-request create adapter now retains explicitly declared source input fields instead of discarding the submitted payload. Lifecycle metadata remains adapter-owned. Existing Owner role caller of updateStatus is untouched. Browser storage and server authorization remain P0; this repair is local data-integrity only. Regression test authored, not executed.
