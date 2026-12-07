@@ -1,9 +1,7 @@
-// @ts-nocheck
-// Central repository for all hardcoded mock data used across the Superadmin module.
-// All fields are aligned to match their respective TypeScript interfaces exactly.
+// Existing capability-owned demonstration records, not a backend DTO.
+import type { SuperAdminAuditLog } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperadminAuditLogs.types';
 
-// Matches: OwnerDirectoryItem (which extends OwnerProfile + BaseEntity)
-export const MOCK_AUDIT_LOGS = [
+export const MOCK_AUDIT_LOGS: SuperAdminAuditLog[] = [
   {
     id: 'log1',
     action: 'OWNER_REQUEST_APPROVED',

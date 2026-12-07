@@ -1,9 +1,7 @@
-// @ts-nocheck
-// Central repository for all hardcoded mock data used across the Superadmin module.
-// All fields are aligned to match their respective TypeScript interfaces exactly.
+// Existing capability-owned demonstration records, not a backend DTO.
+import type { SuperadminPlansSubscriptionsPlan } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
 
-// Matches: OwnerDirectoryItem (which extends OwnerProfile + BaseEntity)
-export const MOCK_PLANS = [
+export const MOCK_PLANS: SuperadminPlansSubscriptionsPlan[] = [
   {
     id: 'p1',
     name: 'Basic',

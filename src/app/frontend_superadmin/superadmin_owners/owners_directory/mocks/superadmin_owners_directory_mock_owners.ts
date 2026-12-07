@@ -1,9 +1,7 @@
-// @ts-nocheck
-// Central repository for all hardcoded mock data used across the Superadmin module.
-// All fields are aligned to match their respective TypeScript interfaces exactly.
+// Existing capability-owned demonstration records, not a backend DTO.
+import type { OwnerDirectoryItem } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectory.types';
 
-// Matches: OwnerDirectoryItem (which extends OwnerProfile + BaseEntity)
-export const MOCK_OWNERS = [
+export const MOCK_OWNERS: OwnerDirectoryItem[] = [
   {
     id: '1',
     userId: 'user1',

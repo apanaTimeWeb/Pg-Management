@@ -1,4 +1,3 @@
-// @ts-nocheck
 // DATA FLOW: Mock data → useState → filter/paginate → UI
 'use client';
 
@@ -7,7 +6,7 @@ import { MOCK_AUDIT_LOGS } from '@/app/frontend_superadmin/superadmin_audit/audi
 import type { SuperAdminAuditLog } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/types/SuperadminAuditLogs.types';
 
 export function useSuperadminAuditLogsData() {
-  const [logs] = useState<SuperAdminAuditLog[]>(MOCK_AUDIT_LOGS as SuperAdminAuditLog[]);
+  const [logs] = useState<SuperAdminAuditLog[]>(MOCK_AUDIT_LOGS);
   const [loading] = useState(false);
 
   // Filters
@@ -38,8 +37,9 @@ export function useSuperadminAuditLogsData() {
     return true;
   });
 
-  const totalPages = Math.ceil(filtered.length / itemsPerPage);
-  const paginatedData = filtered.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
+  const visiblePage = Math.max(1, Math.min(currentPage, totalPages));
+  const paginatedData = filtered.slice((visiblePage - 1) * itemsPerPage, visiblePage * itemsPerPage);
 
   return {
     loading,
@@ -47,7 +47,7 @@ export function useSuperadminAuditLogsData() {
     setSearch,
     roleFilter,
     setRoleFilter,
-    currentPage,
+    currentPage: visiblePage,
     setCurrentPage,
     totalPages,
     paginatedData,

@@ -1,4 +1,3 @@
-// @ts-nocheck
 export interface SuperadminPlansSubscriptionsPlan {
   id: string;
   name: string;

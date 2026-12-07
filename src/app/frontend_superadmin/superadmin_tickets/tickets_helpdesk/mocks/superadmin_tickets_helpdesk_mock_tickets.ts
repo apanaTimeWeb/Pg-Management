@@ -1,9 +1,7 @@
-// @ts-nocheck
-// Central repository for all hardcoded mock data used across the Superadmin module.
-// All fields are aligned to match their respective TypeScript interfaces exactly.
+// Existing capability-owned demonstration records, not a backend DTO.
+import type { SuperadminTicketsHelpdeskTicket } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/types/SuperadminTicketsHelpdesk.types';
 
-// Matches: OwnerDirectoryItem (which extends OwnerProfile + BaseEntity)
-export const MOCK_TICKETS = [
+export const MOCK_TICKETS: SuperadminTicketsHelpdeskTicket[] = [
   {
     id: 't1',
     title: 'Payment Gateway Issue',

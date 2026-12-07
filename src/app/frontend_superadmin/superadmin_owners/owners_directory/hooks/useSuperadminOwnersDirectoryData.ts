@@ -1,4 +1,3 @@
-// @ts-nocheck
 // DATA FLOW: Mock data → useState → filter/search/paginate → UI
 'use client';
 
@@ -8,7 +7,7 @@ import { ITEMS_PER_PAGE } from '@/app/frontend_superadmin/superadmin_owners/owne
 import type { OwnerDirectoryItem, OwnerStatus } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectory.types';
 
 export function useSuperadminOwnersDirectoryData() {
-  const [owners] = useState<OwnerDirectoryItem[]>(MOCK_OWNERS as unknown as OwnerDirectoryItem[]);
+  const [owners] = useState<OwnerDirectoryItem[]>(MOCK_OWNERS);
   const [loading] = useState(false);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<OwnerStatus>('All');
@@ -32,8 +31,9 @@ export function useSuperadminOwnersDirectoryData() {
     return true;
   });
 
-  const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
-  const paginatedData = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+  const visiblePage = Math.max(1, Math.min(currentPage, totalPages));
+  const paginatedData = filtered.slice((visiblePage - 1) * ITEMS_PER_PAGE, visiblePage * ITEMS_PER_PAGE);
 
   return {
     owners: paginatedData,
@@ -42,7 +42,7 @@ export function useSuperadminOwnersDirectoryData() {
     setSearch,
     statusFilter,
     setStatusFilter,
-    currentPage,
+    currentPage: visiblePage,
     totalPages,
     setCurrentPage,
     refetch: () => {},

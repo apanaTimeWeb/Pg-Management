@@ -1,4 +1,3 @@
-// @ts-nocheck
 export interface SuperadminTicketsHelpdeskTicket {
   id: string;
   title: string;
