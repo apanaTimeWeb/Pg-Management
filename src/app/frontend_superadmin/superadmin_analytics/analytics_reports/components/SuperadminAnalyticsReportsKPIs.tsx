@@ -1,11 +1,11 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminAnalyticsKPIs component.
+// RESPONSIBILITY: Renders the SuperadminAnalyticsReportsKPIs component.
 import React from 'react';
 import { TrendingUp, Users, Activity, CreditCard, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 
-import type { SuperAdminAnalyticsKPIsProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperAdminAnalytics.types';
+import type { SuperadminAnalyticsReportsKPIsProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
 
-export const SuperAdminAnalyticsKPIs: React.FC<SuperAdminAnalyticsKPIsProps> = ({ stats }) => {
+export const SuperadminAnalyticsReportsKPIs: React.FC<SuperadminAnalyticsReportsKPIsProps> = ({ stats }) => {
   const kpis = [
     { label: 'Network MRR', value: `₹${(stats.mrr/100000).toFixed(2)}L`, trend: '+12.5%', isUp: true, icon: CreditCard, color: 'text-success' },
     { label: 'Platform Occupancy', value: `${stats.occupancyPercentage}%`, trend: '+2.1%', isUp: true, icon: Activity, color: 'text-primary' },

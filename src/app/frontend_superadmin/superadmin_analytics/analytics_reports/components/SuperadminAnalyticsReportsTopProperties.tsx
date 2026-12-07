@@ -1,11 +1,11 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminAnalyticsTopProperties component.
+// RESPONSIBILITY: Renders the SuperadminAnalyticsReportsTopProperties component.
 import React from 'react';
 import { Building2 } from 'lucide-react';
 
-import type { SuperAdminAnalyticsTopPropertiesProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperAdminAnalytics.types';
+import type { SuperadminAnalyticsReportsTopPropertiesProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
 
-export const SuperAdminAnalyticsTopProperties: React.FC<SuperAdminAnalyticsTopPropertiesProps> = () => {
+export const SuperadminAnalyticsReportsTopProperties: React.FC<SuperadminAnalyticsReportsTopPropertiesProps> = () => {
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] shadow-sm overflow-hidden">
       <div className="p-4 border-b border bg-card">

@@ -1,13 +1,13 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminAnalyticsCharts component.
+// RESPONSIBILITY: Renders the SuperadminAnalyticsReportsCharts component.
 import React from 'react';
 
 import { AreaChart } from '@/components/ui/charts/AreaChart';
 import { DonutChart } from '@/components/ui/charts/DonutChart';
 
-import type { SuperAdminAnalyticsChartsProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperAdminAnalytics.types';
+import type { SuperadminAnalyticsReportsChartsProps } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/types/SuperadminAnalyticsReports.types';
 
-export const SuperAdminAnalyticsCharts: React.FC<SuperAdminAnalyticsChartsProps> = ({ revenueData, planData }) => {
+export const SuperadminAnalyticsReportsCharts: React.FC<SuperadminAnalyticsReportsChartsProps> = ({ revenueData, planData }) => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Revenue Trend Chart */}

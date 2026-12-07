@@ -10,7 +10,7 @@ import { SuperadminAnalyticsReportsSubscriptionPreview } from '@/app/frontend_su
 import { SuperadminAnalyticsReportsFinancialPreview } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/components/SuperadminAnalyticsReportsFinancialPreview';
 import { SuperadminAnalyticsReportsOperationalPreview } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/components/SuperadminAnalyticsReportsOperationalPreview';
 
-export function SuperadminAnalyticsMain() {
+export function SuperadminAnalyticsReportsMain() {
   const searchParams = useSearchParams();
   const tabQuery = searchParams?.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'pg');

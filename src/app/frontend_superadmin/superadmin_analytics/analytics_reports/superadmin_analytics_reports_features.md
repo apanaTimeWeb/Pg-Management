@@ -16,19 +16,19 @@ portability_score: "NOT_VERIFIED/8"
 Platform analytics is part of the Superadmin role. Existing UI evidence: PG reports; user reports; subscription reports; financial reports; operations reports. Existing component and mock dashboard statistics; reporting API not verified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `components/SuperAdminAnalyticsCharts.tsx`
-- `components/SuperAdminAnalyticsHeader.tsx`
-- `components/SuperAdminAnalyticsKPIs.tsx`
-- `components/SuperAdminAnalyticsTopProperties.tsx`
-- `components/SuperadminAnalyticsMain.tsx`
+- `components/SuperadminAnalyticsReportsCharts.tsx`
+- `components/SuperadminAnalyticsReportsHeader.tsx`
+- `components/SuperadminAnalyticsReportsKPIs.tsx`
+- `components/SuperadminAnalyticsReportsTopProperties.tsx`
+- `components/SuperadminAnalyticsReportsMain.tsx`
 - `config/superadmin_analytics_reports.url_config.ts`
 - `error.tsx`
-- `hooks/SuperadminUseSuperAdminAnalyticsData.ts`
+- `hooks/useSuperadminAnalyticsReportsData.ts`
 - `loading.tsx`
 - `mocks/superadmin_analytics_reports_mock_dashboard_stats.ts`
 - `page.tsx`
-- `types/SuperAdminAnalytics.types.ts`
-- `utils/SuperAdminAnalytics.constants.ts`
+- `types/SuperadminAnalyticsReports.types.ts`
+- `utils/SuperadminAnalyticsReports.constants.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -36,11 +36,11 @@ Route: `/frontend_superadmin/superadmin_analytics/analytics_reports`.
 
 Observed capabilities: PG reports; user reports; subscription reports; financial reports; operations reports
 
-- `components/SuperAdminAnalyticsCharts.tsx`
-- `components/SuperAdminAnalyticsHeader.tsx`
-- `components/SuperAdminAnalyticsKPIs.tsx`
-- `components/SuperAdminAnalyticsTopProperties.tsx`
-- `components/SuperadminAnalyticsMain.tsx`
+- `components/SuperadminAnalyticsReportsCharts.tsx`
+- `components/SuperadminAnalyticsReportsHeader.tsx`
+- `components/SuperadminAnalyticsReportsKPIs.tsx`
+- `components/SuperadminAnalyticsReportsTopProperties.tsx`
+- `components/SuperadminAnalyticsReportsMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
@@ -53,7 +53,7 @@ Canonical route contract: `config/superadmin_analytics_reports.url_config.ts`. N
 
 ## 5. Query Key Registry & Server State
 
-Existing hooks: `hooks/SuperadminUseSuperAdminAnalyticsData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
+Existing hooks: `hooks/useSuperadminAnalyticsReportsData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
 
 ## 6. Mutation Inventory & Lifecycle Operations
 

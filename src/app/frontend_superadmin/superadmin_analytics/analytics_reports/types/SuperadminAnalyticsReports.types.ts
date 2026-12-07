@@ -1,5 +1,5 @@
 // @ts-nocheck
-export interface SuperAdminAnalyticsStats {
+export interface SuperadminAnalyticsReportsStats {
   activeOwnersCount: number;
   pendingRequestsCount: number;
   activePropertiesCount: number;
@@ -13,17 +13,17 @@ export interface SuperAdminAnalyticsStats {
   ownersByPlan: Array<{ plan: string; count: number }>;
 }
 
-export interface SuperAdminAnalyticsHeaderProps {}
+export interface SuperadminAnalyticsReportsHeaderProps {}
 
-export interface SuperAdminAnalyticsKPIsProps {
-  stats: SuperAdminAnalyticsStats;
+export interface SuperadminAnalyticsReportsKPIsProps {
+  stats: SuperadminAnalyticsReportsStats;
 }
 
-export interface SuperAdminAnalyticsChartsProps {
+export interface SuperadminAnalyticsReportsChartsProps {
   revenueData: Array<{ month: string; revenue: number }>;
   planData: Array<{ name: string; value: number }>;
 }
 
-export interface SuperAdminAnalyticsTopPropertiesProps {
+export interface SuperadminAnalyticsReportsTopPropertiesProps {
   // We can pass real data later, but for now we render the mock table.
 }
