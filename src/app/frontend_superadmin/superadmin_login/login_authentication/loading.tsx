@@ -1,4 +1,3 @@
-// @ts-nocheck
 export default function Loading() {
-  return <div className="p-8 animate-pulse text-secondary">Loading...</div>;
+  return <div role="status" aria-label="Loading workspace" className="p-8 motion-safe:animate-pulse text-secondary">Loading...</div>;
 }
