@@ -117,3 +117,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_master_data/master_data_
 ## 22. Deliverables & Version History
 
 2026-12-07: source-preserving directory migration. Portability score: NOT_VERIFIED / 8. No release or final ZIP claim.
+
+
+### Batch 5 local catalog form validation
+
+The existing name and code required markers, 2–4 character code hint, and unique identifier requirement now drive RHF/Zod validation. Codes normalize to uppercase and local category duplicates are rejected against all records (not just filtered rows). No server uniqueness or persistence claim. Modal labels and inline errors are linked; existing local deletion confirmation remains, with full shared confirmation/focus management pending. Tests authored, not executed.
