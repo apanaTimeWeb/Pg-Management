@@ -68,7 +68,7 @@ export function SuperadminUsersDirectoryTable({activeTab,filteredUsers,onSelect,
                         <div className="flex items-center justify-end gap-2">
                           <button onClick={() => onSelect(usr)} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg transition-colors tooltip" title="View Profile"><Eye className="w-4 h-4" /></button>
                           <div className="relative group/menu">
-                            <button className="p-1.5 text-secondary hover:bg-bg-page rounded-lg transition-colors"><MoreVertical className="w-4 h-4" /></button>
+                            <button disabled type="button" title="Unavailable: verified service or workflow required" className="p-1.5 text-secondary hover:bg-bg-page rounded-lg transition-colors"><MoreVertical className="w-4 h-4" /></button>
                             {/* Dropdown Menu */}
                             <div className="absolute right-0 mt-2 w-48 bg-card border border-border/50 rounded-xl shadow-xl opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible transition-all z-50">
                               <div className="p-2 space-y-1">

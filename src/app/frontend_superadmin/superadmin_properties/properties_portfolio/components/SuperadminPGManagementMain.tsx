@@ -42,7 +42,7 @@ export function SuperadminPGManagementMain() {
             </p>
           </div>
           <div className="flex gap-3">
-            <button className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/30 transition-colors flex items-center gap-2">
+            <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/30 transition-colors flex items-center gap-2">
               <Download className="w-5 h-5" /> Export Data
             </button>
             <button onClick={() => router.push(SUPERADMIN_PROPERTIES_ONBOARDING_ROUTES.root)} className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2">
@@ -85,7 +85,7 @@ export function SuperadminPGManagementMain() {
                   <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
                   <input type="search" aria-label="Search properties" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Search PG name, code, owner, city..." className="pl-9 pr-4 py-2 w-72 bg-card border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
                 </div>
-                <button className="p-2 border border-border/50 bg-card rounded-xl text-secondary hover:text-primary transition-colors tooltip" title="Advanced Filter"><Filter className="w-4 h-4" /></button>
+                <button disabled type="button" className="p-2 border border-border/50 bg-card rounded-xl text-secondary hover:text-primary transition-colors tooltip" title="Advanced Filter"><Filter className="w-4 h-4" /></button>
               </div>
             </div>
 
@@ -143,31 +143,31 @@ export function SuperadminPGManagementMain() {
                         <div className="flex items-center justify-end gap-2">
                           <button onClick={() => setSelectedPG(pg)} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg transition-colors tooltip" title="Open PG Details Dashboard"><Eye className="w-4 h-4" /></button>
                           <div className="relative group/menu">
-                            <button className="p-1.5 text-secondary hover:bg-bg-page rounded-lg transition-colors"><MoreVertical className="w-4 h-4" /></button>
+                            <button disabled type="button" title="Unavailable: verified service or workflow required" className="p-1.5 text-secondary hover:bg-bg-page rounded-lg transition-colors"><MoreVertical className="w-4 h-4" /></button>
                             <div className="absolute right-0 mt-2 w-56 bg-card border border-border/50 rounded-xl shadow-xl opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible transition-all z-50">
                               <div className="p-2 space-y-1 text-left">
-                                <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><ArrowRightLeft className="w-4 h-4 text-info"/> Login as Admin</button>
+                                <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><ArrowRightLeft className="w-4 h-4 text-info"/> Login as Admin</button>
                                 {activeTab === 'pending' && (
                                   <>
-                                    <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success"/> Approve Registration</button>
-                                    <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><XCircle className="w-4 h-4 text-danger"/> Reject</button>
-                                    <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><FileText className="w-4 h-4 text-warning"/> Request Correction</button>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success"/> Approve Registration</button>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><XCircle className="w-4 h-4 text-danger"/> Reject</button>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><FileText className="w-4 h-4 text-warning"/> Request Correction</button>
                                   </>
                                 )}
                                 {(activeTab === 'all' || activeTab === 'suspended') && (
                                   <>
-                                    <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><Edit className="w-4 h-4 text-info"/> Edit PG Config</button>
-                                    {pg.status !== 'Active' && <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success"/> Unsuspend / Activate</button>}
-                                    {pg.status === 'Active' && <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><ShieldAlert className="w-4 h-4 text-danger"/> Suspend PG</button>}
-                                    <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><Package className="w-4 h-4 text-purple"/> View Subscription</button>
-                                    <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><History className="w-4 h-4 text-secondary"/> Archive PG</button>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><Edit className="w-4 h-4 text-info"/> Edit PG Config</button>
+                                    {pg.status !== 'Active' && <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success"/> Unsuspend / Activate</button>}
+                                    {pg.status === 'Active' && <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><ShieldAlert className="w-4 h-4 text-danger"/> Suspend PG</button>}
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><Package className="w-4 h-4 text-purple"/> View Subscription</button>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><History className="w-4 h-4 text-secondary"/> Archive PG</button>
                                   </>
                                 )}
                                 {activeTab === 'archived' && (
                                    <>
-                                    <button className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><History className="w-4 h-4 text-info"/> Restore PG</button>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><History className="w-4 h-4 text-info"/> Restore PG</button>
                                     <div className="h-px w-full bg-border/50 my-1"></div>
-                                    <button className="w-full text-left px-3 py-2 text-sm font-bold text-danger hover:bg-danger-bg rounded-lg flex items-center gap-2"><Trash2 className="w-4 h-4 text-danger"/> Permanent Delete</button>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-danger hover:bg-danger-bg rounded-lg flex items-center gap-2"><Trash2 className="w-4 h-4 text-danger"/> Permanent Delete</button>
                                    </>
                                 )}
                               </div>
@@ -197,8 +197,8 @@ export function SuperadminPGManagementMain() {
                   <ChevronRight className="w-4 h-4 rotate-180" /> Back to Directory
                </button>
                <div className="flex gap-2">
-                  <button className="px-4 py-2 bg-info-bg text-info hover:bg-info-bg rounded-xl text-sm font-bold transition-colors flex items-center gap-2"><ArrowRightLeft className="w-4 h-4"/> Login as Owner</button>
-                  <button className="px-4 py-2 bg-theme-primary text-white hover:bg-theme-primary-hover shadow-md rounded-xl text-sm font-bold transition-colors flex items-center gap-2"><Edit className="w-4 h-4"/> Edit PG Config</button>
+                  <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-2 bg-info-bg text-info hover:bg-info-bg rounded-xl text-sm font-bold transition-colors flex items-center gap-2"><ArrowRightLeft className="w-4 h-4"/> Login as Owner</button>
+                  <button disabled type="button" title="Unavailable: verified service or workflow required" className="px-4 py-2 bg-theme-primary text-white hover:bg-theme-primary-hover shadow-md rounded-xl text-sm font-bold transition-colors flex items-center gap-2"><Edit className="w-4 h-4"/> Edit PG Config</button>
                </div>
             </div>
 
@@ -274,7 +274,7 @@ export function SuperadminPGManagementMain() {
                   {/* Quick Modules */}
                   <div className="col-span-1 md:col-span-2 grid grid-cols-2 gap-4">
                      {['Subscription & Payments', 'Organization Documents', 'Mess & Inventory', 'Complaints / Support'].map((mod, i) => (
-                        <button key={i} className="bg-bg-page border border-border/50 rounded-2xl p-4 flex flex-col items-center justify-center text-center hover:bg-card hover:border-theme-primary/50 transition-colors group">
+                        <button disabled type="button" title="Unavailable: verified service or workflow required" key={i} className="bg-bg-page border border-border/50 rounded-2xl p-4 flex flex-col items-center justify-center text-center hover:bg-card hover:border-theme-primary/50 transition-colors group">
                            <FileText className={`w-6 h-6 mb-2 ${i === 0 ? 'text-purple' : i === 1 ? 'text-warning' : i === 2 ? 'text-success' : 'text-danger'}`} />
                            <span className="text-xs font-bold text-primary group-hover:text-theme-primary transition-colors">{mod}</span>
                         </button>
@@ -290,8 +290,8 @@ export function SuperadminPGManagementMain() {
                         <p className="text-sm text-danger/80 font-medium mt-1">Reason: {selectedPG.suspendReason}. The owner and students cannot log into this PG.</p>
                      </div>
                      <div className="flex gap-3">
-                        <button className="bg-card border border-border/50 text-primary px-4 py-2 rounded-xl text-sm font-bold shadow-sm">Contact Owner</button>
-                        <button className="bg-success text-white px-4 py-2 rounded-xl text-sm font-bold shadow-md">Unsuspend Now</button>
+                        <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-card border border-border/50 text-primary px-4 py-2 rounded-xl text-sm font-bold shadow-sm">Contact Owner</button>
+                        <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-success text-white px-4 py-2 rounded-xl text-sm font-bold shadow-md">Unsuspend Now</button>
                      </div>
                   </div>
                )}

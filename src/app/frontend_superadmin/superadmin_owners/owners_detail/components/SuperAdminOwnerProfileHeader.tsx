@@ -26,7 +26,7 @@ export const SuperAdminOwnerProfileHeader: React.FC<{ data: Owner360Data }> = ({
             {(user?.status || 'UNKNOWN').toUpperCase()}
           </span>
           <span className="px-3 py-1 bg-primary-subtle text-primary border border-primary rounded-[var(--radius-full,999px)] text-[11px] font-semibold capitalize">
-            {((subscription as Record<string, unknown>)?.planId as string) || 'No Plan'} Plan
+            {subscription?.planId ?? 'Plan unavailable'} Plan
           </span>
         </div>
       </div>

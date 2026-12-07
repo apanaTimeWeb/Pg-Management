@@ -18,7 +18,7 @@ export const SuperAdminFeatureFlagsToolbar: React.FC<SuperAdminFeatureFlagsToolb
           className="w-full bg-input border border pl-9 pr-4 py-2 rounded-[var(--radius-md,8px)] text-sm text-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary motion-safe:transition-colors"
         />
       </div>
-      <button className="flex items-center gap-2 text-sm text-primary font-medium bg-primary-subtle px-4 py-2 rounded-[var(--radius-md,8px)] hover:bg-[rgba(99,102,241,0.2)] motion-safe:transition-colors">
+      <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 text-sm text-primary font-medium bg-primary-subtle px-4 py-2 rounded-[var(--radius-md,8px)] hover:bg-[rgba(99,102,241,0.2)] motion-safe:transition-colors">
         <Settings2 className="w-4 h-4"/> Global Defaults
       </button>
     </div>

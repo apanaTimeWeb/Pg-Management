@@ -24,7 +24,6 @@ export const SuperAdminOwnerProfileSidebar: React.FC<SidebarProps> = ({
   const handleNoteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onAddNote(note);
-    setNote('');
   };
 
   return (
@@ -75,7 +74,7 @@ export const SuperAdminOwnerProfileSidebar: React.FC<SidebarProps> = ({
           <textarea 
             className="w-full bg-input border border rounded-[var(--radius-md,8px)] p-3 text-primary text-sm focus:outline-none focus:border-primary resize-none"
             rows={3} 
-            placeholder="Add a note (saved to audit logs)..."
+            aria-label="Draft internal note" placeholder="Draft note (not saved in this preview)..."
             value={note} 
             onChange={e => setNote(e.target.value)} 
             required

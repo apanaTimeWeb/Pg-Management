@@ -24,13 +24,19 @@ export interface OwnerProfile extends BaseEntity {
   expectedBeds?: number;
 }
 
+// Presentation records describe only fields already rendered by the preview.
+// They are not server DTOs or persistence contracts.
+export interface Owner360PropertyPreview { id:string; name:string; city:string; managers:number; occupied:number; capacity:number; }
+export interface Owner360PaymentPreview { id:string; date:string; mode:string; amount:number; }
+export interface Owner360TicketPreview { id:string; issue:string; status:string; }
+export interface Owner360SubscriptionPreview { planId?:string; maxProperties?:number; maxBeds?:number; maxStaff?:number; }
 export interface Owner360Data {
   owner: OwnerProfile;
   user?: User;
-  subscription?: unknown; // To be strictly typed when subscription module is refactored
-  properties: unknown[];
+  subscription?: Owner360SubscriptionPreview; // Server contract remains missing.
+  properties: Owner360PropertyPreview[];
   managersCount: number;
   studentsCount: number;
-  recentPayments: unknown[];
-  tickets: unknown[];
+  recentPayments: Owner360PaymentPreview[];
+  tickets: Owner360TicketPreview[];
 }
