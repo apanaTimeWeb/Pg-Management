@@ -83,3 +83,8 @@ Y = source-supported, N = not independent, U = NOT_VERIFIED / CONTRACT_MISSING. 
 ## Cumulative repair result
 
 The historical qualification matrix above is preserved. Current executable counts, host-stub and harness presence, source changes and remaining G4/G5 blockers are recorded in [PHASE_2_STRUCTURAL_REPAIR_RESULT.md](./PHASE_2_STRUCTURAL_REPAIR_RESULT.md). All 26 physical capability counts are within target; this is not full autonomy acceptance.
+
+
+## Current checkpoint — 2026-12-07
+
+Historical rows above are retained, not current size claims. At `496106bd8fc5f9478ef3ec45c2604fcf4baf81c5`, all 26 capabilities have 5–10 executable business files, module-local preview harnesses, test files and documentation trios. The scope of G3 physical count passes for all 26. G1/G2 unresolved candidates, G4 runtime/standalone/MSW and G5 verified backend/security evidence remain open. The review-only CI run [47784772978](https://github.com/apanaTimeWeb/Pg-Management/actions/runs/47784772978) is in progress at recording; do not infer PASS. See the latest section of [PHASE_2_STRUCTURAL_REPAIR_RESULT.md](./PHASE_2_STRUCTURAL_REPAIR_RESULT.md) for measured evidence and the exact verification infrastructure exception.

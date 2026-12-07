@@ -85,3 +85,36 @@ Generic records are explicitly archived, not domain records; the old source rema
 ### Remaining gates
 
 G1/G2: source-supported route grouping retained; independent tab lifecycle qualification still provisional where evidence is missing. G3: physical target-range count PASS for all 26, not full autonomy. G4: four prior isolated preview harnesses and newly authored profile/helpdesk tests remain unexecuted; complete standalone host contracts, actual isolated compilation, real transport/MSW scenarios and coverage outstanding. G5: targeted profile dependency removed; whole-role firewall, authenticated backend lifecycle, tenant/permission policies and real DTO/API contracts unverified. Previous P0/P1 findings remain open. Do not freeze Phase 2 or advance to Phase 3 on this evidence.
+
+
+## Further structural and preview-verification checkpoint — 2026-12-07
+
+Status: **PARTIAL / REPAIR_REQUIRED**. Source checkpoint `496106bd8fc5f9478ef3ec45c2604fcf4baf81c5`; comparison base `55380785401b455b2d10f7f77a5b173759f6547c`.
+
+| Commit | Verified scope |
+|---|---|
+| `16a372ec944a73217f1d763524085bd85dc2b216` | 13 unsupported action buttons disabled across dashboard, analytics, audit, flags and settings |
+| `45f914cee435431032fcb06817ab2a755362b7d0` | 22 module-local RTL preview harnesses and 44 new regression cases authored in 22 test files |
+| `a2ec4ac02054abf775e62a73fded7bd83e688111` | 28 more unbound buttons disabled; remaining data-governance default route reconciled; owner detail local presentation types and honest unavailable-data states |
+| `bfbd02c5bf1e4ab79de186ac76e12faa227e5494` | Four navigation ports injected at route hosts; login guard dashboard destination injected by role host; no new backend contract |
+| `eb0f3cb9e1e30eb7dc47980a2bce44910ba47441`, `52a29ab46e8405d601face7abb2945b301f8e4a1` | 22 feature-map harness sections updated with exact paths and limitations |
+| `496106bd8fc5f9478ef3ec45c2604fcf4baf81c5` | Dedicated read-only-permission CI workflow restricted to gpt_superadmin_review; existing main CI unchanged |
+
+### Physical verification at source checkpoint
+
+Both recursive trees non-truncated. Relative to comparison base: 94 changed paths (49 additions, 45 modifications), no deleted paths. 93 paths within Superadmin; sole outside-role addition is the branch-specific CI workflow. 528 role files; 22 role root directories (21 domains + navigation); 26 capability directories; all 26 have 5–10 executable business files, a module-local preview harness, at least one regression test file and the three documentation files. 43 regression test files role-wide (not a count of passed tests). Main read at `bd15096a36e02bb20152bee8239685d82102332f`; no main write.
+
+A static component scan inspected all 107 capability components at `45f914c`; it found the residual unsupported actions subsequently repaired and literal cross-capability route-config imports subsequently replaced by host-injected navigation props. It also found type-only references to global browser storage in owner detail (not runtime database reads), replaced by local presentation record types. The scan is not a proof of all interaction, dynamic import, type, runtime or host dependency compliance. Generic archive source remains available; no fabricated live services. Remaining legacy storage adapters, unsupported UI fields, unresolved lifecycle ownership and token/accessibility issues are retained findings.
+
+### Real execution path
+
+Direct Git checkout still fails local DNS resolution. The branch-only GitHub Actions workflow was added as a narrowly scoped verification infrastructure exception. [Run 47784772978](https://github.com/apanaTimeWeb/Pg-Management/actions/runs/47784772978) was observed in progress at this checkpoint: checkout and Node setup succeeded, npm ci was in progress, Superadmin tests, TypeScript, lint and production build pending. No passing test/build result claimed. A docs-only checkpoint commit does not alter the tested application source. Review the exact run conclusion before considering any runtime gate passed. No PR or merge to main.
+
+### Gate disposition
+
+G1/G2: 26 source-backed boundaries preserved; independent workflow qualification remains provisional for candidates lacking lifecycle evidence.
+G3: all physical capability counts pass the 5–20 target, not proof of complete autonomy.
+G4: 26/26 local preview harnesses present; test execution, isolated dependency installation/compilation, complete host stubs and applicable canonical MSW scenarios remain unverified. No fake endpoint or scenario used to mask missing transport.
+G5: targeted business-component dependency repair; no full firewall guarantee. Verified backend DTO/API, server authorization, tenant isolation, authentication, lifecycle and persistence contracts remain absent/unverified. P0 findings remain blocking.
+
+Phase 2 is not frozen; do not advance to Phase 3 or assert production readiness solely on this structural checkpoint.
