@@ -134,3 +134,8 @@ Legacy pricing drafts validated using the existing PricingRule field definitions
 ## Phase 3 Batch 1 — presentation and preview contract repair
 
 Onboarding compatibility link now delegates normal clicks through the existing host navigation callback, retains native href behavior and removes next/link from standalone presentation. Existing destination, sample selection and unavailable writes retained. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.
+
+
+## Phase 3 Batch 3 — local contract and lifecycle checkpoint
+
+Local pricing validation rejects whitespace-only property identifiers and names without changing valid submitted strings or inventing season/adjustment limits. Property identity authorization and real persistence remain CONTRACT_MISSING. Regression source extended; not executed.

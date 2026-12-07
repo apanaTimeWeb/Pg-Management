@@ -81,3 +81,8 @@ Local preview harness and bootstrap authored under `tests/harness/`; `contracts/
 ### Batch 5 typed presentation boundary
 
 The screen consumes `SuperadminBillingInvoicesPreviewInput` from `contracts/host-stubs.d.ts`, based on the existing local record type. Omitted records retain the fixture; explicit empty arrays remain empty. No new financial API, authorization or persistence contract is asserted.
+
+
+## Phase 3 Batch 3 — local contract and lifecycle checkpoint
+
+Preview invoice-number search now filters only supplied local records, with separate empty and no-match states. The selected detail is resolved against the current supplied records by ID; replacement refreshes detail, removal clears it. Existing read-only financial actions remain disabled. Regression sources authored; not executed.

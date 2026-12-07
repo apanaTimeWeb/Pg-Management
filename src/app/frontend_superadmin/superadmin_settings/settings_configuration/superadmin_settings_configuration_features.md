@@ -162,3 +162,8 @@ Legacy settings adapter rejects empty, undefined, invalid and unknown update fie
 ## Residual Batch 13
 
 Legacy settings adapter selects non-deleted record, refuses deleted-only data rather than recreating the singleton, retains original key and empty-store defaults. Existing local storage and audit remain non-authoritative. Regression source expanded, not executed.
+
+
+## Phase 3 Batch 3 — local contract and lifecycle checkpoint
+
+The local settings adapter reports a specific partial-write error containing the updated local record if the subsequent audit insert fails. Legacy action hook reflects that record and reports the audit failure. No atomic transaction, rollback or server policy guarantee; the main preview remains read-only. Regression source authored; not executed.

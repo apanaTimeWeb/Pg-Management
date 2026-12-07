@@ -156,3 +156,8 @@ Legacy update adapter validates nonempty defined partial price/limit patches aga
 ## Residual Batch 13
 
 Legacy plan adapter uses existing shared key, excludes deleted plan records and rejects missing/deleted update targets. Existing empty-store seed retained; no reseeding deleted-only records. Local audit write is nontransactional and not authoritative. Regression source expanded, not executed.
+
+
+## Phase 3 Batch 3 — local contract and lifecycle checkpoint
+
+The existing local plan adapter distinguishes failure before persistence from failure of the subsequent local audit insert. A specific error reports the completed plan write and missing audit entry; legacy action hook closes the editor, requests refresh and reports the warning instead of false failure. No rollback, atomic transaction or server audit guarantee. Legacy fixture refetch remains a no-op where previously defined; main preview remains read-only. Regression source authored; not executed.

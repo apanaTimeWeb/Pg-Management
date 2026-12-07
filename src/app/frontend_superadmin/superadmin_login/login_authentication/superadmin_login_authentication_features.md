@@ -143,3 +143,8 @@ Demonstration login adapter only selects active non-deleted Superadmin identitie
 ## Phase 3 — first portability repair
 
 Home navigation is now a host-injected optional ReactNode with a native anchor fallback. The actual route host retains the original Next Link to /, while the preview supplies an anchor routed through the existing navigation callback. The isolated login form no longer imports next/link. No change to authentication semantics, session storage, permissions, routes or server service. Regression source added, unexecuted. Full role guard/adapter portability and production authentication remain open.
+
+
+## Phase 3 Batch 3 — local contract and lifecycle checkpoint
+
+Local demonstration login now validates malformed direct calls with the existing credential schema before storage read. Existing role check, password and normalized email lookup semantics retained; plaintext local credential storage and backend-authoritative session remain unresolved. Regression source authored; not executed.

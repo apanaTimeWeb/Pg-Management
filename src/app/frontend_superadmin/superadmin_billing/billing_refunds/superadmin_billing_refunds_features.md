@@ -81,3 +81,8 @@ Local preview harness and bootstrap authored under `tests/harness/`; `contracts/
 ### Batch 5 typed presentation boundary
 
 The screen consumes `SuperadminBillingRefundsPreviewInput` from `contracts/host-stubs.d.ts`, based on the existing local record type. Omitted records retain the fixture; explicit empty arrays remain empty. No new financial API, authorization or persistence contract is asserted.
+
+
+## Phase 3 Batch 3 — local contract and lifecycle checkpoint
+
+Preview selection resolves against current supplied records by ID; replacement refreshes detail and removal clears it. Approval/rejection, notifications, gateway execution and financial authorization remain CONTRACT_MISSING. Regression source authored; not executed.

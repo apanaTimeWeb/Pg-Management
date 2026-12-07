@@ -152,3 +152,8 @@ Legacy adapter excludes soft-deleted requests in detail and status updates; exis
 ## Phase 3 Batch 1 — presentation and preview contract repair
 
 The existing unavailable account actions now use a keyboard-accessible native disclosure instead of a hover-only disabled menu, with all mutation controls still disabled; view profile has a row-specific label and selection clears when leaving the all-owner view. Table header scopes added. No account or authorization behavior invented. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.
+
+
+## Phase 3 Batch 3 — local contract and lifecycle checkpoint
+
+Local request status adapter rejects non-text reasons before storage access. Legacy text reason/message conflation and transition/authorization policy remain unresolved; no new status semantics or persistence contract. Regression source authored; not executed.

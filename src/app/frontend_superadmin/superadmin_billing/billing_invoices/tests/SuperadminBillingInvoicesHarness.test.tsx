@@ -17,3 +17,15 @@ it('reconciles selected details with replacement and removal of supplied records
   rerender(<SuperadminBillingInvoicesScreen records={SuperadminBillingInvoicesFixture}/>);
   expect(screen.queryByText('Invoice: INV-2026-1042')).toBeNull();
 });
+
+it('filters existing invoice numbers and distinguishes no match from empty data', () => {
+  render(<SuperadminBillingInvoicesScreen records={SuperadminBillingInvoicesFixture}/>);
+  const search = screen.getByLabelText('Search sample invoice number');
+  fireEvent.change(search,{target:{value:'  inv-2026-1041  '}});
+  expect(screen.getByText('INV-2026-1041')).toBeTruthy();
+  expect(screen.queryByText('INV-2026-1042')).toBeNull();
+  fireEvent.change(search,{target:{value:'not-present'}});
+  expect(screen.getByText('No matching sample invoices.')).toBeTruthy();
+  fireEvent.change(search,{target:{value:''}});
+  expect(screen.getByText('INV-2026-1042')).toBeTruthy();
+});
