@@ -17,6 +17,17 @@ describe('legacy owner-request input preservation', () => {
       expect(update).not.toHaveBeenCalled();
     } finally { read.mockRestore(); update.mockRestore(); }
   });
+  it('rejects non-text lifecycle reasons before accessing persistence', () => {
+    const read = vi.spyOn(db, 'getById');
+    const update = vi.spyOn(db, 'update');
+    try {
+      for (const reason of [null, 42, {message:'demo'}]) {
+        expect(() => Reflect.apply(ownerRequestsApi.updateStatus, ownerRequestsApi, ['demo','Rejected',reason])).toThrow('Invalid owner request reason.');
+      }
+      expect(read).not.toHaveBeenCalled();
+      expect(update).not.toHaveBeenCalled();
+    } finally { read.mockRestore(); update.mockRestore(); }
+  });
   it('keeps submitted source fields and generates lifecycle metadata', () => {
     const insert = vi.spyOn(db, 'insert').mockImplementation((_key, item) => item);
     try {

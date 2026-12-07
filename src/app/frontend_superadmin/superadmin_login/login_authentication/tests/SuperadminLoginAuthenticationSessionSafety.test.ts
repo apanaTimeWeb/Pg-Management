@@ -12,6 +12,17 @@ describe('untrusted demonstration identity', () => {
       expect(read).not.toHaveBeenCalled(); expect(write).not.toHaveBeenCalled();
     } finally { read.mockRestore(); write.mockRestore(); }
   });
+  it('rejects malformed credentials before reading or writing storage', () => {
+    const read = vi.spyOn(db, 'getAll');
+    const write = vi.spyOn(Storage.prototype, 'setItem');
+    try {
+      for (const input of [null, {}, {email:'invalid',password:'preview'}, {email:'demo@example.test',password:42}]) {
+        expect(() => Reflect.apply(authApi.login, authApi, [input])).toThrow('Invalid demonstration credentials.');
+      }
+      expect(read).not.toHaveBeenCalled();
+      expect(write).not.toHaveBeenCalled();
+    } finally { read.mockRestore(); write.mockRestore(); }
+  });
   it('does not accept a foreign role when expectedRole is omitted', () => {
     const read = vi.spyOn(db, 'getAll').mockReturnValue([{id:'owner',role:'owner',name:'Demo',email:'demo@example.test',password:'preview',status:'Active',createdAt:'2026-01-01',updatedAt:'2026-01-01'}]);
     const write = vi.spyOn(Storage.prototype, 'setItem');

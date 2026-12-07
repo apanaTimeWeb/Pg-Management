@@ -63,6 +63,7 @@ export const ownerRequestsApi = {
   
   updateStatus(id: string, status: 'Approved' | 'Rejected' | 'Hold', reason?: string) {
     if (status !== 'Approved' && status !== 'Rejected' && status !== 'Hold') throw new Error('Invalid owner request status.');
+    if (reason !== undefined && typeof reason !== 'string') throw new Error('Invalid owner request reason.');
     const current = db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id);
     if (!current || current.isDeleted) return null;
     const patch: Partial<OwnerRequest> = { status };

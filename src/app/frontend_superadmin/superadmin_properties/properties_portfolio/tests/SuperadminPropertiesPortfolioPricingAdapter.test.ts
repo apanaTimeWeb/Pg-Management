@@ -8,7 +8,7 @@ describe('legacy pricing adapter boundary', () => {
   it('validates existing month and field constraints without inventing adjustment or season policy', () => {
     const insert = vi.spyOn(db, 'insert').mockImplementation((_key, record) => record);
     try {
-      for (const invalid of [{...draft,startMonth:0}, {...draft,endMonth:13}, {...draft,adjustmentValue:Infinity}, {...draft,isDeleted:true}]) {
+      for (const invalid of [{...draft,propertyId:'  '}, {...draft,name:'  '}, {...draft,startMonth:0}, {...draft,endMonth:13}, {...draft,adjustmentValue:Infinity}, {...draft,isDeleted:true}]) {
         expect(() => pricingApi.create(invalid,'demo')).toThrow('Invalid local pricing rule.');
       }
       expect(insert).not.toHaveBeenCalled();
