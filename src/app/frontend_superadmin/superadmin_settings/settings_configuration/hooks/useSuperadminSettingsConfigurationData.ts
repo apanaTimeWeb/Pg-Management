@@ -7,7 +7,7 @@ import { superadminSettingsConfigurationLegacyDraftSchema } from '@/app/frontend
 
 import { settingsApi } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/api/superadmin_settings_configuration.api';
 
-import type { SuperadminSettingsConfigurationData } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
+import type { SuperadminSettingsConfigurationData, SuperadminSettingsConfigurationLegacyDraft } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
 
 export function useSuperadminSettingsConfigurationData() {
   const [settings, setSettings] = useState<SuperadminSettingsConfigurationData | null>(null);
@@ -21,10 +21,11 @@ export function useSuperadminSettingsConfigurationData() {
     finally { setLoading(false); }
   }, []);
 
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSave = (input: SuperadminSettingsConfigurationLegacyDraft | React.FormEvent) => {
+    const legacyEvent = 'preventDefault' in input;
+    if (legacyEvent) input.preventDefault();
     if (!settings) return;
-    const parsed = superadminSettingsConfigurationLegacyDraftSchema.safeParse(settings);
+    const parsed = superadminSettingsConfigurationLegacyDraftSchema.safeParse(legacyEvent ? settings : input);
     if (!parsed.success) { toast.error('Enter a valid time and non-negative whole-number notice period.'); return; }
     setSaving(true);
     try { setSettings(settingsApi.updateSettings(parsed.data)); toast.success('Local demonstration settings saved.'); }

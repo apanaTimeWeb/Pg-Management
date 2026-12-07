@@ -15,10 +15,12 @@ export interface SuperadminSettingsConfigurationData {
 
 export interface SuperadminSettingsConfigurationHeaderProps {}
 
+export type SuperadminSettingsConfigurationLegacyDraft = Pick<SuperadminSettingsConfigurationData, 'otpEnabled' | 'defaultNightEntryTime' | 'defaultNoticeDays' | 'supportPhone' | 'maintenanceMode' | 'whatsappEnabled'>;
+
 export interface SuperadminSettingsConfigurationFormProps {
   settings: SuperadminSettingsConfigurationData;
   setSettings: (settings: SuperadminSettingsConfigurationData) => void;
-  handleSave: (e: React.FormEvent) => void;
+  handleSave: (draft: SuperadminSettingsConfigurationLegacyDraft) => void;
   saving: boolean;
 }
 

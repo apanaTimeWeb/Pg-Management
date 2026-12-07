@@ -1,13 +1,18 @@
-// RESPONSIBILITY: Renders the SuperadminSettingsConfigurationForm component.
-import React, { useId } from 'react';
+'use client';
+import React, { useId, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { superadminSettingsConfigurationLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/schemas/superadmin_settings_configuration_legacy_draft.schemas';
 import { ShieldAlert, Clock, Smartphone, Info, Save } from 'lucide-react';
 
-import type { SuperadminSettingsConfigurationFormProps } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
+import type { SuperadminSettingsConfigurationFormProps, SuperadminSettingsConfigurationLegacyDraft } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
 
-export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsConfigurationFormProps> = ({ settings, setSettings, handleSave, saving }) => {
+export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsConfigurationFormProps> = ({ settings, handleSave, saving }) => {
   const id = useId();
+  const { register, reset, handleSubmit, formState: {errors, isSubmitting} } = useForm<SuperadminSettingsConfigurationLegacyDraft>({resolver:zodResolver(superadminSettingsConfigurationLegacyDraftSchema),defaultValues:settings});
+  useEffect(()=>reset(settings),[settings,reset]);
   return (
-    <form onSubmit={handleSave} className="space-y-6">
+    <form noValidate onSubmit={handleSubmit(handleSave)} className="space-y-6">
       <p role="status" className="text-sm text-text-secondary">Local settings demonstration only. Server enforcement, messaging and policy changes are not connected.</p>
       {/* Security & Access */}
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm">
@@ -19,8 +24,7 @@ export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsCon
           <label className="flex items-center gap-3 p-3 border border rounded-[var(--radius-md,8px)] hover:bg-page motion-safe:transition-colors cursor-pointer">
             <input 
               type="checkbox" 
-              checked={settings.maintenanceMode} 
-              onChange={e => setSettings({...settings, maintenanceMode: e.target.checked})} 
+              {...register('maintenanceMode')} 
               className="w-4 h-4 text-primary bg-input border rounded focus:ring-primary" 
             />
             <div>
@@ -32,8 +36,7 @@ export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsCon
           <label className="flex items-center gap-3 p-3 border border rounded-[var(--radius-md,8px)] hover:bg-page motion-safe:transition-colors cursor-pointer">
             <input 
               type="checkbox" 
-              checked={settings.otpEnabled} 
-              onChange={e => setSettings({...settings, otpEnabled: e.target.checked})} 
+              {...register('otpEnabled')} 
               className="w-4 h-4 text-primary bg-input border rounded focus:ring-primary" 
             />
             <div>
@@ -55,20 +58,19 @@ export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsCon
             <label htmlFor={id+'-defaultNightEntryTime'} className="block text-xs font-medium text-secondary mb-1">Default Night Entry Time limit</label>
             <input 
               type="time" 
-              id={id+'-defaultNightEntryTime'} value={settings.defaultNightEntryTime} 
-              onChange={e => setSettings({...settings, defaultNightEntryTime: e.target.value})} 
+              id={id+'-defaultNightEntryTime'} {...register('defaultNightEntryTime')} aria-invalid={Boolean(errors.defaultNightEntryTime)} aria-describedby={errors.defaultNightEntryTime?id+'-defaultNightEntryTime-error':undefined} 
               className="w-full bg-input border border text-primary p-2.5 rounded-[var(--radius-md,8px)] text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
             />
-            <p className="text-[11px] text-secondary mt-1">Demonstration default; server application is not verified.</p>
+            <p className="text-[11px] text-secondary mt-1">Demonstration default; server application is not verified.</p>{errors.defaultNightEntryTime&&<p id={id+'-defaultNightEntryTime-error'} role="alert" className="text-sm text-danger">Enter a valid time.</p>}
           </div>
           <div>
             <label htmlFor={id+'-defaultNoticeDays'} className="block text-xs font-medium text-secondary mb-1">Default Notice Period (Days)</label>
             <input 
               type="number" min="0" step="1" 
-              id={id+'-defaultNoticeDays'} value={settings.defaultNoticeDays} 
-              onChange={e => setSettings({...settings, defaultNoticeDays: parseInt(e.target.value) || 0})} 
+              id={id+'-defaultNoticeDays'} {...register('defaultNoticeDays', {valueAsNumber:true})} aria-invalid={Boolean(errors.defaultNoticeDays)} aria-describedby={errors.defaultNoticeDays?id+'-defaultNoticeDays-error':undefined} 
               className="w-full bg-input border border text-primary p-2.5 rounded-[var(--radius-md,8px)] text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
             />
+            {errors.defaultNoticeDays&&<p id={id+'-defaultNoticeDays-error'} role="alert" className="text-sm text-danger">Enter a non-negative whole number.</p>}
           </div>
         </div>
       </div>
@@ -81,19 +83,18 @@ export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsCon
         </div>
         <div className="p-6 space-y-6">
           <div>
-            <label htmlFor={id+'-supportPhone'} className="block text-xs font-medium text-secondary mb-1">Global Support Phone (visible to students)</label>
+            <label htmlFor={id+'-supportPhone'} className="block text-xs font-medium text-secondary mb-1">Global Support Phone (preview)</label>
             <input 
               type="text" 
-              id={id+'-supportPhone'} value={settings.supportPhone} 
-              onChange={e => setSettings({...settings, supportPhone: e.target.value})} 
+              id={id+'-supportPhone'} {...register('supportPhone')} aria-invalid={Boolean(errors.supportPhone)} aria-describedby={errors.supportPhone?id+'-supportPhone-error':undefined} 
               className="w-full max-w-sm bg-input border border text-primary p-2.5 rounded-[var(--radius-md,8px)] text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
             />
+            {errors.supportPhone&&<p id={id+'-supportPhone-error'} role="alert" className="text-sm text-danger">Enter a valid text value.</p>}
           </div>
           <label className="flex items-center gap-3 p-3 border border rounded-[var(--radius-md,8px)] hover:bg-page motion-safe:transition-colors cursor-pointer max-w-sm">
             <input 
               type="checkbox" 
-              checked={settings.whatsappEnabled} 
-              onChange={e => setSettings({...settings, whatsappEnabled: e.target.checked})} 
+              {...register('whatsappEnabled')} 
               className="w-4 h-4 text-primary bg-input border rounded focus:ring-primary" 
             />
             <div>
@@ -110,7 +111,7 @@ export const SuperadminSettingsConfigurationForm: React.FC<SuperadminSettingsCon
         </div>
         <button 
           type="submit" 
-          disabled={saving} 
+          disabled={saving||isSubmitting} 
           className="flex items-center gap-2 bg-primary-subtle text-text-primary border border-border px-6 py-2.5 rounded-xl font-semibold hover:bg-overlay transition-colors disabled:opacity-50 shadow-sm focus:ring-2 focus:ring-primary focus:outline-none"
         >
           <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save Settings'}
