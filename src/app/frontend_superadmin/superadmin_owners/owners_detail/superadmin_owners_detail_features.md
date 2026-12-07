@@ -129,3 +129,10 @@ Transfer folder `src/app/frontend_superadmin/superadmin_owners/owners_detail`; r
 ## Phase 2 checkpoint
 Owner detail now uses local types and exact fixture identity; unknown IDs return not-found instead of a different owner. Cross-role mutation adapter removed; reset/status/note actions unavailable pending authorized contract. Source-derived preview only; no live account service.
 See role qualification matrix; G4/G5 and runtime not verified.
+
+
+## Phase 3 Batch 2 — standalone preview repair
+
+The exact existing BaseEntity structural fields are represented in a capability-local presentation type. The existing fixture is checked with satisfies readonly OwnerProfile[] rather than ts-nocheck. The actual Next route injects its existing Back to owners Link and the preview falls back to a native anchor with the same centralized href. No identity/authorization behavior is inferred.
+
+The preview's reachable literal repository import closure was statically inspected. No external repository source import remains in that closure. Tests authored, execution DEFERRED_TO_HOST_RUNTIME. Full folder portability, transport parity and host runtime integration remain unverified.

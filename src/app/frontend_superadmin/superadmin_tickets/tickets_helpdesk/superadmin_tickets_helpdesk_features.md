@@ -153,3 +153,10 @@ Legacy list excludes soft-deleted tickets and status updates fail for deleted/mi
 ## Phase 3 Batch 1 — presentation and preview contract repair
 
 Selected detail is reconciled by ID against current supplied ticket records; removing the record clears detail, and replacing an existing record refreshes display. Empty KPI input now renders an honest status; table header scopes and static semantic hover styling added. No ticket writes, thread data or permission policy inferred. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.
+
+
+## Phase 3 Batch 2 — standalone preview repair
+
+Harness now selects ACTIVE_RECORDS (existing input/default fixtures) or EMPTY_DATA (explicit empty tickets and metrics). Changing scenario resets selection without a live request. No fabricated HTTP responses.
+
+The preview's reachable literal repository import closure was statically inspected. No external repository source import remains in that closure. Tests authored, execution DEFERRED_TO_HOST_RUNTIME. Full folder portability, transport parity and host runtime integration remain unverified.

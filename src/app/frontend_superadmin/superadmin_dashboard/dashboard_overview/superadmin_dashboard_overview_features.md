@@ -141,3 +141,10 @@ Legacy automatic browser-wide aggregate reading is unavailable until an authoriz
 ## Phase 3 — first UI data contract repair
 
 Existing optional KPI fixture arrays retain their source-backed types and default samples. Explicit empty platform/subscription/financial metrics now render three honest empty states, rather than blank grids. Reporting period remains an editable presentation choice, explicitly identified as not affecting the sample values. Decorative alert cards without an action no longer suggest clickability. No new reporting API, metric semantics, or permissions invented. Regression source extended, unexecuted. Backend reporting contract remains CONTRACT_MISSING.
+
+
+## Phase 3 Batch 2 — standalone preview repair
+
+Harness now selects ACTIVE_RECORDS (existing input/default fixtures) or EMPTY_DATA (explicit empty metric arrays). Changing scenario resets the presentation state without live data requests; HTTP failure/permission/timeout parity remains CONTRACT_MISSING.
+
+The preview's reachable literal repository import closure was statically inspected. No external repository source import remains in that closure. Tests authored, execution DEFERRED_TO_HOST_RUNTIME. Full folder portability, transport parity and host runtime integration remain unverified.

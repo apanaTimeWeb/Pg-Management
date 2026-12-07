@@ -29,7 +29,7 @@ Use four larger bounded batches; each has one final cumulative static checkpoint
 | Batch | Scope | Current status |
 |---|---|---|
 | 1 | All entry-screen inventory; actionable presentation/host navigation and preview-state corrections, regression source and static readback | BOUNDED_SOURCE_SCOPE_DELIVERED |
-| 2 | All 26 standalone preview dependency closures, host ports, harness isolation and source-backed scenario coverage | Pending |
+| 2 | All 26 standalone preview dependency closures, host ports, harness isolation and source-backed scenario coverage | BOUNDED_STATIC_SCOPE_DELIVERED; full portability not certified |
 | 3 | Legacy adapter contracts, remaining lifecycle/validation/security source repairs, backend endpoint/DTO and MSW alignment against authoritative evidence only | Pending / CONTRACT_MISSING where external requirements absent |
 | 4 | Cumulative rule-by-rule static verification, duplicate/inbound integration findings, documentation and conditional handoff | Pending |
 
@@ -49,3 +49,51 @@ Baseline `9ac91c561002e805444b9ea17b346f31bbcc9e81`; immutable source candidate 
 Static physical readback: all 19 changed source files fetched from immutable candidate and blob SHAs matched to a complete non-truncated Git tree. 47 literal absolute repository import occurrences resolved, no missing or relative paths, direct sibling-capability imports, explicit any/ts-ignore/ts-nocheck detected in changed source. Three presentation Next Link imports removed; existing onNavigate callbacks and hrefs preserved. No compiler, runtime, build, lint, test runner, CI dispatch or deployment. Max changed source length 280 lines (existing audit workspace remains oversized; further micro-modularization is open). No full whole-role closure, symbol resolution, WCAG or complete original-rule compliance claimed. Source evidence and eight corresponding feature maps updated, plus this single cumulative progress ledger.
 
 Carry forward: role-host wrappers legitimately use Next navigation (onboarding Main is a route wrapper); master catalog still uses approved/host-owned useConfirm whose transitive closure must be verified; older archive components, deeper descendants, compatibility exports, all 26 API maps, genuine auth/tenant/permission and backend lifecycle contracts, MSW transport, and complete G2/G4/G5 remain unresolved. The user accepted Phase 2 administratively; no new release approval is inferred. Phase 3 remains IN_PROGRESS, with Batch 1 bounded scope delivered. 
+
+
+## Batch 2 — Standalone module isolation
+
+Status: BOUNDED_STATIC_SCOPE_DELIVERED / FULL_PORTABILITY_NOT_CERTIFIED.
+Baseline `a672f5200123eb13b545f0700e0b44605594f17f`; immutable source candidate `cec1730a9d0456300474d14bec1ef8b9a10bca11` (tree `86b16468103dde3f963367c84f35bc3a40acd42b`). The complete non-truncated tree contained 26 standalone presentation harness files. Each harness was traversed through its literal imports, including type-only imports, until all reachable local files had been fetched and blob SHAs matched the physical tree. Original count 183 distinct capability-local files across 26 graphs; final count 184 (Owner Detail adds its existing URL config to the closure). The two affected dependency graphs were re-traversed at the immutable candidate; the other three modified harnesses retain identical imports except React useState, and all 16 changed source/test files were physically read back. Remaining graph sources are unchanged. This is a lexical closure, not TypeScript semantic resolution, installed package validation, whole-folder ZIP or runtime verification.
+
+| Capability | Reachable files | Missing literal paths | External repository source imports | State |
+|---|---:|---:|---:|---|
+| superadmin_affiliates/affiliates_partners | 6 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_analytics/analytics_reports | 8 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_audit/audit_logs | 3 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_backups/backups_recovery | 8 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_billing/billing_invoices | 8 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_billing/billing_refunds | 8 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_billing/billing_transactions | 5 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_communication/communication_announcements | 7 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_dashboard/dashboard_overview | 3 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_data_governance/data_governance_duplicates | 7 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_data_governance/data_governance_records | 7 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_feature_flags/feature_flags_controls | 3 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_infrastructure/infrastructure_health | 7 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_integrations/integrations_providers | 6 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_login/login_authentication | 5 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_marketing/marketing_leads | 6 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_master_data/master_data_catalog | 12 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_owners/owners_detail | 11 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_owners/owners_directory | 9 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_plans/plans_subscriptions | 5 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_profile/profile_account | 9 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_properties/properties_onboarding | 8 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_properties/properties_portfolio | 11 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_settings/settings_configuration | 8 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_tickets/tickets_helpdesk | 5 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+| superadmin_users/users_directory | 9 | 0 | 0 | STATIC_PREVIEW_CLOSURE_VERIFIED |
+
+- Detected and removed two external repository dependencies: Master Data useConfirm and Owner Detail BaseEntity. Removed one Next Link dependency from the isolated Owner Detail presentation (production route still supplies Next Link); removed one ts-nocheck in its existing fixture.
+- Three source-backed local fixture scenario selectors added to Dashboard, Tickets and Users. Existing two scenario selectors in Billing Invoices and Refunds remain. This provides five known harnesses with explicit ACTIVE_RECORDS/EMPTY_DATA switches; it is not full scenario completeness. All other harnesses retain their existing local previews, unavailable states or explicit workflow input; no invented data or network endpoints. HTTP 500/401/timeout MSW cases remain CONTRACT_MISSING pending authoritative endpoint/DTO semantics. Fixture scale tiers and virtualization are not certified.
+- Five new component regression cases in existing tests (catalog category cancellation, owner link, three scenario selectors) and a new source-only regression test with 26 harness cases in `superadmin_navigation/tests/SuperadminNavigationStandalonePreviewClosure.test.ts`. None executed.
+- 16 existing source paths read back, 28 repository import occurrences resolved, no direct sibling imports, missing/relative paths, explicit any, ts-ignore/ts-nocheck or browser storage references detected in those files. All 26 final reachable preview closures have zero detected external repository source imports or missing literal paths, and no detected browser-storage/fetch/suppression patterns. Theme CSS tokens and approved package declarations still belong to the host.
+- No source deletion, runtime, build, lint, test runner, CI dispatch or deployment. Full submodule ZIP self-sufficiency (including archived pages, APIs, full host integration and tests), real transport mock parity, eight-point portability scoring and strict five-gate acceptance remain open; no 8/8 certification. Batch 3 owns contract and remaining lifecycle work, Batch 4 final audit. No backend contracts fabricated; no security finding waived.
+
+Source repairs:
+- superadmin_master_data/master_data_catalog: Reuses the existing capability-local delete dialog and the existing local catalog state (isDeleteOpen, deleteRecord, handleDelete) rather than importing the host useConfirm hook. Category changes cancel pending deletion, cancellation preserves the sample record, confirmation affects only the local preview. No server mutation.
+- superadmin_owners/owners_detail: The exact existing BaseEntity structural fields are represented in a capability-local presentation type. The existing fixture is checked with satisfies readonly OwnerProfile[] rather than ts-nocheck. The actual Next route injects its existing Back to owners Link and the preview falls back to a native anchor with the same centralized href. No identity/authorization behavior is inferred.
+- superadmin_dashboard/dashboard_overview: Harness now selects ACTIVE_RECORDS (existing input/default fixtures) or EMPTY_DATA (explicit empty metric arrays). Changing scenario resets the presentation state without live data requests; HTTP failure/permission/timeout parity remains CONTRACT_MISSING.
+- superadmin_tickets/tickets_helpdesk: Harness now selects ACTIVE_RECORDS (existing input/default fixtures) or EMPTY_DATA (explicit empty tickets and metrics). Changing scenario resets selection without a live request. No fabricated HTTP responses.
+- superadmin_users/users_directory: Harness now selects ACTIVE_RECORDS (existing input/default fixture) or EMPTY_DATA (explicit empty user records). Changing scenario resets selection without implying authentication or live data.

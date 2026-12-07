@@ -34,4 +34,14 @@ describe('users/users_directory source preview', () => {
     expect(screen.queryByRole('heading',{name:'User Profile'})).toBeNull();
     expect(screen.getByText('No matching sample users.')).toBeTruthy();
   });
+  it('switches between the existing populated display and an explicit empty scenario', () => {
+    render(<SuperadminUsersDirectoryPreviewHarness/>);
+    expect(screen.getByText("Neha Verma")).toBeTruthy();
+    const selector = screen.getByRole('combobox',{name:'Preview scenario'});
+    fireEvent.change(selector,{target:{value:'EMPTY_DATA'}});
+    expect(screen.getByText("No matching sample users.")).toBeTruthy();
+    expect(screen.queryByText("Neha Verma")).toBeNull();
+    fireEvent.change(selector,{target:{value:'ACTIVE_RECORDS'}});
+    expect(screen.getByText("Neha Verma")).toBeTruthy();
+  });
 });

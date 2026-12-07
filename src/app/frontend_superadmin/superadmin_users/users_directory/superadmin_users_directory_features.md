@@ -119,3 +119,10 @@ Transfer folder `src/app/frontend_superadmin/superadmin_users/users_directory`; 
 ## Phase 3 Batch 1 — presentation and preview contract repair
 
 The module-owned host input now accepts optional readonly records of the existing SuperadminUsersDirectoryRecord type. Explicit empty arrays do not fall back to samples. Selection is reconciled by ID and current view, clearing on missing record/view change. The existing default fixture, debounced search and no-live-mutation policy remain. This is a presentation port, not a production API. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.
+
+
+## Phase 3 Batch 2 — standalone preview repair
+
+Harness now selects ACTIVE_RECORDS (existing input/default fixture) or EMPTY_DATA (explicit empty user records). Changing scenario resets selection without implying authentication or live data.
+
+The preview's reachable literal repository import closure was statically inspected. No external repository source import remains in that closure. Tests authored, execution DEFERRED_TO_HOST_RUNTIME. Full folder portability, transport parity and host runtime integration remain unverified.

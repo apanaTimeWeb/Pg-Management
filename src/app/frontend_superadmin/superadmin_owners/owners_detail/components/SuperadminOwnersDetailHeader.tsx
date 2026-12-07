@@ -1,19 +1,19 @@
 // RESPONSIBILITY: Renders the SuperadminOwnersDetailHeader component.
 import React from 'react';
-import Link from 'next/link';
+import { SUPERADMIN_OWNERS_DETAIL_ROUTES } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/config/superadmin_owners_detail.url_config';
 import { ArrowLeft, AlertTriangle } from 'lucide-react';
 
 import type { Owner360Data } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/types/SuperadminOwnersDetail.types';
 
-export const SuperadminOwnersDetailHeader: React.FC<{ data: Owner360Data }> = ({ data }) => {
+export const SuperadminOwnersDetailHeader: React.FC<{ data: Owner360Data; backLink?: React.ReactNode }> = ({ data, backLink }) => {
   const { owner, user, subscription } = data;
   
   return (
     <>
       <div className="flex items-center gap-4 border-b border pb-4">
-        <Link aria-label="Back to owners" href="/frontend_superadmin/superadmin_owners" className="p-2 hover:bg-card rounded-[var(--radius-md,8px)] motion-safe:transition-colors border border-transparent hover:border">
+        {backLink ?? <a aria-label="Back to owners" href={SUPERADMIN_OWNERS_DETAIL_ROUTES.back} className="p-2 hover:bg-card rounded-[var(--radius-md,8px)] motion-safe:transition-colors border border-transparent hover:border">
           <ArrowLeft className="w-5 h-5 text-secondary" />
-        </Link>
+        </a>}
         <div>
           <h1 className="text-[22px] font-bold text-primary">{owner.businessName}</h1>
           <p className="text-secondary text-sm">{owner.name} • {owner.city} • Joined {new Date(owner.createdAt).toLocaleDateString()}</p>

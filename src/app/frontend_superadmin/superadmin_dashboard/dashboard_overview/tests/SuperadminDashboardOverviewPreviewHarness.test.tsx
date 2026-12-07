@@ -27,4 +27,14 @@ describe('dashboard/dashboard_overview source preview', () => {
     expect(screen.getByText(/sample metrics do not change/)).toBeTruthy();
     expect(screen.getByText('Total PGs')).toBeTruthy();
   });
+  it('switches between the existing populated display and an explicit empty scenario', () => {
+    render(<SuperadminDashboardOverviewPreviewHarness/>);
+    expect(screen.getByText("Total PGs")).toBeTruthy();
+    const selector = screen.getByRole('combobox',{name:'Preview scenario'});
+    fireEvent.change(selector,{target:{value:'EMPTY_DATA'}});
+    expect(screen.getByText("No platform metrics available.")).toBeTruthy();
+    expect(screen.queryByText("Total PGs")).toBeNull();
+    fireEvent.change(selector,{target:{value:'ACTIVE_RECORDS'}});
+    expect(screen.getByText("Total PGs")).toBeTruthy();
+  });
 });

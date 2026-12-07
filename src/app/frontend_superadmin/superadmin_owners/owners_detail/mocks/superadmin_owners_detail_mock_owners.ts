@@ -1,8 +1,5 @@
-// @ts-nocheck
-// Central repository for all hardcoded mock data used across the Superadmin module.
-// All fields are aligned to match their respective TypeScript interfaces exactly.
-
-// Matches: OwnerDirectoryItem (which extends OwnerProfile + BaseEntity)
+// Existing owner-detail demonstration fixture, not a production identity contract.
+import type { OwnerProfile } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/types/SuperadminOwnersDetail.types';
 export const MOCK_OWNERS = [
   {
     id: '1',
@@ -106,6 +103,4 @@ export const MOCK_OWNERS = [
     updatedBy: 'system',
     isDeleted: false,
   },
-];
-
-// Matches: OwnerRequest (which extends BaseEntity)
+] satisfies readonly OwnerProfile[];

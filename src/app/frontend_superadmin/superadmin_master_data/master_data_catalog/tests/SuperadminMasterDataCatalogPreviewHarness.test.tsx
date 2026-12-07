@@ -38,4 +38,14 @@ describe('master_data/master_data_catalog source preview', () => {
     fireEvent.click(within(dialog).getByRole('button',{name:'Delete'}));
     await waitFor(() => expect(screen.queryByText(name)).toBeNull());
   });
+  it('cancels pending local deletion when the supplied category changes', () => {
+    const { rerender } = render(<SuperadminMasterDataCatalogPreviewHarness tab="pgTypes"/>);
+    fireEvent.click(screen.getByRole('button',{name:'Delete Boys PG'}));
+    expect(screen.getByRole('alertdialog',{name:'Delete Record?'})).toBeTruthy();
+    rerender(<SuperadminMasterDataCatalogPreviewHarness tab="roomTypes"/>);
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    rerender(<SuperadminMasterDataCatalogPreviewHarness tab="pgTypes"/>);
+    expect(screen.getByText('Boys PG')).toBeTruthy();
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+  });
 });

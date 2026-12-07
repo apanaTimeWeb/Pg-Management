@@ -1,10 +1,21 @@
 'use client';
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { SuperadminUsersDirectoryMain } from '@/app/frontend_superadmin/superadmin_users/users_directory/components/SuperadminUsersDirectoryMain';
 
 // Existing source preview, not a real API or permission test.
 // Explicit route input; no navigation shim needed.
 import type { SuperadminUsersDirectoryHostInput } from '@/app/frontend_superadmin/superadmin_users/users_directory/contracts/host-stubs';
 export function SuperadminUsersDirectoryPreviewHarness(input: SuperadminUsersDirectoryHostInput = {}) {
-  return <Suspense fallback={<p role="status">Loading preview…</p>}><SuperadminUsersDirectoryMain {...input}/></Suspense>;
+  const [scenario, setScenario] = useState<'ACTIVE_RECORDS' | 'EMPTY_DATA'>('ACTIVE_RECORDS');
+  const displayInput: SuperadminUsersDirectoryHostInput = scenario === 'EMPTY_DATA' ? { ...input, records: [] } : input;
+  return <section className="min-w-0 space-y-3">
+    <label className="flex flex-wrap items-center gap-2 text-sm text-text-secondary">Preview scenario
+      <select aria-label="Preview scenario" className="min-h-11 rounded-md border border-border bg-card px-3 text-text-primary" value={scenario} onChange={event => setScenario(event.target.value === 'EMPTY_DATA' ? 'EMPTY_DATA' : 'ACTIVE_RECORDS')}>
+        <option value="ACTIVE_RECORDS">ACTIVE_RECORDS</option>
+        <option value="EMPTY_DATA">EMPTY_DATA</option>
+      </select>
+    </label>
+    <p className="text-sm text-text-secondary">Local display fixtures only. HTTP error, permission and timeout scenarios require a verified transport contract.</p>
+    <Suspense fallback={<p role="status">Loading preview…</p>}><SuperadminUsersDirectoryMain key={scenario} {...displayInput}/></Suspense>
+  </section>;
 }

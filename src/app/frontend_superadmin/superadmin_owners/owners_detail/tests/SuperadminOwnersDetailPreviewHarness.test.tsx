@@ -11,4 +11,8 @@ describe('owners/owners_detail source preview', () => {
     expect(screen.getByRole('heading', { name: 'Owner not found' })).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Sharma Homes' })).toBeNull();
   });
+  it('renders the existing owners destination as a native link without Next navigation context', () => {
+    render(<SuperadminOwnersDetailPreviewHarness/>);
+    expect(screen.getByRole('link',{name:'Back to owners'}).getAttribute('href')).toBe('/frontend_superadmin/superadmin_owners');
+  });
 });

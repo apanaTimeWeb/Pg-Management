@@ -9,7 +9,7 @@ import { SuperadminOwnersDetailHeader } from '@/app/frontend_superadmin/superadm
 import { SuperadminOwnersDetailSidebar } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/components/SuperadminOwnersDetailSidebar';
 import { SuperadminOwnersDetailMain } from '@/app/frontend_superadmin/superadmin_owners/owners_detail/components/SuperadminOwnersDetailMain';
 
-export function SuperadminOwnersDetailWorkspace({ id }: SuperadminOwnersDetailHostInput) {
+export function SuperadminOwnersDetailWorkspace({ id, backLink }: SuperadminOwnersDetailHostInput) {
 
   const { data, loading, refetch } = useSuperadminOwnersDetailData(id);
   const actionsHook = useSuperadminOwnersDetailActions(id, refetch, data?.user?.status);
@@ -27,7 +27,7 @@ export function SuperadminOwnersDetailWorkspace({ id }: SuperadminOwnersDetailHo
     <div className="w-full space-y-6 pb-20">
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Existing owner detail demonstration; verified account, usage and mutation services are not connected.</p>
       {actionsHook.notice && <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-primary">{actionsHook.notice}</p>}
-      <SuperadminOwnersDetailHeader data={data} />
+      <SuperadminOwnersDetailHeader data={data} backLink={backLink} />
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Col: Actions & Contact */}

@@ -127,3 +127,10 @@ The existing name and code required markers, 2–4 character code hint, and uniq
 ## Residual Batch 8C — catalog dialog boundary
 
 Native dialog top layer, labelled form and destructive alertdialog, initial focus, Escape cancellation and focus restoration added; non-browser DOM harness fallback only. The existing shared useConfirm hook supplies the confirmation promise; local renderer is retained because shared ConfirmDialog lacks native modal focus containment and accessible dialog semantics. Deletion captures category and record identity at request time and remains local-only. Tests authored, not executed. Actual browser keyboard/focus behavior remains deferred.
+
+
+## Phase 3 Batch 2 — standalone preview repair
+
+Reuses the existing capability-local delete dialog and the existing local catalog state (isDeleteOpen, deleteRecord, handleDelete) rather than importing the host useConfirm hook. Category changes cancel pending deletion, cancellation preserves the sample record, confirmation affects only the local preview. No server mutation.
+
+The preview's reachable literal repository import closure was statically inspected. No external repository source import remains in that closure. Tests authored, execution DEFERRED_TO_HOST_RUNTIME. Full folder portability, transport parity and host runtime integration remain unverified.

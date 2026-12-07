@@ -29,4 +29,14 @@ describe('tickets/tickets_helpdesk source preview', () => {
     expect(screen.getByText('No matching sample tickets.')).toBeTruthy();
     expect(screen.queryByRole('heading',{name:'Updated subject'})).toBeNull();
   });
+  it('switches between the existing populated display and an explicit empty scenario', () => {
+    render(<SuperadminTicketsHelpdeskPreviewHarness/>);
+    expect(screen.getByText("Payment Gateway Integration Failed")).toBeTruthy();
+    const selector = screen.getByRole('combobox',{name:'Preview scenario'});
+    fireEvent.change(selector,{target:{value:'EMPTY_DATA'}});
+    expect(screen.getByText("No matching sample tickets.")).toBeTruthy();
+    expect(screen.queryByText("Payment Gateway Integration Failed")).toBeNull();
+    fireEvent.change(selector,{target:{value:'ACTIVE_RECORDS'}});
+    expect(screen.getByText("Payment Gateway Integration Failed")).toBeTruthy();
+  });
 });

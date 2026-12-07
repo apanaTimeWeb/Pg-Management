@@ -1,6 +1,15 @@
 // Source-derived owner detail presentation types, owned by this capability.
-import type { BaseEntity } from '@/lib/types/contract';
-export interface User extends BaseEntity {
+// Source-derived structural shape of the previously consumed BaseEntity, not a backend contract.
+interface SuperadminOwnersDetailEntity {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy?: string;
+  updatedBy?: string;
+  isDeleted?: boolean;
+  [key: string]: unknown;
+}
+export interface User extends SuperadminOwnersDetailEntity {
   role: 'owner' | 'manager' | 'staff' | 'student';
   name: string;
   email: string;
@@ -10,7 +19,7 @@ export interface User extends BaseEntity {
   ownerId?: string; // Optional, if user is an owner, this links to their owner profile
 }
 
-export interface OwnerProfile extends BaseEntity {
+export interface OwnerProfile extends SuperadminOwnersDetailEntity {
   userId: string;
   name: string;
   businessName: string;
