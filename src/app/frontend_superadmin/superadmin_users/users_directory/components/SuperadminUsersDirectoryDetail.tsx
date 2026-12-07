@@ -3,15 +3,15 @@ import { Edit, ShieldAlert, PowerOff, Key, History, GraduationCap, MapPin, Check
 import type {SuperadminUsersDirectoryRecord} from '@/app/frontend_superadmin/superadmin_users/users_directory/types/SuperadminUsersDirectory.types';
 export function SuperadminUsersDirectoryDetail({selectedUser,onBack}:{selectedUser:SuperadminUsersDirectoryRecord;onBack:()=>void}){return (
         
-        <div className="bg-card border border-border/50 rounded-3xl shadow-sm animate-in slide-in-from-right-8 duration-300 flex flex-col min-h-[700px]">
+        <div className="bg-card border border-border rounded-3xl shadow-sm motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-300 flex flex-col min-h-[700px]">
           {/* Header */}
-          <div className="p-6 border-b border-border/50 flex items-center justify-between bg-bg-page/50">
+          <div className="p-6 border-b border-border flex items-center justify-between bg-page">
             <div className="flex items-center gap-4">
-              <button onClick={() => onBack()} className="px-3 py-1.5 border border-border/50 bg-card rounded-xl text-sm font-bold text-secondary hover:text-primary transition-colors">Back</button>
-              <h2 className="text-xl font-black text-primary">User Profile</h2>
+              <button type="button" onClick={() => onBack()} className="px-3 py-1.5 border border-border bg-card rounded-xl text-sm font-bold text-text-secondary hover:text-text-primary transition-colors">Back</button>
+              <h2 className="text-xl font-black text-text-primary">User Profile</h2>
             </div>
             <div className="flex gap-2">
-               <button disabled title="Unavailable: verified service required" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 transition-colors text-sm shadow-md"><Edit className="w-4 h-4"/> Edit Profile</button>
+               <button type="button" disabled title="Unavailable: verified service required" className="bg-primary-subtle text-text-primary border border-border hover:bg-overlay px-4 py-2 rounded-xl font-bold flex items-center gap-2 transition-colors text-sm shadow-md"><Edit className="w-4 h-4"/> Edit Profile</button>
             </div>
           </div>
 
@@ -19,45 +19,45 @@ export function SuperadminUsersDirectoryDetail({selectedUser,onBack}:{selectedUs
              
              {/* Left Column - Core Info */}
              <div className="md:col-span-1 space-y-6">
-                <div className="bg-bg-page border border-border/50 p-6 rounded-3xl flex flex-col items-center text-center">
+                <div className="bg-bg-page border border-border p-6 rounded-3xl flex flex-col items-center text-center">
                    <div className={`w-24 h-24 rounded-full flex items-center justify-center font-black text-4xl mb-4 ${
-                      selectedUser.role === 'Student' ? 'bg-primary-subtle text-theme-primary' : 
+                      selectedUser.role === 'Student' ? 'bg-primary-subtle text-text-primary' : 
                       selectedUser.role === 'Manager' ? 'bg-purple-bg text-purple' : 'bg-warning-bg text-warning'
                     }`}>
                       {selectedUser.name.charAt(0)}
                    </div>
-                   <h3 className="text-2xl font-black text-primary">{selectedUser.name}</h3>
-                   <span className="text-sm font-bold text-secondary mt-1">{selectedUser.id}</span>
+                   <h3 className="text-2xl font-black text-text-primary">{selectedUser.name}</h3>
+                   <span className="text-sm font-bold text-text-secondary mt-1">{selectedUser.id}</span>
                    <span className={`mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold ${
                       selectedUser.status === 'Active' ? 'bg-success-bg text-success' : 
-                      selectedUser.status === 'Pending' ? 'bg-warning-bg text-warning-fg' : 
+                      selectedUser.status === 'Pending' ? 'bg-warning-bg text-text-primary' : 
                       'bg-danger-bg text-danger'
                     }`}>
                       {selectedUser.status}
                     </span>
                 </div>
 
-                <div className="bg-bg-page border border-border/50 p-6 rounded-3xl space-y-4">
-                   <h4 className="text-xs font-bold text-secondary uppercase tracking-wider mb-2">Contact Details</h4>
+                <div className="bg-bg-page border border-border p-6 rounded-3xl space-y-4">
+                   <h4 className="text-xs font-bold text-text-secondary uppercase tracking-wider mb-2">Contact Details</h4>
                    <div className="flex flex-col gap-1">
-                      <span className="text-xs font-bold text-secondary">Mobile</span>
-                      <span className="text-sm font-bold text-primary">{selectedUser.mobile}</span>
+                      <span className="text-xs font-bold text-text-secondary">Mobile</span>
+                      <span className="text-sm font-bold text-text-primary">{selectedUser.mobile}</span>
                    </div>
                    <div className="flex flex-col gap-1">
-                      <span className="text-xs font-bold text-secondary">Email</span>
-                      <span className="text-sm font-bold text-primary">{selectedUser.email}</span>
+                      <span className="text-xs font-bold text-text-secondary">Email</span>
+                      <span className="text-sm font-bold text-text-primary">{selectedUser.email}</span>
                    </div>
                 </div>
 
-                <div className="bg-bg-page border border-border/50 p-6 rounded-3xl space-y-4">
-                   <h4 className="text-xs font-bold text-secondary uppercase tracking-wider mb-2">System Meta</h4>
+                <div className="bg-bg-page border border-border p-6 rounded-3xl space-y-4">
+                   <h4 className="text-xs font-bold text-text-secondary uppercase tracking-wider mb-2">System Meta</h4>
                    <div className="flex flex-col gap-1">
-                      <span className="text-xs font-bold text-secondary">Created Date</span>
-                      <span className="text-sm font-bold text-primary">{selectedUser.created}</span>
+                      <span className="text-xs font-bold text-text-secondary">Created Date</span>
+                      <span className="text-sm font-bold text-text-primary">{selectedUser.created}</span>
                    </div>
                    <div className="flex flex-col gap-1">
-                      <span className="text-xs font-bold text-secondary">Last Login</span>
-                      <span className="text-sm font-bold text-primary">{selectedUser.lastLogin}</span>
+                      <span className="text-xs font-bold text-text-secondary">Last Login</span>
+                      <span className="text-sm font-bold text-text-primary">{selectedUser.lastLogin}</span>
                    </div>
                 </div>
              </div>
@@ -66,32 +66,32 @@ export function SuperadminUsersDirectoryDetail({selectedUser,onBack}:{selectedUs
              <div className="md:col-span-2 space-y-6">
                 
                 {/* Role Specific Block (e.g. Student) */}
-                <div className="bg-card border-2 border-theme-primary/20 p-6 rounded-3xl shadow-sm relative overflow-hidden">
-                   <div className="absolute right-0 top-0 w-32 h-32 bg-theme-primary/5 rounded-bl-full"></div>
-                   <h4 className="text-lg font-black text-primary mb-4 flex items-center gap-2">
-                     {selectedUser.role === 'Student' ? <GraduationCap className="w-5 h-5 text-theme-primary" /> : <Building className="w-5 h-5 text-purple" />}
+                <div className="bg-card border-2 border-border p-6 rounded-3xl shadow-sm relative overflow-hidden">
+                   <div className="absolute right-0 top-0 w-32 h-32 bg-primary-subtle rounded-bl-full"></div>
+                   <h4 className="text-lg font-black text-text-primary mb-4 flex items-center gap-2">
+                     {selectedUser.role === 'Student' ? <GraduationCap className="w-5 h-5 text-text-primary" /> : <Building className="w-5 h-5 text-purple" />}
                      {selectedUser.role} Details
                    </h4>
                    
-                   <div className="grid grid-cols-2 gap-6 relative z-10">
+                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10">
                       <div className="space-y-1">
-                         <span className="text-xs font-bold text-secondary">Assigned PG</span>
-                         <p className="text-sm font-bold text-primary flex items-center gap-1.5"><MapPin className="w-4 h-4 text-theme-primary"/> {selectedUser.pg}</p>
+                         <span className="text-xs font-bold text-text-secondary">Assigned PG</span>
+                         <p className="text-sm font-bold text-text-primary flex items-center gap-1.5"><MapPin className="w-4 h-4 text-text-primary"/> {selectedUser.pg}</p>
                       </div>
                       
                       {selectedUser.role === 'Student' && (
                         <>
                           <div className="space-y-1">
-                            <span className="text-xs font-bold text-secondary">Room & Bed</span>
-                            <p className="text-sm font-bold text-primary">{selectedUser.details?.room}</p>
+                            <span className="text-xs font-bold text-text-secondary">Room & Bed</span>
+                            <p className="text-sm font-bold text-text-primary">{selectedUser.details?.room ?? 'Unavailable'}</p>
                           </div>
                           <div className="space-y-1">
-                            <span className="text-xs font-bold text-secondary">Admission Status</span>
-                            <p className={`text-sm font-bold ${selectedUser.details?.admission === 'Confirmed' ? 'text-success' : 'text-warning'}`}>{selectedUser.details?.admission}</p>
+                            <span className="text-xs font-bold text-text-secondary">Admission Status</span>
+                            <p className={`text-sm font-bold ${selectedUser.details?.admission === 'Confirmed' ? 'text-success' : 'text-warning'}`}>{selectedUser.details?.admission ?? 'Unavailable'}</p>
                           </div>
                           <div className="space-y-1">
-                            <span className="text-xs font-bold text-secondary">Account Status</span>
-                            <p className={`text-sm font-bold ${selectedUser.details?.account === 'Paid' ? 'text-success' : 'text-danger'}`}>{selectedUser.details?.account}</p>
+                            <span className="text-xs font-bold text-text-secondary">Account Status</span>
+                            <p className={`text-sm font-bold ${selectedUser.details?.account === 'Paid' ? 'text-success' : 'text-danger'}`}>{selectedUser.details?.account ?? 'Unavailable'}</p>
                           </div>
                         </>
                       )}
@@ -99,26 +99,26 @@ export function SuperadminUsersDirectoryDetail({selectedUser,onBack}:{selectedUs
                 </div>
 
                 {/* Quick Actions Panel */}
-                <div className="bg-bg-page border border-border/50 p-6 rounded-3xl">
-                   <h4 className="text-xs font-bold text-secondary uppercase tracking-wider mb-4">Quick Administrative Actions</h4>
-                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div className="bg-bg-page border border-border p-6 rounded-3xl">
+                   <h4 className="text-xs font-bold text-text-secondary uppercase tracking-wider mb-4">Quick Administrative Actions</h4>
+                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                       {selectedUser.status !== 'Active' && (
-                        <button disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-success/30 rounded-2xl hover:bg-success-bg transition-colors text-success font-bold text-sm">
+                        <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-success/30 rounded-2xl hover:bg-success-bg transition-colors text-success font-bold text-sm">
                            <CheckCircle className="w-6 h-6" /> Activate User
                         </button>
                       )}
                       {selectedUser.status === 'Active' && (
-                        <button disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-danger/30 rounded-2xl hover:bg-danger-bg transition-colors text-danger font-bold text-sm">
+                        <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-danger/30 rounded-2xl hover:bg-danger-bg transition-colors text-danger font-bold text-sm">
                            <ShieldAlert className="w-6 h-6" /> Suspend User
                         </button>
                       )}
-                      <button disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-warning/30 rounded-2xl hover:bg-warning-bg transition-colors text-warning font-bold text-sm">
+                      <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-warning/30 rounded-2xl hover:bg-warning-bg transition-colors text-warning font-bold text-sm">
                          <Key className="w-6 h-6" /> Reset Password
                       </button>
-                      <button disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-danger/30 rounded-2xl hover:bg-danger-bg transition-colors text-danger font-bold text-sm">
+                      <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-danger/30 rounded-2xl hover:bg-danger-bg transition-colors text-danger font-bold text-sm">
                          <PowerOff className="w-6 h-6" /> Force Logout
                       </button>
-                      <button disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-info/30 rounded-2xl hover:bg-info-bg transition-colors text-info font-bold text-sm">
+                      <button type="button" disabled title="Unavailable: verified service required" className="flex flex-col items-center gap-2 p-4 bg-card border border-info/30 rounded-2xl hover:bg-info-bg transition-colors text-info font-bold text-sm">
                          <History className="w-6 h-6" /> View Login History
                       </button>
                    </div>

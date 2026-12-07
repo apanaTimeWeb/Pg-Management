@@ -35,17 +35,17 @@ export function SuperadminProfileAccountHost({ session, tab: tabQuery }: Superad
           <Shield className="w-40 h-40" />
         </div>
         <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
-        <div className="relative z-10 flex items-center gap-6">
-          <div className="w-24 h-24 bg-primary-subtle text-primary rounded-full flex items-center justify-center text-4xl font-black shadow-xl border-4 border-border">
-            {session?.name?.charAt(0).toUpperCase() || 'S'}
+        <div className="relative z-10 flex flex-wrap items-center gap-6">
+          <div className="w-24 h-24 bg-primary-subtle text-text-primary rounded-full flex items-center justify-center text-4xl font-black shadow-xl border-4 border-border">
+            {session?.name?.charAt(0).toUpperCase() || '?'}
           </div>
           <div>
-            <h1 className="text-3xl font-black mb-1">{session?.name || 'Super Admin'}</h1>
+            <h1 className="text-3xl font-black mb-1">{session?.name || 'Identity unavailable'}</h1>
             <p className="text-text-secondary font-medium mb-3 flex items-center gap-2">
               <Mail className="w-4 h-4" /> {session?.email || 'Email unavailable'}
             </p>
             <div className="inline-flex items-center gap-2 bg-bg-page px-4 py-1.5 rounded-xl text-xs font-bold backdrop-blur-md shadow-sm border border-border uppercase tracking-widest">
-              Role: System Administrator
+              Superadmin workspace preview
             </div>
           </div>
         </div>
@@ -54,7 +54,7 @@ export function SuperadminProfileAccountHost({ session, tab: tabQuery }: Superad
       <div className="flex flex-col space-y-6">
         
         {/* Top Navigation Tabs */}
-        <div className="bg-card border border-border/50 rounded-3xl p-2 shadow-sm flex items-center overflow-x-auto scrollbar-hide">
+        <div className="bg-card border border-border rounded-3xl p-2 shadow-sm flex items-center overflow-x-auto scrollbar-hide">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -63,12 +63,12 @@ export function SuperadminProfileAccountHost({ session, tab: tabQuery }: Superad
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
-                  ? 'bg-primary-subtle text-theme-primary shadow-sm' 
-                  : 'text-secondary hover:bg-bg-page hover:text-primary'
+                  ? 'bg-primary-subtle text-text-primary shadow-sm' 
+                  : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'
               }`}
             >
               <div className={`p-1.5 rounded-lg ${activeTab === tab.id ? 'bg-primary-subtle' : 'bg-transparent'}`}>
-                <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-theme-primary' : tab.color}`} />
+                <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-text-primary' : tab.color}`} />
               </div>
               {tab.label}
             </button>

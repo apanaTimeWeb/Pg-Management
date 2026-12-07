@@ -7,6 +7,7 @@ import type { SuperadminUsersDirectoryHostInput } from '@/app/frontend_superadmi
 export function SuperadminUsersDirectoryMain({ tab }: SuperadminUsersDirectoryHostInput = {}){const {view,selected,select,records,search,setSearch}=useSuperadminUsersDirectorySelection(tab);
   return (
     <div className="w-full h-full space-y-6 pb-20">
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">User directory preview only. Records are samples or supplied display data, not authenticated user records. No account actions are connected.</p>
       
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
@@ -24,7 +25,7 @@ export function SuperadminUsersDirectoryMain({ tab }: SuperadminUsersDirectoryHo
             </p>
           </div>
           <div className="flex gap-3">
-            <button disabled title="Unavailable: verified export service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button type="button" disabled title="Unavailable: verified export service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
               <Download className="w-5 h-5" /> Export Data
             </button>
           </div>

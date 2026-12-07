@@ -21,6 +21,7 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
 
   return (
     <div className="w-full h-full space-y-6">
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Local demonstration only. Counts are source samples; imports, exports and duplicate mutations require verified server services.</p>
       
       {/* Header Banner */}
       <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
@@ -33,17 +34,17 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
             <Database className="w-8 h-8" /> Data Management Center
           </h1>
           <p className="text-text-secondary font-medium max-w-xl">
-            Import bulk records, export reports for auditing, and automatically resolve duplicate entries across the platform.
+            Preview bulk import, export and duplicate review workflows.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <div className="inline-flex items-center gap-2 bg-bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
-              <Building2 className="w-4 h-4" /> 1,240 PGs
+              <Building2 className="w-4 h-4" /> Sample: 1,240 PGs
             </div>
             <div className="inline-flex items-center gap-2 bg-bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
-              <Users className="w-4 h-4" /> 45,100 Users
+              <Users className="w-4 h-4" /> Sample: 45,100 Users
             </div>
-            <div className="inline-flex items-center gap-2 bg-warning-bg text-warning-fg px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-warning/30">
-              <AlertTriangle className="w-4 h-4" /> 12 Potential Duplicates Detected
+            <div className="inline-flex items-center gap-2 bg-warning-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-warning/30">
+              <AlertTriangle className="w-4 h-4" /> Sample: 12 potential duplicates
             </div>
           </div>
         </div>
@@ -52,7 +53,7 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
       <div className="flex flex-col space-y-6">
         
         {/* Top Navigation Tabs */}
-        <div className="bg-card border border-border/50 rounded-3xl p-2 shadow-sm flex items-center overflow-x-auto scrollbar-hide">
+        <div className="bg-card border border-border rounded-3xl p-2 shadow-sm flex items-center overflow-x-auto scrollbar-hide">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -60,12 +61,12 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
               onClick={() => tab.id === 'duplicates' ? onNavigate(navigation.duplicatesHref) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
-                  ? 'bg-primary-subtle text-theme-primary shadow-sm' 
-                  : 'text-secondary hover:bg-bg-page hover:text-primary'
+                  ? 'bg-primary-subtle text-text-primary shadow-sm' 
+                  : 'text-text-secondary hover:bg-bg-page hover:text-text-primary'
               }`}
             >
               <div className={`p-1.5 rounded-lg ${activeTab === tab.id ? tab.bg : 'bg-transparent'}`}>
-                <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-theme-primary' : tab.color}`} />
+                <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-text-primary' : tab.color}`} />
               </div>
               {tab.label}
             </button>
