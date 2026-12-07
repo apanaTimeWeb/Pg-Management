@@ -1,12 +1,12 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminDashboardAcquisitionChart component.
+// RESPONSIBILITY: Renders the SuperadminDashboardOverviewAcquisitionChart component.
 import React from 'react';
 
 import { BarChart } from '@/components/ui/charts/BarChart';
 
-import type { SuperAdminDashboardAcquisitionChartProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperAdminDashboard.types';
+import type { SuperadminDashboardOverviewAcquisitionChartProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperadminDashboardOverview.types';
 
-export const SuperAdminDashboardAcquisitionChart: React.FC<SuperAdminDashboardAcquisitionChartProps> = ({ data }) => {
+export const SuperadminDashboardOverviewAcquisitionChart: React.FC<SuperadminDashboardOverviewAcquisitionChartProps> = ({ data }) => {
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] shadow-sm p-4 h-full">
       <h3 className="font-semibold text-primary mb-1">Student Acquisition</h3>

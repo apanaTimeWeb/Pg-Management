@@ -1,12 +1,12 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminDashboardLatestRequestsTable component.
+// RESPONSIBILITY: Renders the SuperadminDashboardOverviewLatestRequestsTable component.
 import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
-import type { SuperAdminDashboardLatestRequestsTableProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperAdminDashboard.types';
+import type { SuperadminDashboardOverviewLatestRequestsTableProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperadminDashboardOverview.types';
 
-export const SuperAdminDashboardLatestRequestsTable: React.FC<SuperAdminDashboardLatestRequestsTableProps> = ({ requests }) => {
+export const SuperadminDashboardOverviewLatestRequestsTable: React.FC<SuperadminDashboardOverviewLatestRequestsTableProps> = ({ requests }) => {
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] shadow-sm overflow-hidden flex flex-col">
       <div className="p-4 border-b border flex justify-between items-center">

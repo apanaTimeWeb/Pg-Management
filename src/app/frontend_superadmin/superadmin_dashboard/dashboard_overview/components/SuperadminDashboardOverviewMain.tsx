@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import { Building2, Users, Package, CreditCard, Activity, Server, AlertCircle, TrendingUp, Clock, CheckCircle, Ticket, XCircle, ShieldCheck, Download, RefreshCcw, Bell } from 'lucide-react';
 
-export function SuperadminDashboardMain() {
+export function SuperadminDashboardOverviewMain() {
   const [filterPeriod, setFilterPeriod] = useState('Today');
 
   // Dummy stats based on user request

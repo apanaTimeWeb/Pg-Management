@@ -17,18 +17,18 @@ Executive dashboard is part of the Superadmin role. Existing UI evidence: KPIs; 
 
 ### Physical source inventory
 - `api/SuperadminPlatform.ts`
-- `components/SuperAdminDashboardAcquisitionChart.tsx`
-- `components/SuperAdminDashboardKpiGrid.tsx`
-- `components/SuperAdminDashboardLatestRequestsTable.tsx`
-- `components/SuperadminDashboardMain.tsx`
+- `components/SuperadminDashboardOverviewAcquisitionChart.tsx`
+- `components/SuperadminDashboardOverviewKpiGrid.tsx`
+- `components/SuperadminDashboardOverviewLatestRequestsTable.tsx`
+- `components/SuperadminDashboardOverviewMain.tsx`
 - `config/superadmin_dashboard_overview.url_config.ts`
 - `error.tsx`
-- `hooks/SuperadminUseSuperAdminDashboardData.ts`
+- `hooks/useSuperadminDashboardOverviewData.ts`
 - `loading.tsx`
 - `mocks/superadmin_dashboard_overview_mock_dashboard_stats.ts`
 - `page.tsx`
-- `types/SuperAdminDashboard.types.ts`
-- `utils/SuperAdminDashboard.constants.ts`
+- `types/SuperadminDashboardOverview.types.ts`
+- `utils/SuperadminDashboardOverview.constants.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -36,10 +36,10 @@ Route: `/frontend_superadmin/superadmin_dashboard/dashboard_overview`.
 
 Observed capabilities: KPIs; acquisition chart; latest requests
 
-- `components/SuperAdminDashboardAcquisitionChart.tsx`
-- `components/SuperAdminDashboardKpiGrid.tsx`
-- `components/SuperAdminDashboardLatestRequestsTable.tsx`
-- `components/SuperadminDashboardMain.tsx`
+- `components/SuperadminDashboardOverviewAcquisitionChart.tsx`
+- `components/SuperadminDashboardOverviewKpiGrid.tsx`
+- `components/SuperadminDashboardOverviewLatestRequestsTable.tsx`
+- `components/SuperadminDashboardOverviewMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
@@ -52,7 +52,7 @@ Canonical route contract: `config/superadmin_dashboard_overview.url_config.ts`. 
 
 ## 5. Query Key Registry & Server State
 
-Existing hooks: `hooks/SuperadminUseSuperAdminDashboardData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
+Existing hooks: `hooks/useSuperadminDashboardOverviewData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
 
 ## 6. Mutation Inventory & Lifecycle Operations
 

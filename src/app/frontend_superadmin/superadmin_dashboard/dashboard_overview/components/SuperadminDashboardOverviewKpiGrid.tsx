@@ -1,12 +1,12 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminDashboardKpiGrid component.
+// RESPONSIBILITY: Renders the SuperadminDashboardOverviewKpiGrid component.
 import React from 'react';
 import { Users, Building2, DoorOpen, Bed, UserCircle, Activity } from 'lucide-react';
 import Link from 'next/link';
 
-import type { SuperAdminDashboardKpiGridProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperAdminDashboard.types';
+import type { SuperadminDashboardOverviewKpiGridProps } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperadminDashboardOverview.types';
 
-export const SuperAdminDashboardKpiGrid: React.FC<SuperAdminDashboardKpiGridProps> = ({ data }) => {
+export const SuperadminDashboardOverviewKpiGrid: React.FC<SuperadminDashboardOverviewKpiGridProps> = ({ data }) => {
   const kpis = [
     { label: 'Total Owners', value: data.totalOwners, icon: Users, route: '/superadmin/owners', color: 'text-info', bg: 'bg-info-bg', hover: 'hover:border-info/50', gradient: 'from-info/20 to-transparent' },
     { label: 'Total Properties', value: data.totalProperties, icon: Building2, route: null, color: 'text-success', bg: 'bg-success-bg', hover: 'hover:border-success/50', gradient: 'from-success/20 to-transparent' },

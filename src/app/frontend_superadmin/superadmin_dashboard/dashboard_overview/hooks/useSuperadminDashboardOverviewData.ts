@@ -4,10 +4,10 @@
 import { useState, useEffect } from 'react';
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
-import type { SuperAdminDashboardData, AuditLog } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperAdminDashboard.types';
+import type { SuperadminDashboardOverviewData, AuditLog } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/types/SuperadminDashboardOverview.types';
 
-export function SuperadminUseSuperAdminDashboardData() {
-  const [data, setData] = useState<SuperAdminDashboardData | null>(null);
+export function useSuperadminDashboardOverviewData() {
+  const [data, setData] = useState<SuperadminDashboardOverviewData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 

@@ -9,7 +9,7 @@ export interface AuditLog extends BaseEntity {
   details: string;
 }
 
-export interface SuperAdminDashboardData {
+export interface SuperadminDashboardOverviewData {
   totalOwners: number;
   totalProperties: number;
   totalRooms: number;
@@ -32,15 +32,15 @@ export interface SuperAdminDashboardData {
   pendingRequests: any[];
 }
 
-export interface SuperAdminDashboardKpiGridProps {
-  data: SuperAdminDashboardData;
+export interface SuperadminDashboardOverviewKpiGridProps {
+  data: SuperadminDashboardOverviewData;
 }
 
-export interface SuperAdminDashboardLatestRequestsTableProps {
+export interface SuperadminDashboardOverviewLatestRequestsTableProps {
   requests: any[];
 }
 
-export interface SuperAdminDashboardAcquisitionChartProps {
+export interface SuperadminDashboardOverviewAcquisitionChartProps {
   data: unknown[];
 }
 

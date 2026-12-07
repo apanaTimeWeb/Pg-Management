@@ -9,7 +9,7 @@ export const MOCK_DASHBOARD_STATS = {
   activePropertiesCount: 156,
   totalStudentsCount: 3420,
   occupancyPercentage: 85,
-  mrr: 1250000,               // field name matches SuperAdminDashboardData.mrr
+  mrr: 1250000,               // field name matches SuperadminDashboardOverviewData.mrr
   openTicketsCount: 12,
   expiringPlansCount: 5,
   latestRequests: MOCK_REQUESTS,
