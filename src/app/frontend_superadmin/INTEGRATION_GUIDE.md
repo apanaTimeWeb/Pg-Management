@@ -271,3 +271,8 @@ Source candidate `40cc75a97a9ebff55f74839c336edaad86e56875`; no route removed, v
 ## Phase 4 Batch 1 — production containment handoff
 
 The role-owned legacy demo login/storage adapters now fail closed in production and non-browser storage operations. The role client guard renders an unavailable-service notice in production rather than accepting stored demo identities. Development/test preview flows remain available for synthetic data. This is NOT server route authorization, and a Next server child may still render fixture output before client gating; host and backend enforcement remain required. Generic login, proxy, public request producer, shared storage and host theme remain outside approved write scope. See PHASE_4_PROGRESS.md. No install/build/test/CI executed.
+
+
+## Phase 4 Batch 2 — UI and locale preparation
+
+All 26 capability entry surfaces have scoped source-backed UI repairs and an inspected-entry theme inventory. Audit view is split into four owning panels. Financial scroll regions have accessible names and sticky primary identifiers. Co-located English/Hindi seed catalogs are prepared but unconsumed: next-intl integration, full externalization and host theme parity remain blocked or incomplete. See `PHASE_4_BATCH_2_STATIC_HANDOFF.md`. No shared stylesheet/package changes, backend contract invention, or runtime execution. Preserve Batch 1 production containment.

@@ -5,7 +5,7 @@ Baseline `9397aa0af3fdff444daa09e6df752df983069731`; source checkpoint `516d3c59
 | Batch | Scope | Disposition |
 |---|---|---|
 | 1 | Critical security, architecture and dependency repairs | BOUNDED_STATIC_SCOPE_DELIVERED / REPAIR_REQUIRED |
-| 2 | UI/UX, theme, localization and accessibility | PENDING |
+| 2 | UI/UX, theme, localization and accessibility | BOUNDED_STATIC_SCOPE_DELIVERED / REPAIR_REQUIRED |
 | 3 | API contracts, lifecycle and MSW readiness | PENDING / CONTRACT_MISSING |
 | 4 | Final cumulative verification and delivery gates | PENDING |
 
@@ -30,3 +30,8 @@ Baseline `9397aa0af3fdff444daa09e6df752df983069731`; source checkpoint `516d3c59
 - Batch 2 can proceed as a bounded role-local UI/theme/localization/accessibility repair. Original localization requires next-intl, absent in package.json; do not install dependencies or invent translation/runtime contracts. Use source-backed locale assets/host readiness where feasible and record the missing dependency/approval. All blockers carry forward.
 
 Disposition: BOUNDED_STATIC_SCOPE_DELIVERED / FINAL_RELEASE_BLOCKED. No main merge.
+
+
+## Batch 2 — bounded UI/UX checkpoint
+
+Implementation candidate `27c6a0e8ce98e40232f7ba59175583c04fa02898`. All 26 capability entry surfaces repaired; 30 component paths, 52 initial en/hi locale assets, 26 owning theme inventories, five regression cases, one audit feature-map update. 114 implementation paths physically checked, 103 literal imports resolved, zero removals/outside-scope changes. All 26 API config maps and harness entrypoints retained. Initial locale catalogs are not wired to runtime; full original prompt/UI/accessibility compliance remains open. See `PHASE_4_BATCH_2_STATIC_HANDOFF.md` for exact scope and blocker dispositions. No runtime verification. Batch 3 pending.
