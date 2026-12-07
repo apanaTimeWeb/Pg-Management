@@ -1,11 +1,11 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminPlansSubscriptionsEditModal component.
-import React from 'react';
+import React, { useId } from 'react';
 import { X, Save } from 'lucide-react';
 
 import type { SuperadminPlansSubscriptionsEditModalProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
 
 export const SuperadminPlansSubscriptionsEditModal: React.FC<SuperadminPlansSubscriptionsEditModalProps> = ({ editPlan, setEditPlan, onSave }) => {
+  const id = useId();
   if (!editPlan) return null;
 
   return (
@@ -14,21 +14,22 @@ export const SuperadminPlansSubscriptionsEditModal: React.FC<SuperadminPlansSubs
         <div className="flex justify-between items-center mb-6">
           <h3 className="text-lg font-bold text-primary uppercase">Edit {editPlan.name} Plan</h3>
           <button 
-            onClick={() => setEditPlan(null)} 
+            type="button" aria-label="Close plan editor" onClick={() => setEditPlan(null)} 
             className="text-secondary hover:text-primary motion-safe:transition-colors"
           >
             <X className="w-5 h-5"/>
           </button>
         </div>
         
+        <p role="status" className="mb-4 text-sm text-text-secondary">Local demonstration only. This form does not change live subscriptions.</p>
         <form onSubmit={onSave} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-secondary mb-1">Monthly Price (₹)</label>
+            <label htmlFor={id+'-price'} className="block text-xs font-medium text-secondary mb-1">Monthly Price (₹)</label>
             <input 
               type="number" 
               required 
               min="0" 
-              value={editPlan.price} 
+              id={id+'-price'} value={editPlan.price} 
               onChange={e => setEditPlan({ ...editPlan, price: parseInt(e.target.value) || 0 })} 
               className="w-full bg-input border border text-primary p-2.5 rounded-[var(--radius-md,8px)] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
             />
@@ -36,34 +37,34 @@ export const SuperadminPlansSubscriptionsEditModal: React.FC<SuperadminPlansSubs
           
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-secondary mb-1">Properties</label>
+              <label htmlFor={id+'-maxProperties'} className="block text-xs font-medium text-secondary mb-1">Properties</label>
               <input 
                 type="number" 
                 required 
                 min="1" 
-                value={editPlan.maxProperties} 
+                id={id+'-maxProperties'} value={editPlan.maxProperties} 
                 onChange={e => setEditPlan({ ...editPlan, maxProperties: parseInt(e.target.value) || 0 })} 
                 className="w-full bg-input border border text-primary p-2 rounded-[var(--radius-md,8px)] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-secondary mb-1">Beds</label>
+              <label htmlFor={id+'-maxBeds'} className="block text-xs font-medium text-secondary mb-1">Beds</label>
               <input 
                 type="number" 
                 required 
                 min="1" 
-                value={editPlan.maxBeds} 
+                id={id+'-maxBeds'} value={editPlan.maxBeds} 
                 onChange={e => setEditPlan({ ...editPlan, maxBeds: parseInt(e.target.value) || 0 })} 
                 className="w-full bg-input border border text-primary p-2 rounded-[var(--radius-md,8px)] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-secondary mb-1">Staff</label>
+              <label htmlFor={id+'-maxStaff'} className="block text-xs font-medium text-secondary mb-1">Staff</label>
               <input 
                 type="number" 
                 required 
                 min="1" 
-                value={editPlan.maxStaff} 
+                id={id+'-maxStaff'} value={editPlan.maxStaff} 
                 onChange={e => setEditPlan({ ...editPlan, maxStaff: parseInt(e.target.value) || 0 })} 
                 className="w-full bg-input border border text-primary p-2 rounded-[var(--radius-md,8px)] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
               />
@@ -80,7 +81,7 @@ export const SuperadminPlansSubscriptionsEditModal: React.FC<SuperadminPlansSubs
             </button>
             <button 
               type="submit" 
-              className="px-6 py-2 flex items-center gap-2 text-sm font-medium bg-primary text-white hover:bg-primary-hover rounded-[var(--radius-md,8px)] motion-safe:transition-colors shadow-sm"
+              className="px-6 py-2 flex items-center gap-2 text-sm font-medium bg-primary-subtle text-text-primary border border-border hover:bg-overlay rounded-[var(--radius-md,8px)] motion-safe:transition-colors shadow-sm"
             >
               <Save className="w-4 h-4"/> Save Plan
             </button>

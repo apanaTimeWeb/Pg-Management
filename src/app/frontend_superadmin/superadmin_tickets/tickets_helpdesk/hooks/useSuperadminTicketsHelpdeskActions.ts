@@ -1,8 +1,9 @@
-// @ts-nocheck
-// DATA FLOW: [AI_TODO: Document data flow direction for useSuperadminTicketsHelpdeskActions.ts]
+// DATA FLOW: Local draft → source validation → legacy adapter → refresh on success.
 'use client';
 
 import { useState } from 'react';
+import { toast } from 'sonner';
+import { superadminTicketsHelpdeskLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/schemas/superadmin_tickets_helpdesk_legacy_draft.schemas';
 
 import { ticketsApi } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/api/superadmin_tickets_helpdesk.api';
 import { DEFAULT_CREATE_TICKET_FORM_DATA } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/utils/SuperadminTicketsHelpdesk.constants';
@@ -15,17 +16,20 @@ export function useSuperadminTicketsHelpdeskActions(refetch: () => void) {
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!(formData as any).ownerId || !(formData as any).title || !(formData as any).description) return;
-    
-    ticketsApi.createTicketOnBehalf(formData);
-    setCreateModal(false);
-    setFormData(DEFAULT_CREATE_TICKET_FORM_DATA);
-    refetch();
+    const parsed = superadminTicketsHelpdeskLegacyDraftSchema.safeParse(formData);
+    if (!parsed.success) { toast.error('Select an owner and enter a title, description and valid priority.'); return; }
+    try {
+      ticketsApi.createTicketOnBehalf(parsed.data);
+      setCreateModal(false);
+      setFormData(DEFAULT_CREATE_TICKET_FORM_DATA);
+      refetch();
+      toast.success('Local demonstration ticket created.');
+    } catch { toast.error('Local demonstration ticket could not be created.'); }
   };
 
   const handleStatusChange = (id: string, newStatus: string) => {
-    ticketsApi.updateTicketStatus(id, newStatus);
-    refetch();
+    try { ticketsApi.updateTicketStatus(id, newStatus); refetch(); }
+    catch { toast.error('Local demonstration ticket status could not be updated.'); }
   };
 
   return {

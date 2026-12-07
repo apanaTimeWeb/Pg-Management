@@ -1,34 +1,35 @@
-// @ts-nocheck
-// DATA FLOW: [AI_TODO: Document data flow direction for useSuperadminSettingsConfigurationData.ts]
+// DATA FLOW: Local read → validated draft → legacy update → persisted result or error.
 'use client';
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
+import { superadminSettingsConfigurationLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/schemas/superadmin_settings_configuration_legacy_draft.schemas';
 
 import { settingsApi } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/api/superadmin_settings_configuration.api';
 
 import type { SuperadminSettingsConfigurationData } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/types/SuperadminSettingsConfiguration.types';
 
 export function useSuperadminSettingsConfigurationData() {
-  const [settings, setSettings] = useState<SuperadminSettingsConfigurationData | null>({} as SuperadminSettingsConfigurationData); // Will be populated by useEffect but no loading screen
-  const [loading, setLoading] = useState(false);
+  const [settings, setSettings] = useState<SuperadminSettingsConfigurationData | null>(null);
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   
 
   useEffect(() => {
-    setSettings(settingsApi.getSettings() as SuperadminSettingsConfigurationData);
-    setLoading(false);
+    try { setSettings(settingsApi.getSettings()); }
+    catch { toast.error('Local demonstration settings could not be loaded.'); }
+    finally { setLoading(false); }
   }, []);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (!settings) return;
+    const parsed = superadminSettingsConfigurationLegacyDraftSchema.safeParse(settings);
+    if (!parsed.success) { toast.error('Enter a valid time and non-negative whole-number notice period.'); return; }
     setSaving(true);
-    settingsApi.updateSettings(settings as unknown as import('@/app/frontend_superadmin/superadmin_settings/settings_configuration/api/superadmin_settings_configuration.api').PlatformSettings);
-    setTimeout(() => {
-      setSaving(false);
-      toast.success('Platform settings saved successfully.');
-    }, 500);
+    try { setSettings(settingsApi.updateSettings(parsed.data)); toast.success('Local demonstration settings saved.'); }
+    catch { toast.error('Local demonstration settings could not be saved.'); }
+    finally { setSaving(false); }
   };
 
   return {

@@ -1,8 +1,9 @@
-// @ts-nocheck
-// DATA FLOW: [AI_TODO: Document data flow direction for useSuperadminPlansSubscriptionsActions.ts]
+// DATA FLOW: Existing draft → source validation → legacy local adapter → refresh on success.
 'use client';
 
 import { useState } from 'react';
+import { toast } from 'sonner';
+import { superadminPlansSubscriptionsLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/schemas/superadmin_plans_subscriptions_legacy_draft.schemas';
 
 import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
 
@@ -15,9 +16,14 @@ export function useSuperadminPlansSubscriptionsActions(refetch: () => void) {
     e.preventDefault();
     if (!editPlan) return;
     
-    plansApi.updatePlan(editPlan.id, editPlan as unknown as any);
-    setEditPlan(null);
-    refetch();
+    const parsed = superadminPlansSubscriptionsLegacyDraftSchema.safeParse(editPlan);
+    if (!parsed.success) { toast.error('Enter a valid price and positive whole-number limits.'); return; }
+    try {
+      plansApi.updatePlan(editPlan.id, parsed.data);
+      setEditPlan(null);
+      refetch();
+      toast.success('Local demonstration plan updated.');
+    } catch { toast.error('Local demonstration plan could not be updated.'); }
   };
 
   return {
