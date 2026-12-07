@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ToggleLeft, Zap, MessageSquare, CreditCard, Bot, Server, ShieldCheck, DownloadCloud, RotateCw, GitBranch, ArrowUpCircle } from 'lucide-react';
 
-export function SuperadminFeatureFlagsMain() {
+export function SuperadminFeatureFlagsControlsMain() {
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'flags');

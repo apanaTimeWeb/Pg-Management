@@ -1,5 +1,5 @@
 // @ts-nocheck
-// DATA FLOW: [AI_TODO: Document data flow direction for SuperadminUseSuperAdminFeatureFlagsData.ts]
+// DATA FLOW: [AI_TODO: Document data flow direction for useSuperadminFeatureFlagsControlsData.ts]
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -7,10 +7,10 @@ import { toast } from 'sonner';
 
 import { MOCK_OWNERS } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/mocks/superadmin_feature_flags_controls_mock_owners';
 
-import type { SuperAdminFeatureFlagOwner } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperAdminFeatureFlags.types';
+import type { SuperadminFeatureFlagsControlsOwner } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperadminFeatureFlagsControls.types';
 
-export function SuperadminUseSuperAdminFeatureFlagsData() {
-  const [owners, setOwners] = useState<SuperAdminFeatureFlagOwner[]>(MOCK_OWNERS as unknown as SuperAdminFeatureFlagOwner[]);
+export function useSuperadminFeatureFlagsControlsData() {
+  const [owners, setOwners] = useState<SuperadminFeatureFlagsControlsOwner[]>(MOCK_OWNERS as unknown as SuperadminFeatureFlagsControlsOwner[]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
   
@@ -18,7 +18,7 @@ export function SuperadminUseSuperAdminFeatureFlagsData() {
   const availableFeatures = ['whatsapp_alerts', 'custom_domain', 'smart_meters', 'payment_gateway'];
 
   useEffect(() => {
-    setOwners(MOCK_OWNERS as unknown as SuperAdminFeatureFlagOwner[]);
+    setOwners(MOCK_OWNERS as unknown as SuperadminFeatureFlagsControlsOwner[]);
     setLoading(false);
   }, []);
 

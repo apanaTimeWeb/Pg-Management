@@ -16,17 +16,17 @@ portability_score: "NOT_VERIFIED/8"
 Feature controls is part of the Superadmin role. Existing UI evidence: Feature flags; system version. Existing mock-driven feature state; actual flag mutation contract unverified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `components/SuperAdminFeatureFlagsHeader.tsx`
-- `components/SuperAdminFeatureFlagsTable.tsx`
-- `components/SuperAdminFeatureFlagsToolbar.tsx`
-- `components/SuperadminFeatureFlagsMain.tsx`
+- `components/SuperadminFeatureFlagsControlsHeader.tsx`
+- `components/SuperadminFeatureFlagsControlsTable.tsx`
+- `components/SuperadminFeatureFlagsControlsToolbar.tsx`
+- `components/SuperadminFeatureFlagsControlsMain.tsx`
 - `config/superadmin_feature_flags_controls.url_config.ts`
 - `error.tsx`
-- `hooks/SuperadminUseSuperAdminFeatureFlagsData.ts`
+- `hooks/useSuperadminFeatureFlagsControlsData.ts`
 - `loading.tsx`
 - `mocks/superadmin_feature_flags_controls_mock_owners.ts`
 - `page.tsx`
-- `types/SuperAdminFeatureFlags.types.ts`
+- `types/SuperadminFeatureFlagsControls.types.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -34,10 +34,10 @@ Route: `/frontend_superadmin/superadmin_feature_flags/feature_flags_controls`.
 
 Observed capabilities: Feature flags; system version
 
-- `components/SuperAdminFeatureFlagsHeader.tsx`
-- `components/SuperAdminFeatureFlagsTable.tsx`
-- `components/SuperAdminFeatureFlagsToolbar.tsx`
-- `components/SuperadminFeatureFlagsMain.tsx`
+- `components/SuperadminFeatureFlagsControlsHeader.tsx`
+- `components/SuperadminFeatureFlagsControlsTable.tsx`
+- `components/SuperadminFeatureFlagsControlsToolbar.tsx`
+- `components/SuperadminFeatureFlagsControlsMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
@@ -50,7 +50,7 @@ Canonical route contract: `config/superadmin_feature_flags_controls.url_config.t
 
 ## 5. Query Key Registry & Server State
 
-Existing hooks: `hooks/SuperadminUseSuperAdminFeatureFlagsData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
+Existing hooks: `hooks/useSuperadminFeatureFlagsControlsData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
 
 ## 6. Mutation Inventory & Lifecycle Operations
 

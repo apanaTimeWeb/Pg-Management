@@ -1,11 +1,11 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminFeatureFlagsToolbar component.
+// RESPONSIBILITY: Renders the SuperadminFeatureFlagsControlsToolbar component.
 import React from 'react';
 import { Search, Settings2 } from 'lucide-react';
 
-import type { SuperAdminFeatureFlagsToolbarProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperAdminFeatureFlags.types';
+import type { SuperadminFeatureFlagsControlsToolbarProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperadminFeatureFlagsControls.types';
 
-export const SuperAdminFeatureFlagsToolbar: React.FC<SuperAdminFeatureFlagsToolbarProps> = ({ search, setSearch }) => {
+export const SuperadminFeatureFlagsControlsToolbar: React.FC<SuperadminFeatureFlagsControlsToolbarProps> = ({ search, setSearch }) => {
   return (
     <div className="p-4 border-b border flex justify-between items-center bg-page rounded-t-[var(--radius-lg,12px)]">
       <div className="relative w-full sm:w-72">

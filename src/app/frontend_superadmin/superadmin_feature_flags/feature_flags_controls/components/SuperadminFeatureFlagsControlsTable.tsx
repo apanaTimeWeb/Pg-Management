@@ -1,10 +1,10 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminFeatureFlagsTable component.
+// RESPONSIBILITY: Renders the SuperadminFeatureFlagsControlsTable component.
 import React from 'react';
 
-import type { SuperAdminFeatureFlagsTableProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperAdminFeatureFlags.types';
+import type { SuperadminFeatureFlagsControlsTableProps } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/types/SuperadminFeatureFlagsControls.types';
 
-export const SuperAdminFeatureFlagsTable: React.FC<SuperAdminFeatureFlagsTableProps> = ({ owners, availableFeatures, onToggle }) => {
+export const SuperadminFeatureFlagsControlsTable: React.FC<SuperadminFeatureFlagsControlsTableProps> = ({ owners, availableFeatures, onToggle }) => {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm text-left">
