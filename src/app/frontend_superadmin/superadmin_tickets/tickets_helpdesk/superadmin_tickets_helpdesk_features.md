@@ -128,3 +128,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk
 ## 22. Deliverables & Version History
 
 2026-12-07: source-preserving directory migration. Portability score: NOT_VERIFIED / 8. No release or final ZIP claim.
+
+
+### Batch 5 detail consistency repair
+
+The extracted `SuperadminTicketsHelpdeskPreviewDetail` renders the selected record's identity, status, priority and category. The original payment conversation is displayed only for the original default TKT-1042 sample; other and injected records have an explicit missing-thread state. Unverified contact data and assignment are not substituted. Reply, metadata writes, and attachments remain unavailable; original conversation remains preserved for its source fixture. Regression tests authored, not executed. The workspace no longer carries ts-nocheck; compiler validation remains deferred.
