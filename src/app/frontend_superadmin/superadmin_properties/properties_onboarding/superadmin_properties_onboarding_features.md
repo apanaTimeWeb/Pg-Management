@@ -71,3 +71,8 @@ Copy directory, route registration, verify contracts and host tokens, execute te
 
 ## 22. Deliverables & Version History
 PARTIAL source extraction; release blocked.
+
+
+## Phase 2 remaining repair checkpoint
+
+Local preview harness and bootstrap authored under `tests/harness/`; `contracts/host-stubs.d.ts` records no external application-host services consumed by the isolated preview. The host route wrapper, if present, is not the standalone entry. No invented MSW endpoints. Preview test authored; execution and standalone compilation remain NOT_VERIFIED. G4 live-service mock parity and G5 backend lifecycle alignment remain open.

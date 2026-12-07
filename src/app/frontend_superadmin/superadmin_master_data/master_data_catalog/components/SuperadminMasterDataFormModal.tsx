@@ -1,17 +1,17 @@
-// @ts-nocheck
 import React, { useState, useEffect } from 'react';
 import { X, Save, AlertCircle } from 'lucide-react';
 
+import type {SuperadminMasterDataCatalogDraft,SuperadminMasterDataCatalogRecord} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/SuperadminMasterDataCatalog.types';
 interface SuperadminMasterDataFormModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (data: any) => void;
-  editData: any | null;
+  onSave: (data: SuperadminMasterDataCatalogDraft) => void;
+  editData: SuperadminMasterDataCatalogRecord | null;
   activeMasterLabel: string;
 }
 
 export function SuperadminMasterDataFormModal({ isOpen, onClose, onSave, editData, activeMasterLabel }: SuperadminMasterDataFormModalProps) {
-  const [formData, setFormData] = useState({ name: '', code: '', status: 'Active' });
+  const [formData, setFormData] = useState<SuperadminMasterDataCatalogDraft>({ name: '', code: '', status: 'Active' });
 
   useEffect(() => {
     if (editData) {

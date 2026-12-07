@@ -1,0 +1,4 @@
+import {describe,expect,it} from 'vitest';
+import {filterSuperadminBillingTransactionsSamples} from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/utils/SuperadminBillingTransactionsFilter';
+import {SuperadminBillingTransactionsSamples} from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/mocks/SuperadminBillingTransactionsSamples';
+describe('billing sample view',()=>{it('filters actual source samples',()=>{expect(filterSuperadminBillingTransactionsSamples(SuperadminBillingTransactionsSamples,'Pending Configs','').map(x=>x.id)).toEqual(['SA-003']);expect(filterSuperadminBillingTransactionsSamples(SuperadminBillingTransactionsSamples,'Active','premium').map(x=>x.id)).toEqual(['SA-001']);});it('never treats generic samples as logs',()=>{expect(filterSuperadminBillingTransactionsSamples(SuperadminBillingTransactionsSamples,'Logs','')).toEqual([]);});});

@@ -1,95 +1,20 @@
 // @ts-nocheck
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { Database, Plus, Search, Filter, Download, Edit, Trash2, Eye, Power, PowerOff, Building2, LayoutGrid, Bed, Wifi, GraduationCap, FileText, FileBadge, Receipt, CreditCard, AlertTriangle, Wrench, CalendarOff, UserPlus, Utensils, IndianRupee, Bell } from 'lucide-react';
 import { SuperadminMasterDataFormModal } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataFormModal';
 import { SuperadminMasterDataDeleteModal } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataDeleteModal';
 
-export function SuperadminMasterDataMain() {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams.get('tab');
-  const [activeMaster, setActiveMaster] = useState(tabQuery || 'pgTypes');
-  
-  useEffect(() => {
-    setActiveMaster(tabQuery || 'pgTypes');
-  }, [tabQuery]);
-
-  const [searchTerm, setSearchTerm] = useState('');
-
-  // Modals state
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const [editRecord, setEditRecord] = useState<any>(null);
-  const [deleteRecord, setDeleteRecord] = useState<any>(null);
-
-  const masterList = [
-    { id: 'pgTypes', label: 'PG Types', icon: Building2, color: 'text-info' },
-    { id: 'roomTypes', label: 'Room Types', icon: LayoutGrid, color: 'text-success' },
-    { id: 'bedTypes', label: 'Bed Types', icon: Bed, color: 'text-purple' },
-    { id: 'facilities', label: 'Room Facilities', icon: Wifi, color: 'text-theme-primary' },
-    { id: 'studentCat', label: 'Student Categories', icon: GraduationCap, color: 'text-warning' },
-    { id: 'docTypes', label: 'Document Types', icon: FileText, color: 'text-danger' },
-    { id: 'idProofTypes', label: 'ID Proof Types', icon: FileBadge, color: 'text-info' },
-    { id: 'feeTypes', label: 'Fee Types', icon: Receipt, color: 'text-success' },
-    { id: 'paymentModes', label: 'Payment Modes', icon: CreditCard, color: 'text-purple' },
-    { id: 'complaints', label: 'Complaint Categories', icon: AlertTriangle, color: 'text-danger' },
-    { id: 'maintenance', label: 'Maintenance Categories', icon: Wrench, color: 'text-warning' },
-    { id: 'leaveTypes', label: 'Leave Types', icon: CalendarOff, color: 'text-info' },
-    { id: 'visitorTypes', label: 'Visitor Types', icon: UserPlus, color: 'text-success' },
-    { id: 'mealTypes', label: 'Meal Types', icon: Utensils, color: 'text-theme-primary' },
-    { id: 'expenses', label: 'Expense Categories', icon: IndianRupee, color: 'text-danger' },
-    { id: 'notifications', label: 'Notification Types', icon: Bell, color: 'text-warning' },
-  ];
-
-  // Global in-memory state for demonstration
-  const [masterDataState, setMasterDataState] = useState<Record<string, any[]>>({
-    pgTypes: [ { id: 1, name: 'Boys PG', code: 'BPG', status: 'Active' }, { id: 2, name: 'Girls PG', code: 'GPG', status: 'Active' }, { id: 3, name: 'Co-ed PG', code: 'CPG', status: 'Inactive' } ],
-    roomTypes: [ { id: 1, name: 'Single AC', code: 'SAC', status: 'Active' }, { id: 2, name: 'Double Non-AC', code: 'DNAC', status: 'Active' } ],
-    facilities: [ { id: 1, name: 'WiFi', code: 'WFI', status: 'Active' }, { id: 2, name: 'Laundry', code: 'LND', status: 'Active' }, { id: 3, name: 'Gym', code: 'GYM', status: 'Inactive' } ],
-    paymentModes: [ { id: 1, name: 'UPI', code: 'UPI', status: 'Active' }, { id: 2, name: 'Credit Card', code: 'CC', status: 'Active' }, { id: 3, name: 'Cash', code: 'CASH', status: 'Active' } ],
-    complaints: [ { id: 1, name: 'Plumbing', code: 'PLM', status: 'Active' }, { id: 2, name: 'Electrical', code: 'ELE', status: 'Active' } ]
-  });
-
-  const activeMasterDetails = masterList.find(m => m.id === activeMaster);
-  const ActiveIcon = activeMasterDetails?.icon || Database;
-
-  const currentData = (masterDataState[activeMaster] || []).filter(item => 
-    item.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    item.code.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  const handleSave = (formData: any) => {
-    const list = [...(masterDataState[activeMaster] || [])];
-    if (editRecord) {
-      const idx = list.findIndex(i => i.id === editRecord.id);
-      if (idx >= 0) list[idx] = { ...editRecord, ...formData };
-    } else {
-      list.push({ id: Date.now(), ...formData });
-    }
-    setMasterDataState({ ...masterDataState, [activeMaster]: list });
-    setIsFormOpen(false);
-  };
-
-  const handleDelete = () => {
-    const list = [...(masterDataState[activeMaster] || [])];
-    const filtered = list.filter(i => i.id !== deleteRecord.id);
-    setMasterDataState({ ...masterDataState, [activeMaster]: filtered });
-    setIsDeleteOpen(false);
-  };
-
-  const toggleStatus = (record: any) => {
-    const list = [...(masterDataState[activeMaster] || [])];
-    const idx = list.findIndex(i => i.id === record.id);
-    if (idx >= 0) {
-      list[idx].status = list[idx].status === 'Active' ? 'Inactive' : 'Active';
-      setMasterDataState({ ...masterDataState, [activeMaster]: list });
-    }
-  };
-
+import {useSuperadminMasterDataCatalogState} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/hooks/useSuperadminMasterDataCatalogState';
+import {SuperadminMasterDataCatalogCategories} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/constants/SuperadminMasterDataCatalogCategories';
+export function SuperadminMasterDataMain(){
+ const {activeMaster,setActiveMaster,searchTerm,setSearchTerm,isFormOpen,setIsFormOpen,isDeleteOpen,setIsDeleteOpen,editRecord,setEditRecord,deleteRecord,setDeleteRecord,currentData,handleSave,handleDelete,toggleStatus}=useSuperadminMasterDataCatalogState();
+ const masterList=SuperadminMasterDataCatalogCategories;
+ const activeMasterDetails=masterList.find(m=>m.id===activeMaster);
+ const ActiveIcon=activeMasterDetails?.icon||Database;
   return (
     <div className="w-full h-full space-y-6 pb-20">
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Local catalog demonstration. Edits, additions, status changes and deletions affect this preview only; no server data changes.</p>
       <SuperadminMasterDataFormModal 
         isOpen={isFormOpen} 
         onClose={() => setIsFormOpen(false)} 
@@ -126,7 +51,7 @@ export function SuperadminMasterDataMain() {
         
         {/* Top Navigation Tabs */}
         <div className="bg-card border border-border/50 rounded-3xl p-2 shadow-sm flex items-center overflow-x-auto scrollbar-hide">
-          {masterList.map((tab: any) => (
+          {masterList.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveMaster(tab.id)}

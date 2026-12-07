@@ -53,10 +53,10 @@ export function SuperadminBillingPaymentsMain() {
             </p>
           </div>
           <div className="flex gap-3">
-            <button className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/30 transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button disabled title="Unavailable: verified service required" className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/30 transition-colors flex items-center gap-2 whitespace-nowrap">
               <Landmark className="w-5 h-5" /> Tax / GST Config
             </button>
-            <button className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button disabled title="Unavailable: verified service required" className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2 whitespace-nowrap">
               <Download className="w-5 h-5" /> Export All
             </button>
           </div>
@@ -104,7 +104,7 @@ export function SuperadminBillingPaymentsMain() {
           {activeTab !== 'invoices' && activeTab !== 'refunds' && (
              <div className="flex items-center justify-center h-full text-secondary font-medium flex-col gap-4">
                 <PieChart className="w-16 h-16 opacity-20" />
-                <p>Metrics and Reports for <span className="font-bold text-primary uppercase">{activeTab}</span> will appear here.</p>
+                <p>No verified financial data service for <span className="font-bold text-primary uppercase">{activeTab}</span>.</p>
              </div>
           )}
 

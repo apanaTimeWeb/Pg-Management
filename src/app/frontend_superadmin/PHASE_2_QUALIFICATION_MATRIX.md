@@ -78,3 +78,8 @@ Y = source-supported, N = not independent, U = NOT_VERIFIED / CONTRACT_MISSING. 
 - Recursive Git tree was non-truncated. 99 changed TypeScript/TSX files checked by static literal absolute import resolution against physical Git paths; no missing targets in that limited scan. First batch also checked literal relative imports; no claim of complete relative/dynamic import verification, symbol resolution or compiler pass.
 - No baseline file path removed in staged source tree; legacy route screens moved into component copies while route entry files rewritten. Source preservation is not a behavioral equivalence claim. No outside-Superadmin changes in this phase.
 - Full build, lint, tsc, Vitest, E2E and standalone tests: NOT_EXECUTED. No gate falsely marked passed.
+
+
+## Cumulative repair result
+
+The historical qualification matrix above is preserved. Current executable counts, host-stub and harness presence, source changes and remaining G4/G5 blockers are recorded in [PHASE_2_STRUCTURAL_REPAIR_RESULT.md](./PHASE_2_STRUCTURAL_REPAIR_RESULT.md). All 26 physical capability counts are within target; this is not full autonomy acceptance.

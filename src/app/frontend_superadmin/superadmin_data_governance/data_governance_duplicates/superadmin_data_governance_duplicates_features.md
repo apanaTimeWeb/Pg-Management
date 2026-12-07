@@ -71,3 +71,8 @@ Transfer folder, register route, verify actual server contracts and host tokens,
 
 ## 22. Deliverables & Version History
 Phase 2 provisional extraction; no final pass.
+
+
+## Phase 2 remaining repair checkpoint
+
+Local preview harness and bootstrap authored under `tests/harness/`; `contracts/host-stubs.d.ts` records no external application-host services consumed by the isolated preview. The host route wrapper, if present, is not the standalone entry. No invented MSW endpoints. Preview test authored; execution and standalone compilation remain NOT_VERIFIED. G4 live-service mock parity and G5 backend lifecycle alignment remain open.

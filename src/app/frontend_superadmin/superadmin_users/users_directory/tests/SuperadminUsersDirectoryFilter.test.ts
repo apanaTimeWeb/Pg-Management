@@ -1,0 +1,4 @@
+import {describe,expect,it} from 'vitest';
+import {filterSuperadminUsersDirectory} from '@/app/frontend_superadmin/superadmin_users/users_directory/utils/SuperadminUsersDirectoryFilter';
+import {SuperadminUsersDirectoryFixture} from '@/app/frontend_superadmin/superadmin_users/users_directory/mocks/SuperadminUsersDirectoryFixture';
+describe('user directory preview filtering',()=>{it('combines status/role filters with search',()=>{expect(filterSuperadminUsersDirectory(SuperadminUsersDirectoryFixture,'students','priya').map(x=>x.id)).toEqual(['USR-8904']);expect(filterSuperadminUsersDirectory(SuperadminUsersDirectoryFixture,'managers','priya')).toEqual([]);});it('does not treat a status as a new resource',()=>{expect(filterSuperadminUsersDirectory(SuperadminUsersDirectoryFixture,'pending','').map(x=>x.id)).toEqual(['USR-8904']);});});

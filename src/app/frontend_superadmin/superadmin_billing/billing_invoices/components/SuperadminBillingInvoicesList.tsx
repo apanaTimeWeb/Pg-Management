@@ -30,6 +30,7 @@ export function SuperadminBillingInvoicesList({ records, onSelect }: { records: 
           </tr>
         </thead>
         <tbody className="divide-y divide-border/30">
+          {records.length===0 && <tr><td colSpan={5} className="p-6 text-center text-text-secondary">No invoice sample records available.</td></tr>}
           {records.map((inv, i) => (
             <tr key={i} className="hover:bg-bg-page/50 transition-colors">
               <td className="py-4 px-4">

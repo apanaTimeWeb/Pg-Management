@@ -24,6 +24,7 @@ export function SuperadminBillingRefundsList({ records, onSelect }: { records: r
           </tr>
         </thead>
         <tbody className="divide-y divide-border/30">
+          {records.length===0 && <tr><td colSpan={6} className="p-6 text-center text-text-secondary">No refund sample records available.</td></tr>}
           {records.map((ref, i) => (
             <tr key={i} className="hover:bg-bg-page/50 transition-colors">
               <td className="py-4 px-4 font-bold text-primary">{ref.id}</td>

@@ -1,14 +1,12 @@
 'use client';
 import { Plus, CheckCircle, ChevronRight, Package, ArrowRightLeft, AlertTriangle } from 'lucide-react';
-import {useRouter} from 'next/navigation';
-import {SUPERADMIN_PROPERTIES_PORTFOLIO_ROUTES} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/config/superadmin_properties_portfolio.url_config';
 import {SuperadminPropertiesOnboardingStepper} from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/components/SuperadminPropertiesOnboardingStepper';
 import {SuperadminPropertiesOnboardingOrganizationForm} from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/components/SuperadminPropertiesOnboardingOrganizationForm';
 import {useSuperadminPropertiesOnboardingDraft} from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/hooks/useSuperadminPropertiesOnboardingDraft';
-export function SuperadminPropertiesOnboardingScreen(){const router=useRouter();const {step:formStep,draft,update,next,back}=useSuperadminPropertiesOnboardingDraft();const cancel=()=>router.push(SUPERADMIN_PROPERTIES_PORTFOLIO_ROUTES.screen);return <section className="space-y-4"><p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Existing onboarding preview: only organization fields are implemented in source. Steps 2–5 and persistence are incomplete; activation and saving are unavailable.</p>   <div className="bg-card border border-border/50 rounded-3xl shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden p-8 flex flex-col h-[800px]">
+export function SuperadminPropertiesOnboardingScreen({onCancel}:{onCancel:()=>void}){const {step:formStep,draft,update,next,back}=useSuperadminPropertiesOnboardingDraft();return <section className="space-y-4"><p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Existing onboarding preview: only organization fields are implemented in source. Steps 2–5 and persistence are incomplete; activation and saving are unavailable.</p>   <div className="bg-card border border-border/50 rounded-3xl shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden p-8 flex flex-col h-[800px]">
       <h2 className="text-xl font-black text-primary mb-8 border-b border-border/50 pb-4 flex items-center justify-between relative z-10">
          <span className="flex items-center gap-2"><Plus className="w-6 h-6 text-success" /> New PG Onboarding Form</span>
-         <button onClick={cancel} className="text-sm text-secondary hover:text-primary transition-colors font-bold">Cancel</button>
+         <button onClick={onCancel} className="text-sm text-secondary hover:text-primary transition-colors font-bold">Cancel</button>
       </h2>
 
       <div className="flex-1 flex flex-col gap-8">

@@ -67,3 +67,8 @@ Status: PARTIAL / REPAIR_REQUIRED. No final-release or complete-phase claim.
 ## Phase 2 checkpoint (supersedes earlier counts, preserves findings)
 
 Status: PARTIAL / REPAIR_REQUIRED. See [PHASE_2_QUALIFICATION_MATRIX.md](./PHASE_2_QUALIFICATION_MATRIX.md) for all 21 domain decisions and 26 physical capability rows. 4 new provisional boundaries, 22 root folders retained. Changed-code literal import target scan: 99 files; no missing absolute paths in scan. G4/G5 open, host runtime NOT_EXECUTED. Owner detail exact-ID fallback and cross-role mutation defects repaired at preview level; server authorization remains P0. No closure of previous unresolved findings unless explicit. Do not merge as a completed phase or release.
+
+
+## Phase 2 remaining repair checkpoint
+
+See [PHASE_2_STRUCTURAL_REPAIR_RESULT.md](./PHASE_2_STRUCTURAL_REPAIR_RESULT.md) for current physical counts and evidence. All 26 capability folders now satisfy the G3 target count. Four isolated preview harnesses authored, not executed. Full G4/G5, complete structural acceptance and runtime remain open. Previous findings remain unless explicitly repaired. No release claim.

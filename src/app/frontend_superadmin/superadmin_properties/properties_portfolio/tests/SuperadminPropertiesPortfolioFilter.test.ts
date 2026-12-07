@@ -1,0 +1,4 @@
+import {describe,expect,it} from 'vitest';
+import {filterSuperadminPropertiesPortfolio} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/utils/SuperadminPropertiesPortfolioFilter';
+import {SuperadminPropertiesPortfolioFixture} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/mocks/SuperadminPropertiesPortfolioFixture';
+describe('portfolio sample filter',()=>{it('preserves the shared suspended and expired view',()=>expect(filterSuperadminPropertiesPortfolio(SuperadminPropertiesPortfolioFixture,'suspended','').map(x=>x.id)).toEqual(['PG-003','PG-005']));it('combines the existing status and search criteria',()=>expect(filterSuperadminPropertiesPortfolio(SuperadminPropertiesPortfolioFixture,'all','Delhi').map(x=>x.id)).toEqual(['PG-002']));});

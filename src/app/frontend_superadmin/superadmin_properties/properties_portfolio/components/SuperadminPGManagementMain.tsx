@@ -1,22 +1,15 @@
 // @ts-nocheck
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import {useSuperadminPropertiesPortfolioSelection} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/hooks/useSuperadminPropertiesPortfolioSelection';
 import Link from 'next/link';
 import { SUPERADMIN_PROPERTIES_ONBOARDING_ROUTES } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/config/superadmin_properties_onboarding.url_config';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { Building2, Search, Filter, Download, Plus, Eye, Edit, ShieldAlert, PowerOff, History, MoreVertical, CheckCircle, XCircle, FileText, ChevronRight, MapPin, Users, Bed, Package, Trash2, ArrowRightLeft, UserCheck, AlertTriangle } from 'lucide-react';
 
 export function SuperadminPGManagementMain() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams.get('tab');
-  const [activeTab, setActiveTab] = useState(tabQuery || 'all');
-
-  useEffect(() => {
-    setActiveTab(tabQuery || 'all');
-  }, [tabQuery]);
-  const [selectedPG, setSelectedPG] = useState<any | null>(null);
+  const {activeTab,setActiveTab,selectedPG,setSelectedPG,search,setSearch,filteredPGs}=useSuperadminPropertiesPortfolioSelection();
 
 
   const tabs = [
@@ -27,26 +20,12 @@ export function SuperadminPGManagementMain() {
     { id: 'add', label: 'Add New PG', icon: Plus, color: 'text-success', bg: 'bg-success-bg' },
   ];
 
-  const dummyPGs = [
-    { id: 'PG-001', name: 'Sunshine Boys PG', owner: 'Rahul Sharma', mobile: '+91 9876543210', email: 'rahul@sunshine.com', city: 'Gurugram', totalBeds: 50, occupiedBeds: 45, status: 'Active', plan: 'Professional', type: 'Boys', created: '01 Jan 2026' },
-    { id: 'PG-002', name: 'Comfort Girls PG', owner: 'Neha Verma', mobile: '+91 9123456789', email: 'neha@comfort.com', city: 'Delhi', totalBeds: 100, occupiedBeds: 90, status: 'Active', plan: 'Basic', type: 'Girls', created: '15 Feb 2026' },
-    { id: 'PG-003', name: 'Elite Stay Co-ed', owner: 'Amit Singh', mobile: '+91 9988776655', email: 'amit@elitestay.com', city: 'Noida', totalBeds: 200, occupiedBeds: 180, status: 'Suspended', plan: 'Enterprise', type: 'Co-ed', created: '10 Mar 2026', suspendReason: 'Payment Default' },
-    { id: 'PG-004', name: 'Green Valley PG', owner: 'Priya Sharma', mobile: '+91 9998887776', email: 'priya@green.com', city: 'Pune', totalBeds: 40, occupiedBeds: 0, status: 'Pending', plan: 'Pro', type: 'Girls', created: '02 Oct 2026' },
-    { id: 'PG-005', name: 'Student Nest PG', owner: 'Vikas Kumar', mobile: '+91 9112233445', email: 'vikas@nest.in', city: 'Bangalore', totalBeds: 80, occupiedBeds: 70, status: 'Expired', plan: 'Basic', type: 'Boys', created: '01 Jan 2025' },
-    { id: 'PG-006', name: 'Old Town Residency', owner: 'Rajesh Gupta', mobile: '+91 8887776665', email: 'rajesh@oldtown.com', city: 'Jaipur', totalBeds: 30, occupiedBeds: 10, status: 'Archived', plan: 'Basic', type: 'Co-ed', created: '15 Jun 2024' },
-  ];
 
-  const filteredPGs = activeTab === 'all' 
-    ? dummyPGs.filter(p => p.status === 'Active') 
-    : dummyPGs.filter(p => 
-        (activeTab === 'pending' && p.status === 'Pending') ||
-        (activeTab === 'suspended' && (p.status === 'Suspended' || p.status === 'Expired')) ||
-        (activeTab === 'archived' && p.status === 'Archived')
-      );
 
   return (
     <div className="w-full h-full space-y-6 pb-20">
       
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Property samples only; actual property and authorization services are not connected.</p>
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
@@ -104,7 +83,7 @@ export function SuperadminPGManagementMain() {
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input type="text" placeholder="Search PG name, code, owner, city..." className="pl-9 pr-4 py-2 w-72 bg-card border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
+                  <input type="search" aria-label="Search properties" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Search PG name, code, owner, city..." className="pl-9 pr-4 py-2 w-72 bg-card border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
                 </div>
                 <button className="p-2 border border-border/50 bg-card rounded-xl text-secondary hover:text-primary transition-colors tooltip" title="Advanced Filter"><Filter className="w-4 h-4" /></button>
               </div>

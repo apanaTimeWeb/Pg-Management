@@ -211,3 +211,8 @@ CI currently runs on main pushes and pull requests targeting main, not a direct 
 - `superadmin_properties?tab=add` and `properties_portfolio?tab=add` redirect to `properties_onboarding`.
 - Other query parameters are retained by these dispatchers. Existing generic record views remain available, and local preview views are exposed through explicit view links. Source-level only; verify direct navigation, back/forward, redirects, old aliases and actual host runtime.
 - Four new candidates are previews, not live services; see qualification matrix and per-capability docs. Existing security and contract gaps remain open. Do not merge before host and contract verification.
+
+
+## Remaining Phase 2 repair
+
+Existing routes retained. New local preview harnesses for invoices, refunds, duplicate review and onboarding expose a `mount...Harness(container)` bootstrap under `tests/harness/bootstrap.ts`; invoke in a compatible test host with installed framework libraries and the documented `@/` alias. These are not a verified standalone production build. Onboarding cancel is injected into the preview; Next.js wrapper resolves source-backed route. No actual server endpoint invented. See current repair ledger for remaining host and contract gaps. All tests unexecuted in current environment.

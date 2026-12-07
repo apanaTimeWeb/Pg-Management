@@ -1,23 +1,12 @@
-// @ts-nocheck
 'use client';
 
-import React, { useState } from 'react';
+import {useSuperadminBillingTransactionsSamples} from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/hooks/useSuperadminBillingTransactionsSamples';
 import { Search, Filter, Plus, Download, Eye, Edit3, Trash2, CreditCard, AlertCircle, RefreshCw, SlidersHorizontal, Settings } from 'lucide-react';
 
-const MOCK_DATA = [
-  { id: 'SA-001', name: 'Premium Plan (Annual)', type: 'B2B', status: 'Active', metric: '₹14,999/yr', date: '02 Oct 2026' },
-  { id: 'SA-002', name: 'Standard Plan (Monthly)', type: 'B2B', status: 'Active', metric: '₹1,499/mo', date: '05 Oct 2026' },
-  { id: 'SA-003', name: 'Beta Gateway Config', type: 'System', status: 'Pending', metric: '--', date: '12 Oct 2026' },
-];
+
 
 export default function SuperadminBillingTransactionsLegacyRecords() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [activeTab, setActiveTab] = useState('Overview');
-
-  const filteredData = MOCK_DATA.filter(item => {
-    if (searchTerm && !item.name.toLowerCase().includes(searchTerm.toLowerCase()) && !item.id.toLowerCase().includes(searchTerm.toLowerCase())) return false;
-    return true;
-  });
+  const {searchTerm,setSearchTerm,activeTab,setActiveTab,filteredData}=useSuperadminBillingTransactionsSamples();
 
   const getStatusBadge = (status: string) => {
     if (status === 'Active') return 'bg-green-100 text-green-700 border-green-200';
@@ -42,10 +31,10 @@ export default function SuperadminBillingTransactionsLegacyRecords() {
         </div>
         
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 bg-card hover:bg-page border border-border text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors">
+          <button disabled title="Unavailable: verified service required" className="flex items-center gap-2 bg-card hover:bg-page border border-border text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors">
             <Settings className="w-4 h-4" /> Configure
           </button>
-          <button className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-all transform hover:scale-105">
+          <button disabled title="Unavailable: verified service required" className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-all transform hover:scale-105">
             <Plus className="w-4 h-4" /> Create New
           </button>
         </div>
@@ -53,7 +42,7 @@ export default function SuperadminBillingTransactionsLegacyRecords() {
 
       {/* Tabs */}
       <div className="flex space-x-1 border-b border-border/60 overflow-x-auto hide-scrollbar">
-        {['Overview', 'Active', 'Pending Configs', 'Logs'].map(tab => (
+        {(['Overview', 'Active', 'Pending Configs', 'Logs'] as const).map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -87,10 +76,10 @@ export default function SuperadminBillingTransactionsLegacyRecords() {
             />
           </div>
           <div className="flex items-center gap-2">
-            <button className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-secondary hover:text-primary hover:bg-page transition-colors">
+            <button disabled title="Unavailable: verified service required" className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-secondary hover:text-primary hover:bg-page transition-colors">
               <SlidersHorizontal className="w-4 h-4" /> Filters
             </button>
-            <button className="p-2.5 bg-input border border-border rounded-xl text-secondary hover:text-primary hover:bg-page transition-colors" title="Refresh">
+            <button disabled title="Unavailable: verified service required" className="p-2.5 bg-input border border-border rounded-xl text-secondary hover:text-primary hover:bg-page transition-colors">
               <RefreshCw className="w-4 h-4" />
             </button>
           </div>
@@ -130,18 +119,18 @@ export default function SuperadminBillingTransactionsLegacyRecords() {
                   </td>
                   <td className="p-5 text-right">
                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button className="p-2 text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors" title="View Details"><Eye className="w-4 h-4" /></button>
-                      <button className="p-2 text-purple-600 hover:text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-lg border border-purple-200 transition-colors" title="Edit Configuration"><Edit3 className="w-4 h-4" /></button>
-                      <button className="p-2 text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors" title="Delete"><Trash2 className="w-4 h-4" /></button>
+                      <button disabled title="Unavailable: verified service required" className="p-2 text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors"><Eye className="w-4 h-4" /></button>
+                      <button disabled title="Unavailable: verified service required" className="p-2 text-purple-600 hover:text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-lg border border-purple-200 transition-colors"><Edit3 className="w-4 h-4" /></button>
+                      <button disabled title="Unavailable: verified service required" className="p-2 text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   </td>
                 </tr>
               ))}
               {filteredData.length === 0 && (
-                <tr><td colSpan="6" className="p-12 text-center">
+                <tr><td colSpan={6} className="p-12 text-center">
                   <div className="flex justify-center mb-3"><AlertCircle className="w-10 h-10 text-secondary opacity-50"/></div>
-                  <p className="text-lg font-bold text-primary">No records found</p>
-                  <p className="text-sm text-secondary mt-1">Try adjusting your search or filters.</p>
+                  <p className="text-lg font-bold text-primary">{activeTab==='Logs'?'Log service not connected':'No sample records found'}</p>
+                  <p className="text-sm text-secondary mt-1">{activeTab==='Logs'?'No live audit or settlement log is available.':'Try adjusting your search or filters.'}</p>
                 </td></tr>
               )}
             </tbody>
