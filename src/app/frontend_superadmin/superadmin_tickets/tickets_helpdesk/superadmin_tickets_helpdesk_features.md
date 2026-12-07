@@ -160,3 +160,9 @@ Selected detail is reconciled by ID against current supplied ticket records; rem
 Harness now selects ACTIVE_RECORDS (existing input/default fixtures) or EMPTY_DATA (explicit empty tickets and metrics). Changing scenario resets selection without a live request. No fabricated HTTP responses.
 
 The preview's reachable literal repository import closure was statically inspected. No external repository source import remains in that closure. Tests authored, execution DEFERRED_TO_HOST_RUNTIME. Full folder portability, transport parity and host runtime integration remain unverified.
+
+
+## Phase 4 Batch 1 — production containment
+
+List/seed/create/update reject production and non-browser use before shared storage. Development/test local demonstration semantics retained; no production ticket authorization, ownership or lifecycle contract.
+Regression source authored, not executed. The NODE_ENV restriction is build-mode containment, not authentication or tenant enforcement; development/test browser persistence remains an original-rule violation and must not contain real business data. The explicit restriction on production demo behavior is a security decision, not a server replacement.

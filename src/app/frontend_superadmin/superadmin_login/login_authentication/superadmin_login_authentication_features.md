@@ -148,3 +148,9 @@ Home navigation is now a host-injected optional ReactNode with a native anchor f
 ## Phase 3 Batch 3 — local contract and lifecycle checkpoint
 
 Local demonstration login now validates malformed direct calls with the existing credential schema before storage read. Existing role check, password and normalized email lookup semantics retained; plaintext local credential storage and backend-authoritative session remain unresolved. Regression source authored; not executed.
+
+
+## Phase 4 Batch 1 — production containment
+
+Production and non-browser demo sign-in/session writes are unavailable. Production session reads/subscriptions do not touch browser storage, the role guard never mounts privileged children from a demo session, and explicit sign-out can still remove the local session. Foreign-role writes, ambiguous active normalized identities and whitespace-only identity fields are rejected; normalized snapshots expose only validated display fields. Development/test compatibility with existing stored foreign identities and tenant-to-student parsing retained. Server authorization is not established; no real secrets or users may be used in this demo. Role layout excludes the shell from signed-out login and uses opaque identity fields rather than names/email for cache lifetime.
+Regression source authored, not executed. The NODE_ENV restriction is build-mode containment, not authentication or tenant enforcement; development/test browser persistence remains an original-rule violation and must not contain real business data. The explicit restriction on production demo behavior is a security decision, not a server replacement.

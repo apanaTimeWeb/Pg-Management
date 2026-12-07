@@ -266,3 +266,8 @@ Source checkpoint `3323c303057e1ce4ea957c046c65834dc2624270`. See PHASE_2_BATCH_
 ## Phase 3 Batch 4 — conditional integration handoff
 
 Source candidate `40cc75a97a9ebff55f74839c336edaad86e56875`; no route removed, valid aliases retained. Repeated view query now suppresses ambiguous tab in role-host resolver. Invoice/refund details and tables repaired without live financial actions. See `PHASE_3_FINAL_STATIC_HANDOFF.md` for exact static evidence, remaining source work and outside-role integration blockers (generic login, public owner request and proxy). Host verification required when permitted: install/typecheck/lint/RTL/Playwright, source security/contract tests, real token and responsive/WCAG verification, authoritative server authentication and tenant lifecycle checks. These commands/tests have NOT been run. No release or merge.
+
+
+## Phase 4 Batch 1 — production containment handoff
+
+The role-owned legacy demo login/storage adapters now fail closed in production and non-browser storage operations. The role client guard renders an unavailable-service notice in production rather than accepting stored demo identities. Development/test preview flows remain available for synthetic data. This is NOT server route authorization, and a Next server child may still render fixture output before client gating; host and backend enforcement remain required. Generic login, proxy, public request producer, shared storage and host theme remain outside approved write scope. See PHASE_4_PROGRESS.md. No install/build/test/CI executed.

@@ -161,3 +161,9 @@ Legacy plan adapter uses existing shared key, excludes deleted plan records and 
 ## Phase 3 Batch 3 — local contract and lifecycle checkpoint
 
 The existing local plan adapter distinguishes failure before persistence from failure of the subsequent local audit insert. A specific error reports the completed plan write and missing audit entry; legacy action hook closes the editor, requests refresh and reports the warning instead of false failure. No rollback, atomic transaction or server audit guarantee. Legacy fixture refetch remains a no-op where previously defined; main preview remains read-only. Regression source authored; not executed.
+
+
+## Phase 4 Batch 1 — production containment
+
+List/seed and update reject production and non-browser use before storage. Existing development/test seed/patch and partial audit failure behavior retained; no atomic audit transaction or production entitlement contract.
+Regression source authored, not executed. The NODE_ENV restriction is build-mode containment, not authentication or tenant enforcement; development/test browser persistence remains an original-rule violation and must not contain real business data. The explicit restriction on production demo behavior is a security decision, not a server replacement.

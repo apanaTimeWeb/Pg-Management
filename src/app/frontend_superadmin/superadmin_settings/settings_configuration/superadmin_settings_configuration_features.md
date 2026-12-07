@@ -167,3 +167,9 @@ Legacy settings adapter selects non-deleted record, refuses deleted-only data ra
 ## Phase 3 Batch 3 — local contract and lifecycle checkpoint
 
 The local settings adapter reports a specific partial-write error containing the updated local record if the subsequent audit insert fails. Legacy action hook reflects that record and reports the audit failure. No atomic transaction, rollback or server policy guarantee; the main preview remains read-only. Regression source authored; not executed.
+
+
+## Phase 4 Batch 1 — production containment
+
+Get/seed and update reject production and non-browser use before shared storage; existing backup export/import remain fail-closed in all environments. Development/test singleton and partial audit behavior retained; no server policy or atomic transaction.
+Regression source authored, not executed. The NODE_ENV restriction is build-mode containment, not authentication or tenant enforcement; development/test browser persistence remains an original-rule violation and must not contain real business data. The explicit restriction on production demo behavior is a security decision, not a server replacement.

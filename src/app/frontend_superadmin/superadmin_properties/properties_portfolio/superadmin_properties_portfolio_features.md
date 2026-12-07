@@ -139,3 +139,9 @@ Onboarding compatibility link now delegates normal clicks through the existing h
 ## Phase 3 Batch 3 — local contract and lifecycle checkpoint
 
 Local pricing validation rejects whitespace-only property identifiers and names without changing valid submitted strings or inventing season/adjustment limits. Property identity authorization and real persistence remain CONTRACT_MISSING. Regression source extended; not executed.
+
+
+## Phase 4 Batch 1 — production containment
+
+List/create/delete reject production and non-browser use before shared storage. Existing draft validation and local actor/record semantics retained in development/test only; no production property authority.
+Regression source authored, not executed. The NODE_ENV restriction is build-mode containment, not authentication or tenant enforcement; development/test browser persistence remains an original-rule violation and must not contain real business data. The explicit restriction on production demo behavior is a security decision, not a server replacement.

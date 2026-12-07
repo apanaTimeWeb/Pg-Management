@@ -157,3 +157,9 @@ The existing unavailable account actions now use a keyboard-accessible native di
 ## Phase 3 Batch 3 — local contract and lifecycle checkpoint
 
 Local request status adapter rejects non-text reasons before storage access. Legacy text reason/message conflation and transition/authorization policy remain unresolved; no new status semantics or persistence contract. Regression source authored; not executed.
+
+
+## Phase 4 Batch 1 — production containment
+
+Create/list/get/update status reject production and non-browser use before reading/writing storage. Existing development/test signatures and legacy reason/message semantics retained. Public inbound request adapter remains outside role scope; no verified persistence or tenant lifecycle.
+Regression source authored, not executed. The NODE_ENV restriction is build-mode containment, not authentication or tenant enforcement; development/test browser persistence remains an original-rule violation and must not contain real business data. The explicit restriction on production demo behavior is a security decision, not a server replacement.

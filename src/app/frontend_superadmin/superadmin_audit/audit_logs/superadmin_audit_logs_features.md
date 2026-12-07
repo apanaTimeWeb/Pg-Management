@@ -135,3 +135,9 @@ Legacy audit adapter projects existing known input fields explicitly; generated 
 ## Phase 3 Batch 1 — presentation and preview contract repair
 
 The existing audit search now filters only the three source sample events by actor, action and property, with an explicit empty result; security badges explicitly identify samples and table header scopes are supplied. No server search, security assurance or audit authorization claimed. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.
+
+
+## Phase 4 Batch 1 — production containment
+
+Both local audit operations now reject calls before touching shared storage unless running in a development/test browser. Caller-provided actor and meta remain non-authoritative demo data; no production audit evidence or retention guarantee.
+Regression source authored, not executed. The NODE_ENV restriction is build-mode containment, not authentication or tenant enforcement; development/test browser persistence remains an original-rule violation and must not contain real business data. The explicit restriction on production demo behavior is a security decision, not a server replacement.
