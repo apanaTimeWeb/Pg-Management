@@ -9,7 +9,7 @@ import { CreditCard, Receipt, Activity, CheckCircle, XCircle, AlertCircle, Refre
 
 
 import type { SuperadminBillingTransactionsNavigation } from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/contracts/SuperadminBillingTransactionsNavigation';
-export function SuperadminBillingPaymentsMain({ navigation }: { navigation: SuperadminBillingTransactionsNavigation }) {
+export function SuperadminBillingTransactionsMain({ navigation }: { navigation: SuperadminBillingTransactionsNavigation }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');

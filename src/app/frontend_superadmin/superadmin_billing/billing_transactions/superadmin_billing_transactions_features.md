@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Billing and payments is part of the Superadmin role. Existing UI evidence: Transactions; subscription payments; invoices; refunds; failed payments; outstanding dues; revenue reports. Existing main has hardcoded invoices/refunds; settlement and gateway sidebar tabs require reconciliation. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `components/SuperadminBillingPaymentsMain.tsx`
+- `components/SuperadminBillingTransactionsMain.tsx`
 - `config/superadmin_billing_transactions.url_config.ts`
 - `page.tsx`
 
@@ -26,7 +26,7 @@ Route: `/frontend_superadmin/superadmin_billing/billing_transactions`.
 
 Observed capabilities: Transactions; subscription payments; invoices; refunds; failed payments; outstanding dues; revenue reports
 
-- `components/SuperadminBillingPaymentsMain.tsx`
+- `components/SuperadminBillingTransactionsMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
