@@ -22,7 +22,7 @@ export interface CreateTicketFormData {
   ownerId: string;
   title: string;
   description: string;
-  priority: string;
+  priority: 'Low' | 'Medium' | 'High';
 }
 
 // Component Props Interfaces
@@ -48,5 +48,5 @@ export interface SuperadminTicketsHelpdeskCreateModalProps {
   owners: TicketOwnerContext[];
   formData: CreateTicketFormData;
   setFormData: React.Dispatch<React.SetStateAction<CreateTicketFormData>>;
-  onSubmit: (e: React.FormEvent) => void;
+  onSubmit: (draft: CreateTicketFormData) => void;
 }

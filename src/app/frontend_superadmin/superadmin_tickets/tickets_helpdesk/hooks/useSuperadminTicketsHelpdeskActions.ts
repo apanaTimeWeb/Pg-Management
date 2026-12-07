@@ -14,9 +14,10 @@ export function useSuperadminTicketsHelpdeskActions(refetch: () => void) {
   const [createModal, setCreateModal] = useState(false);
   const [formData, setFormData] = useState<CreateTicketFormData>(DEFAULT_CREATE_TICKET_FORM_DATA);
 
-  const handleCreate = (e: React.FormEvent) => {
-    e.preventDefault();
-    const parsed = superadminTicketsHelpdeskLegacyDraftSchema.safeParse(formData);
+  const handleCreate = (input: CreateTicketFormData | React.FormEvent) => {
+    const legacyEvent = 'preventDefault' in input;
+    if (legacyEvent) input.preventDefault();
+    const parsed = superadminTicketsHelpdeskLegacyDraftSchema.safeParse(legacyEvent ? formData : input);
     if (!parsed.success) { toast.error('Select an owner and enter a title, description and valid priority.'); return; }
     try {
       ticketsApi.createTicketOnBehalf(parsed.data);

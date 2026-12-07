@@ -1,93 +1,39 @@
-// RESPONSIBILITY: Renders the SuperadminPlansSubscriptionsEditModal component.
-import React, { useId } from 'react';
+'use client';
+import { useEffect, useId, useRef } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Save } from 'lucide-react';
+import { superadminPlansSubscriptionsLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/schemas/superadmin_plans_subscriptions_legacy_draft.schemas';
+import type { SuperadminPlansSubscriptionsEditModalProps, SuperadminPlansSubscriptionsLegacyDraft } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
+const fields = [{key:'price',label:'Monthly Price (₹)',min:0},{key:'maxProperties',label:'Properties',min:1},{key:'maxBeds',label:'Beds',min:1},{key:'maxStaff',label:'Staff',min:1}] as const;
+export function SuperadminPlansSubscriptionsEditModal({editPlan,setEditPlan,onSave}:SuperadminPlansSubscriptionsEditModalProps) {
+  const id=useId();
+  const isOpen=editPlan!==null;
+  const { register, reset, handleSubmit, formState:{errors,isSubmitting} }=useForm<SuperadminPlansSubscriptionsLegacyDraft>({resolver:zodResolver(superadminPlansSubscriptionsLegacyDraftSchema),defaultValues:{price:0,maxProperties:1,maxBeds:1,maxStaff:1}});
+  useEffect(()=>{if(editPlan)reset({price:editPlan.price,maxProperties:editPlan.maxProperties,maxBeds:editPlan.maxBeds,maxStaff:editPlan.maxStaff});},[editPlan,reset]);
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!isOpen || !dialog) return;
+    const previous = document.activeElement;
+    if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
+    else dialog.setAttribute('open', '');
+    dialog.querySelector<HTMLElement>('[data-initial-focus]')?.focus();
+    return () => {
+      if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+      else dialog.removeAttribute('open');
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
+    };
+  }, [isOpen]);
 
-import type { SuperadminPlansSubscriptionsEditModalProps } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
-
-export const SuperadminPlansSubscriptionsEditModal: React.FC<SuperadminPlansSubscriptionsEditModalProps> = ({ editPlan, setEditPlan, onSave }) => {
-  const id = useId();
-  if (!editPlan) return null;
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-      <div className="bg-card border border rounded-[var(--radius-xl,16px)] p-6 max-w-md w-full shadow-2xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95">
-        <div className="flex justify-between items-center mb-6">
-          <h3 className="text-lg font-bold text-primary uppercase">Edit {editPlan.name} Plan</h3>
-          <button 
-            type="button" aria-label="Close plan editor" onClick={() => setEditPlan(null)} 
-            className="text-secondary hover:text-primary motion-safe:transition-colors"
-          >
-            <X className="w-5 h-5"/>
-          </button>
-        </div>
-        
-        <p role="status" className="mb-4 text-sm text-text-secondary">Local demonstration only. This form does not change live subscriptions.</p>
-        <form onSubmit={onSave} className="space-y-4">
-          <div>
-            <label htmlFor={id+'-price'} className="block text-xs font-medium text-secondary mb-1">Monthly Price (₹)</label>
-            <input 
-              type="number" 
-              required 
-              min="0" 
-              id={id+'-price'} value={editPlan.price} 
-              onChange={e => setEditPlan({ ...editPlan, price: parseInt(e.target.value) || 0 })} 
-              className="w-full bg-input border border text-primary p-2.5 rounded-[var(--radius-md,8px)] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
-            />
-          </div>
-          
-          <div className="grid grid-cols-3 gap-3">
-            <div>
-              <label htmlFor={id+'-maxProperties'} className="block text-xs font-medium text-secondary mb-1">Properties</label>
-              <input 
-                type="number" 
-                required 
-                min="1" 
-                id={id+'-maxProperties'} value={editPlan.maxProperties} 
-                onChange={e => setEditPlan({ ...editPlan, maxProperties: parseInt(e.target.value) || 0 })} 
-                className="w-full bg-input border border text-primary p-2 rounded-[var(--radius-md,8px)] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
-              />
-            </div>
-            <div>
-              <label htmlFor={id+'-maxBeds'} className="block text-xs font-medium text-secondary mb-1">Beds</label>
-              <input 
-                type="number" 
-                required 
-                min="1" 
-                id={id+'-maxBeds'} value={editPlan.maxBeds} 
-                onChange={e => setEditPlan({ ...editPlan, maxBeds: parseInt(e.target.value) || 0 })} 
-                className="w-full bg-input border border text-primary p-2 rounded-[var(--radius-md,8px)] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
-              />
-            </div>
-            <div>
-              <label htmlFor={id+'-maxStaff'} className="block text-xs font-medium text-secondary mb-1">Staff</label>
-              <input 
-                type="number" 
-                required 
-                min="1" 
-                id={id+'-maxStaff'} value={editPlan.maxStaff} 
-                onChange={e => setEditPlan({ ...editPlan, maxStaff: parseInt(e.target.value) || 0 })} 
-                className="w-full bg-input border border text-primary p-2 rounded-[var(--radius-md,8px)] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none motion-safe:transition-colors" 
-              />
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border flex justify-end gap-3 mt-6">
-            <button 
-              type="button" 
-              onClick={() => setEditPlan(null)} 
-              className="px-4 py-2 text-sm font-medium text-primary bg-transparent border border hover:bg-page rounded-[var(--radius-md,8px)] motion-safe:transition-colors"
-            >
-              Cancel
-            </button>
-            <button 
-              type="submit" 
-              className="px-6 py-2 flex items-center gap-2 text-sm font-medium bg-primary-subtle text-text-primary border border-border hover:bg-overlay rounded-[var(--radius-md,8px)] motion-safe:transition-colors shadow-sm"
-            >
-              <Save className="w-4 h-4"/> Save Plan
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-};
+  if(!editPlan)return null;
+  const close=()=>setEditPlan(null);
+  return <dialog ref={ref} aria-modal="true" aria-labelledby={id+'-title'} onCancel={e=>{e.preventDefault();close();}} className="fixed inset-0 m-auto w-[90vw] max-w-md max-h-[90vh] overflow-auto rounded-xl border border-border bg-card p-6 text-text-primary shadow-xl backdrop:bg-overlay backdrop:backdrop-blur-sm">
+    <div className="flex justify-between gap-3 items-center mb-4"><h2 id={id+'-title'} className="text-xl font-bold">Edit {editPlan.name} Plan</h2><button type="button" aria-label="Close plan editor" data-initial-focus onClick={close} className="min-h-11 min-w-11 flex items-center justify-center rounded-lg border border-border"><X className="w-5 h-5" aria-hidden="true"/></button></div>
+    <p role="status" className="mb-4 text-sm text-text-secondary">Local demonstration only. This form does not change live subscriptions.</p>
+    <form noValidate onSubmit={handleSubmit(onSave)} className="space-y-4">
+      {fields.map(field=><div key={field.key} className="space-y-1"><label htmlFor={id+'-'+field.key} className="block text-sm font-medium text-text-secondary">{field.label}</label><input id={id+'-'+field.key} type="number" min={field.min} step="1" required {...register(field.key,{valueAsNumber:true})} aria-invalid={Boolean(errors[field.key])} aria-describedby={errors[field.key]?id+'-'+field.key+'-error':undefined} className="w-full min-h-11 bg-input border border-border text-text-primary p-2.5 rounded-lg focus:ring-2 focus:ring-primary"/>{errors[field.key]&&<p id={id+'-'+field.key+'-error'} role="alert" className="text-sm text-danger">Enter a whole number of at least {field.min}.</p>}</div>)}
+      <div className="flex justify-end gap-3 pt-4 border-t border-border"><button type="button" onClick={close} className="min-h-11 rounded-lg border border-border px-4">Cancel</button><button type="submit" disabled={isSubmitting} className="min-h-11 flex items-center gap-2 rounded-lg border border-border bg-primary-subtle px-4 font-bold"><Save className="h-4 w-4" aria-hidden="true"/> Save Plan</button></div>
+    </form>
+  </dialog>;
+}

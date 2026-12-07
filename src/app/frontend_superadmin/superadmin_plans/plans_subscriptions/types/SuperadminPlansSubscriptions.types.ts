@@ -29,8 +29,10 @@ export interface SuperadminPlansSubscriptionsGridProps {
   onEditClick: (plan: SuperadminPlansSubscriptionsPlan) => void;
 }
 
+export type SuperadminPlansSubscriptionsLegacyDraft = Pick<SuperadminPlansSubscriptionsPlan, 'price' | 'maxProperties' | 'maxBeds' | 'maxStaff'>;
+
 export interface SuperadminPlansSubscriptionsEditModalProps {
   editPlan: SuperadminPlansSubscriptionsPlan | null;
   setEditPlan: React.Dispatch<React.SetStateAction<SuperadminPlansSubscriptionsPlan | null>>;
-  onSave: (e: React.FormEvent) => void;
+  onSave: (draft: SuperadminPlansSubscriptionsLegacyDraft) => void;
 }

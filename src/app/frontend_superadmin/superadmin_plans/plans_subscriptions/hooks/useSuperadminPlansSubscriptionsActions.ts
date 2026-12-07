@@ -7,16 +7,17 @@ import { superadminPlansSubscriptionsLegacyDraftSchema } from '@/app/frontend_su
 
 import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
 
-import type { SuperadminPlansSubscriptionsPlan } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
+import type { SuperadminPlansSubscriptionsPlan, SuperadminPlansSubscriptionsLegacyDraft } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
 
 export function useSuperadminPlansSubscriptionsActions(refetch: () => void) {
   const [editPlan, setEditPlan] = useState<SuperadminPlansSubscriptionsPlan | null>(null);
 
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSave = (input: SuperadminPlansSubscriptionsLegacyDraft | React.FormEvent) => {
+    const legacyEvent = 'preventDefault' in input;
+    if (legacyEvent) input.preventDefault();
     if (!editPlan) return;
     
-    const parsed = superadminPlansSubscriptionsLegacyDraftSchema.safeParse(editPlan);
+    const parsed = superadminPlansSubscriptionsLegacyDraftSchema.safeParse(legacyEvent ? editPlan : input);
     if (!parsed.success) { toast.error('Enter a valid price and positive whole-number limits.'); return; }
     try {
       plansApi.updatePlan(editPlan.id, parsed.data);
