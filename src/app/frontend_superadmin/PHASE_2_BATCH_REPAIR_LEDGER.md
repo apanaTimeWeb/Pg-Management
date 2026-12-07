@@ -1,6 +1,6 @@
 # Phase 2 bounded static repair batches
 
-**Status: BATCHES_1_AND_2_DELIVERED / PHASE_2_SOURCE_REPAIR_REQUIRED.**
+**Status: BATCHES_1–4_PRESENTATION_SOURCE_DELIVERED / PHASE_2_SOURCE_REPAIR_REQUIRED / CONTRACT_MISSING.**
 
 User directed static verification only and smaller bounded batches. No new runtime workflow, build, lint, type check, install, Vitest, deployment, or browser execution requested or initiated. Historical results are not re-used as verification of renamed code.
 
@@ -91,3 +91,51 @@ Baseline: `3c6639739e1f6a70ec2c0e014c0e138dc18698ac`. Source checkpoint: `d6f649
 ### Current disposition and next batch
 
 Batch 3 naming implementation and changed-path static checks delivered. Batches 1–3 complete within their stated work scope. Batch 4: host dependency isolation and evidence-backed standalone contracts (22 canonical host-stub artifacts missing; four present not complete proof). Batch 5: remaining static architecture, UI/UX, strictness, source qualification and security/contract findings. Batch 6: final cumulative static audit. G2/G4/G5, legacy browser storage and real server authorization remain unresolved. Do not fabricate contracts or assert full Phase 2 acceptance. Runtime remains deferred by explicit user scope.
+
+
+## Batch 4 — presentation host isolation and contract artifact coverage, delivered 2026-12-07
+
+Baseline: `37defa03b6af628c2b7177d2ffa2e2e3f0147382`. Source checkpoint: `5dc27842e94792a70eacfceb84847f2def4e2172` (tree `63915b73f407cf7bb1153321701094701971cda9`). Main read at `bd15096a36e02bb20152bee8239685d82102332f`; no main writes. User scope: static source verification only. No install, compiler, build, lint, test runner, browser, CI dispatch or deployment initiated.
+
+| Sub-batch | Capability | Source commit |
+|---|---|---|
+| 4a | affiliates_partners | 1147b79ab89395de656b0c4e8b88e950c3046609 |
+| 4b | integrations_providers | 5998e4ef73235e5d61d36cddc4e9f43738d9fdbf |
+| 4c | marketing_leads | b900b93d67335de41a2129aa316888bf5f156bcd |
+| 4d | backups_recovery | 7be54ff99eda0d1fb653fdcc448e522fc734c6bd |
+| 4e | communication_announcements | b57e8560cd3ddd67cd558de4c0983523bf3fe648 |
+| 4f | infrastructure_health | 1cd9d0ea8167cb35ec9caa38c9e08eef7fa558c3 |
+| 4g | data_governance_records | 2b88170afeabfbeaa1e75d707f83782367809449 |
+| 4h | billing_transactions | a5631b9b9cc9db20cc0f02b078ed7418f0320fb8 |
+| 4i | users_directory | 2ebbd7eea197cec8e7cbe7bf5393aa2095fff078 |
+| 4j | master_data_catalog | 848691d95b6a54621b3e4ca63e57a534fbb1d418 |
+| 4k | profile_account | 84272d8a46a8294247c622750422583e4151a6ea |
+| 4l | analytics_reports | 38ffe2f2ad318729bdfc340019dd9521846c2697 |
+| 4m | audit_logs | f0bf3d022713ec96b76cfb42a25d325c4ca5b7d1 |
+| 4n | feature_flags_controls | db4f4cc35429cb156a92202f9db8fde32e5b6046 |
+| 4o | owners_directory | 0335c1553e58ad4500ab497da8ef5165ec021adc |
+| 4p | plans_subscriptions | 1994aaca33ec24ea13b646e8cf8be8a48c64b349 |
+| 4q | settings_configuration | c3034befce59fe369a31113e186bce53b9d25ca6 |
+| 4r | owners_detail | e2480c47b55b1a6ac0617badfb76f46a2c5287ab |
+| 4s | properties_portfolio | a3a3111adc153e74a3999807b36f4651955db449 |
+| 4t | login_authentication | 17ee2d972c833ea2d69316e26f71f67dad66c9b3 |
+| 4u | dashboard_overview | 24c37e57934107488e8496ce4c60d9a3d928eee0 |
+| 4v | tickets_helpdesk | 5dc27842e94792a70eacfceb84847f2def4e2172 |
+
+### Delivered scope
+
+- Added 22 actual typed presentation input contracts under canonical `contracts/host-stubs.d.ts` paths and wired them into their workspace/harness. All 26 capability folders now physically contain that canonical file. These 22 files export local interfaces, not fabricated ambient host APIs. Four pre-existing files (billing invoices, billing refunds, duplicate management, property onboarding) retain their original explicit no-external-host-import comments and empty exports. They were inspected and are not counted as new typed interfaces. Those four existing screens already take local fixture/callback inputs or local stage state; their canonical type extraction remains a source-level follow-up.
+- Route selection is explicit instead of implicitly reading router search parameters in repaired workspaces; route wrappers preserve existing URL and archive selection logic and use first repeated tab value for the presentation input. Billing, data governance and property portfolio inject actual navigation callbacks; owner detail uses an explicit ID and remount boundary. Login workspace receives the existing demonstration sign-in, navigation and theme dependencies via its client route host, with fail-closed standalone sign-in. The existing browser-storage authentication implementation is preserved and still P0; it is not production authorization.
+- Dashboard and helpdesk receive optional source-shaped display fixtures; explicit empty fixtures do not revert to defaults. Original demonstration values remain the defaults. Helpdesk's static detail thread/contact mismatch remains open and must not be interpreted as real per-ticket data.
+- 22 feature-map documents updated with observed host presentation shapes. Tests updated or authored to exercise explicit input, navigation, fail-closed identity/sign-in or empty fixture scenarios. Tests remain unexecuted. No fake API, backend response, permission, session or tenant contract introduced.
+
+### Static verification
+
+- Non-truncated recursive tree and Git compare: 22 source commits; 142 changed paths = 115 modified, 27 added, zero deleted; 120 TypeScript/TSX/declaration paths and 22 feature maps. All paths inside Superadmin. 26/26 canonical contract artifacts present.
+- Read back all 120 changed TypeScript/TSX/declaration paths from the exact source checkpoint, 15 batches of eight. Checked 238 literal repository import occurrences against case-sensitive physical tree paths: zero missing and zero relative import occurrences. All 22 new declaration files contain a typed export; no literal next/navigation vi.mock remained in the inspected changed source. Maximum inspected line count 288 (including trailing newline). This is path-level static evidence, not compiler symbol validation, runtime or comprehensive unchanged-file dependency proof.
+- Seven cross-boundary literal imports in changed paths: five existing page-only route-config references (billing invoices and refunds, duplicate review, dashboard, property onboarding) and two host-only shared UI/CSS references (ThemeToggle and homepage.css, moved into login route host). Existing legacy adapters, role layout and unchanged cross-role consumers were not comprehensively rescanned. No new direct sibling business-screen import was observed in changed files.
+- Two attempted source transformations failed preflight (analytics initially, later existing invoice/refund type extraction); no write was performed on failed preflight. Analytics was subsequently repaired and committed. The four older no-host declaration artifacts remain unchanged.
+
+### Remaining mandatory source and contract work
+
+Batch 4 presentation isolation and missing-file remediation delivered. Full ambient host declaration coverage for legacy host-consuming adapters/hooks, isolated ZIP compilation portability, MSW service parity and server contracts are NOT_VERIFIED / CONTRACT_MISSING, not PASS. G2/G4/G5 remain open. Legacy cross-role Owner consumers, browser-storage credentials/business entities, server auth/tenant authorization, original host transport shapes and actual service lifecycle contracts remain unresolved. No fake declaration should conceal these violations. Four pre-existing canonical files require meaningful typed extraction where applicable, not invented ambient APIs. Batch 5: remaining architecture/UI/UX/strictness, duplicate workflows, onboarding completeness, helpdesk detail consistency and security gaps. Batch 6: cumulative static re-audit; no unconditional Phase 3 approval or production readiness. Runtime verification remains DEFERRED_BY_USER_SCOPE.

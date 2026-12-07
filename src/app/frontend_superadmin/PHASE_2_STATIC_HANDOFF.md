@@ -92,3 +92,8 @@ See [PHASE_2_BATCH_REPAIR_LEDGER.md](./PHASE_2_BATCH_REPAIR_LEDGER.md) for the l
 ## Batch 3 naming checkpoint — 2026-12-07
 
 Source checkpoint `d6f649e103396cc1161176e6738c5382732eb00c`. The 54 outstanding filename prefix candidates were corrected; 83/83 baseline candidates now satisfy the measured filename prefix pattern. See [PHASE_2_BATCH_REPAIR_LEDGER.md](./PHASE_2_BATCH_REPAIR_LEDGER.md) for the exact commits and 75-file/161-import verification scope. Previous historical filename/path counts are superseded, but full inbound reference, standalone, backend, security, UI/UX and source compliance findings remain. Runtime excluded by user.
+
+
+## Batch 4 host presentation checkpoint — 2026-12-07
+
+Source checkpoint `5dc27842e94792a70eacfceb84847f2def4e2172`. All 22 missing canonical host-contract files now exist and contain source-backed typed presentation inputs. 26/26 physical artifact coverage; four original no-external-host-import files still have empty exports. See [PHASE_2_BATCH_REPAIR_LEDGER.md](./PHASE_2_BATCH_REPAIR_LEDGER.md) for 22 commits, 142 changed paths, all 120 changed TS/TSX/declaration paths read back and 238 resolved literal repository imports. Missing-file count is superseded; full ambient service contract coverage, G2/G4/G5, standalone compiler/runtime, server auth, persistence and tenant isolation are not certified. The next source repair work is Batch 5 with the remaining Batch 4 contract findings carried forward, followed by cumulative Batch 6. No runtime execution by user scope. Main untouched.
