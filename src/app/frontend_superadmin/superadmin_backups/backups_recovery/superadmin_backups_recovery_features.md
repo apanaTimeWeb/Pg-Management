@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Backup and recovery is part of the Superadmin role. Existing UI evidence: Database backup; files backup; schedule; history; restore. Existing backup screen includes destructive restore controls; verified backup/restore API absent. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `components/SuperadminBackupsMain.tsx`
+- `components/SuperadminBackupsRecoveryMain.tsx`
 - `config/superadmin_backups_recovery.url_config.ts`
 - `page.tsx`
 
@@ -26,7 +26,7 @@ Route: `/frontend_superadmin/superadmin_backups/backups_recovery`.
 
 Observed capabilities: Database backup; files backup; schedule; history; restore
 
-- `components/SuperadminBackupsMain.tsx`
+- `components/SuperadminBackupsRecoveryMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows

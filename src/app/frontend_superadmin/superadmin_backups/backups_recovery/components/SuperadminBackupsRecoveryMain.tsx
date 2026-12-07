@@ -11,7 +11,7 @@ import { SuperadminBackupsRecoveryScheduledPanel } from '@/app/frontend_superadm
 import { SuperadminBackupsRecoveryHistoryPanel } from '@/app/frontend_superadmin/superadmin_backups/backups_recovery/components/SuperadminBackupsRecoveryHistoryPanel';
 import { SuperadminBackupsRecoveryRestorePanel } from '@/app/frontend_superadmin/superadmin_backups/backups_recovery/components/SuperadminBackupsRecoveryRestorePanel';
 
-export function SuperadminBackupsMain() {
+export function SuperadminBackupsRecoveryMain() {
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'database');
