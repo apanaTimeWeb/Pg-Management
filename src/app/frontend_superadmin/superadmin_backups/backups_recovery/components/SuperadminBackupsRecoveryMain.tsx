@@ -10,7 +10,7 @@ import { SuperadminBackupsRecoveryScheduledPanel } from '@/app/frontend_superadm
 import { SuperadminBackupsRecoveryHistoryPanel } from '@/app/frontend_superadmin/superadmin_backups/backups_recovery/components/SuperadminBackupsRecoveryHistoryPanel';
 import { SuperadminBackupsRecoveryRestorePanel } from '@/app/frontend_superadmin/superadmin_backups/backups_recovery/components/SuperadminBackupsRecoveryRestorePanel';
 
-export function SuperadminBackupsRecoveryMain({ tab: tabQuery }: SuperadminBackupsRecoveryHostInput = {}) {
+export function SuperadminBackupsRecoveryMain({ tab: tabQuery, onViewChange }: SuperadminBackupsRecoveryHostInput = {}) {
   const tabs = [
     { id: 'database', label: 'Database Backup', icon: Database, color: 'text-info' },
     { id: 'files', label: 'File Backup', icon: FileArchive, color: 'text-warning' },
@@ -19,7 +19,8 @@ export function SuperadminBackupsRecoveryMain({ tab: tabQuery }: SuperadminBacku
     { id: 'restore', label: 'Restore System', icon: RotateCcw, color: 'text-danger' },
   ];
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'database';
-  const [activeTab, setActiveTab] = useState(resolvedTab);
+  const [localActiveTab, setActiveTab] = useState(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(resolvedTab);
@@ -62,7 +63,7 @@ export function SuperadminBackupsRecoveryMain({ tab: tabQuery }: SuperadminBacku
             <button
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 

@@ -10,7 +10,7 @@ import { SuperadminAnalyticsReportsSubscriptionPreview } from '@/app/frontend_su
 import { SuperadminAnalyticsReportsFinancialPreview } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/components/SuperadminAnalyticsReportsFinancialPreview';
 import { SuperadminAnalyticsReportsOperationalPreview } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/components/SuperadminAnalyticsReportsOperationalPreview';
 
-export function SuperadminAnalyticsReportsMain({ tab: tabQuery }: SuperadminAnalyticsReportsHostInput = {}) {
+export function SuperadminAnalyticsReportsMain({ tab: tabQuery, onViewChange }: SuperadminAnalyticsReportsHostInput = {}) {
   const tabs = [
     { id: 'pg', label: 'PG Reports', icon: Building2, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'users', label: 'User Reports', icon: Users, color: 'text-success', bg: 'bg-success-bg' },
@@ -19,7 +19,8 @@ export function SuperadminAnalyticsReportsMain({ tab: tabQuery }: SuperadminAnal
     { id: 'operational', label: 'Operations', icon: Activity, color: 'text-danger', bg: 'bg-danger-bg' },
   ];
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'pg';
-  const [activeTab, setActiveTab] = useState(resolvedTab);
+  const [localActiveTab, setActiveTab] = useState(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(resolvedTab);
@@ -85,7 +86,8 @@ export function SuperadminAnalyticsReportsMain({ tab: tabQuery }: SuperadminAnal
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              type="button" aria-pressed={activeTab === tab.id}
+              onClick={() => onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 

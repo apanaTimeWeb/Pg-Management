@@ -9,7 +9,7 @@ import { SuperadminCommunicationAnnouncementsTemplatesPanel } from '@/app/fronte
 import { SuperadminCommunicationAnnouncementsLogsPanel } from '@/app/frontend_superadmin/superadmin_communication/communication_announcements/components/SuperadminCommunicationAnnouncementsLogsPanel';
 import { SuperadminCommunicationAnnouncementsProvidersPanel } from '@/app/frontend_superadmin/superadmin_communication/communication_announcements/components/SuperadminCommunicationAnnouncementsProvidersPanel';
 
-export function SuperadminCommunicationAnnouncementsMain({ tab: tabQuery }: SuperadminCommunicationAnnouncementsHostInput = {}) {
+export function SuperadminCommunicationAnnouncementsMain({ tab: tabQuery, onViewChange }: SuperadminCommunicationAnnouncementsHostInput = {}) {
   const tabs = [
     { id: 'announcements', label: 'Announcements', icon: Megaphone, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'templates', label: 'Notification Templates', icon: LayoutTemplate, color: 'text-purple', bg: 'bg-purple-bg' },
@@ -17,7 +17,8 @@ export function SuperadminCommunicationAnnouncementsMain({ tab: tabQuery }: Supe
     { id: 'providers', label: 'Provider Status', icon: Server, color: 'text-warning', bg: 'bg-warning-bg' },
   ];
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'announcements';
-  const [activeTab, setActiveTab] = useState(resolvedTab);
+  const [localActiveTab, setActiveTab] = useState(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(resolvedTab);
@@ -57,7 +58,7 @@ export function SuperadminCommunicationAnnouncementsMain({ tab: tabQuery }: Supe
             <button
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 

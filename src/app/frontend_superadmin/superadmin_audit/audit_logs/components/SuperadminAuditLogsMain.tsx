@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import type { SuperadminAuditLogsHostInput } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/contracts/host-stubs';
 import { ShieldCheck, History, LogIn, Monitor, ShieldAlert, Search, Filter, Eye, AlertTriangle, UserX, CheckCircle, MapPin, MonitorSmartphone } from 'lucide-react';
 
-export function SuperadminAuditLogsMain({ tab: tabQuery }: SuperadminAuditLogsHostInput = {}) {
+export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: SuperadminAuditLogsHostInput = {}) {
   const tabs = [
     { id: 'auditLogs', label: 'Audit Logs', icon: History, color: 'text-info', bg: 'bg-info-bg' },
     { id: 'loginActivity', label: 'Login Activity', icon: LogIn, color: 'text-success', bg: 'bg-success-bg' },
@@ -12,7 +12,8 @@ export function SuperadminAuditLogsMain({ tab: tabQuery }: SuperadminAuditLogsHo
     { id: 'securityAlerts', label: 'Security Alerts', icon: ShieldAlert, color: 'text-danger', bg: 'bg-danger-bg' },
   ];
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'auditLogs';
-  const [activeTab, setActiveTab] = useState(resolvedTab);
+  const [localActiveTab, setActiveTab] = useState(resolvedTab);
+  const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
     setActiveTab(resolvedTab);
@@ -56,7 +57,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery }: SuperadminAuditLogsHo
             <button
               key={tab.id}
               type="button" aria-pressed={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => onViewChange ? onViewChange(tab.id) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 
