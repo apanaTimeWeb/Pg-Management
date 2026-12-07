@@ -1,5 +1,6 @@
 {
   "superadmin_properties_onboarding": {
-    "PAGE_TITLE": "New PG Onboarding Form Cancel"
+    "PAGE_TITLE": "New PG Onboarding Form",
+    "CANCEL": "Cancel"
   }
 }
