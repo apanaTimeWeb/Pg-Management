@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import type { SuperadminCommunicationAnnouncementsHostInput } from '@/app/frontend_superadmin/superadmin_communication/communication_announcements/contracts/host-stubs';
 import { Megaphone, MessageSquare, LayoutTemplate, Send, Users, AlertCircle, Edit, CheckCircle, Mail, Smartphone, Activity, Server } from 'lucide-react';
 
 import { SuperadminCommunicationAnnouncementsAnnouncementsPanel } from '@/app/frontend_superadmin/superadmin_communication/communication_announcements/components/SuperadminCommunicationAnnouncementsAnnouncementsPanel';
@@ -10,9 +10,7 @@ import { SuperadminCommunicationAnnouncementsTemplatesPanel } from '@/app/fronte
 import { SuperadminCommunicationAnnouncementsLogsPanel } from '@/app/frontend_superadmin/superadmin_communication/communication_announcements/components/SuperadminCommunicationAnnouncementsLogsPanel';
 import { SuperadminCommunicationAnnouncementsProvidersPanel } from '@/app/frontend_superadmin/superadmin_communication/communication_announcements/components/SuperadminCommunicationAnnouncementsProvidersPanel';
 
-export function SuperadminCommunicationAnnouncementsMain() {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams.get('tab');
+export function SuperadminCommunicationAnnouncementsMain({ tab: tabQuery }: SuperadminCommunicationAnnouncementsHostInput = {}) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'announcements');
 
   useEffect(() => {
