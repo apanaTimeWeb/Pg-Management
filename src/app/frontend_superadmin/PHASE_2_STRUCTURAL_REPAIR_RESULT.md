@@ -160,3 +160,8 @@ Source checkpoint `a6b8510a3f219454b91423acaf4afd4d352e4c5c`. See PHASE_2_BATCH_
 ## Residual Batch 13 checkpoint
 
 Source checkpoint `3323c303057e1ce4ea957c046c65834dc2624270`. See PHASE_2_BATCH_REPAIR_LEDGER.md for identity-keyed role query cache lifetime, demo login role restriction, plan/settings soft-deletion and local audit metadata integrity; 11 source readbacks, 37 resolved literal repository import occurrences. 618 tracked role files, 467 TS/TSX/declaration paths, 64 test source files; 26 measured capability groups, G3 range 5–15. No server authorization or tenant isolation claim. Runtime/build excluded, full Phase 2 acceptance remains open.
+
+
+## Final consolidated Batch 16 — current checkpoint
+
+**CONSOLIDATED_PLAN_DELIVERED / STATIC_HANDOFF_READY / FULL_PHASE_2_ACCEPTANCE_BLOCKED.** See [PHASE_2_FINAL_CONSOLIDATED_HANDOFF.md](PHASE_2_FINAL_CONSOLIDATED_HANDOFF.md) for the current 26-row matrix, actual source checks, historical path inventory and unresolved acceptance conditions. Source commit `d77da1d929d74cd972a4b836c8f2d4dc444b71ce`, tree `a4429506da0f8508511ef8258bd670777a00ee8f`. 631 role files, 480 TS/TSX/declaration paths, 66 test files; 26 candidate groups, 5–16 business files. G1 physical routes and G3 size pass; G2 provisional, G4 partial, G5 contract missing. 26 URL configs and preview harnesses, 31 contract files read; 26 API maps empty. Prior tables and findings are historical, not current status. No runtime/build/test execution or full semantic equivalence certification. No next repair batch is opened by this report.
