@@ -86,3 +86,8 @@ The screen consumes `SuperadminBillingInvoicesPreviewInput` from `contracts/host
 ## Phase 3 Batch 3 — local contract and lifecycle checkpoint
 
 Preview invoice-number search now filters only supplied local records, with separate empty and no-match states. The selected detail is resolved against the current supplied records by ID; replacement refreshes detail, removal clears it. Existing read-only financial actions remain disabled. Regression sources authored; not executed.
+
+
+## Phase 3 Batch 4 — static UI repair
+
+Invoice list action names now identify the selected record, column headers have explicit scopes, and disabled operations have distinct names. Detail document uses existing semantic host colors, responsive wrapping and sample-only disabled download/email. Regression source covers accessibility labels and disabled actions; runtime and full localization remain unverified.

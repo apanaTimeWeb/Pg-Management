@@ -86,3 +86,8 @@ The screen consumes `SuperadminBillingRefundsPreviewInput` from `contracts/host-
 ## Phase 3 Batch 3 — local contract and lifecycle checkpoint
 
 Preview selection resolves against current supplied records by ID; replacement refreshes detail and removal clears it. Approval/rejection, notifications, gateway execution and financial authorization remain CONTRACT_MISSING. Regression source authored; not executed.
+
+
+## Phase 3 Batch 4 — static UI repair
+
+Refund list uses stable record identity, scoped column headers, row-specific preview action names and preserved full reason in title. Detail uses existing semantic tokens and labels notes as unsaved local preview; approve/reject remain disabled. Regression source covers local note label and disabled actions; no gateway or server policy inferred.

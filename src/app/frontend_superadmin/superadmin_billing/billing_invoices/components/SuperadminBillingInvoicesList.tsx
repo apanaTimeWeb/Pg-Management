@@ -10,14 +10,14 @@ export function SuperadminBillingInvoicesList({ records, onSelect }: { records: 
     <div className="p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-bg-page">
       <div className="flex items-center gap-3">
          <div className="p-2 rounded-xl bg-primary-subtle text-text-primary"><Receipt className="w-6 h-6" /></div>
-         <h2 className="text-xl font-black text-primary">Invoices</h2>
+         <h2 className="text-xl font-black text-text-primary">Invoices</h2>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative">
           <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
           <input type="text" aria-label="Search sample invoice number" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search Invoice No..." className="pl-9 pr-4 py-2 w-full sm:w-64 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-border-focus font-medium" />
         </div>
-        <button type="button" disabled aria-label="Invoice filters unavailable" title="Unavailable: backend contract not verified" className="p-2 border border-border bg-card rounded-xl text-secondary hover:text-primary motion-safe:transition-colors"><Filter className="w-4 h-4" /></button>
+        <button type="button" disabled aria-label="Invoice filters unavailable" title="Unavailable: backend contract not verified" className="p-2 border border-border bg-card rounded-xl text-secondary hover:text-text-primary motion-safe:transition-colors"><Filter className="w-4 h-4" /></button>
       </div>
     </div>
 
@@ -32,17 +32,17 @@ export function SuperadminBillingInvoicesList({ records, onSelect }: { records: 
             <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-right">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/30">
+        <tbody className="divide-y divide-border">
           {records.length===0 && <tr><td colSpan={5} className="p-6 text-center text-text-secondary">No invoice sample records available.</td></tr>}
           {records.length > 0 && visibleRecords.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-text-secondary">No matching sample invoices.</td></tr>}
           {visibleRecords.map(inv => (
             <tr key={inv.id} className="hover:bg-bg-page motion-safe:transition-colors">
               <td className="py-4 px-4">
-                <div className="font-bold text-primary">{inv.id}</div>
+                <div className="font-bold text-text-primary">{inv.id}</div>
                 <div className="text-xs text-secondary font-medium">{inv.date} • {inv.plan}</div>
               </td>
-              <td className="py-4 px-4 text-sm font-bold text-primary">{inv.pg}</td>
-              <td className="py-4 px-4 text-right text-sm font-black text-primary">{inv.total}</td>
+              <td className="py-4 px-4 text-sm font-bold text-text-primary">{inv.pg}</td>
+              <td className="py-4 px-4 text-right text-sm font-black text-text-primary">{inv.total}</td>
               <td className="py-4 px-4 text-center">
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold ${
                   inv.status === 'Paid' ? 'bg-success-bg text-success' : 

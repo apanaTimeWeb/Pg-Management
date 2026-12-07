@@ -17,3 +17,8 @@ Navigation imports route configs only from business domains. Existing tab URLs r
 
 ## Open verification
 Host auth remains mock/localStorage, host theme does not satisfy canonical palette/token mapping, full i18n/keyboard/accessibility verification and all runtime/build tests remain outstanding. Route matching and structural tests are authored, not executed.
+
+
+## Phase 3 Batch 4 — route ambiguity and structural evidence
+
+Role-host `SuperadminSourceViewRoutes` rejects the tab selector when the `view` query is repeated, matching the navigation ambiguity check; valid single-value view/tab behavior and explicit archived view are retained. The structural regression source now covers the five-to-twenty-file band, route, documentation, URL config, stub and harness for all 26 provisional capabilities. No tests executed; no full runtime navigation or backend claim.

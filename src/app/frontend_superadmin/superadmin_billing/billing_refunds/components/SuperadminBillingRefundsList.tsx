@@ -7,7 +7,7 @@ export function SuperadminBillingRefundsList({ records, onSelect }: { records: r
     <div className="p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-bg-page">
       <div className="flex items-center gap-3">
          <div className="p-2 rounded-xl bg-warning-bg text-warning"><AlertCircle className="w-6 h-6" /></div>
-         <h2 className="text-xl font-black text-primary">Refund Requests</h2>
+         <h2 className="text-xl font-black text-text-primary">Refund Requests</h2>
       </div>
     </div>
 
@@ -23,16 +23,16 @@ export function SuperadminBillingRefundsList({ records, onSelect }: { records: r
             <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-right">Action</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/30">
+        <tbody className="divide-y divide-border">
           {records.length===0 && <tr><td colSpan={6} className="p-6 text-center text-text-secondary">No refund sample records available.</td></tr>}
           {records.map(ref => (
             <tr key={ref.id} className="hover:bg-bg-page motion-safe:transition-colors">
-              <td className="py-4 px-4 font-bold text-primary">{ref.id}</td>
+              <td className="py-4 px-4 font-bold text-text-primary">{ref.id}</td>
               <td className="py-4 px-4">
-                <div className="font-bold text-primary">{ref.invoiceId}</div>
+                <div className="font-bold text-text-primary">{ref.invoiceId}</div>
                 <div className="text-xs text-secondary font-medium">{ref.pg}</div>
               </td>
-              <td className="py-4 px-4 text-sm text-secondary font-medium truncate max-w-[200px]">{ref.reason}</td>
+              <td className="py-4 px-4 text-sm text-secondary font-medium truncate max-w-48" title={ref.reason}>{ref.reason}</td>
               <td className="py-4 px-4 text-right text-sm font-black text-danger">{ref.amount}</td>
               <td className="py-4 px-4 text-center">
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold ${
@@ -42,7 +42,7 @@ export function SuperadminBillingRefundsList({ records, onSelect }: { records: r
                 </span>
               </td>
               <td className="py-4 px-4 text-right">
-                <button type="button" aria-label={`Process ${ref.id} preview`} onClick={() => onSelect(ref)} className="bg-bg-page border border-border px-3 py-1.5 rounded-lg text-sm font-bold text-primary hover:border-border-focus motion-safe:transition-colors">Process</button>
+                <button type="button" aria-label={`Process ${ref.id} preview`} onClick={() => onSelect(ref)} className="bg-bg-page border border-border px-3 py-1.5 rounded-lg text-sm font-bold text-text-primary hover:border-border-focus motion-safe:transition-colors">Process</button>
               </td>
             </tr>
           ))}

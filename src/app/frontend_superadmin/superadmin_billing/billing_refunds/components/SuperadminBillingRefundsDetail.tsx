@@ -5,8 +5,8 @@ export function SuperadminBillingRefundsDetail({ selectedRefund, onBack }: { sel
   return (
   <div className="flex flex-col h-full motion-safe:animate-in motion-safe:slide-in-from-right-8 motion-safe:duration-slow">
     <div className="p-6 border-b border-border flex items-center gap-4 bg-bg-page">
-      <button type="button" onClick={() => onBack()} className="px-3 py-1.5 border border-border bg-card rounded-xl text-sm font-bold text-secondary hover:text-primary motion-safe:transition-colors">Back</button>
-      <h2 className="text-xl font-black text-primary">Process Refund: {selectedRefund.id}</h2>
+      <button type="button" onClick={() => onBack()} className="px-3 py-1.5 border border-border bg-card rounded-xl text-sm font-bold text-secondary hover:text-text-primary motion-safe:transition-colors">Back</button>
+      <h2 className="text-xl font-black text-text-primary">Process Refund: {selectedRefund.id}</h2>
     </div>
     
     <div className="flex-1 overflow-auto p-8 bg-bg-page">
@@ -15,7 +15,7 @@ export function SuperadminBillingRefundsDetail({ selectedRefund, onBack }: { sel
        <div className="mb-10 bg-card p-6 rounded-2xl border border-border">
           <h3 className="text-xs font-bold text-secondary uppercase tracking-wider mb-6">Refund Processing Flow</h3>
           <div className="flex flex-wrap items-center justify-between gap-3 relative">
-             <div className="absolute top-1/2 left-0 right-0 h-1 bg-border/50 -translate-y-1/2 z-0"></div>
+             <div className="absolute top-1/2 left-0 right-0 h-1 bg-border -translate-y-1/2 z-0"></div>
              {[
                { step: 'Request', icon: AlertCircle, active: true, done: true },
                { step: 'Review', icon: Eye, active: selectedRefund.status === 'Review', done: selectedRefund.status === 'Approved' },
@@ -29,7 +29,7 @@ export function SuperadminBillingRefundsDetail({ selectedRefund, onBack }: { sel
                   }`}>
                      <s.icon className="w-4 h-4" />
                   </div>
-                  <span className={`text-xs font-bold ${s.active || s.done ? 'text-primary' : 'text-secondary'}`}>{s.step}</span>
+                  <span className={`text-xs font-bold ${s.active || s.done ? 'text-text-primary' : 'text-secondary'}`}>{s.step}</span>
                </div>
              ))}
           </div>
@@ -41,13 +41,13 @@ export function SuperadminBillingRefundsDetail({ selectedRefund, onBack }: { sel
              <div className="bg-card p-5 rounded-2xl border border-border">
                <h3 className="text-xs font-bold text-secondary uppercase tracking-wider mb-4">Request Details</h3>
                <div className="space-y-3 text-sm">
-                  <div className="flex justify-between"><span className="text-secondary font-medium">Invoice No:</span> <span className="font-bold text-primary">{selectedRefund.invoiceId}</span></div>
-                  <div className="flex justify-between"><span className="text-secondary font-medium">PG Owner:</span> <span className="font-bold text-primary">{selectedRefund.pg}</span></div>
-                  <div className="flex justify-between"><span className="text-secondary font-medium">Requested Date:</span> <span className="font-bold text-primary">{selectedRefund.requestDate}</span></div>
+                  <div className="flex justify-between"><span className="text-secondary font-medium">Invoice No:</span> <span className="font-bold text-text-primary">{selectedRefund.invoiceId}</span></div>
+                  <div className="flex justify-between"><span className="text-secondary font-medium">PG Owner:</span> <span className="font-bold text-text-primary">{selectedRefund.pg}</span></div>
+                  <div className="flex justify-between"><span className="text-secondary font-medium">Requested Date:</span> <span className="font-bold text-text-primary">{selectedRefund.requestDate}</span></div>
                   <div className="flex justify-between"><span className="text-secondary font-medium">Amount:</span> <span className="font-black text-danger">{selectedRefund.amount}</span></div>
                   <div className="pt-3 border-t border-border">
                      <span className="text-secondary font-medium block mb-1">Reason provided:</span>
-                     <p className="font-medium text-primary italic">"{selectedRefund.reason}"</p>
+                     <p className="font-medium text-text-primary italic">"{selectedRefund.reason}"</p>
                   </div>
                </div>
              </div>
@@ -58,9 +58,9 @@ export function SuperadminBillingRefundsDetail({ selectedRefund, onBack }: { sel
                <h3 className="text-xs font-bold text-secondary uppercase tracking-wider mb-4">Action Panel</h3>
                <div className="flex-1 space-y-4">
                  <p className="text-sm text-text-secondary">Local preview only. Notes and notification selection are not saved or sent.</p>
-                 <textarea aria-label="Local refund review notes" rows={3} placeholder="Add internal review notes..." className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-border-focus font-medium text-primary resize-none"></textarea>
-                 <label className="flex items-center gap-2 text-sm font-bold text-primary cursor-pointer">
-                    <input type="checkbox" className="w-4 h-4 rounded border-border text-text-primary focus:ring-theme-primary bg-bg-page" />
+                 <textarea aria-label="Local refund review notes" rows={3} placeholder="Add internal review notes..." className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-border-focus font-medium text-text-primary resize-none"></textarea>
+                 <label className="flex items-center gap-2 text-sm font-bold text-text-primary cursor-pointer">
+                    <input type="checkbox" className="w-4 h-4 rounded border-border text-text-primary focus:ring-border-focus bg-bg-page" />
                     Notify user regarding this update
                  </label>
                </div>
