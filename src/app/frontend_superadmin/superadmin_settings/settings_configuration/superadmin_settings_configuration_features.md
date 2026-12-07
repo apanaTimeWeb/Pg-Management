@@ -152,3 +152,8 @@ Existing local draft constraints are validated using a capability-owned Zod sche
 ## Residual Batch 10
 
 Legacy settings form uses RHF/Zod and passes only validated draft fields; action hook accepts draft or previous event entry point. Existing browser-local write boundary remains a P0 finding, not platform policy enforcement. Regression source authored, not executed.
+
+
+## Residual Batch 11
+
+Legacy settings adapter rejects empty, undefined, invalid and unknown update fields before storage reads or writes using existing draft schema. Existing local persistence is not platform policy enforcement. Regression source authored, not executed.

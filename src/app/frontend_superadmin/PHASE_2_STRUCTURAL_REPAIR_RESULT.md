@@ -145,3 +145,8 @@ Do not claim a pending step passed. The source test suite and whole-project Type
 ## Latest static-only handoff — 2026-12-07
 
 User explicitly excluded runtime/build checks. See [PHASE_2_STATIC_HANDOFF.md](./PHASE_2_STATIC_HANDOFF.md) for current source checkpoint, 26-row gate ledger, 25-file static checks, removal of the dedicated CI workflow, and all remaining static/contract findings. Historical counts and runtime evidence above are retained as history only. Static handoff delivered; full source/contract compliance is not certified.
+
+
+## Residual Batch 11 checkpoint
+
+Source commit `2ef2f50aa920ab1b3421e9ae3fe17300b5e355e2`. See PHASE_2_BATCH_REPAIR_LEDGER.md for login RHF/Zod migration, strict local plan/settings patch validation, seven source readbacks and 16 resolved literal repository import occurrences. One new test source file and two existing test files expanded; none executed. 611 tracked role files, 460 TS/TSX/declaration paths, 60 test files. Browser credential/session/business storage, inbound external callers, server authorization and backend contracts remain open. No full Phase 2 acceptance or runtime execution.

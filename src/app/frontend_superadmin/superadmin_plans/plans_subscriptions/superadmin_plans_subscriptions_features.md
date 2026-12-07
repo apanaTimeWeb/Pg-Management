@@ -146,3 +146,8 @@ Existing local draft constraints are validated using a capability-owned Zod sche
 ## Residual Batch 10
 
 Active create-plan preview extracted to a local native modal, existing fields and disabled persistence preserved. Legacy edit form now owns validated RHF/Zod draft, and action hook accepts draft or prior event entry point. Sample plans and browser adapter remain distinct; no authoritative price/entitlement contract. Regression source authored, not executed.
+
+
+## Residual Batch 11
+
+Legacy update adapter validates nonempty defined partial price/limit patches against existing form schema before writing. Rejects unknown fields including metadata and fields not exposed by this edit form; external callers of broad legacy signature require review. Local storage/audit remains non-authoritative. Regression source expanded, not executed.

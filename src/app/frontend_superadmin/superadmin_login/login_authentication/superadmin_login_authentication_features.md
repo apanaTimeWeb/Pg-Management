@@ -123,3 +123,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_login/login_authenticati
 ## Batch 6 local identity containment
 
 Existing SessionUser fields now undergo Zod shape validation before display/session use; corrupt/incomplete data returns null, unknown fields are stripped, and legacy tenant role normalization remains. Both existing session reads share the parser. The login host no longer writes the same session twice. Browser plaintext password mutation is disabled pending a verified server service. This retains the existing demonstration login only, not a secure authentication/authorization mechanism. P0 server authentication, tenant authorization and credential storage remain unresolved. Regression tests authored, not executed.
+
+
+## Residual Batch 11
+
+Existing email/password demonstration form migrated to RHF/Zod, field labels/errors and password reset on submission completion added; removed source suppression. Preview remains fail closed. Existing browser credentials and client-controlled session remain P0, not production authentication. Regression source updated, not executed.

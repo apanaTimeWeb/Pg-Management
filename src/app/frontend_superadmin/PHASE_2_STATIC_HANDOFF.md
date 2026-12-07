@@ -127,3 +127,8 @@ Source commit `137c7fe71f3d0a78ace13e6febce11f556cf3487`. See PHASE_2_BATCH_REPA
 ## Residual Batch 10 checkpoint
 
 Source commit `fb098b1bdb69e345772ed318dd680d01a098836c`. See PHASE_2_BATCH_REPAIR_LEDGER.md for seven source commits, 40 source readbacks, 56 resolved literal repository imports, six new test files and 26 capability groups (5–15 measured business files). Legacy fixture hooks, analytics references, aggregate read containment, owner entitlement unknown state and three RHF form migrations are delivered. Existing live-service contracts remain missing; no full Phase 2 acceptance or runtime execution.
+
+
+## Residual Batch 11 checkpoint
+
+Source commit `2ef2f50aa920ab1b3421e9ae3fe17300b5e355e2`. See PHASE_2_BATCH_REPAIR_LEDGER.md for login RHF/Zod migration, strict local plan/settings patch validation, seven source readbacks and 16 resolved literal repository import occurrences. One new test source file and two existing test files expanded; none executed. 611 tracked role files, 460 TS/TSX/declaration paths, 60 test files. Browser credential/session/business storage, inbound external callers, server authorization and backend contracts remain open. No full Phase 2 acceptance or runtime execution.
