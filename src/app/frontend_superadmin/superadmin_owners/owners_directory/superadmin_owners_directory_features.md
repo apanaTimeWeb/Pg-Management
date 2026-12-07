@@ -95,7 +95,7 @@ Previous source locations are recorded in the role migration ledger. Preserve ol
 
 ## 16. Test Coverage Map & Quality Gates
 
-Existing fixture files: `mocks/superadmin_owners_directory_mock_owners.ts`, `mocks/superadmin_owners_directory_mock_requests.ts`. Existing tests: none. Runtime tests, MSW parity and regressions are not verified.
+Existing fixture files: `mocks/superadmin_owners_directory_mock_owners.ts`, `mocks/superadmin_owners_directory_mock_requests.ts`. Existing preview test: `tests/SuperadminOwnersDirectoryPreviewHarness.test.tsx` (authored, unexecuted). Runtime tests, MSW parity and regressions are not verified.
 
 ## 17. Architecture Exceptions (ADRs)
 
@@ -111,7 +111,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Host command: `npm run test -- src/app/frontend_superadmin/superadmin_owners/owners_directory` (run only after tests and dependencies exist). `npx tsc --noEmit` and `npm run build` required. Standalone harness, ambient host stubs and canonical MSW scenarios are not yet implemented/verified; no fabricated credentials or mock scenario flags.
+Current module-local RTL preview: `tests/harness/SuperadminOwnersDirectoryPreviewHarness.tsx`. Regression test: `tests/SuperadminOwnersDirectoryPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_owners/owners_directory/tests/SuperadminOwnersDirectoryPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or unavailable-service states; Next.js navigation is supplied by a test-only route shim. Existing generic status badge, formatters, pagination and legacy data adapters remain host dependencies. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
