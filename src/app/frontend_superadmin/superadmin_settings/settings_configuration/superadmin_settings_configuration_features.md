@@ -142,3 +142,8 @@ This user-approved static-only continuation does not execute runtime tests or bu
 ## Batch 6 security containment
 
 The legacy whole-browser backup/restore surface exposed all `spg_` storage entries, including session and potentially credentials or other tenant records. Export now throws an explicit unavailable-service error and import returns false without parsing or modifying storage. Legacy handler signatures remain for existing callers, but no file access, raw confirmation or download is performed. Both controls are visible and disabled. This intentionally disables unsafe legacy behavior, not a replacement backup service; verified server-scoped backup/restore remains CONTRACT_MISSING. The existing settings read/write adapter remains a separate P0 persistence finding. Regression tests authored, not executed.
+
+
+## Residual Batch 8 — legacy form/action boundary
+
+Existing local draft constraints are validated using a capability-owned Zod schema at the action boundary; unsuccessful local writes are reported, and form labels are associated with controls. Explicit local demonstration notice retained. This does not establish React Hook Form migration, full modal keyboard/focus behavior, or a verified server mutation. See role repair ledger for exact commits and static evidence. Regression coverage authored, not executed.

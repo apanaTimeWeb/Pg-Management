@@ -112,3 +112,8 @@ See [PHASE_2_BATCH_6_FINAL_STATIC_AUDIT.md](./PHASE_2_BATCH_6_FINAL_STATIC_AUDIT
 ## Residual Batch 7 checkpoint
 
 Source commit `da9b7700df98360b471a98b6450f020a8c56bdf8`; see PHASE_2_BATCH_REPAIR_LEDGER.md for two source commits, 16 changed paths, 14 source readbacks, 31 resolved literal imports and retained host boundaries. Owner request payload integrity, dashboard fixture references, and existing adapter validation repaired. Four regression tests authored, not executed. No outside-role writes; inbound Owner dependencies and external contracts remain unresolved. Phase 2 partial source/contract disposition remains unchanged.
+
+
+## Residual Batch 8 checkpoint
+
+Source commit `a49c54775657b5e7b6dfce1ce2a6971aa74016f4`. See PHASE_2_BATCH_REPAIR_LEDGER.md for 16 archive repairs, catalog native dialog/useConfirm flow, 3 validated local action boundaries, 4 new regression files, 35 source readbacks and 34 resolved literal imports. Measured G3 range 5–15 across 26 capabilities; full source compliance, duplicate semantic reconciliation, global token contract, RHF coverage, server/tenant and standalone contracts remain open. No source outside Superadmin changed, no runtime execution.

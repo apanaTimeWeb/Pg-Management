@@ -133,3 +133,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk
 ### Batch 5 detail consistency repair
 
 The extracted `SuperadminTicketsHelpdeskPreviewDetail` renders the selected record's identity, status, priority and category. The original payment conversation is displayed only for the original default TKT-1042 sample; other and injected records have an explicit missing-thread state. Unverified contact data and assignment are not substituted. Reply, metadata writes, and attachments remain unavailable; original conversation remains preserved for its source fixture. Regression tests authored, not executed. The workspace no longer carries ts-nocheck; compiler validation remains deferred.
+
+
+## Residual Batch 8 — legacy form/action boundary
+
+Existing local draft constraints are validated using a capability-owned Zod schema at the action boundary; unsuccessful local writes are reported, and form labels are associated with controls. Explicit local demonstration notice retained. This does not establish React Hook Form migration, full modal keyboard/focus behavior, or a verified server mutation. See role repair ledger for exact commits and static evidence. Regression coverage authored, not executed.

@@ -136,3 +136,8 @@ Source checkpoint `d8e14a87ee14ba7841a75f3412777c62c826a0f4`: 11 executable busi
 - `components/SuperadminPlansSubscriptionsRenewalPreview.tsx`
 
 This user-approved static-only continuation does not execute runtime tests or build. The local preview harness remains, while complete standalone host contracts, canonical MSW transport coverage and backend lifecycle alignment are not established. See role-level PHASE_2_STATIC_HANDOFF.md for measured evidence and outstanding source findings.
+
+
+## Residual Batch 8 — legacy form/action boundary
+
+Existing local draft constraints are validated using a capability-owned Zod schema at the action boundary; unsuccessful local writes are reported, and form labels are associated with controls. Explicit local demonstration notice retained. This does not establish React Hook Form migration, full modal keyboard/focus behavior, or a verified server mutation. See role repair ledger for exact commits and static evidence. Regression coverage authored, not executed.
