@@ -32,6 +32,7 @@ export default function SuperAdminPropertyPortfolioPage() {
   return (
     <div className="p-6 md:p-8 space-y-8 animate-in fade-in duration-500 max-w-[1600px] mx-auto">
       
+      <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Archived generic demonstration records only. These samples are not records of this domain. Live actions and unsupported sample views are unavailable.</p>
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -45,10 +46,10 @@ export default function SuperAdminPropertyPortfolioPage() {
         </div>
         
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 bg-card hover:bg-page border border-border text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors">
+          <button type="button" disabled className="flex items-center gap-2 bg-card hover:bg-page border border-border text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50">
             <Download className="w-4 h-4" /> Export Report
           </button>
-          <button className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-all transform hover:scale-105">
+          <button type="button" disabled className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-all transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50">
             <Plus className="w-4 h-4" /> Create New
           </button>
         </div>
@@ -59,6 +60,8 @@ export default function SuperAdminPropertyPortfolioPage() {
         {['All Records', 'Pending', 'Suspended'].map(tab => (
           <button
             key={tab}
+            type="button"
+            aria-pressed={activeTab === tab}
             onClick={() => setActiveTab(tab)}
             className={`px-5 py-3 text-sm font-bold transition-all relative ${
               activeTab === tab 
@@ -90,10 +93,10 @@ export default function SuperAdminPropertyPortfolioPage() {
             />
           </div>
           <div className="flex items-center gap-2">
-            <button className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-secondary hover:text-primary hover:bg-page transition-colors">
+            <button type="button" disabled className="flex items-center gap-2 px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-bold text-secondary hover:text-primary hover:bg-page transition-colors disabled:cursor-not-allowed disabled:opacity-50">
               <SlidersHorizontal className="w-4 h-4" /> Advanced Filters
             </button>
-            <button className="p-2.5 bg-input border border-border rounded-xl text-secondary hover:text-primary hover:bg-page transition-colors" title="Refresh">
+            <button type="button" disabled className="p-2.5 bg-input border border-border rounded-xl text-secondary hover:text-primary hover:bg-page transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="Refresh">
               <RefreshCw className="w-4 h-4" />
             </button>
           </div>
@@ -113,8 +116,8 @@ export default function SuperAdminPropertyPortfolioPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border/50">
-              {filteredData.map((item, idx) => (
-                <tr key={idx} className="hover:bg-page/40 transition-colors group">
+              {filteredData.map((item) => (
+                <tr key={item.id} className="hover:bg-page/40 transition-colors group">
                   <td className="p-5">
                     <p className="text-sm font-bold text-primary">{item.name}</p>
                     <p className="text-[11px] text-secondary mt-1 font-mono bg-page inline-block px-1.5 py-0.5 rounded border border-border">{item.id}</p>
@@ -133,15 +136,15 @@ export default function SuperAdminPropertyPortfolioPage() {
                   </td>
                   <td className="p-5 text-right">
                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button className="p-2 text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors" title="View Details"><Eye className="w-4 h-4" /></button>
-                      <button className="p-2 text-purple-600 hover:text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-lg border border-purple-200 transition-colors" title="Manage Permissions"><Edit3 className="w-4 h-4" /></button>
-                      <button className="p-2 text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors" title="Revoke Access"><Trash2 className="w-4 h-4" /></button>
+                      <button type="button" disabled className="p-2 text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="View Details"><Eye className="w-4 h-4" /></button>
+                      <button type="button" disabled className="p-2 text-purple-600 hover:text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-lg border border-purple-200 transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="Manage Permissions"><Edit3 className="w-4 h-4" /></button>
+                      <button type="button" disabled className="p-2 text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors disabled:cursor-not-allowed disabled:opacity-50" title="Revoke Access"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   </td>
                 </tr>
               ))}
               {filteredData.length === 0 && (
-                <tr><td colSpan="6" className="p-12 text-center">
+                <tr><td colSpan={6} className="p-12 text-center">
                   <div className="flex justify-center mb-3"><AlertCircle className="w-10 h-10 text-secondary opacity-50"/></div>
                   <p className="text-lg font-bold text-primary">No records found</p>
                   <p className="text-sm text-secondary mt-1">Try adjusting your search or filters.</p>
