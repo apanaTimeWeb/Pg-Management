@@ -30,21 +30,21 @@ export function SuperadminSettingsConfigurationMain({ tab: tabQuery }: Superadmi
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Demonstration workspace. Sample values are not live records. Disabled actions require a verified service or completed workflow.</p>
       
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
+      <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
           <Settings className="w-40 h-40" />
         </div>
-        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h1 className="text-3xl font-black mb-2 flex items-center gap-3">
               <Settings className="w-8 h-8" /> Global Configuration
             </h1>
-            <p className="text-white/80 font-medium max-w-xl">
+            <p className="text-text-secondary font-medium max-w-xl">
               Manage platform-wide configurations, default PG parameters, security policies, and storage limits.
             </p>
           </div>
-          <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-white/20 backdrop-blur text-white border border-white/30 px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 transition-colors flex items-center gap-2 whitespace-nowrap">
+          <button disabled type="button" title="Unavailable: verified service or workflow required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
             <Save className="w-5 h-5" /> Save All Changes
           </button>
         </div>

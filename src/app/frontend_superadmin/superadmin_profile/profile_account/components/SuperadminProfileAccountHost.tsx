@@ -29,21 +29,21 @@ export function SuperadminProfileAccountHost({ session, tab: tabQuery }: Superad
       
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Account preview only. Profile changes, password changes, session revocation and notification persistence are unavailable pending verified services.</p>
       {/* 1. Profile Header Banner */}
-      <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
+      <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
           <Shield className="w-40 h-40" />
         </div>
-        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
         <div className="relative z-10 flex items-center gap-6">
-          <div className="w-24 h-24 bg-white text-theme-primary rounded-full flex items-center justify-center text-4xl font-black shadow-xl border-4 border-white/20">
+          <div className="w-24 h-24 bg-primary-subtle text-primary rounded-full flex items-center justify-center text-4xl font-black shadow-xl border-4 border-border">
             {session?.name?.charAt(0).toUpperCase() || 'S'}
           </div>
           <div>
             <h1 className="text-3xl font-black mb-1">{session?.name || 'Super Admin'}</h1>
-            <p className="text-white/80 font-medium mb-3 flex items-center gap-2">
+            <p className="text-text-secondary font-medium mb-3 flex items-center gap-2">
               <Mail className="w-4 h-4" /> {session?.email || 'Email unavailable'}
             </p>
-            <div className="inline-flex items-center gap-2 bg-white/20 px-4 py-1.5 rounded-xl text-xs font-bold backdrop-blur-md shadow-sm border border-white/20 uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 bg-bg-page px-4 py-1.5 rounded-xl text-xs font-bold backdrop-blur-md shadow-sm border border-border uppercase tracking-widest">
               Role: System Administrator
             </div>
           </div>

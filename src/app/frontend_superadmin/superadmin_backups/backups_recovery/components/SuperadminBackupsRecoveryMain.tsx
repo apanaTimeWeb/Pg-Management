@@ -30,23 +30,23 @@ export function SuperadminBackupsRecoveryMain({ tab: tabQuery }: SuperadminBacku
     <div className="w-full h-full space-y-6">
       
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
+      <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
           <HardDrive className="w-40 h-40" />
         </div>
-        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
         <div className="relative z-10">
           <h1 className="text-3xl font-black mb-2 flex items-center gap-3">
             <Server className="w-8 h-8" /> System Backups & Recovery
           </h1>
-          <p className="text-white/80 font-medium max-w-xl">
+          <p className="text-text-secondary font-medium max-w-xl">
             Manage your database snapshots, file system backups, and disaster recovery strategies.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <div className="inline-flex items-center gap-2 bg-white/20 px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-white/20">
+            <div className="inline-flex items-center gap-2 bg-bg-page px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-border">
               <Cloud className="w-4 h-4" /> Storage: 45.2 GB Used (85% Free)
             </div>
-            <div className="inline-flex items-center gap-2 bg-success-bg text-white px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-success/30">
+            <div className="inline-flex items-center gap-2 bg-success-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-success/30">
               <ShieldCheck className="w-4 h-4" /> Last Backup: 2 hrs ago
             </div>
           </div>

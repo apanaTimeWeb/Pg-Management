@@ -29,24 +29,24 @@ export function SuperadminInfrastructureHealthMain({ tab: tabQuery }: Superadmin
     <div className="w-full h-full space-y-6">
       
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
+      <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
           <Server className="w-40 h-40" />
         </div>
-        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
         <div className="relative z-10 flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-black mb-2 flex items-center gap-3">
               <Settings className="w-8 h-8" /> System Management
             </h1>
-            <p className="text-white/80 font-medium max-w-xl">
+            <p className="text-text-secondary font-medium max-w-xl">
               Technical control area. Monitor system health, track error logs, manage background jobs, and toggle maintenance mode.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
-              <div className="inline-flex items-center gap-2 bg-success-bg text-white px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-success/30">
+              <div className="inline-flex items-center gap-2 bg-success-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-success/30">
                 <CheckCircle2 className="w-4 h-4" /> All Systems Operational
               </div>
-              <div className="inline-flex items-center gap-2 bg-danger-bg text-white px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-danger/30">
+              <div className="inline-flex items-center gap-2 bg-danger-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-danger/30">
                 <Bug className="w-4 h-4" /> 12 New Errors Logged
               </div>
             </div>

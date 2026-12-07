@@ -31,17 +31,17 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
       />
 
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-theme-primary to-theme-primary-hover text-white rounded-3xl p-8 shadow-lg relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-700">
+      <div className="bg-card border border-border text-text-primary rounded-3xl p-8 shadow-lg relative overflow-hidden group">
+        <div className="absolute top-0 right-0 p-8 opacity-10 motion-safe:group-hover:scale-110 motion-safe:group-hover:rotate-12 transition-transform duration-700">
           <Database className="w-40 h-40" />
         </div>
-        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-primary-subtle rounded-full blur-3xl"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h1 className="text-3xl font-black mb-2 flex items-center gap-3">
               <Database className="w-8 h-8" /> Master Data Management
             </h1>
-            <p className="text-white/80 font-medium max-w-xl">
+            <p className="text-text-secondary font-medium max-w-xl">
               Global configurable settings and dropdown values across the entire SmartPG platform.
             </p>
           </div>
