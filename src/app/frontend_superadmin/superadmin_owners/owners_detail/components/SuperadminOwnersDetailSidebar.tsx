@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminOwnersDetailSidebar component.
 import React, { useState } from 'react';
 import { Key, Power } from 'lucide-react';
@@ -23,7 +22,7 @@ export const SuperadminOwnersDetailSidebar: React.FC<SidebarProps> = ({
 
   const handleNoteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onAddNote(note);
+    if (note.trim()) onAddNote(note.trim());
   };
 
   return (
@@ -50,13 +49,13 @@ export const SuperadminOwnersDetailSidebar: React.FC<SidebarProps> = ({
         <h2 className="text-[16px] font-semibold text-primary mb-4">Administrative Actions</h2>
         <div className="space-y-3">
           <button 
-            onClick={onResetPasswordClick} 
+            type="button" onClick={onResetPasswordClick} 
             className="w-full flex items-center justify-center gap-2 p-3 text-sm font-medium text-primary bg-page hover:bg-border border border rounded-[var(--radius-md,8px)] motion-safe:transition-colors"
           >
             <Key className="w-4 h-4 text-info" /> Reset Password
           </button>
           <button 
-            onClick={onToggleStatus} 
+            type="button" onClick={onToggleStatus} 
             className={`w-full flex items-center justify-center gap-2 p-3 text-sm font-medium border rounded-[var(--radius-md,8px)] motion-safe:transition-colors ${
               user?.status === 'Active' 
                 ? 'text-danger bg-danger-bg border-danger hover:bg-danger hover:text-white' 

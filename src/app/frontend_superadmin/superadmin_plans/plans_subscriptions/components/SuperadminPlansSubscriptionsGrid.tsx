@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminPlansSubscriptionsGrid component.
 import React from 'react';
 

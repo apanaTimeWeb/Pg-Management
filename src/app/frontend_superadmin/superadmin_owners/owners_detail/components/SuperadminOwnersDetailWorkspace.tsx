@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React from 'react';
@@ -49,7 +48,7 @@ export function SuperadminOwnersDetailWorkspace({ id }: SuperadminOwnersDetailHo
 
       {/* Reset Modal */}
       {actionsHook.resetModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay-backdrop,rgba(0,0,0,0.6))] backdrop-blur-sm px-4">
           <div className="bg-overlay border border rounded-[var(--radius-xl,16px)] p-7 max-w-sm w-full shadow-2xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95">
             <h3 className="text-lg font-bold text-primary mb-2">Reset Password</h3>
             <p className="text-sm text-secondary mb-4">Password reset is unavailable until the server-authorized service is connected. No password will be changed.</p>

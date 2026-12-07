@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminFeatureFlagsControlsHeader component.
 import React from 'react';
 

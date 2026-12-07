@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminPlansSubscriptionsCard component.
 import React from 'react';
 import { Check } from 'lucide-react';
@@ -8,15 +7,15 @@ import type { SuperadminPlansSubscriptionsCardProps } from '@/app/frontend_super
 export const SuperadminPlansSubscriptionsCard: React.FC<SuperadminPlansSubscriptionsCardProps> = ({ plan, onEditClick }) => {
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm flex flex-col hover:shadow-lg transition-shadow">
-      <div className={`p-6 border-b border text-center ${plan.id === 'platinum' ? 'bg-[rgba(99,102,241,0.05)]' : ''}`}>
+      <div className={`p-6 border-b border text-center ${plan.id === 'platinum' ? 'bg-primary-subtle' : ''}`}>
         <h2 className="text-xl font-bold text-primary uppercase">{plan.name}</h2>
         <div className="mt-4 flex items-baseline justify-center gap-1">
           <span className="text-3xl font-extrabold text-primary">₹{plan.price.toLocaleString()}</span>
           <span className="text-secondary font-medium">/mo</span>
         </div>
         <button 
-          onClick={() => onEditClick(plan)}
-          className="mt-6 w-full py-2 border border-primary text-primary font-medium rounded-[var(--radius-md,8px)] hover:bg-primary hover:text-white motion-safe:transition-colors"
+          type="button" onClick={() => onEditClick(plan)}
+          className="mt-6 w-full py-2 border border-primary text-primary font-medium rounded-[var(--radius-md,8px)] hover:bg-primary-subtle hover:text-text-primary motion-safe:transition-colors"
         >
           Edit Configuration
         </button>

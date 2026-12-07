@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminOwnersDirectoryFilters component.
 import React from 'react';
 import { Search } from 'lucide-react';
@@ -18,9 +17,10 @@ export const SuperadminOwnersDirectoryFilters: React.FC<SuperadminOwnersDirector
       <div className="flex gap-2 flex-wrap">
         {SUPER_ADMIN_OWNERS_STATUS_FILTERS.map(f => (
           <button 
-            key={f} 
+            key={f}
+            type="button" aria-pressed={statusFilter === f} 
             onClick={() => setStatusFilter(f)}
-            className={`px-3 py-1.5 text-sm font-medium rounded-[var(--radius-full,999px)] motion-safe:transition-colors ${statusFilter === f ? 'bg-primary text-white' : 'bg-page text-secondary hover:bg-border'}`}
+            className={`px-3 py-1.5 text-sm font-medium rounded-[var(--radius-full,999px)] motion-safe:transition-colors ${statusFilter === f ? 'bg-primary-subtle text-text-primary' : 'bg-page text-secondary hover:bg-border'}`}
           >
             {f}
           </button>
@@ -30,10 +30,10 @@ export const SuperadminOwnersDirectoryFilters: React.FC<SuperadminOwnersDirector
         <Search className="w-4 h-4 absolute left-3 top-2.5 text-secondary" />
         <input 
           type="text" 
-          placeholder="Search by name, business, email..." 
+          aria-label="Search owners" placeholder="Search by name, business, email..." 
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="w-full bg-input border border pl-9 pr-4 py-2 rounded-[var(--radius-md,8px)] text-sm text-primary focus:outline-none focus:border-border-focus,var(--primary) focus:ring-1 focus:ring-primary motion-safe:transition-colors"
+          className="w-full bg-input border border pl-9 pr-4 py-2 rounded-[var(--radius-md,8px)] text-sm text-primary focus:outline-none focus:border-border-focus focus:ring-1 focus:ring-primary motion-safe:transition-colors"
         />
       </div>
     </div>

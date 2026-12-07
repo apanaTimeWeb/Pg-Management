@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminPlansSubscriptionsHeader component.
 import React from 'react';
 

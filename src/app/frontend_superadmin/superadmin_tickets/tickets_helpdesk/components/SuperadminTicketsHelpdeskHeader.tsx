@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminTicketsHelpdeskHeader component.
 import React from 'react';
 import { Plus } from 'lucide-react';
@@ -13,8 +12,8 @@ export const SuperadminTicketsHelpdeskHeader: React.FC<SuperadminTicketsHelpdesk
         <p className="text-secondary text-sm mt-1">Manage issues reported by PG Owners.</p>
       </div>
       <button 
-        onClick={onCreateClick} 
-        className="inline-flex items-center gap-2 bg-[#4F46E5] text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#4338CA] transition-all shadow-sm focus:ring-2 focus:ring-[#4F46E5] focus:outline-none"
+        type="button" onClick={onCreateClick} 
+        className="inline-flex items-center gap-2 bg-primary-subtle text-text-primary border border-border px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-overlay transition-all shadow-sm focus:ring-2 focus:ring-primary focus:outline-none"
       >
         <Plus className="w-4 h-4" /> Create on Behalf
       </button>

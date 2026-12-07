@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminSettingsConfigurationHeader component.
 import React from 'react';
 

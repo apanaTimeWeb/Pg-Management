@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminTicketsHelpdeskTable component.
 import React from 'react';
 import { Search } from 'lucide-react';
@@ -30,7 +29,7 @@ export const SuperadminTicketsHelpdeskTable: React.FC<SuperadminTicketsHelpdeskT
           <Search className="w-4 h-4 absolute left-3 top-2.5 text-secondary" />
           <input 
             type="text" 
-            placeholder="Search tickets..." 
+            aria-label="Search tickets" placeholder="Search tickets..." 
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="w-full bg-input border border pl-9 pr-4 py-2 rounded-[var(--radius-md,8px)] text-sm text-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary motion-safe:transition-colors"
@@ -42,11 +41,11 @@ export const SuperadminTicketsHelpdeskTable: React.FC<SuperadminTicketsHelpdeskT
         <table className="w-full text-sm text-left">
           <thead className="bg-page text-secondary uppercase text-xs sticky top-0 z-10 shadow-sm border-b border-border">
             <tr>
-              <th className="px-6 py-4 font-semibold">Issue</th>
-              <th className="px-6 py-4 font-semibold">Owner</th>
-              <th className="px-6 py-4 font-semibold text-center">Priority</th>
-              <th className="px-6 py-4 font-semibold text-center">Date</th>
-              <th className="px-6 py-4 font-semibold text-right">Status</th>
+              <th scope="col" className="px-6 py-4 font-semibold">Issue</th>
+              <th scope="col" className="px-6 py-4 font-semibold">Owner</th>
+              <th scope="col" className="px-6 py-4 font-semibold text-center">Priority</th>
+              <th scope="col" className="px-6 py-4 font-semibold text-center">Date</th>
+              <th scope="col" className="px-6 py-4 font-semibold text-right">Status</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
@@ -85,8 +84,9 @@ export const SuperadminTicketsHelpdeskTable: React.FC<SuperadminTicketsHelpdeskT
                       <div className="flex flex-col items-end gap-2">
                         <StatusBadge status={t.status} />
                         <select 
+                          aria-label={`Status for ${t.title}`}
                           value={t.status}
-                          onChange={(e) => onStatusChange(t.id, e.target.value)}
+                          onChange={(e) => { const value = e.target.value; if (value === 'Open' || value === 'In Progress' || value === 'Resolved') onStatusChange(t.id, value); }}
                           className="bg-transparent border border text-[11px] text-primary rounded-md px-1 py-0.5 focus:outline-none focus:border-primary cursor-pointer"
                         >
                           <option value="Open" className="text-primary bg-card">Open</option>

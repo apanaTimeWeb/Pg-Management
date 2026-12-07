@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState } from 'react';
@@ -20,21 +19,21 @@ export default function SuperAdminDataGovernancePage() {
   });
 
   const getStatusBadge = (status: string) => {
-    if (status === 'Healthy' || status === 'Active') return 'bg-green-100 text-green-700 border-green-200';
-    if (status === 'Warning') return 'bg-yellow-100 text-yellow-700 border-yellow-200';
-    if (status === 'Critical' || status === 'Failed') return 'bg-red-100 text-red-700 border-red-200';
-    return 'bg-gray-100 text-gray-700 border-gray-200';
+    if (status === 'Healthy' || status === 'Active') return 'bg-success-bg text-success border-success';
+    if (status === 'Warning') return 'bg-warning-bg text-warning border-warning';
+    if (status === 'Critical' || status === 'Failed') return 'bg-danger-bg text-danger border-danger';
+    return 'bg-overlay text-text-secondary border-border';
   };
 
   return (
-    <div className="p-6 md:p-8 space-y-8 animate-in fade-in duration-500 max-w-[1600px] mx-auto">
+    <div className="p-6 md:p-8 space-y-8 motion-safe:animate-in motion-safe:fade-in duration-500 max-w-[1600px] mx-auto">
       
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">Archived generic demonstration records only. These samples are not data-governance records; unsupported views and actions are unavailable.</p>
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-black text-primary flex items-center gap-3">
-            <div className="p-2 bg-slate-800 rounded-lg text-slate-100">
+            <div className="p-2 bg-overlay rounded-lg text-text-primary">
               <Database className="w-7 h-7"/>
             </div>
             Data Governance
@@ -46,8 +45,8 @@ export default function SuperAdminDataGovernancePage() {
           <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 bg-card hover:bg-page border border-border text-primary px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors">
             <Activity className="w-4 h-4" /> Run Diagnostics
           </button>
-          <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-all transform hover:scale-105">
-            <ShieldAlert className="w-4 h-4 text-red-400" /> Admin Action
+          <button disabled type="button" title="Unavailable: verified service or workflow required" className="flex items-center gap-2 bg-overlay hover:bg-page text-text-primary px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-all transform motion-safe:hover:scale-105">
+            <ShieldAlert className="w-4 h-4 text-danger" /> Admin Action
           </button>
         </div>
       </div>
@@ -63,13 +62,13 @@ export default function SuperAdminDataGovernancePage() {
             onClick={() => setActiveTab(tab)}
             className={`px-5 py-3 text-sm font-bold transition-all whitespace-nowrap relative ${
               activeTab === tab 
-              ? 'text-slate-800 dark:text-slate-200' 
+              ? 'text-text-primary dark:text-slate-200' 
               : 'text-secondary hover:text-primary'
             }`}
           >
             {tab}
             {activeTab === tab && (
-              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-slate-800 dark:bg-slate-200 rounded-t-full"></span>
+              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-overlay dark:bg-slate-200 rounded-t-full"></span>
             )}
           </button>
         ))}
@@ -83,11 +82,11 @@ export default function SuperAdminDataGovernancePage() {
           <div className="relative max-w-md w-full">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary" />
             <input 
-              type="text" 
+              aria-label="Search archived sample records" type="text" 
               placeholder="Search components or logs..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-500 text-primary transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-border-focus focus:ring-1 focus:ring-primary text-primary transition-colors"
             />
           </div>
           <div className="flex items-center gap-2">
@@ -134,8 +133,8 @@ export default function SuperAdminDataGovernancePage() {
                   </td>
                   <td className="p-5 text-right">
                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button disabled type="button" className="p-2 text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors" title="View Logs"><Eye className="w-4 h-4" /></button>
-                      <button disabled type="button" className="p-2 text-slate-600 hover:text-slate-700 bg-slate-50 hover:bg-slate-200 rounded-lg border border-slate-300 transition-colors" title="Configure"><Settings className="w-4 h-4" /></button>
+                      <button disabled type="button" className="p-2 text-info hover:text-text-primary bg-info-bg hover:bg-overlay rounded-lg border border-info transition-colors" title="View Logs"><Eye className="w-4 h-4" /></button>
+                      <button disabled type="button" className="p-2 text-text-secondary hover:text-text-primary bg-page hover:bg-overlay rounded-lg border border-border transition-colors" title="Configure"><Settings className="w-4 h-4" /></button>
                     </div>
                   </td>
                 </tr>

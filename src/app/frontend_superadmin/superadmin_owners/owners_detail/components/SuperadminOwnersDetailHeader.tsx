@@ -1,6 +1,5 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminOwnersDetailHeader component.
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, AlertTriangle } from 'lucide-react';
 
@@ -12,7 +11,7 @@ export const SuperadminOwnersDetailHeader: React.FC<{ data: Owner360Data }> = ({
   return (
     <>
       <div className="flex items-center gap-4 border-b border pb-4">
-        <Link href="/frontend_superadmin/superadmin_owners" className="p-2 hover:bg-card rounded-[var(--radius-md,8px)] motion-safe:transition-colors border border-transparent hover:border">
+        <Link aria-label="Back to owners" href="/frontend_superadmin/superadmin_owners" className="p-2 hover:bg-card rounded-[var(--radius-md,8px)] motion-safe:transition-colors border border-transparent hover:border">
           <ArrowLeft className="w-5 h-5 text-secondary" />
         </Link>
         <div>
