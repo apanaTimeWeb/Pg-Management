@@ -6,7 +6,7 @@ Baseline `9397aa0af3fdff444daa09e6df752df983069731`; source checkpoint `516d3c59
 |---|---|---|
 | 1 | Critical security, architecture and dependency repairs | BOUNDED_STATIC_SCOPE_DELIVERED / REPAIR_REQUIRED |
 | 2 | UI/UX, theme, localization and accessibility | BOUNDED_STATIC_SCOPE_DELIVERED / REPAIR_REQUIRED |
-| 3 | API contracts, lifecycle and MSW readiness | PENDING / CONTRACT_MISSING |
+| 3 | API contracts, lifecycle and MSW readiness | BOUNDED_STATIC_SCOPE_DELIVERED / CONTRACT_MISSING / REPAIR_REQUIRED |
 | 4 | Final cumulative verification and delivery gates | PENDING |
 
 ## Batch 1 implemented
@@ -35,3 +35,8 @@ Disposition: BOUNDED_STATIC_SCOPE_DELIVERED / FINAL_RELEASE_BLOCKED. No main mer
 ## Batch 2 — bounded UI/UX checkpoint
 
 Implementation candidate `27c6a0e8ce98e40232f7ba59175583c04fa02898`. All 26 capability entry surfaces repaired; 30 component paths, 52 initial en/hi locale assets, 26 owning theme inventories, five regression cases, one audit feature-map update. 114 implementation paths physically checked, 103 literal imports resolved, zero removals/outside-scope changes. All 26 API config maps and harness entrypoints retained. Initial locale catalogs are not wired to runtime; full original prompt/UI/accessibility compliance remains open. See `PHASE_4_BATCH_2_STATIC_HANDOFF.md` for exact scope and blocker dispositions. No runtime verification. Batch 3 pending.
+
+
+## Batch 3 — bounded API and lifecycle readiness checkpoint
+
+Implementation candidate `b60f3940450a001cd4dd7cb36783df021ed8b830`. 26 scoped query registries, 26 user-safe route fallbacks (17 new/9 updated), five local stored-record validation boundaries and five owned local fixture scenario registries; 26 feature maps updated. 155 implementation paths physically fetched with matching Git blob hashes, 116 literal imports resolved, zero deleted/outside-role paths. 90 new regression cases authored but not executed. All 26 API maps remain empty; real DTO, tenant authority, idempotency, query transport/invalidation, MSW parity, E2E and earlier UI/host/security blockers remain open. See `PHASE_4_BATCH_3_STATIC_HANDOFF.md`. Batch 4 pending. FINAL_RELEASE_BLOCKED.

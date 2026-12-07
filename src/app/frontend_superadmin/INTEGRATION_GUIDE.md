@@ -276,3 +276,8 @@ The role-owned legacy demo login/storage adapters now fail closed in production 
 ## Phase 4 Batch 2 — UI and locale preparation
 
 All 26 capability entry surfaces have scoped source-backed UI repairs and an inspected-entry theme inventory. Audit view is split into four owning panels. Financial scroll regions have accessible names and sticky primary identifiers. Co-located English/Hindi seed catalogs are prepared but unconsumed: next-intl integration, full externalization and host theme parity remain blocked or incomplete. See `PHASE_4_BATCH_2_STATIC_HANDOFF.md`. No shared stylesheet/package changes, backend contract invention, or runtime execution. Preserve Batch 1 production containment.
+
+
+## Phase 4 Batch 3 — API and lifecycle readiness
+
+Each capability owns a reserved query-key registry requiring explicit verified host scope, a safe render-error fallback and a contract-readiness entry in its feature map. Five local legacy record adapters now validate read collections and active records, reject duplicates before selecting mutations, and retain production containment. Five existing local fixture selectors have own scenario registry; no real HTTP or MSW transport is connected. All 26 API maps remain empty. See `PHASE_4_BATCH_3_STATIC_HANDOFF.md` for exact evidence, compatibility alias, source test additions and host/backend blockers. Shared seed, legacy envelope and token handling remain outside scope. No runtime execution or release.
