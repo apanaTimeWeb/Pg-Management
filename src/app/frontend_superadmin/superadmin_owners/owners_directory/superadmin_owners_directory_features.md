@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Owner administration is part of the Superadmin role. Existing UI evidence: Owner directory; approvals; create owner; role permissions; owner detail. Existing generic route screen and separate rich component retained; reconcile behavior and verify access contract. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `api/SuperadminOwnerRequests.ts`
+- `api/superadmin_owners_directory.api.ts`
 - `components/SuperadminOwnersDirectoryFilters.tsx`
 - `components/SuperadminOwnersDirectoryTable.tsx`
 - `components/SuperadminOwnersDirectoryMain.tsx`
@@ -47,7 +47,7 @@ Domain entry: `/frontend_superadmin/superadmin_owners`. Canonical route: `/front
 
 ## 4. API Contract & UI Data Requirements
 
-Canonical route contract: `config/superadmin_owners_directory.url_config.ts`. Existing local adapter files: `api/SuperadminOwnerRequests.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
+Canonical route contract: `config/superadmin_owners_directory.url_config.ts`. Existing local adapter files: `api/superadmin_owners_directory.api.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
 
 ## 5. Query Key Registry & Server State
 
