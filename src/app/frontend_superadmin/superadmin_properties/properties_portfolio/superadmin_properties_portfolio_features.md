@@ -109,3 +109,12 @@ Transfer folder `src/app/frontend_superadmin/superadmin_properties/properties_po
 ## 22. Deliverables & Version History
 
 2026-12-07: source-preserving directory migration. Portability score: NOT_VERIFIED / 8. No release or final ZIP claim.
+
+
+## Static decomposition checkpoint — 2026-12-07
+
+Source checkpoint `d8e14a87ee14ba7841a75f3412777c62c826a0f4`: 9 executable business files. Existing preview JSX now lives in the following capability-owned sections (no new server contract):
+- `components/SuperadminPropertiesPortfolioList.tsx`
+- `components/SuperadminPropertiesPortfolioSelected.tsx`
+
+This user-approved static-only continuation does not execute runtime tests or build. The local preview harness remains, while complete standalone host contracts, canonical MSW transport coverage and backend lifecycle alignment are not established. See role-level PHASE_2_STATIC_HANDOFF.md for measured evidence and outstanding source findings.

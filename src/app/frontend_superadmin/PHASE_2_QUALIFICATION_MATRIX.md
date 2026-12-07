@@ -88,3 +88,8 @@ The historical qualification matrix above is preserved. Current executable count
 ## Current checkpoint — 2026-12-07
 
 Historical rows above are retained, not current size claims. At `496106bd8fc5f9478ef3ec45c2604fcf4baf81c5`, all 26 capabilities have 5–10 executable business files, module-local preview harnesses, test files and documentation trios. The scope of G3 physical count passes for all 26. G1/G2 unresolved candidates, G4 runtime/standalone/MSW and G5 verified backend/security evidence remain open. The review-only CI run [47784772978](https://github.com/apanaTimeWeb/Pg-Management/actions/runs/47784772978) is in progress at recording; do not infer PASS. See the latest section of [PHASE_2_STRUCTURAL_REPAIR_RESULT.md](./PHASE_2_STRUCTURAL_REPAIR_RESULT.md) for measured evidence and the exact verification infrastructure exception.
+
+
+## Latest static-only handoff — 2026-12-07
+
+User explicitly excluded runtime/build checks. See [PHASE_2_STATIC_HANDOFF.md](./PHASE_2_STATIC_HANDOFF.md) for current source checkpoint, 26-row gate ledger, 25-file static checks, removal of the dedicated CI workflow, and all remaining static/contract findings. Historical counts and runtime evidence above are retained as history only. Static handoff delivered; full source/contract compliance is not certified.

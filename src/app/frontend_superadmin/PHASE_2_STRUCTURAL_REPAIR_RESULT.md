@@ -140,3 +140,8 @@ Reverification: [run 47785419257](https://github.com/apanaTimeWeb/Pg-Management/
 | Post Run actions/checkout@v4 | pending | NOT_VERIFIED |
 
 Do not claim a pending step passed. The source test suite and whole-project TypeScript check passed when recorded. Production backend contracts, server authorization, browser-storage replacement, complete isolation harnesses and MSW parity remain open. No phase freeze or release declaration.
+
+
+## Latest static-only handoff — 2026-12-07
+
+User explicitly excluded runtime/build checks. See [PHASE_2_STATIC_HANDOFF.md](./PHASE_2_STATIC_HANDOFF.md) for current source checkpoint, 26-row gate ledger, 25-file static checks, removal of the dedicated CI workflow, and all remaining static/contract findings. Historical counts and runtime evidence above are retained as history only. Static handoff delivered; full source/contract compliance is not certified.

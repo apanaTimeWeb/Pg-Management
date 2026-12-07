@@ -72,3 +72,8 @@ Status: PARTIAL / REPAIR_REQUIRED. See [PHASE_2_QUALIFICATION_MATRIX.md](./PHASE
 ## Phase 2 remaining repair checkpoint
 
 See [PHASE_2_STRUCTURAL_REPAIR_RESULT.md](./PHASE_2_STRUCTURAL_REPAIR_RESULT.md) for current physical counts and evidence. All 26 capability folders now satisfy the G3 target count. Four isolated preview harnesses authored, not executed. Full G4/G5, complete structural acceptance and runtime remain open. Previous findings remain unless explicitly repaired. No release claim.
+
+
+## Latest static-only handoff — 2026-12-07
+
+User explicitly excluded runtime/build checks. See [PHASE_2_STATIC_HANDOFF.md](./PHASE_2_STATIC_HANDOFF.md) for current source checkpoint, 26-row gate ledger, 25-file static checks, removal of the dedicated CI workflow, and all remaining static/contract findings. Historical counts and runtime evidence above are retained as history only. Static handoff delivered; full source/contract compliance is not certified.
