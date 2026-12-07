@@ -3,7 +3,7 @@
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
-import { ownerRequestsApi } from '@/app/frontend_superadmin/superadmin_lib/superadmin_api/SuperadminOwnerRequests';
+import { ownerRequestsApi } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/api/SuperadminOwnerRequests';
 
 import type { User } from '@/lib/types/models';
 
