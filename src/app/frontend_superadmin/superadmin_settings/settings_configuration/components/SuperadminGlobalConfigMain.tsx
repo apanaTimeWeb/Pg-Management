@@ -4,11 +4,11 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Settings, Globe, Building, Bell, ShieldCheck, HardDrive, Save } from 'lucide-react';
 
-import { SuperadminSettingsPlatformPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsPlatformPreview';
-import { SuperadminSettingsPgDefaultsPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsPgDefaultsPreview';
-import { SuperadminSettingsNotificationsPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsNotificationsPreview';
-import { SuperadminSettingsSecurityPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsSecurityPreview';
-import { SuperadminSettingsStoragePreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsStoragePreview';
+import { SuperadminSettingsConfigurationPlatformPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationPlatformPreview';
+import { SuperadminSettingsConfigurationPgDefaultsPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationPgDefaultsPreview';
+import { SuperadminSettingsConfigurationNotificationsPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationNotificationsPreview';
+import { SuperadminSettingsConfigurationSecurityPreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationSecurityPreview';
+import { SuperadminSettingsConfigurationStoragePreview } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/components/SuperadminSettingsConfigurationStoragePreview';
 
 export function SuperadminGlobalConfigMain() {
   const searchParams = useSearchParams();
@@ -78,19 +78,19 @@ export function SuperadminGlobalConfigMain() {
         <div className="w-full space-y-6">
           
           {/* PLATFORM SETTINGS TAB */}
-          {activeTab === 'platform' && <SuperadminSettingsPlatformPreview />}
+          {activeTab === 'platform' && <SuperadminSettingsConfigurationPlatformPreview />}
 
           {/* DEFAULT PG SETTINGS TAB */}
-          {activeTab === 'pg' && <SuperadminSettingsPgDefaultsPreview />}
+          {activeTab === 'pg' && <SuperadminSettingsConfigurationPgDefaultsPreview />}
 
           {/* NOTIFICATION RULES TAB */}
-          {activeTab === 'notifications' && <SuperadminSettingsNotificationsPreview />}
+          {activeTab === 'notifications' && <SuperadminSettingsConfigurationNotificationsPreview />}
 
           {/* SECURITY POLICY TAB */}
-          {activeTab === 'security' && <SuperadminSettingsSecurityPreview />}
+          {activeTab === 'security' && <SuperadminSettingsConfigurationSecurityPreview />}
 
           {/* FILE / STORAGE TAB */}
-          {activeTab === 'storage' && <SuperadminSettingsStoragePreview />}
+          {activeTab === 'storage' && <SuperadminSettingsConfigurationStoragePreview />}
 
         </div>
       </div>

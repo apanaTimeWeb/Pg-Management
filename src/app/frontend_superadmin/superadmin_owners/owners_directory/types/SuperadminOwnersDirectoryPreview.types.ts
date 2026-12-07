@@ -1,19 +1,19 @@
-export interface SuperadminOwnerDirectorySample {
+export interface SuperadminOwnersDirectorySample {
   id: string; name: string; pg: string; email: string; mobile: string;
   status: string; plan: string; lastLogin: string; created: string;
 }
-export interface SuperadminOwnerPendingSample {
+export interface SuperadminOwnersDirectoryPendingSample {
   id: string; name: string; pg: string; email: string; mobile: string;
   status: string; docsVerified: boolean; contactVerified: boolean; requestDate: string;
 }
-export interface SuperadminOwnerDirectoryListProps {
+export interface SuperadminOwnersDirectoryListProps {
   search: string; setSearch: (value: string) => void;
-  visibleOwners: SuperadminOwnerDirectorySample[];
-  setSelectedOwner: (owner: SuperadminOwnerDirectorySample) => void;
+  visibleOwners: SuperadminOwnersDirectorySample[];
+  setSelectedOwner: (owner: SuperadminOwnersDirectorySample) => void;
 }
-export interface SuperadminOwnerDirectorySelectedProps {
-  selectedOwner: SuperadminOwnerDirectorySample;
+export interface SuperadminOwnersDirectorySelectedProps {
+  selectedOwner: SuperadminOwnersDirectorySample;
   setSelectedOwner: (owner: null) => void;
 }
-export interface SuperadminOwnerPendingListProps { dummyPending: SuperadminOwnerPendingSample[]; }
-export interface SuperadminOwnerCreatePreviewProps { createFlowSteps: string[]; }
+export interface SuperadminOwnersDirectoryPendingListProps { dummyPending: SuperadminOwnersDirectoryPendingSample[]; }
+export interface SuperadminOwnersDirectoryCreatePreviewProps { createFlowSteps: string[]; }

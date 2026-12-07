@@ -1,7 +1,7 @@
 'use client';
 import { Clock, CheckCircle, XCircle } from 'lucide-react';
-import type { SuperadminOwnerPendingListProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
-export function SuperadminOwnerPendingList({ dummyPending }: SuperadminOwnerPendingListProps) {
+import type { SuperadminOwnersDirectoryPendingListProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
+export function SuperadminOwnersDirectoryPendingList({ dummyPending }: SuperadminOwnersDirectoryPendingListProps) {
   return (
             <div className="bg-card border border-border/50 rounded-3xl shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 overflow-hidden flex flex-col h-full p-6">
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2">

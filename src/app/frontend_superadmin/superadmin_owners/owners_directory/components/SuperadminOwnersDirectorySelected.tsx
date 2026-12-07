@@ -1,7 +1,7 @@
 'use client';
 import { Edit, CheckCircle, ShieldAlert, Trash2, Key, PowerOff, Mail, History } from 'lucide-react';
-import type { SuperadminOwnerDirectorySelectedProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
-export function SuperadminOwnerDirectorySelected({ selectedOwner, setSelectedOwner }: SuperadminOwnerDirectorySelectedProps) {
+import type { SuperadminOwnersDirectorySelectedProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
+export function SuperadminOwnersDirectorySelected({ selectedOwner, setSelectedOwner }: SuperadminOwnersDirectorySelectedProps) {
   return (
             <div className="bg-card border border-border/50 rounded-3xl shadow-sm animate-in slide-in-from-right-8 duration-300 flex flex-col min-h-[600px]">
               <div className="p-6 border-b border-border/50 flex items-center justify-between bg-bg-page/50">

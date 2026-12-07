@@ -1,7 +1,7 @@
 'use client';
 import { Globe, UploadCloud } from 'lucide-react';
 
-export function SuperadminSettingsPlatformPreview() {
+export function SuperadminSettingsConfigurationPlatformPreview() {
   return (
             <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-info-bg rounded-full blur-3xl"></div>

@@ -3,12 +3,12 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { UserPlus, Shield, Users, Clock } from 'lucide-react';
-import type { SuperadminOwnerDirectorySample } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
-import { SuperadminOwnerDirectoryList } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnerDirectoryList';
-import { SuperadminOwnerDirectorySelected } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnerDirectorySelected';
-import { SuperadminOwnerPendingList } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnerPendingList';
-import { SuperadminOwnerCreatePreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnerCreatePreview';
-import { SuperadminOwnerPermissionsPreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnerPermissionsPreview';
+import type { SuperadminOwnersDirectorySample } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
+import { SuperadminOwnersDirectoryList } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryList';
+import { SuperadminOwnersDirectorySelected } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectorySelected';
+import { SuperadminOwnersDirectoryPendingList } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryPendingList';
+import { SuperadminOwnersDirectoryCreatePreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryCreatePreview';
+import { SuperadminOwnersDirectoryPermissionsPreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryPermissionsPreview';
 
 export function SuperadminOwnerManagementMain() {
   const searchParams = useSearchParams();
@@ -18,7 +18,7 @@ export function SuperadminOwnerManagementMain() {
   useEffect(() => {
     setActiveTab(tabQuery || 'all');
   }, [tabQuery]);
-  const [selectedOwner, setSelectedOwner] = useState<SuperadminOwnerDirectorySample | null>(null);
+  const [selectedOwner, setSelectedOwner] = useState<SuperadminOwnersDirectorySample | null>(null);
   const [search, setSearch] = useState('');
 
   const tabs = [
@@ -74,19 +74,19 @@ export function SuperadminOwnerManagementMain() {
         <div className="w-full flex-1 space-y-6">
           
           {/* ALL ADMINS TAB */}
-          {activeTab === 'all' && !selectedOwner && <SuperadminOwnerDirectoryList search={search} setSearch={setSearch} visibleOwners={visibleOwners} setSelectedOwner={setSelectedOwner} />}
+          {activeTab === 'all' && !selectedOwner && <SuperadminOwnersDirectoryList search={search} setSearch={setSearch} visibleOwners={visibleOwners} setSelectedOwner={setSelectedOwner} />}
 
           {/* SINGLE ADMIN VIEW (from All Admins) */}
-          {activeTab === 'all' && selectedOwner && <SuperadminOwnerDirectorySelected selectedOwner={selectedOwner} setSelectedOwner={setSelectedOwner} />}
+          {activeTab === 'all' && selectedOwner && <SuperadminOwnersDirectorySelected selectedOwner={selectedOwner} setSelectedOwner={setSelectedOwner} />}
 
           {/* PENDING ADMINS TAB */}
-          {activeTab === 'pending' && <SuperadminOwnerPendingList dummyPending={dummyPending} />}
+          {activeTab === 'pending' && <SuperadminOwnersDirectoryPendingList dummyPending={dummyPending} />}
 
           {/* CREATE ADMIN / OWNER TAB */}
-          {activeTab === 'create' && <SuperadminOwnerCreatePreview createFlowSteps={createFlowSteps} />}
+          {activeTab === 'create' && <SuperadminOwnersDirectoryCreatePreview createFlowSteps={createFlowSteps} />}
 
           {/* ADMIN PERMISSIONS TAB */}
-          {activeTab === 'permissions' && <SuperadminOwnerPermissionsPreview />}
+          {activeTab === 'permissions' && <SuperadminOwnersDirectoryPermissionsPreview />}
 
         </div>
       </div>
