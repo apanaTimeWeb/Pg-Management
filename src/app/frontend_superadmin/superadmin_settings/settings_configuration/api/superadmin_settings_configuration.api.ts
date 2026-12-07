@@ -1,6 +1,7 @@
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
+import { superadminSettingsConfigurationLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/schemas/superadmin_settings_configuration_legacy_draft.schemas';
 
 export interface PlatformSettings {
   id: string;
@@ -43,8 +44,10 @@ export const settingsApi = {
   },
   
   updateSettings(data: Partial<PlatformSettings>) {
+    const parsed = superadminSettingsConfigurationLegacyDraftSchema.partial().strict().safeParse(data);
+    if (!parsed.success || Object.keys(parsed.data).length === 0) throw new Error('Invalid local settings update.');
     const current = this.getSettings();
-    const updated = db.update<PlatformSettings>('spg_settings', current.id, { ...data, id: current.id });
+    const updated = db.update<PlatformSettings>('spg_settings', current.id, parsed.data);
     if (!updated) throw new Error('Settings record not found.');
     
     db.insert(STORAGE_KEYS.AUDIT_LOGS, {

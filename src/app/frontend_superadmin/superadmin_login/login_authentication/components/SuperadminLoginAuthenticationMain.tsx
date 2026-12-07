@@ -1,30 +1,32 @@
-// @ts-nocheck
 'use client';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { superadminLoginAuthenticationCredentialsSchema } from '@/app/frontend_superadmin/superadmin_login/login_authentication/schemas/superadmin_login_authentication_credentials.schemas';
+import type { SuperadminLoginAuthenticationCredentials } from '@/app/frontend_superadmin/superadmin_login/login_authentication/schemas/superadmin_login_authentication_credentials.schemas';
 import { Shield, Eye, EyeOff } from 'lucide-react';
 import Link from 'next/link';
 
 import type { SuperadminLoginAuthenticationHostInput } from '@/app/frontend_superadmin/superadmin_login/login_authentication/contracts/host-stubs';
 export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNavigate, themeToggle }: SuperadminLoginAuthenticationHostInput) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const { register, handleSubmit, resetField, formState: { errors, isSubmitting } } = useForm<SuperadminLoginAuthenticationCredentials>({
+    resolver: zodResolver(superadminLoginAuthenticationCredentialsSchema),
+    defaultValues: { email: '', password: '' },
+  });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (loading) return;
+  const handleLogin = handleSubmit(credentials => {
     setError('');
-    setLoading(true);
     try {
-      signIn({ email, password });
+      signIn(credentials);
+      resetField('password');
       onNavigate(navigation.dashboardHref);
     } catch {
+      resetField('password');
+      setShowPassword(false);
       setError('Sign-in failed. Verify your demonstration credentials.');
-      setLoading(false);
     }
-  };
+  }, () => setError(''));
 
   return (
     <div className="home-theme min-h-screen flex bg-[var(--bg-light)] font-sans">
@@ -50,25 +52,28 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
             Local demonstration sign-in. Production authentication and server authorization are not connected.
           </p>
 
-          <form className="space-y-5" onSubmit={handleLogin}>
+          <form className="space-y-5" onSubmit={handleLogin} noValidate>
             <div>
-              <label className="block text-sm font-semibold text-[var(--text-dark)] mb-1">
+              <label htmlFor="superadmin-login-email" className="block text-sm font-semibold text-[var(--text-dark)] mb-1">
                 Admin Email
               </label>
               <input
                 type="email"
                 autoComplete="username"
                 aria-label="Admin Email"
+                id="superadmin-login-email"
                 required
-                value={email}
-                onChange={e => setEmail(e.target.value)}
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? "superadmin-login-email-error" : undefined}
+                {...register("email")}
                 className="w-full px-4 py-3 border border-gray-200 rounded-[var(--radius-sm)] shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--primary-teal)] focus:border-transparent text-gray-800 transition-all"
                 placeholder="admin@smartpg.com"
               />
+              {errors.email && <p id="superadmin-login-email-error" role="alert" className="text-sm text-red-600">{errors.email.message}</p>}
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-[var(--text-dark)] mb-1">
+              <label htmlFor="superadmin-login-password" className="block text-sm font-semibold text-[var(--text-dark)] mb-1">
                 Admin Password
               </label>
               <div className="relative">
@@ -76,9 +81,11 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
                   type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
                   aria-label="Admin Password"
+                  id="superadmin-login-password"
                   required
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
+                  aria-invalid={!!errors.password}
+                  aria-describedby={errors.password ? "superadmin-login-password-error" : undefined}
+                  {...register("password")}
                   className="w-full px-4 py-3 pr-12 border border-gray-200 rounded-[var(--radius-sm)] shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--primary-teal)] focus:border-transparent text-gray-800 transition-all"
                   placeholder="••••••••"
                 />
@@ -91,20 +98,21 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
+              {errors.password && <p id="superadmin-login-password-error" role="alert" className="text-sm text-red-600">{errors.password.message}</p>}
             </div>
 
             {error && (
-              <div className="text-red-600 text-sm bg-red-50 border border-red-100 p-3 rounded-[var(--radius-sm)] flex items-center gap-2">
+              <div role="alert" className="text-red-600 text-sm bg-red-50 border border-red-100 p-3 rounded-[var(--radius-sm)] flex items-center gap-2">
                 <Shield className="w-4 h-4" /> {error}
               </div>
             )}
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={isSubmitting}
               className="w-full py-3 px-4 rounded-[var(--radius-sm)] shadow-lg text-sm font-bold text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-70 transition-all transform hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2"
             >
-              {loading ? 'Authenticating...' : 'Access Console'}
+              {isSubmitting ? 'Authenticating...' : 'Access Console'}
             </button>
           </form>
           

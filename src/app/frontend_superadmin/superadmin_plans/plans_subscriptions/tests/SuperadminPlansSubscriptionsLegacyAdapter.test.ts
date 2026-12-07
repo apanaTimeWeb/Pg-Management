@@ -3,6 +3,16 @@ import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subsc
 import { db } from '@/lib/storage/db';
 
 describe('legacy plan adapter integrity', () => {
+  it('rejects metadata injection and invalid limits before any write', () => {
+    const update = vi.spyOn(db, 'update');
+    const insert = vi.spyOn(db, 'insert');
+    try {
+      for (const patch of [{id:'other', price:999}, {maxBeds:0}, {price:-1}, {}]) {
+        expect(() => plansApi.updatePlan('demo', patch)).toThrow('Invalid local plan update.');
+      }
+      expect(update).not.toHaveBeenCalled(); expect(insert).not.toHaveBeenCalled();
+    } finally { update.mockRestore(); insert.mockRestore(); }
+  });
   it('does not record successful audit entries when an update target is missing', () => {
     const update = vi.spyOn(db, 'update').mockReturnValue(null);
     const insert = vi.spyOn(db, 'insert');

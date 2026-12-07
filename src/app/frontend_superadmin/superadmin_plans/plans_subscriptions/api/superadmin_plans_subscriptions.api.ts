@@ -1,6 +1,7 @@
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
+import { superadminPlansSubscriptionsLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/schemas/superadmin_plans_subscriptions_legacy_draft.schemas';
 
 export interface Plan {
   id: string;
@@ -37,7 +38,10 @@ export const plansApi = {
   },
   
   updatePlan(id: string, data: Partial<Plan>) {
-    const updated = db.update<Plan>('spg_plans', id, data);
+    // Only the existing editable price/limit fields may cross this demonstration boundary.
+    const parsed = superadminPlansSubscriptionsLegacyDraftSchema.partial().strict().safeParse(data);
+    if (!parsed.success || Object.keys(parsed.data).length === 0) throw new Error('Invalid local plan update.');
+    const updated = db.update<Plan>('spg_plans', id, parsed.data);
     if (!updated) throw new Error('Plan not found.');
     
     db.insert(STORAGE_KEYS.AUDIT_LOGS, {
