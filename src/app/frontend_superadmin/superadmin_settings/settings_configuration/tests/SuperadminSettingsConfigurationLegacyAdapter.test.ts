@@ -8,7 +8,7 @@ describe('legacy settings adapter mutation boundary', () => {
     const update = vi.spyOn(db, 'update');
     const insert = vi.spyOn(db, 'insert');
     try {
-      for (const patch of [{id:'other'}, {defaultNoticeDays:-1}, {defaultNightEntryTime:'24:00'}, {}]) {
+      for (const patch of [{id:'other'}, {defaultNoticeDays:-1}, {defaultNightEntryTime:'24:00'}, {supportPhone:undefined}, {}]) {
         expect(() => settingsApi.updateSettings(patch)).toThrow('Invalid local settings update.');
       }
       expect(read).not.toHaveBeenCalled(); expect(update).not.toHaveBeenCalled(); expect(insert).not.toHaveBeenCalled();

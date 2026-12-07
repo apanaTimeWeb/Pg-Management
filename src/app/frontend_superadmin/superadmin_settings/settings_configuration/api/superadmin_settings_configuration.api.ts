@@ -45,7 +45,7 @@ export const settingsApi = {
   
   updateSettings(data: Partial<PlatformSettings>) {
     const parsed = superadminSettingsConfigurationLegacyDraftSchema.partial().strict().safeParse(data);
-    if (!parsed.success || Object.keys(parsed.data).length === 0) throw new Error('Invalid local settings update.');
+    if (!parsed.success || Object.keys(parsed.data).length === 0 || Object.values(parsed.data).some(value => value === undefined)) throw new Error('Invalid local settings update.');
     const current = this.getSettings();
     const updated = db.update<PlatformSettings>('spg_settings', current.id, parsed.data);
     if (!updated) throw new Error('Settings record not found.');

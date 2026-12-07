@@ -40,7 +40,7 @@ export const plansApi = {
   updatePlan(id: string, data: Partial<Plan>) {
     // Only the existing editable price/limit fields may cross this demonstration boundary.
     const parsed = superadminPlansSubscriptionsLegacyDraftSchema.partial().strict().safeParse(data);
-    if (!parsed.success || Object.keys(parsed.data).length === 0) throw new Error('Invalid local plan update.');
+    if (!parsed.success || Object.keys(parsed.data).length === 0 || Object.values(parsed.data).some(value => value === undefined)) throw new Error('Invalid local plan update.');
     const updated = db.update<Plan>('spg_plans', id, parsed.data);
     if (!updated) throw new Error('Plan not found.');
     

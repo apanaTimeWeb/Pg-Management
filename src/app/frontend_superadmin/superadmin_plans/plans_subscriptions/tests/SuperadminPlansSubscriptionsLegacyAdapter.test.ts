@@ -7,7 +7,7 @@ describe('legacy plan adapter integrity', () => {
     const update = vi.spyOn(db, 'update');
     const insert = vi.spyOn(db, 'insert');
     try {
-      for (const patch of [{id:'other', price:999}, {maxBeds:0}, {price:-1}, {}]) {
+      for (const patch of [{id:'other', price:999}, {maxBeds:0}, {price:-1}, {price:undefined}, {}]) {
         expect(() => plansApi.updatePlan('demo', patch)).toThrow('Invalid local plan update.');
       }
       expect(update).not.toHaveBeenCalled(); expect(insert).not.toHaveBeenCalled();
