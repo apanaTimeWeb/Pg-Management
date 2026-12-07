@@ -1,0 +1,122 @@
+---
+feature: "superadmin_settings_configuration"
+owner_role: "superadmin"
+module_version: 1
+api_contract_source: "existing-source; external-contract-not-verified"
+last_verified_date: "2026-12-07"
+last_verified_commit: "ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1"
+documentation_status: "partial-structural-inventory"
+portability_score: "NOT_VERIFIED/8"
+---
+
+# Platform settings — Feature Map
+
+## 1. Scope and Non-Scope (Module Purpose, System Context & Dependencies)
+
+Platform settings is part of the Superadmin role. Existing UI evidence: Platform defaults; PG settings; notification rules; security policy; storage. Legacy settings adapter includes browser-storage import/export; unsafe for production. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
+
+### Physical source inventory
+- `api/SuperadminSettings.ts`
+- `components/SuperAdminSettingsDataSync.tsx`
+- `components/SuperAdminSettingsForm.tsx`
+- `components/SuperAdminSettingsHeader.tsx`
+- `components/SuperadminGlobalConfigMain.tsx`
+- `config/superadmin_settings_configuration.url_config.ts`
+- `error.tsx`
+- `hooks/SuperadminUseSuperAdminSettingsData.ts`
+- `hooks/SuperadminUseSuperAdminSettingsDataSync.ts`
+- `loading.tsx`
+- `page.tsx`
+- `types/SuperAdminSettings.types.ts`
+
+## 2. Screen Inventory & Component Responsibility Map
+
+Route: `/frontend_superadmin/superadmin_settings/settings_configuration`.
+
+Observed capabilities: Platform defaults; PG settings; notification rules; security policy; storage
+
+- `components/SuperAdminSettingsDataSync.tsx`
+- `components/SuperAdminSettingsForm.tsx`
+- `components/SuperAdminSettingsHeader.tsx`
+- `components/SuperadminGlobalConfigMain.tsx`
+Status: NOT_VERIFIED for end-to-end operation.
+
+## 3. Navigation Contract & User Flows
+
+Domain entry: `/frontend_superadmin/superadmin_settings`. Canonical route: `/frontend_superadmin/superadmin_settings/settings_configuration`. Existing query parameters are preserved on domain redirects. Existing tabs remain in their source-preserved screen pending independent lifecycle qualification.
+
+## 4. API Contract & UI Data Requirements
+
+Canonical route contract: `config/superadmin_settings_configuration.url_config.ts`. Existing local adapter files: `api/SuperadminSettings.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
+
+## 5. Query Key Registry & Server State
+
+Existing hooks: `hooks/SuperadminUseSuperAdminSettingsData.ts`, `hooks/SuperadminUseSuperAdminSettingsDataSync.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
+
+## 6. Mutation Inventory & Lifecycle Operations
+
+Observed user operations: Platform defaults; PG settings; notification rules; security policy; storage. NOT_VERIFIED: actual persistence, idempotency keys, validation, retries and authoritative mutation results. Legacy settings adapter includes browser-storage import/export; unsafe for production.
+
+## 7. Permissions and Role Rules
+
+Role visibility is Superadmin. Browser checks are not server authorization. BACKEND_ENFORCEMENT_REQUIRED_NOT_VERIFIABLE_FROM_FRONTEND: verify permissions for every operation.
+
+## 8. State Ownership & Architecture Flow
+
+Business artifacts physically reside in this capability folder. Existing React state, mock adapters and any legacy host dependencies are retained; state ownership and sibling firewall require a complete audit.
+
+## 9. Offline, Loading, Empty, and Error States
+
+Physical async route files: `error.tsx`, `loading.tsx`. NOT_VERIFIED: loading/empty/error/permission/offline/partial states and skeleton stability.
+
+## 10. Security and PII Rules (Data Masking & Guards)
+
+P0: existing browser-based authentication and/or local mock business data do not establish production security. No production secrets, PII persistence or unsafe authorization assumptions may be introduced. Masking and tenant isolation remain unverified.
+
+## 11. Accessibility Requirements (A11y)
+
+NOT_VERIFIED: keyboard navigation, labels, focus restore, contrast, reduced motion, responsive reflow and WCAG 2.2 AA. Verify against the actual screen.
+
+## 12. Background Tasks & Realtime Events
+
+CONTRACT_MISSING where background jobs or realtime operations are applicable; no event topics, polling cadence or server job endpoints are asserted.
+
+## 13. Feature Flags & Tenant Settings
+
+NOT_VERIFIED: tenant settings and flag consumption. Do not infer entitlement behavior from UI labels.
+
+## 14. Cache Invalidation & Consistency
+
+NOT_VERIFIED: mutation reconciliation, query invalidation and tenant/logout cache isolation. No production cache behavior is claimed.
+
+## 15. Migration, Rollback & Edge Cases (AI Warnings)
+
+Previous source locations are recorded in the role migration ledger. Preserve old URLs and existing source. Legacy settings adapter includes browser-storage import/export; unsafe for production. Do not introduce a parallel business implementation.
+
+## 16. Test Coverage Map & Quality Gates
+
+Existing fixture files: none. Existing tests: none. Runtime tests, MSW parity and regressions are not verified.
+
+## 17. Architecture Exceptions (ADRs)
+
+Temporary source-preserving grouping and legacy naming are not approved release exceptions. Independent tab qualification, existing page/main-component reconciliation and host contract migration remain open. Human approval is required for any lasting deviation.
+
+## 18. Known Contract Gaps & Bug Log
+
+Legacy settings adapter includes browser-storage import/export; unsafe for production. See role RE_AUDIT_CHECKLIST_RESULT.md for open architecture and host blockers.
+
+## 19. Rule Compliance Checklist
+
+VERIFIED: capability directory at depth 1 and role-level source placement. NOT_VERIFIED: full 35+ rule checklist, file-name/export matching, micro-modularization, sibling firewall, security, accessibility, API contracts and behavioral tests. No PASS claim.
+
+## 20. Standalone Run, Mock & Test Harness
+
+Host command: `npm run test -- src/app/frontend_superadmin/superadmin_settings/settings_configuration` (run only after tests and dependencies exist). `npx tsc --noEmit` and `npm run build` required. Standalone harness, ambient host stubs and canonical MSW scenarios are not yet implemented/verified; no fabricated credentials or mock scenario flags.
+
+## 21. Module Portability & Host Integration Guide
+
+Transfer folder `src/app/frontend_superadmin/superadmin_settings/settings_configuration`; register `/frontend_superadmin/superadmin_settings/settings_configuration`; verify host interfaces and route configs; run standalone/mock and backend integration verification. Current portability is NOT_VERIFIED; copying alone is not a guarantee.
+
+## 22. Deliverables & Version History
+
+2026-12-07: source-preserving directory migration. Portability score: NOT_VERIFIED / 8. No release or final ZIP claim.

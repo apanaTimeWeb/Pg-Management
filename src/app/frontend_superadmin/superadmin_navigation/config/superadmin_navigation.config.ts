@@ -1,26 +1,26 @@
 // RESPONSIBILITY: Role navigation metadata, consuming only feature route contracts.
 import { LayoutDashboard, BarChart3, Building2, Shield, Users, Package, CreditCard, Database, Ticket, MessageSquare, Server, ToggleLeft, ShieldCheck, Settings } from 'lucide-react';
 import type { SuperadminNavigationGroup } from '@/app/frontend_superadmin/superadmin_navigation/types/SuperadminNavigation.types';
-import { SUPERADMIN_DASHBOARD_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_dashboard/config/superadmin_dashboard.navigation.url_config';
-import { SUPERADMIN_ANALYTICS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_analytics/config/superadmin_analytics.navigation.url_config';
-import { SUPERADMIN_PGS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_pgs/config/superadmin_pgs.navigation.url_config';
-import { SUPERADMIN_OWNERS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_owners/config/superadmin_owners.navigation.url_config';
-import { SUPERADMIN_USERS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_users/config/superadmin_users.navigation.url_config';
-import { SUPERADMIN_PLANS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_plans/config/superadmin_plans.navigation.url_config';
-import { SUPERADMIN_BILLING_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_billing/config/superadmin_billing.navigation.url_config';
-import { SUPERADMIN_MASTER_DATA_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_master_data/config/superadmin_master_data.navigation.url_config';
-import { SUPERADMIN_TICKETS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_tickets/config/superadmin_tickets.navigation.url_config';
-import { SUPERADMIN_COMMUNICATION_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_communication/config/superadmin_communication.navigation.url_config';
-import { SUPERADMIN_MARKETING_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_marketing/config/superadmin_marketing.navigation.url_config';
-import { SUPERADMIN_AFFILIATES_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_affiliates/config/superadmin_affiliates.navigation.url_config';
-import { SUPERADMIN_INTEGRATIONS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_integrations/config/superadmin_integrations.navigation.url_config';
-import { SUPERADMIN_FEATURE_FLAGS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_feature_flags/config/superadmin_feature_flags.navigation.url_config';
-import { SUPERADMIN_AUDIT_LOGS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_audit_logs/config/superadmin_audit_logs.navigation.url_config';
-import { SUPERADMIN_SETTINGS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_settings/config/superadmin_settings.navigation.url_config';
-import { SUPERADMIN_SYSTEM_MANAGEMENT_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_system_management/config/superadmin_system_management.navigation.url_config';
-import { SUPERADMIN_DATA_MANAGEMENT_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_data_management/config/superadmin_data_management.navigation.url_config';
-import { SUPERADMIN_BACKUPS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_backups/config/superadmin_backups.navigation.url_config';
-import { SUPERADMIN_PROFILE_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_profile/config/superadmin_profile.navigation.url_config';
+import { SUPERADMIN_DASHBOARD_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/config/superadmin_dashboard_overview.url_config';
+import { SUPERADMIN_ANALYTICS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_analytics/analytics_reports/config/superadmin_analytics_reports.url_config';
+import { SUPERADMIN_PGS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/config/superadmin_properties_portfolio.url_config';
+import { SUPERADMIN_OWNERS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/config/superadmin_owners_directory.url_config';
+import { SUPERADMIN_USERS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_users/users_directory/config/superadmin_users_directory.url_config';
+import { SUPERADMIN_PLANS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/config/superadmin_plans_subscriptions.url_config';
+import { SUPERADMIN_BILLING_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/config/superadmin_billing_transactions.url_config';
+import { SUPERADMIN_MASTER_DATA_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/config/superadmin_master_data_catalog.url_config';
+import { SUPERADMIN_TICKETS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/config/superadmin_tickets_helpdesk.url_config';
+import { SUPERADMIN_COMMUNICATION_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_communication/communication_announcements/config/superadmin_communication_announcements.url_config';
+import { SUPERADMIN_MARKETING_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_marketing/marketing_leads/config/superadmin_marketing_leads.url_config';
+import { SUPERADMIN_AFFILIATES_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_affiliates/affiliates_partners/config/superadmin_affiliates_partners.url_config';
+import { SUPERADMIN_INTEGRATIONS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_integrations/integrations_providers/config/superadmin_integrations_providers.url_config';
+import { SUPERADMIN_FEATURE_FLAGS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_feature_flags/feature_flags_controls/config/superadmin_feature_flags_controls.url_config';
+import { SUPERADMIN_AUDIT_LOGS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_audit/audit_logs/config/superadmin_audit_logs.url_config';
+import { SUPERADMIN_SETTINGS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/config/superadmin_settings_configuration.url_config';
+import { SUPERADMIN_SYSTEM_MANAGEMENT_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_infrastructure/infrastructure_health/config/superadmin_infrastructure_health.url_config';
+import { SUPERADMIN_DATA_MANAGEMENT_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/config/superadmin_data_governance_records.url_config';
+import { SUPERADMIN_BACKUPS_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_backups/backups_recovery/config/superadmin_backups_recovery.url_config';
+import { SUPERADMIN_PROFILE_NAV_ROUTES } from '@/app/frontend_superadmin/superadmin_profile/profile_account/config/superadmin_profile_account.url_config';
 export const superadminNavigationGroups: readonly SuperadminNavigationGroup[] = [
     {
       label: 'OVERVIEW',

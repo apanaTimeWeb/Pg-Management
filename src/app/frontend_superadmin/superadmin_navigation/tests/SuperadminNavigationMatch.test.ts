@@ -6,7 +6,7 @@ describe('Superadmin navigation route matching', () => {
     expect(superadminNavigationPathMatches('/frontend_superadmin/superadmin_owners_other', '/frontend_superadmin/superadmin_owners')).toBe(false);
   });
   it('matches query parameters regardless of order', () => {
-    expect(superadminNavigationLinkMatches('/frontend_superadmin/superadmin_pgs', new URLSearchParams('page=2&tab=pending'), '/frontend_superadmin/superadmin_pgs?tab=pending')).toBe(true);
-    expect(superadminNavigationLinkMatches('/frontend_superadmin/superadmin_pgs', new URLSearchParams('tab=archived'), '/frontend_superadmin/superadmin_pgs?tab=pending')).toBe(false);
+    expect(superadminNavigationLinkMatches('/frontend_superadmin/superadmin_properties', new URLSearchParams('page=2&tab=pending'), '/frontend_superadmin/superadmin_properties?tab=pending')).toBe(true);
+    expect(superadminNavigationLinkMatches('/frontend_superadmin/superadmin_properties', new URLSearchParams('tab=archived'), '/frontend_superadmin/superadmin_properties?tab=pending')).toBe(false);
   });
 });

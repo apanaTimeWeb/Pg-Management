@@ -1,0 +1,204 @@
+# Superadmin structural migration — integration guide
+
+Status: PARTIAL. Base navigation checkpoint: ad9846561a2d0f7e7cd2b1fecd65b7f9992562a1.
+
+## Route preservation matrix
+| Original domain | Canonical entry | Primary capability |
+|---|---|---|
+| /frontend_superadmin/superadmin_affiliates | /frontend_superadmin/superadmin_affiliates | /frontend_superadmin/superadmin_affiliates/affiliates_partners |
+| /frontend_superadmin/superadmin_analytics | /frontend_superadmin/superadmin_analytics | /frontend_superadmin/superadmin_analytics/analytics_reports |
+| /frontend_superadmin/superadmin_audit_logs | /frontend_superadmin/superadmin_audit | /frontend_superadmin/superadmin_audit/audit_logs |
+| /frontend_superadmin/superadmin_backups | /frontend_superadmin/superadmin_backups | /frontend_superadmin/superadmin_backups/backups_recovery |
+| /frontend_superadmin/superadmin_billing | /frontend_superadmin/superadmin_billing | /frontend_superadmin/superadmin_billing/billing_transactions |
+| /frontend_superadmin/superadmin_communication | /frontend_superadmin/superadmin_communication | /frontend_superadmin/superadmin_communication/communication_announcements |
+| /frontend_superadmin/superadmin_dashboard | /frontend_superadmin/superadmin_dashboard | /frontend_superadmin/superadmin_dashboard/dashboard_overview |
+| /frontend_superadmin/superadmin_data_management | /frontend_superadmin/superadmin_data_governance | /frontend_superadmin/superadmin_data_governance/data_governance_records |
+| /frontend_superadmin/superadmin_feature_flags | /frontend_superadmin/superadmin_feature_flags | /frontend_superadmin/superadmin_feature_flags/feature_flags_controls |
+| /frontend_superadmin/superadmin_integrations | /frontend_superadmin/superadmin_integrations | /frontend_superadmin/superadmin_integrations/integrations_providers |
+| /frontend_superadmin/superadmin_login | /frontend_superadmin/superadmin_login | /frontend_superadmin/superadmin_login/login_authentication |
+| /frontend_superadmin/superadmin_marketing | /frontend_superadmin/superadmin_marketing | /frontend_superadmin/superadmin_marketing/marketing_leads |
+| /frontend_superadmin/superadmin_master_data | /frontend_superadmin/superadmin_master_data | /frontend_superadmin/superadmin_master_data/master_data_catalog |
+| /frontend_superadmin/superadmin_owners | /frontend_superadmin/superadmin_owners | /frontend_superadmin/superadmin_owners/owners_directory |
+| /frontend_superadmin/superadmin_pgs | /frontend_superadmin/superadmin_properties | /frontend_superadmin/superadmin_properties/properties_portfolio |
+| /frontend_superadmin/superadmin_plans | /frontend_superadmin/superadmin_plans | /frontend_superadmin/superadmin_plans/plans_subscriptions |
+| /frontend_superadmin/superadmin_profile | /frontend_superadmin/superadmin_profile | /frontend_superadmin/superadmin_profile/profile_account |
+| /frontend_superadmin/superadmin_settings | /frontend_superadmin/superadmin_settings | /frontend_superadmin/superadmin_settings/settings_configuration |
+| /frontend_superadmin/superadmin_system_management | /frontend_superadmin/superadmin_infrastructure | /frontend_superadmin/superadmin_infrastructure/infrastructure_health |
+| /frontend_superadmin/superadmin_tickets | /frontend_superadmin/superadmin_tickets | /frontend_superadmin/superadmin_tickets/tickets_helpdesk |
+| /frontend_superadmin/superadmin_users | /frontend_superadmin/superadmin_users | /frontend_superadmin/superadmin_users/users_directory |
+
+Owner detail: legacy /frontend_superadmin/superadmin_owners/:id -> /frontend_superadmin/superadmin_owners/owners_detail/:id (fallback rewrite, existing static paths take precedence). Domain entry redirects preserve query parameters. next.config.ts is the single scoped host integration change for Superadmin aliases; no other role routes are changed.
+
+## Physical source mapping
+| Previous path | Current path |
+|---|---|
+| `SuperAdmin_components/SuperAdminRequireSuperAdmin.tsx` | `superadmin_login/login_authentication/components/SuperAdminRequireSuperAdmin.tsx` |
+| `superadmin_affiliates/config/superadmin_affiliates.navigation.url_config.ts` | `superadmin_affiliates/affiliates_partners/config/superadmin_affiliates_partners.url_config.ts` |
+| `superadmin_affiliates/page.tsx` | `superadmin_affiliates/affiliates_partners/page.tsx` |
+| `superadmin_affiliates/superadmin_affiliates_components/SuperadminAffiliatesMain.tsx` | `superadmin_affiliates/affiliates_partners/components/SuperadminAffiliatesMain.tsx` |
+| `superadmin_analytics/config/superadmin_analytics.navigation.url_config.ts` | `superadmin_analytics/analytics_reports/config/superadmin_analytics_reports.url_config.ts` |
+| `superadmin_analytics/error.tsx` | `superadmin_analytics/analytics_reports/error.tsx` |
+| `superadmin_analytics/loading.tsx` | `superadmin_analytics/analytics_reports/loading.tsx` |
+| `superadmin_analytics/page.tsx` | `superadmin_analytics/analytics_reports/page.tsx` |
+| `superadmin_analytics/superadmin_analytics_components/SuperAdminAnalyticsCharts.tsx` | `superadmin_analytics/analytics_reports/components/SuperAdminAnalyticsCharts.tsx` |
+| `superadmin_analytics/superadmin_analytics_components/SuperAdminAnalyticsHeader.tsx` | `superadmin_analytics/analytics_reports/components/SuperAdminAnalyticsHeader.tsx` |
+| `superadmin_analytics/superadmin_analytics_components/SuperAdminAnalyticsKPIs.tsx` | `superadmin_analytics/analytics_reports/components/SuperAdminAnalyticsKPIs.tsx` |
+| `superadmin_analytics/superadmin_analytics_components/SuperAdminAnalyticsTopProperties.tsx` | `superadmin_analytics/analytics_reports/components/SuperAdminAnalyticsTopProperties.tsx` |
+| `superadmin_analytics/superadmin_analytics_components/SuperadminAnalyticsMain.tsx` | `superadmin_analytics/analytics_reports/components/SuperadminAnalyticsMain.tsx` |
+| `superadmin_analytics/superadmin_analytics_hooks/SuperadminUseSuperAdminAnalyticsData.ts` | `superadmin_analytics/analytics_reports/hooks/SuperadminUseSuperAdminAnalyticsData.ts` |
+| `superadmin_analytics/superadmin_analytics_types/SuperAdminAnalytics.types.ts` | `superadmin_analytics/analytics_reports/types/SuperAdminAnalytics.types.ts` |
+| `superadmin_analytics/superadmin_analytics_utils/SuperAdminAnalytics.constants.ts` | `superadmin_analytics/analytics_reports/utils/SuperAdminAnalytics.constants.ts` |
+| `superadmin_analytics/url_config.ts` | `superadmin_analytics/analytics_reports/config/superadmin_analytics_reports.url_config.ts` |
+| `superadmin_audit_logs/config/superadmin_audit_logs.navigation.url_config.ts` | `superadmin_audit/audit_logs/config/superadmin_audit_logs.url_config.ts` |
+| `superadmin_audit_logs/error.tsx` | `superadmin_audit/audit_logs/error.tsx` |
+| `superadmin_audit_logs/loading.tsx` | `superadmin_audit/audit_logs/loading.tsx` |
+| `superadmin_audit_logs/page.tsx` | `superadmin_audit/audit_logs/page.tsx` |
+| `superadmin_audit_logs/superadmin_audit_logs_components/SuperAdminAuditLogsFilters.tsx` | `superadmin_audit/audit_logs/components/SuperAdminAuditLogsFilters.tsx` |
+| `superadmin_audit_logs/superadmin_audit_logs_components/SuperAdminAuditLogsHeader.tsx` | `superadmin_audit/audit_logs/components/SuperAdminAuditLogsHeader.tsx` |
+| `superadmin_audit_logs/superadmin_audit_logs_components/SuperAdminAuditLogsTimeline.tsx` | `superadmin_audit/audit_logs/components/SuperAdminAuditLogsTimeline.tsx` |
+| `superadmin_audit_logs/superadmin_audit_logs_components/SuperadminAuditSecurityMain.tsx` | `superadmin_audit/audit_logs/components/SuperadminAuditSecurityMain.tsx` |
+| `superadmin_audit_logs/superadmin_audit_logs_hooks/SuperadminUseSuperAdminAuditLogsData.ts` | `superadmin_audit/audit_logs/hooks/SuperadminUseSuperAdminAuditLogsData.ts` |
+| `superadmin_audit_logs/superadmin_audit_logs_types/SuperAdminAuditLogs.types.ts` | `superadmin_audit/audit_logs/types/SuperAdminAuditLogs.types.ts` |
+| `superadmin_audit_logs/url_config.ts` | `superadmin_audit/audit_logs/config/superadmin_audit_logs.url_config.ts` |
+| `superadmin_backups/config/superadmin_backups.navigation.url_config.ts` | `superadmin_backups/backups_recovery/config/superadmin_backups_recovery.url_config.ts` |
+| `superadmin_backups/page.tsx` | `superadmin_backups/backups_recovery/page.tsx` |
+| `superadmin_backups/superadmin_backups_components/SuperadminBackupsMain.tsx` | `superadmin_backups/backups_recovery/components/SuperadminBackupsMain.tsx` |
+| `superadmin_billing/config/superadmin_billing.navigation.url_config.ts` | `superadmin_billing/billing_transactions/config/superadmin_billing_transactions.url_config.ts` |
+| `superadmin_billing/page.tsx` | `superadmin_billing/billing_transactions/page.tsx` |
+| `superadmin_billing/superadmin_billing_components/SuperadminBillingPaymentsMain.tsx` | `superadmin_billing/billing_transactions/components/SuperadminBillingPaymentsMain.tsx` |
+| `superadmin_communication/config/superadmin_communication.navigation.url_config.ts` | `superadmin_communication/communication_announcements/config/superadmin_communication_announcements.url_config.ts` |
+| `superadmin_communication/page.tsx` | `superadmin_communication/communication_announcements/page.tsx` |
+| `superadmin_communication/superadmin_communication_components/SuperadminCommunicationMain.tsx` | `superadmin_communication/communication_announcements/components/SuperadminCommunicationMain.tsx` |
+| `superadmin_dashboard/config/superadmin_dashboard.navigation.url_config.ts` | `superadmin_dashboard/dashboard_overview/config/superadmin_dashboard_overview.url_config.ts` |
+| `superadmin_dashboard/error.tsx` | `superadmin_dashboard/dashboard_overview/error.tsx` |
+| `superadmin_dashboard/loading.tsx` | `superadmin_dashboard/dashboard_overview/loading.tsx` |
+| `superadmin_dashboard/page.tsx` | `superadmin_dashboard/dashboard_overview/page.tsx` |
+| `superadmin_dashboard/superadmin_dashboard_components/SuperAdminDashboardAcquisitionChart.tsx` | `superadmin_dashboard/dashboard_overview/components/SuperAdminDashboardAcquisitionChart.tsx` |
+| `superadmin_dashboard/superadmin_dashboard_components/SuperAdminDashboardKpiGrid.tsx` | `superadmin_dashboard/dashboard_overview/components/SuperAdminDashboardKpiGrid.tsx` |
+| `superadmin_dashboard/superadmin_dashboard_components/SuperAdminDashboardLatestRequestsTable.tsx` | `superadmin_dashboard/dashboard_overview/components/SuperAdminDashboardLatestRequestsTable.tsx` |
+| `superadmin_dashboard/superadmin_dashboard_components/SuperadminDashboardMain.tsx` | `superadmin_dashboard/dashboard_overview/components/SuperadminDashboardMain.tsx` |
+| `superadmin_dashboard/superadmin_dashboard_hooks/SuperadminUseSuperAdminDashboardData.ts` | `superadmin_dashboard/dashboard_overview/hooks/SuperadminUseSuperAdminDashboardData.ts` |
+| `superadmin_dashboard/superadmin_dashboard_types/SuperAdminDashboard.types.ts` | `superadmin_dashboard/dashboard_overview/types/SuperAdminDashboard.types.ts` |
+| `superadmin_dashboard/superadmin_dashboard_utils/SuperAdminDashboard.constants.ts` | `superadmin_dashboard/dashboard_overview/utils/SuperAdminDashboard.constants.ts` |
+| `superadmin_dashboard/url_config.ts` | `superadmin_dashboard/dashboard_overview/config/superadmin_dashboard_overview.url_config.ts` |
+| `superadmin_data_management/config/superadmin_data_management.navigation.url_config.ts` | `superadmin_data_governance/data_governance_records/config/superadmin_data_governance_records.url_config.ts` |
+| `superadmin_data_management/page.tsx` | `superadmin_data_governance/data_governance_records/page.tsx` |
+| `superadmin_data_management/superadmin_data_management_components/SuperadminDataManagementMain.tsx` | `superadmin_data_governance/data_governance_records/components/SuperadminDataManagementMain.tsx` |
+| `superadmin_feature_flags/config/superadmin_feature_flags.navigation.url_config.ts` | `superadmin_feature_flags/feature_flags_controls/config/superadmin_feature_flags_controls.url_config.ts` |
+| `superadmin_feature_flags/error.tsx` | `superadmin_feature_flags/feature_flags_controls/error.tsx` |
+| `superadmin_feature_flags/loading.tsx` | `superadmin_feature_flags/feature_flags_controls/loading.tsx` |
+| `superadmin_feature_flags/page.tsx` | `superadmin_feature_flags/feature_flags_controls/page.tsx` |
+| `superadmin_feature_flags/superadmin_feature_flags_components/SuperAdminFeatureFlagsHeader.tsx` | `superadmin_feature_flags/feature_flags_controls/components/SuperAdminFeatureFlagsHeader.tsx` |
+| `superadmin_feature_flags/superadmin_feature_flags_components/SuperAdminFeatureFlagsTable.tsx` | `superadmin_feature_flags/feature_flags_controls/components/SuperAdminFeatureFlagsTable.tsx` |
+| `superadmin_feature_flags/superadmin_feature_flags_components/SuperAdminFeatureFlagsToolbar.tsx` | `superadmin_feature_flags/feature_flags_controls/components/SuperAdminFeatureFlagsToolbar.tsx` |
+| `superadmin_feature_flags/superadmin_feature_flags_components/SuperadminFeatureFlagsMain.tsx` | `superadmin_feature_flags/feature_flags_controls/components/SuperadminFeatureFlagsMain.tsx` |
+| `superadmin_feature_flags/superadmin_feature_flags_hooks/SuperadminUseSuperAdminFeatureFlagsData.ts` | `superadmin_feature_flags/feature_flags_controls/hooks/SuperadminUseSuperAdminFeatureFlagsData.ts` |
+| `superadmin_feature_flags/superadmin_feature_flags_types/SuperAdminFeatureFlags.types.ts` | `superadmin_feature_flags/feature_flags_controls/types/SuperAdminFeatureFlags.types.ts` |
+| `superadmin_feature_flags/url_config.ts` | `superadmin_feature_flags/feature_flags_controls/config/superadmin_feature_flags_controls.url_config.ts` |
+| `superadmin_integrations/config/superadmin_integrations.navigation.url_config.ts` | `superadmin_integrations/integrations_providers/config/superadmin_integrations_providers.url_config.ts` |
+| `superadmin_integrations/page.tsx` | `superadmin_integrations/integrations_providers/page.tsx` |
+| `superadmin_integrations/superadmin_integrations_components/SuperadminIntegrationsMain.tsx` | `superadmin_integrations/integrations_providers/components/SuperadminIntegrationsMain.tsx` |
+| `superadmin_lib/superadmin_api/SuperadminAudit.ts` | `superadmin_audit/audit_logs/api/SuperadminAudit.ts` |
+| `superadmin_lib/superadmin_api/SuperadminAuth.ts` | `superadmin_login/login_authentication/api/SuperadminAuth.ts` |
+| `superadmin_lib/superadmin_api/SuperadminOwnerRequests.ts` | `superadmin_owners/owners_directory/api/SuperadminOwnerRequests.ts` |
+| `superadmin_lib/superadmin_api/SuperadminPlans.ts` | `superadmin_plans/plans_subscriptions/api/SuperadminPlans.ts` |
+| `superadmin_lib/superadmin_api/SuperadminPlatform.ts` | `superadmin_dashboard/dashboard_overview/api/SuperadminPlatform.ts` |
+| `superadmin_lib/superadmin_api/SuperadminPricing.ts` | `superadmin_properties/properties_portfolio/api/SuperadminPricing.ts` |
+| `superadmin_lib/superadmin_api/SuperadminSettings.ts` | `superadmin_settings/settings_configuration/api/SuperadminSettings.ts` |
+| `superadmin_lib/superadmin_api/SuperadminTickets.ts` | `superadmin_tickets/tickets_helpdesk/api/SuperadminTickets.ts` |
+| `superadmin_lib/superadmin_auth/SuperadminGuards.ts` | `superadmin_login/login_authentication/utils/SuperadminGuards.ts` |
+| `superadmin_lib/superadmin_auth/SuperadminSession.ts` | `superadmin_login/login_authentication/utils/SuperadminSession.ts` |
+| `superadmin_login/config/superadmin_login.navigation.url_config.ts` | `superadmin_login/login_authentication/config/superadmin_login_authentication.url_config.ts` |
+| `superadmin_login/error.tsx` | `superadmin_login/login_authentication/error.tsx` |
+| `superadmin_login/loading.tsx` | `superadmin_login/login_authentication/loading.tsx` |
+| `superadmin_login/page.tsx` | `superadmin_login/login_authentication/page.tsx` |
+| `superadmin_login/url_config.ts` | `superadmin_login/login_authentication/config/superadmin_login_authentication.url_config.ts` |
+| `superadmin_marketing/config/superadmin_marketing.navigation.url_config.ts` | `superadmin_marketing/marketing_leads/config/superadmin_marketing_leads.url_config.ts` |
+| `superadmin_marketing/page.tsx` | `superadmin_marketing/marketing_leads/page.tsx` |
+| `superadmin_marketing/superadmin_marketing_components/SuperadminMarketingMain.tsx` | `superadmin_marketing/marketing_leads/components/SuperadminMarketingMain.tsx` |
+| `superadmin_master_data/config/superadmin_master_data.navigation.url_config.ts` | `superadmin_master_data/master_data_catalog/config/superadmin_master_data_catalog.url_config.ts` |
+| `superadmin_master_data/page.tsx` | `superadmin_master_data/master_data_catalog/page.tsx` |
+| `superadmin_master_data/superadmin_master_data_components/SuperadminMasterDataDeleteModal.tsx` | `superadmin_master_data/master_data_catalog/components/SuperadminMasterDataDeleteModal.tsx` |
+| `superadmin_master_data/superadmin_master_data_components/SuperadminMasterDataFormModal.tsx` | `superadmin_master_data/master_data_catalog/components/SuperadminMasterDataFormModal.tsx` |
+| `superadmin_master_data/superadmin_master_data_components/SuperadminMasterDataMain.tsx` | `superadmin_master_data/master_data_catalog/components/SuperadminMasterDataMain.tsx` |
+| `superadmin_owners/[id]/SuperAdminOwnerProfile_components/SuperAdminOwnerProfileHeader.tsx` | `superadmin_owners/owners_detail/components/SuperAdminOwnerProfileHeader.tsx` |
+| `superadmin_owners/[id]/SuperAdminOwnerProfile_components/SuperAdminOwnerProfileMain.tsx` | `superadmin_owners/owners_detail/components/SuperAdminOwnerProfileMain.tsx` |
+| `superadmin_owners/[id]/SuperAdminOwnerProfile_components/SuperAdminOwnerProfileSidebar.tsx` | `superadmin_owners/owners_detail/components/SuperAdminOwnerProfileSidebar.tsx` |
+| `superadmin_owners/[id]/SuperAdminOwnerProfile_hooks/SuperadminUseSuperAdminOwnerProfileActions.ts` | `superadmin_owners/owners_detail/hooks/SuperadminUseSuperAdminOwnerProfileActions.ts` |
+| `superadmin_owners/[id]/SuperAdminOwnerProfile_hooks/SuperadminUseSuperAdminOwnerProfileData.ts` | `superadmin_owners/owners_detail/hooks/SuperadminUseSuperAdminOwnerProfileData.ts` |
+| `superadmin_owners/[id]/loading.tsx` | `superadmin_owners/owners_detail/[id]/loading.tsx` |
+| `superadmin_owners/[id]/page.tsx` | `superadmin_owners/owners_detail/[id]/page.tsx` |
+| `superadmin_owners/config/superadmin_owners.navigation.url_config.ts` | `superadmin_owners/owners_directory/config/superadmin_owners_directory.url_config.ts` |
+| `superadmin_owners/error.tsx` | `superadmin_owners/owners_directory/error.tsx` |
+| `superadmin_owners/loading.tsx` | `superadmin_owners/owners_directory/loading.tsx` |
+| `superadmin_owners/page.tsx` | `superadmin_owners/owners_directory/page.tsx` |
+| `superadmin_owners/superadmin_owners_components/SuperAdminOwnersFilters.tsx` | `superadmin_owners/owners_directory/components/SuperAdminOwnersFilters.tsx` |
+| `superadmin_owners/superadmin_owners_components/SuperAdminOwnersTable.tsx` | `superadmin_owners/owners_directory/components/SuperAdminOwnersTable.tsx` |
+| `superadmin_owners/superadmin_owners_components/SuperadminOwnerManagementMain.tsx` | `superadmin_owners/owners_directory/components/SuperadminOwnerManagementMain.tsx` |
+| `superadmin_owners/superadmin_owners_hooks/SuperadminUseSuperAdminOwnersData.ts` | `superadmin_owners/owners_directory/hooks/SuperadminUseSuperAdminOwnersData.ts` |
+| `superadmin_owners/superadmin_owners_types/SuperAdminOwners.types.ts` | `superadmin_owners/owners_directory/types/SuperAdminOwners.types.ts` |
+| `superadmin_owners/superadmin_owners_utils/SuperAdminOwners.constants.ts` | `superadmin_owners/owners_directory/utils/SuperAdminOwners.constants.ts` |
+| `superadmin_owners/url_config.ts` | `superadmin_owners/owners_directory/config/superadmin_owners_directory.url_config.ts` |
+| `superadmin_pgs/config/superadmin_pgs.navigation.url_config.ts` | `superadmin_properties/properties_portfolio/config/superadmin_properties_portfolio.url_config.ts` |
+| `superadmin_pgs/page.tsx` | `superadmin_properties/properties_portfolio/page.tsx` |
+| `superadmin_pgs/superadmin_pgs_components/SuperadminPGManagementMain.tsx` | `superadmin_properties/properties_portfolio/components/SuperadminPGManagementMain.tsx` |
+| `superadmin_plans/config/superadmin_plans.navigation.url_config.ts` | `superadmin_plans/plans_subscriptions/config/superadmin_plans_subscriptions.url_config.ts` |
+| `superadmin_plans/error.tsx` | `superadmin_plans/plans_subscriptions/error.tsx` |
+| `superadmin_plans/loading.tsx` | `superadmin_plans/plans_subscriptions/loading.tsx` |
+| `superadmin_plans/page.tsx` | `superadmin_plans/plans_subscriptions/page.tsx` |
+| `superadmin_plans/superadmin_plans_components/SuperAdminPlansCard.tsx` | `superadmin_plans/plans_subscriptions/components/SuperAdminPlansCard.tsx` |
+| `superadmin_plans/superadmin_plans_components/SuperAdminPlansEditModal.tsx` | `superadmin_plans/plans_subscriptions/components/SuperAdminPlansEditModal.tsx` |
+| `superadmin_plans/superadmin_plans_components/SuperAdminPlansGrid.tsx` | `superadmin_plans/plans_subscriptions/components/SuperAdminPlansGrid.tsx` |
+| `superadmin_plans/superadmin_plans_components/SuperAdminPlansHeader.tsx` | `superadmin_plans/plans_subscriptions/components/SuperAdminPlansHeader.tsx` |
+| `superadmin_plans/superadmin_plans_components/SuperadminSubscriptionPlansMain.tsx` | `superadmin_plans/plans_subscriptions/components/SuperadminSubscriptionPlansMain.tsx` |
+| `superadmin_plans/superadmin_plans_hooks/SuperadminUseSuperAdminPlansActions.ts` | `superadmin_plans/plans_subscriptions/hooks/SuperadminUseSuperAdminPlansActions.ts` |
+| `superadmin_plans/superadmin_plans_hooks/SuperadminUseSuperAdminPlansData.ts` | `superadmin_plans/plans_subscriptions/hooks/SuperadminUseSuperAdminPlansData.ts` |
+| `superadmin_plans/superadmin_plans_types/SuperAdminPlans.types.ts` | `superadmin_plans/plans_subscriptions/types/SuperAdminPlans.types.ts` |
+| `superadmin_plans/url_config.ts` | `superadmin_plans/plans_subscriptions/config/superadmin_plans_subscriptions.url_config.ts` |
+| `superadmin_profile/config/superadmin_profile.navigation.url_config.ts` | `superadmin_profile/profile_account/config/superadmin_profile_account.url_config.ts` |
+| `superadmin_profile/page.tsx` | `superadmin_profile/profile_account/page.tsx` |
+| `superadmin_profile/superadmin_profile_components/SuperadminProfileMain.tsx` | `superadmin_profile/profile_account/components/SuperadminProfileMain.tsx` |
+| `superadmin_settings/config/superadmin_settings.navigation.url_config.ts` | `superadmin_settings/settings_configuration/config/superadmin_settings_configuration.url_config.ts` |
+| `superadmin_settings/error.tsx` | `superadmin_settings/settings_configuration/error.tsx` |
+| `superadmin_settings/loading.tsx` | `superadmin_settings/settings_configuration/loading.tsx` |
+| `superadmin_settings/page.tsx` | `superadmin_settings/settings_configuration/page.tsx` |
+| `superadmin_settings/superadmin_settings_components/SuperAdminSettingsDataSync.tsx` | `superadmin_settings/settings_configuration/components/SuperAdminSettingsDataSync.tsx` |
+| `superadmin_settings/superadmin_settings_components/SuperAdminSettingsForm.tsx` | `superadmin_settings/settings_configuration/components/SuperAdminSettingsForm.tsx` |
+| `superadmin_settings/superadmin_settings_components/SuperAdminSettingsHeader.tsx` | `superadmin_settings/settings_configuration/components/SuperAdminSettingsHeader.tsx` |
+| `superadmin_settings/superadmin_settings_components/SuperadminGlobalConfigMain.tsx` | `superadmin_settings/settings_configuration/components/SuperadminGlobalConfigMain.tsx` |
+| `superadmin_settings/superadmin_settings_hooks/SuperadminUseSuperAdminSettingsData.ts` | `superadmin_settings/settings_configuration/hooks/SuperadminUseSuperAdminSettingsData.ts` |
+| `superadmin_settings/superadmin_settings_hooks/SuperadminUseSuperAdminSettingsDataSync.ts` | `superadmin_settings/settings_configuration/hooks/SuperadminUseSuperAdminSettingsDataSync.ts` |
+| `superadmin_settings/superadmin_settings_types/SuperAdminSettings.types.ts` | `superadmin_settings/settings_configuration/types/SuperAdminSettings.types.ts` |
+| `superadmin_settings/url_config.ts` | `superadmin_settings/settings_configuration/config/superadmin_settings_configuration.url_config.ts` |
+| `superadmin_system_management/config/superadmin_system_management.navigation.url_config.ts` | `superadmin_infrastructure/infrastructure_health/config/superadmin_infrastructure_health.url_config.ts` |
+| `superadmin_system_management/page.tsx` | `superadmin_infrastructure/infrastructure_health/page.tsx` |
+| `superadmin_system_management/superadmin_system_management_components/SuperadminSystemManagementMain.tsx` | `superadmin_infrastructure/infrastructure_health/components/SuperadminSystemManagementMain.tsx` |
+| `superadmin_tickets/config/superadmin_tickets.navigation.url_config.ts` | `superadmin_tickets/tickets_helpdesk/config/superadmin_tickets_helpdesk.url_config.ts` |
+| `superadmin_tickets/error.tsx` | `superadmin_tickets/tickets_helpdesk/error.tsx` |
+| `superadmin_tickets/loading.tsx` | `superadmin_tickets/tickets_helpdesk/loading.tsx` |
+| `superadmin_tickets/page.tsx` | `superadmin_tickets/tickets_helpdesk/page.tsx` |
+| `superadmin_tickets/superadmin_tickets_components/SuperAdminTicketsCreateModal.tsx` | `superadmin_tickets/tickets_helpdesk/components/SuperAdminTicketsCreateModal.tsx` |
+| `superadmin_tickets/superadmin_tickets_components/SuperAdminTicketsHeader.tsx` | `superadmin_tickets/tickets_helpdesk/components/SuperAdminTicketsHeader.tsx` |
+| `superadmin_tickets/superadmin_tickets_components/SuperAdminTicketsTable.tsx` | `superadmin_tickets/tickets_helpdesk/components/SuperAdminTicketsTable.tsx` |
+| `superadmin_tickets/superadmin_tickets_components/SuperadminSupportHelpdeskMain.tsx` | `superadmin_tickets/tickets_helpdesk/components/SuperadminSupportHelpdeskMain.tsx` |
+| `superadmin_tickets/superadmin_tickets_hooks/SuperadminUseSuperAdminTicketsActions.ts` | `superadmin_tickets/tickets_helpdesk/hooks/SuperadminUseSuperAdminTicketsActions.ts` |
+| `superadmin_tickets/superadmin_tickets_hooks/SuperadminUseSuperAdminTicketsData.ts` | `superadmin_tickets/tickets_helpdesk/hooks/SuperadminUseSuperAdminTicketsData.ts` |
+| `superadmin_tickets/superadmin_tickets_types/SuperAdminTickets.types.ts` | `superadmin_tickets/tickets_helpdesk/types/SuperAdminTickets.types.ts` |
+| `superadmin_tickets/superadmin_tickets_utils/SuperAdminTickets.constants.ts` | `superadmin_tickets/tickets_helpdesk/utils/SuperAdminTickets.constants.ts` |
+| `superadmin_tickets/url_config.ts` | `superadmin_tickets/tickets_helpdesk/config/superadmin_tickets_helpdesk.url_config.ts` |
+| `superadmin_users/config/superadmin_users.navigation.url_config.ts` | `superadmin_users/users_directory/config/superadmin_users_directory.url_config.ts` |
+| `superadmin_users/page.tsx` | `superadmin_users/users_directory/page.tsx` |
+| `superadmin_users/superadmin_users_components/SuperadminUserManagementMain.tsx` | `superadmin_users/users_directory/components/SuperadminUserManagementMain.tsx` |
+
+The former context folder contained only .gitkeep. Its removal eliminates an empty directory, not a feature. Central mock data was split into six original export families plus module-local copies when consumed by a separate capability. No business endpoint has been fabricated.
+
+## Verification commands
+```sh
+npm ci
+npx tsc --noEmit
+npm run test -- src/app/frontend_superadmin/superadmin_navigation/tests
+npm run lint
+npm run build
+```
+
+CI currently runs on main pushes and pull requests targeting main, not a direct review branch push. Local Git clone failed DNS resolution in the working environment. Runtime, build, browser and standalone verification remain NOT_VERIFIED / DEFERRED_TO_HOST_RUNTIME. Do not merge this partial checkpoint as a completed release.

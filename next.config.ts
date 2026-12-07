@@ -3,6 +3,97 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  // Superadmin-only migration aliases. All other role routes remain unchanged.
+  async redirects() {
+    return [
+      {
+        "source": "/frontend_superadmin/superadmin_pgs/:path*",
+        "destination": "/frontend_superadmin/superadmin_properties/:path*",
+        "permanent": false
+      },
+      {
+        "source": "/frontend_superadmin/superadmin_audit_logs/:path*",
+        "destination": "/frontend_superadmin/superadmin_audit/:path*",
+        "permanent": false
+      },
+      {
+        "source": "/frontend_superadmin/superadmin_system_management/:path*",
+        "destination": "/frontend_superadmin/superadmin_infrastructure/:path*",
+        "permanent": false
+      },
+      {
+        "source": "/frontend_superadmin/superadmin_data_management/:path*",
+        "destination": "/frontend_superadmin/superadmin_data_governance/:path*",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/dashboard",
+        "destination": "/frontend_superadmin/superadmin_dashboard",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/analytics",
+        "destination": "/frontend_superadmin/superadmin_analytics",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/audit-logs",
+        "destination": "/frontend_superadmin/superadmin_audit",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/feature-flags",
+        "destination": "/frontend_superadmin/superadmin_feature_flags",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/owners",
+        "destination": "/frontend_superadmin/superadmin_owners",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/plans",
+        "destination": "/frontend_superadmin/superadmin_plans",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/settings",
+        "destination": "/frontend_superadmin/superadmin_settings",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/tickets",
+        "destination": "/frontend_superadmin/superadmin_tickets",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/login",
+        "destination": "/frontend_superadmin/superadmin_login",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/pgs",
+        "destination": "/frontend_superadmin/superadmin_properties",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/owner-requests",
+        "destination": "/frontend_superadmin/superadmin_owners?tab=pending",
+        "permanent": false
+      },
+      {
+        "source": "/superadmin/create-owner",
+        "destination": "/frontend_superadmin/superadmin_owners?tab=create",
+        "permanent": false
+      }
+    ];
+  },
+  async rewrites() {
+    return { beforeFiles: [], afterFiles: [], fallback: [
+      { source: '/frontend_superadmin/superadmin_owners/:id', destination: '/frontend_superadmin/superadmin_owners/owners_detail/:id' },
+      { source: '/superadmin/owners/:id', destination: '/frontend_superadmin/superadmin_owners/owners_detail/:id' },
+    ] };
+  },
   images: {
     remotePatterns: [
       {

@@ -1,0 +1,63 @@
+# Superadmin re-audit — physical structural checkpoint
+
+Status: PARTIAL / REPAIR_REQUIRED. No final-release or complete-phase claim.
+
+## RBG closure ledger
+| Workstream | Evidence | Status |
+|---|---|---|
+| Root domains | Staged recursive Git tree: 21 features + navigation | VERIFIED |
+| Source migration | 171 original source files read; mapped paths and centralized mock import replacements | VERIFIED for file placement and inspected literal imports, not typecheck |
+| Navigation | Dedicated role shell and typed feature configs | VERIFIED placement; runtime NOT_VERIFIED |
+| Domain/capability qualification | Source-preserving initial grouping | REPAIR_REQUIRED: independent tabs, file naming and page/component reconciliation |
+| Security and business contracts | Client localStorage session and placeholder auth endpoints in base repository | P0 REPAIR_REQUIRED / CONTRACT_MISSING |
+| Runtime and release | No local clone, no branch-triggered CI | NOT_VERIFIED / DEFERRED_TO_HOST_RUNTIME |
+
+## Autonomous submodule physical file ledger
+| Capability | Existing staged source files | Canonical route | Documentation | Verification |
+|---|---:|---|---|---|
+| `superadmin_affiliates/affiliates_partners` | 3 | `/frontend_superadmin/superadmin_affiliates/affiliates_partners` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_analytics/analytics_reports` | 13 | `/frontend_superadmin/superadmin_analytics/analytics_reports` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_audit/audit_logs` | 12 | `/frontend_superadmin/superadmin_audit/audit_logs` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_backups/backups_recovery` | 3 | `/frontend_superadmin/superadmin_backups/backups_recovery` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_billing/billing_transactions` | 3 | `/frontend_superadmin/superadmin_billing/billing_transactions` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_communication/communication_announcements` | 3 | `/frontend_superadmin/superadmin_communication/communication_announcements` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_dashboard/dashboard_overview` | 13 | `/frontend_superadmin/superadmin_dashboard/dashboard_overview` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_data_governance/data_governance_records` | 3 | `/frontend_superadmin/superadmin_data_governance/data_governance_records` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_feature_flags/feature_flags_controls` | 11 | `/frontend_superadmin/superadmin_feature_flags/feature_flags_controls` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_integrations/integrations_providers` | 3 | `/frontend_superadmin/superadmin_integrations/integrations_providers` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_login/login_authentication` | 8 | `/frontend_superadmin/superadmin_login/login_authentication` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_marketing/marketing_leads` | 3 | `/frontend_superadmin/superadmin_marketing/marketing_leads` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_master_data/master_data_catalog` | 5 | `/frontend_superadmin/superadmin_master_data/master_data_catalog` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_owners/owners_directory` | 13 | `/frontend_superadmin/superadmin_owners/owners_directory` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_owners/owners_detail` | 12 | `/frontend_superadmin/superadmin_owners/owners_detail/[id]` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_properties/properties_portfolio` | 4 | `/frontend_superadmin/superadmin_properties/properties_portfolio` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_plans/plans_subscriptions` | 14 | `/frontend_superadmin/superadmin_plans/plans_subscriptions` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_profile/profile_account` | 3 | `/frontend_superadmin/superadmin_profile/profile_account` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_settings/settings_configuration` | 12 | `/frontend_superadmin/superadmin_settings/settings_configuration` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_infrastructure/infrastructure_health` | 3 | `/frontend_superadmin/superadmin_infrastructure/infrastructure_health` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_tickets/tickets_helpdesk` | 15 | `/frontend_superadmin/superadmin_tickets/tickets_helpdesk` | Trio authored | NOT_VERIFIED runtime / portability |
+| `superadmin_users/users_directory` | 3 | `/frontend_superadmin/superadmin_users/users_directory` | Trio authored | NOT_VERIFIED runtime / portability |
+
+## Canonical rules verification sweep
+| Rule / gate | Result |
+|---|---|
+| 0A.2 root quarantine / depth | VERIFIED physical domain placement and initial capability depth; full 5-Gate qualification remains open |
+| 0A.4 navigation isolation | VERIFIED role-shell placement and typed route imports; role provider dependency retained |
+| Naming and file size ceilings | REPAIR_REQUIRED existing legacy file names, exports and oversized components |
+| Documentation trio | Physical documents authored; complete 22-section evidence and portability acceptance NOT_VERIFIED |
+| Universal API envelope and backend authorization | P0 REPAIR_REQUIRED: existing local adapters and stub endpoints |
+| Tenant cache / logout | Logout query cache clear added; tenant isolation NOT_VERIFIED |
+| No duplicate route trees | VERIFIED physical removal of old domain folders; runtime alias behavior NOT_VERIFIED |
+| Zero feature eviction | Source file mapping retained; old mock split and empty context marker removed; UI behavior NOT_VERIFIED |
+| UI system and A11y | REPAIR_REQUIRED global palette/token drift and existing legacy styling; full accessibility NOT_VERIFIED |
+| Module standalone harness, MSW and behavioral tests | REPAIR_REQUIRED; no fake harness or server contract supplied |
+| Build, tsc, lint, test | NOT_EXECUTED; do not claim pass |
+| Scope integrity | Superadmin source plus narrowly scoped next.config.ts route compatibility |
+| All 14 release gates and Definition of Done | NOT CLOSED; no complete ZIP or release |
+
+## Unresolved findings
+- P0: Backend authentication/authorization, secure session handling, server tenant isolation, actual API envelopes. Existing auth route POST echoes request and is not an authentication service. Client guard is UX only. No password-change service verified; fail-closed message preserves the restriction.
+- P0: Actual build and typecheck not verified; possible external consumers of removed internal paths require host validation.
+- P0/P1: Independent capability qualification for secondary tabs, source-level duplicate/unused page reconciliation, naming, micro-modularization, strict sibling business import audit, full host contract stubs.
+- P1: Existing placeholders, mocks, forms, confirmations, accessibility, token mapping, localization, tests, E2E and standalone portability. Preserve and repair rather than remove.
+- Scope: only Superadmin source, with one host route alias integration change. Do not proceed to release on this checkpoint.
