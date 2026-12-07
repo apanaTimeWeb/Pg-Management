@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminAnalyticsReportsHeader component.
 import React from 'react';
 
@@ -8,7 +7,7 @@ export const SuperadminAnalyticsReportsHeader: React.FC<SuperadminAnalyticsRepor
   return (
     <div>
       <h1 className="text-[22px] font-bold text-primary">Platform Analytics</h1>
-      <p className="text-secondary text-sm">Real-time aggregate network performance.</p>
+      <p className="text-secondary text-sm">Demonstration aggregate network performance.</p>
     </div>
   );
 };

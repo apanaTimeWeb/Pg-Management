@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminAuditLogsHeader component.
 import React from 'react';
 

@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminAnalyticsReportsKPIs component.
 import React from 'react';
 import { TrendingUp, Users, Activity, CreditCard, ArrowUpRight, ArrowDownRight } from 'lucide-react';
@@ -14,7 +13,7 @@ export const SuperadminAnalyticsReportsKPIs: React.FC<SuperadminAnalyticsReports
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div aria-label="Sample analytics metrics; trends are simulated" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       {kpis.map((k, i) => (
         <div key={k.label || i} className="bg-card border border p-5 rounded-[var(--radius-lg,12px)] shadow-sm">
           <div className="flex justify-between items-start mb-4">
@@ -22,7 +21,7 @@ export const SuperadminAnalyticsReportsKPIs: React.FC<SuperadminAnalyticsReports
               <k.icon className={`w-5 h-5 ${k.color}`} />
             </div>
             <div className={`flex items-center gap-1 text-[12px] font-bold px-2 py-1 rounded-full ${k.isUp ? (k.label === 'Churn Rate' ? 'bg-danger-bg text-danger' : 'bg-success-bg text-success') : 'bg-success-bg text-success'}`}>
-              {k.trend} {k.isUp ? <ArrowUpRight className="w-3 h-3"/> : <ArrowDownRight className="w-3 h-3"/>}
+              Sample: {k.trend} {k.isUp ? <ArrowUpRight className="w-3 h-3"/> : <ArrowDownRight className="w-3 h-3"/>}
             </div>
           </div>
           <div className="text-[28px] font-bold text-primary">{k.value}</div>

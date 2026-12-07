@@ -55,6 +55,6 @@ export interface SuperadminDashboardOverviewLatestRequestsTableProps {
 }
 
 export interface SuperadminDashboardOverviewAcquisitionChartProps {
-  data: unknown[];
+  data: Array<{ month: string; students: number }>;
 }
 

@@ -1,7 +1,6 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminOwnersDirectoryTable component.
 import React from 'react';
-import { MoreVertical, Users } from 'lucide-react';
+import { Eye, Users } from 'lucide-react';
 
 import { StatusBadge } from '@/components/ui/statusBadgeConfig';
 import { formatINR } from '@/lib/utils/formatters';
@@ -23,12 +22,12 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
         <table className="w-full text-sm text-left">
           <thead className="bg-page text-secondary uppercase text-xs sticky top-0 z-10 shadow-sm border-b border-border">
             <tr>
-              <th className="px-6 py-4 font-semibold">Owner Info</th>
-              <th className="px-6 py-4 font-semibold">Plan</th>
-              <th className="px-6 py-4 font-semibold text-center">Portfolio</th>
-              <th className="px-6 py-4 font-semibold text-right">Collection</th>
-              <th className="px-6 py-4 font-semibold text-center">Status</th>
-              <th className="px-6 py-4 font-semibold text-right">Actions</th>
+              <th scope="col" className="px-6 py-4 font-semibold">Owner Info</th>
+              <th scope="col" className="px-6 py-4 font-semibold">Plan</th>
+              <th scope="col" className="px-6 py-4 font-semibold text-center">Portfolio</th>
+              <th scope="col" className="px-6 py-4 font-semibold text-right">Collection</th>
+              <th scope="col" className="px-6 py-4 font-semibold text-center">Status</th>
+              <th scope="col" className="px-6 py-4 font-semibold text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
@@ -47,7 +46,7 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
                 </td>
               </tr>
             ) : (
-              owners.map((o: any) => (
+              owners.map((o) => (
                 <tr 
                   key={o.id} 
                   onClick={() => onRowClick(o.id)} 
@@ -75,10 +74,12 @@ export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryT
                     <div className="transition-opacity">
                       <button 
                         className="p-2 text-secondary hover:text-danger hover:bg-danger-bg rounded-[var(--radius-md,8px)] motion-safe:transition-colors" 
-                        title="Quick Actions"
-                        onClick={(e) => e.stopPropagation()} // Prevent row click
+                        type="button"
+                        aria-label={`View owner ${o.name}`}
+                        title="View owner"
+                        onClick={(e) => { e.stopPropagation(); onRowClick(o.id); }}
                       >
-                        <MoreVertical className="w-4 h-4" />
+                        <Eye className="w-4 h-4" />
                       </button>
                     </div>
                   </td>

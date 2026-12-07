@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminAnalyticsReportsTopProperties component.
 import React from 'react';
 import { Building2 } from 'lucide-react';
@@ -26,7 +25,7 @@ export const SuperadminAnalyticsReportsTopProperties: React.FC<SuperadminAnalyti
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
             {[1,2,3,4,5].map(i => (
-              <tr key={`fallback-${i}`} className="h-12 even:bg-black/5 dark:even:bg-white/[0.02] hover:bg-primary-subtle motion-safe:transition-colors">
+              <tr key={`fallback-${i}`} className="h-12 even:bg-page hover:bg-primary-subtle motion-safe:transition-colors">
                 <td className="px-6 py-4 font-medium text-primary">Elite PG {i}</td>
                 <td className="px-6 py-4 text-secondary">Owner {i}</td>
                 <td className="px-6 py-4 text-center font-medium text-primary">{i * 20 + 50}</td>

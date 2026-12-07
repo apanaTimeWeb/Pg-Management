@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminAnalyticsReportsCharts component.
 import React from 'react';
 

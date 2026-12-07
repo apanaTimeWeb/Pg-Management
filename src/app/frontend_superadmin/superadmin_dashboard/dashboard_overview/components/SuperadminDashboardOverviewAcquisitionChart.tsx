@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminDashboardOverviewAcquisitionChart component.
 import React from 'react';
 
@@ -10,10 +9,10 @@ export const SuperadminDashboardOverviewAcquisitionChart: React.FC<SuperadminDas
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] shadow-sm p-4 h-full">
       <h3 className="font-semibold text-primary mb-1">Student Acquisition</h3>
-      <p className="text-xs text-secondary mb-6">New students joining the platform.</p>
+      <p className="text-xs text-secondary mb-6">Sample student acquisition data.</p>
       <div className="h-[280px]">
         <BarChart 
-          data={data as any} 
+          data={data} 
           xAxisKey="month" 
           dataKey="students" 
           color="var(--primary)" 

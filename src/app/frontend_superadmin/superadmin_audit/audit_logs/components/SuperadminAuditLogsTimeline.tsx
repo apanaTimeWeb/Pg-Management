@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminAuditLogsTimeline component.
 import React from 'react';
 import { Shield, Clock } from 'lucide-react';
@@ -16,10 +15,10 @@ export const SuperadminAuditLogsTimeline: React.FC<SuperadminAuditLogsTimelinePr
           
           {logs.map(log => (
             <div key={log.id} className="relative pl-8">
-              <span className="absolute -left-[17px] top-1 bg-card border-[3px] border-[#4F46E5] w-[32px] h-[32px] rounded-full flex items-center justify-center shadow-sm">
-                <Shield className="w-4 h-4 text-[#4F46E5]" />
+              <span className="absolute -left-[17px] top-1 bg-card border-[3px] border-primary w-[32px] h-[32px] rounded-full flex items-center justify-center shadow-sm">
+                <Shield className="w-4 h-4 text-theme-primary" />
               </span>
-              <div className="bg-card border border-border rounded-xl p-5 shadow-sm hover:shadow-md hover:border-[#4F46E5]/30 transition-all">
+              <div className="bg-card border border-border rounded-xl p-5 shadow-sm hover:shadow-md hover:border-border-focus transition-all">
                 <div className="flex justify-between items-start mb-2">
                   <div className="font-bold text-primary text-sm">
                     {log.action ? log.action.replace(/_/g, ' ') : 'Unknown Action'}
