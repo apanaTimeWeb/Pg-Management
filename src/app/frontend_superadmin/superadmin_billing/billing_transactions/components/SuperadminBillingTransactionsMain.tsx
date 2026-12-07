@@ -6,15 +6,16 @@ import { CreditCard, Receipt, Activity, CheckCircle, XCircle, AlertCircle, Refre
 
 
 
+import { SUPERADMIN_BILLING_TRANSACTIONS_SOURCE_TABS } from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/config/superadmin_billing_transactions.url_config';
 import type { SuperadminBillingTransactionsHostInput } from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/contracts/host-stubs';
 export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, onNavigate, onViewChange }: SuperadminBillingTransactionsHostInput) {
-  const resolvedTab = tabQuery || 'transactions';
+  const resolvedTab = SUPERADMIN_BILLING_TRANSACTIONS_SOURCE_TABS.find(tab => tab === tabQuery) ?? 'transactions';
   const [localActiveTab, setActiveTab] = useState(resolvedTab);
   const activeTab = onViewChange ? resolvedTab : localActiveTab;
 
   useEffect(() => {
-    setActiveTab(tabQuery || 'transactions');
-  }, [tabQuery]);
+    setActiveTab(resolvedTab);
+  }, [resolvedTab, tabQuery]);
 
   const tabs = [
     { id: 'transactions', label: 'All Transactions', icon: Activity, color: 'text-info', bg: 'bg-info-bg' },
@@ -24,7 +25,9 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
     { id: 'failed', label: 'Failed Payments', icon: XCircle, color: 'text-danger', bg: 'bg-danger-bg' },
     { id: 'outstanding', label: 'Outstanding Dues', icon: Landmark, color: 'text-purple', bg: 'bg-purple-bg' },
     { id: 'reports', label: 'Revenue Reports', icon: PieChart, color: 'text-info', bg: 'bg-info-bg' },
-  ];
+    { id: 'settlements', label: 'Settlement Reports', icon: Landmark, color: 'text-info', bg: 'bg-info-bg' },
+    { id: 'gateways', label: 'Payment Gateways Config', icon: CreditCard, color: 'text-warning', bg: 'bg-warning-bg' },
+  ] as const;
 
 
 
@@ -49,10 +52,10 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
             </p>
           </div>
           <div className="flex gap-3">
-            <button disabled title="Unavailable: verified service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button type="button" disabled title="Unavailable: verified service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
               <Landmark className="w-5 h-5" /> Tax / GST Config
             </button>
-            <button disabled title="Unavailable: verified service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
+            <button type="button" disabled title="Unavailable: verified service required" className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay transition-colors flex items-center gap-2 whitespace-nowrap">
               <Download className="w-5 h-5" /> Export All
             </button>
           </div>
@@ -83,7 +86,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
         </div>
 
         {/* Dynamic Content Area */}
-        <div className="w-full bg-card border border-border/50 rounded-3xl shadow-sm flex flex-col h-[800px] overflow-hidden animate-in fade-in slide-in-from-right-8 duration-500 relative">
+        <div className="w-full bg-card border border-border/50 rounded-3xl shadow-sm flex flex-col h-[800px] overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-8 motion-safe:duration-500 relative">
           
           {/* INVOICES SECTION */}
 
@@ -101,7 +104,7 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
           {activeTab !== 'invoices' && activeTab !== 'refunds' && (
              <div className="flex items-center justify-center h-full text-secondary font-medium flex-col gap-4">
                 <PieChart className="w-16 h-16 opacity-20" />
-                <p>No verified financial data service for <span className="font-bold text-primary uppercase">{activeTab}</span>.</p>
+                <p role="status">No verified financial data service for <span className="font-bold text-primary uppercase">{activeTab}</span>.</p>
              </div>
           )}
 

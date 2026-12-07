@@ -12,4 +12,4 @@ export const SUPERADMIN_BILLING_TRANSACTIONS_API = {} as const;
 
 // Existing local views and compatibility selectors; extracted workflows remain separate route owners.
 export const SUPERADMIN_BILLING_TRANSACTIONS_LOCAL_TABS = ["transactions","subscriptions","failed","outstanding","reports","settlements","gateways"] as const;
-export const SUPERADMIN_BILLING_TRANSACTIONS_SOURCE_TABS = [...SUPERADMIN_BILLING_TRANSACTIONS_LOCAL_TABS, ...["invoices","refunds"]] as const;
+export const SUPERADMIN_BILLING_TRANSACTIONS_SOURCE_TABS = [...SUPERADMIN_BILLING_TRANSACTIONS_LOCAL_TABS, "invoices","refunds"] as const;

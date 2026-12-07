@@ -30,4 +30,17 @@ describe('billing/billing_transactions source preview', () => {
     rerender(<SuperadminBillingTransactionsPreviewHarness tab="failed" onNavigate={onNavigate} onViewChange={onViewChange}/>);
     expect(screen.getByRole('button',{name:"Failed Payments"}).getAttribute('aria-pressed')).toBe('true');
   });
+  it('exposes the existing settlement and gateway route selectors without enabling financial operations', () => {
+    const onViewChange = vi.fn();
+    const onNavigate = vi.fn();
+    const { rerender } = render(<SuperadminBillingTransactionsPreviewHarness tab="settlements" onNavigate={onNavigate} onViewChange={onViewChange}/>);
+    expect(screen.getByRole('button',{name:'Settlement Reports'}).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button',{name:'Payment Gateways Config'}));
+    expect(onViewChange).toHaveBeenCalledWith('gateways');
+    expect(onNavigate).not.toHaveBeenCalled();
+    rerender(<SuperadminBillingTransactionsPreviewHarness tab="gateways" onNavigate={onNavigate} onViewChange={onViewChange}/>);
+    expect(screen.getByRole('button',{name:'Payment Gateways Config'}).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('gateways')).toBeTruthy();
+    expect(screen.getByRole('button',{name:'Export All'})).toHaveProperty('disabled',true);
+  });
 });
