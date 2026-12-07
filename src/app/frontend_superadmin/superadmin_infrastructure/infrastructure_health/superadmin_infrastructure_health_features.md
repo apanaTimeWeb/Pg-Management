@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Infrastructure health is part of the Superadmin role. Existing UI evidence: Health; error logs; background jobs; maintenance mode. Existing mock health values; do not claim real monitoring without server data. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `components/SuperadminSystemManagementMain.tsx`
+- `components/SuperadminInfrastructureHealthMain.tsx`
 - `config/superadmin_infrastructure_health.url_config.ts`
 - `page.tsx`
 
@@ -26,7 +26,7 @@ Route: `/frontend_superadmin/superadmin_infrastructure/infrastructure_health`.
 
 Observed capabilities: Health; error logs; background jobs; maintenance mode
 
-- `components/SuperadminSystemManagementMain.tsx`
+- `components/SuperadminInfrastructureHealthMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows

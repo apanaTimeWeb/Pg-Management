@@ -10,7 +10,7 @@ import { SuperadminInfrastructureHealthLogsPanel } from '@/app/frontend_superadm
 import { SuperadminInfrastructureHealthJobsPanel } from '@/app/frontend_superadmin/superadmin_infrastructure/infrastructure_health/components/SuperadminInfrastructureHealthJobsPanel';
 import { SuperadminInfrastructureHealthMaintenancePanel } from '@/app/frontend_superadmin/superadmin_infrastructure/infrastructure_health/components/SuperadminInfrastructureHealthMaintenancePanel';
 
-export function SuperadminSystemManagementMain() {
+export function SuperadminInfrastructureHealthMain() {
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'health');
