@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { superadminPlansSubscriptionsLegacyDraftSchema } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/schemas/superadmin_plans_subscriptions_legacy_draft.schemas';
 
-import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
+import { plansApi, SuperadminPlansLocalAuditWriteError } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
 
 import type { SuperadminPlansSubscriptionsPlan, SuperadminPlansSubscriptionsLegacyDraft } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
 
@@ -24,7 +24,10 @@ export function useSuperadminPlansSubscriptionsActions(refetch: () => void) {
       setEditPlan(null);
       refetch();
       toast.success('Local demonstration plan updated.');
-    } catch { toast.error('Local demonstration plan could not be updated.'); }
+    } catch (error) {
+      if (error instanceof SuperadminPlansLocalAuditWriteError) { setEditPlan(null); refetch(); toast.error(error.message); }
+      else toast.error('Local demonstration plan could not be updated.');
+    }
   };
 
   return {

@@ -1,7 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { SuperadminBillingRefundsRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_refunds/types/SuperadminBillingRefunds.types';
-export function useSuperadminBillingRefundsSelection() {
-  const [selected, setSelected] = useState<SuperadminBillingRefundsRecord | null>(null);
+export function useSuperadminBillingRefundsSelection(records?: readonly SuperadminBillingRefundsRecord[]) {
+  const [snapshot, setSelected] = useState<SuperadminBillingRefundsRecord | null>(null);
+  const selected = records && snapshot ? records.find(record => record.id === snapshot.id) ?? null : snapshot;
+  useEffect(() => { if (snapshot && !selected) setSelected(null); }, [snapshot, selected]);
   return { selected, select: setSelected, clear: () => setSelected(null) };
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { db } from '@/lib/storage/db';
-import { settingsApi } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/api/superadmin_settings_configuration.api';
+import { settingsApi, SuperadminSettingsLocalAuditWriteError } from '@/app/frontend_superadmin/superadmin_settings/settings_configuration/api/superadmin_settings_configuration.api';
 
 describe('legacy settings adapter mutation boundary', () => {
   it('does not return or recreate a deleted settings singleton', () => {
@@ -24,4 +24,16 @@ describe('legacy settings adapter mutation boundary', () => {
       expect(read).not.toHaveBeenCalled(); expect(update).not.toHaveBeenCalled(); expect(insert).not.toHaveBeenCalled();
     } finally { read.mockRestore(); update.mockRestore(); insert.mockRestore(); }
   });
+});
+
+it('distinguishes a persisted local update from a subsequent audit write failure', () => {
+  const record = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false,defaultNoticeDays:10};
+  const read = vi.spyOn(db, 'getAll').mockReturnValue([record]);
+  const update = vi.spyOn(db, 'update').mockReturnValue(record);
+  const insert = vi.spyOn(db, 'insert').mockImplementation(() => { throw new Error('storage unavailable'); });
+  try {
+    expect(() => settingsApi.updateSettings({defaultNoticeDays:10})).toThrow(SuperadminSettingsLocalAuditWriteError);
+    expect(update).toHaveBeenCalledTimes(1);
+    expect(insert).toHaveBeenCalledTimes(1);
+  } finally { read.mockRestore(); update.mockRestore(); insert.mockRestore(); }
 });

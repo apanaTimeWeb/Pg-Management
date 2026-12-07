@@ -22,6 +22,13 @@ export interface PlatformSettings {
 // Existing legacy key is absent from the shared key registry; do not modify another scope.
 const SETTINGS_STORAGE_KEY = 'spg_settings';
 
+export class SuperadminSettingsLocalAuditWriteError extends Error {
+  constructor(readonly updated: PlatformSettings) {
+    super('Local settings were saved, but the demonstration audit entry could not be recorded.');
+    this.name = 'SuperadminSettingsLocalAuditWriteError';
+  }
+}
+
 export const settingsApi = {
   getSettings(): PlatformSettings {
     const records = db.getAll<PlatformSettings>(SETTINGS_STORAGE_KEY);
@@ -55,7 +62,9 @@ export const settingsApi = {
     const updated = db.update<PlatformSettings>(SETTINGS_STORAGE_KEY, current.id, parsed.data);
     if (!updated) throw new Error('Settings record not found.');
     
-    db.insert(STORAGE_KEYS.AUDIT_LOGS, {
+    // Separate storage keys are not transactional. Report partial persistence explicitly.
+    try {
+      db.insert(STORAGE_KEYS.AUDIT_LOGS, {
       id: createId('aud'),
       action: 'SETTINGS_UPDATED',
       actorId: 'superadmin',
@@ -67,6 +76,9 @@ export const settingsApi = {
       updatedBy: 'superadmin',
       isDeleted: false
     });
+    } catch {
+      throw new SuperadminSettingsLocalAuditWriteError(updated);
+    }
     
     return updated;
   },

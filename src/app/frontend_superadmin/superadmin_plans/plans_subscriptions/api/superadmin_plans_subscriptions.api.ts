@@ -26,6 +26,13 @@ const SEEDED_PLANS: Plan[] = [
   { id: 'platinum', name: 'Platinum', price: 5999, maxProperties: 999, maxBeds: 9999, maxStaff: 999, features: ['student_portal', 'mess_basic', 'whatsapp_alerts', 'custom_domain'], ...baseFields }
 ];
 
+export class SuperadminPlansLocalAuditWriteError extends Error {
+  constructor() {
+    super('Local plan was updated, but the demonstration audit entry could not be recorded.');
+    this.name = 'SuperadminPlansLocalAuditWriteError';
+  }
+}
+
 export const plansApi = {
   listPlans(): Plan[] {
     const records = db.getAll<Plan>(STORAGE_KEYS.PLANS);
@@ -46,7 +53,9 @@ export const plansApi = {
     const updated = db.update<Plan>(STORAGE_KEYS.PLANS, id, parsed.data);
     if (!updated) throw new Error('Plan not found.');
     
-    db.insert(STORAGE_KEYS.AUDIT_LOGS, {
+    // Separate storage keys are not transactional. Report partial persistence explicitly.
+    try {
+      db.insert(STORAGE_KEYS.AUDIT_LOGS, {
       id: createId('aud'),
       action: 'PLAN_UPDATED',
       actorId: 'superadmin',
@@ -58,5 +67,8 @@ export const plansApi = {
       updatedBy: 'superadmin',
       isDeleted: false
     });
+    } catch {
+      throw new SuperadminPlansLocalAuditWriteError();
+    }
   }
 };

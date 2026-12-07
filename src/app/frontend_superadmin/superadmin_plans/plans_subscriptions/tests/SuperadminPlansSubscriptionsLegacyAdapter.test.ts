@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
+import { plansApi, SuperadminPlansLocalAuditWriteError } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
 import { db } from '@/lib/storage/db';
 
 describe('legacy plan adapter integrity', () => {
@@ -32,4 +32,16 @@ describe('legacy plan adapter integrity', () => {
       expect(update).not.toHaveBeenCalled(); expect(insert).not.toHaveBeenCalled();
     } finally { list.mockRestore(); read.mockRestore(); update.mockRestore(); insert.mockRestore(); }
   });
+});
+
+it('distinguishes a persisted local update from a subsequent audit write failure', () => {
+  const record = {id:'demo',createdAt:'2026-01-01',updatedAt:'2026-01-01',isDeleted:false,price:999};
+  const read = vi.spyOn(db, 'getById').mockReturnValue(record);
+  const update = vi.spyOn(db, 'update').mockReturnValue(record);
+  const insert = vi.spyOn(db, 'insert').mockImplementation(() => { throw new Error('storage unavailable'); });
+  try {
+    expect(() => plansApi.updatePlan('demo',{price:999})).toThrow(SuperadminPlansLocalAuditWriteError);
+    expect(update).toHaveBeenCalledTimes(1);
+    expect(insert).toHaveBeenCalledTimes(1);
+  } finally { read.mockRestore(); update.mockRestore(); insert.mockRestore(); }
 });
