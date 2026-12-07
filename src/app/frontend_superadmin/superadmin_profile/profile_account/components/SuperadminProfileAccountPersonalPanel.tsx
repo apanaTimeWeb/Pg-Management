@@ -6,42 +6,43 @@ import { User, Mail, Phone, Save } from 'lucide-react';
 export function SuperadminProfileAccountPersonalPanel({session}:{session:SuperadminProfileIdentity}){
  const id=useId();
  return (
-  <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500">
-    <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2">
+  <div className="bg-card border border-border rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500">
+    <h2 className="text-xl font-black text-text-primary mb-6 border-b border-border pb-4 flex items-center gap-2">
       <User className="w-6 h-6 text-info" /> Personal Information
     </h2>
+    <p role="status" className="mb-4 text-sm text-text-secondary">Unsaved local preview. Profile updates require a verified service.</p>
     <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
       <div className="flex flex-col gap-6">
         <div className="space-y-2">
-          <label htmlFor={id+'-name'} className="text-sm font-bold text-secondary uppercase tracking-wider">Full Name</label>
+          <label htmlFor={id+'-name'} className="text-sm font-bold text-text-secondary uppercase tracking-wider">Full Name</label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <User className="w-5 h-5 text-secondary" />
+              <User className="w-5 h-5 text-text-secondary" />
             </div>
-            <input id={id+'-name'} type="text" defaultValue={session?.name || 'Super Admin'} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-all font-medium" />
+            <input id={id+'-name'} type="text" defaultValue={session?.name || ''} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-border-focus transition-all font-medium" />
           </div>
         </div>
         <div className="space-y-2">
-          <label htmlFor={id+'-email'} className="text-sm font-bold text-secondary uppercase tracking-wider">Email Address</label>
+          <label htmlFor={id+'-email'} className="text-sm font-bold text-text-secondary uppercase tracking-wider">Email Address</label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Mail className="w-5 h-5 text-secondary" />
+              <Mail className="w-5 h-5 text-text-secondary" />
             </div>
-            <input id={id+'-email'} type="email" defaultValue={session?.email || ''} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-all font-medium" />
+            <input id={id+'-email'} type="email" defaultValue={session?.email || ''} className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-border-focus transition-all font-medium" />
           </div>
         </div>
         <div className="space-y-2">
-          <label htmlFor={id+'-phone'} className="text-sm font-bold text-secondary uppercase tracking-wider">Mobile Number</label>
+          <label htmlFor={id+'-phone'} className="text-sm font-bold text-text-secondary uppercase tracking-wider">Mobile Number</label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Phone className="w-5 h-5 text-secondary" />
+              <Phone className="w-5 h-5 text-text-secondary" />
             </div>
-            <input id={id+'-phone'} type="tel" placeholder="Demo: +91 9876543210" className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border/50 rounded-xl focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-all font-medium" />
+            <input id={id+'-phone'} type="tel" placeholder="Demo: +91 9876543210" className="w-full pl-10 pr-4 py-3 bg-bg-page border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-border-focus transition-all font-medium" />
           </div>
         </div>
       </div>
-      <div className="flex justify-end pt-4 border-t border-border/50">
-        <button disabled title="Unavailable: verified service required" type="button" className="bg-theme-primary hover:bg-theme-primary-hover text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-md hover:shadow-lg">
+      <div className="flex justify-end pt-4 border-t border-border">
+        <button disabled title="Unavailable: verified service required" type="button" className="bg-primary-subtle text-text-primary border border-border hover:bg-overlay px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-md hover:shadow-lg">
           <Save className="w-5 h-5" /> Save Changes
         </button>
       </div>
