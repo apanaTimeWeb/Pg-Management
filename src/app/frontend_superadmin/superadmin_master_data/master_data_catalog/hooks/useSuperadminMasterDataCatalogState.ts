@@ -1,11 +1,10 @@
 'use client';
 import {useState,useEffect} from 'react';
-import {useSearchParams} from 'next/navigation';
 import {SuperadminMasterDataCatalogCategories} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/constants/SuperadminMasterDataCatalogCategories';
 import type {SuperadminMasterDataCatalogDraft,SuperadminMasterDataCatalogRecord,SuperadminMasterDataCatalogRecords} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/SuperadminMasterDataCatalog.types';
 import {SuperadminMasterDataCatalogFixture} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/mocks/SuperadminMasterDataCatalogFixture';
-export function useSuperadminMasterDataCatalogState(){
- const tab=useSearchParams().get('tab'); const initial=SuperadminMasterDataCatalogCategories.find(x=>x.id===tab)?.id??'pgTypes';
+export function useSuperadminMasterDataCatalogState(tab?: string){
+ const initial=SuperadminMasterDataCatalogCategories.find(x=>x.id===tab)?.id??'pgTypes';
  const [activeMaster,setCategory]=useState<string>(initial),[searchTerm,setSearchTerm]=useState(''),[query,setQuery]=useState('');
  const [isFormOpen,setIsFormOpen]=useState(false),[isDeleteOpen,setIsDeleteOpen]=useState(false);
  const [editRecord,setEditRecord]=useState<SuperadminMasterDataCatalogRecord|null>(null),[deleteRecord,setDeleteRecord]=useState<SuperadminMasterDataCatalogRecord|null>(null);

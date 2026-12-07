@@ -7,8 +7,9 @@ import { SuperadminMasterDataCatalogDeleteModal } from '@/app/frontend_superadmi
 
 import {useSuperadminMasterDataCatalogState} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/hooks/useSuperadminMasterDataCatalogState';
 import {SuperadminMasterDataCatalogCategories} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/constants/SuperadminMasterDataCatalogCategories';
-export function SuperadminMasterDataCatalogMain(){
- const {activeMaster,setActiveMaster,searchTerm,setSearchTerm,isFormOpen,setIsFormOpen,isDeleteOpen,setIsDeleteOpen,editRecord,setEditRecord,deleteRecord,setDeleteRecord,currentData,handleSave,handleDelete,toggleStatus}=useSuperadminMasterDataCatalogState();
+import type { SuperadminMasterDataCatalogHostInput } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/contracts/host-stubs';
+export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCatalogHostInput = {}){
+ const {activeMaster,setActiveMaster,searchTerm,setSearchTerm,isFormOpen,setIsFormOpen,isDeleteOpen,setIsDeleteOpen,editRecord,setEditRecord,deleteRecord,setDeleteRecord,currentData,handleSave,handleDelete,toggleStatus}=useSuperadminMasterDataCatalogState(tab);
  const masterList=SuperadminMasterDataCatalogCategories;
  const activeMasterDetails=masterList.find(m=>m.id===activeMaster);
  const ActiveIcon=activeMasterDetails?.icon||Database;

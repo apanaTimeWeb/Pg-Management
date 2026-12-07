@@ -15,6 +15,11 @@ portability_score: "NOT_VERIFIED/8"
 
 Master data is part of the Superadmin role. Existing UI evidence: PG types; room types; bed types; facilities; student categories; document types; ID proof types; fee types; payment modes; complaint categories; maintenance categories; leave types; visitor types; meal types; expenses; notification types. Existing category editor and create/delete dialogs; category lifecycle contracts not verified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Route page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; the first tab value is passed to the workspace as an optional string. `SuperadminMasterDataCatalogHostInput` in `contracts/host-stubs.d.ts` is used by both workspace and preview. Existing category selection, default fallback, local draft mutations and debounce remain unchanged.
+- React and UI packages retain installed declarations; the theme contract documents host CSS. No Next navigation hook is required in the catalog state. Local fixtures are not authoritative master records. Backend validation, persistence, authorization and tenant scope remain CONTRACT_MISSING.
+
 ### Physical source inventory
 - `components/SuperadminMasterDataCatalogDeleteModal.tsx`
 - `components/SuperadminMasterDataCatalogFormModal.tsx`

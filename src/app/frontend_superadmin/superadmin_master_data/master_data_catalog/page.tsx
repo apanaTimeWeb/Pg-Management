@@ -6,10 +6,11 @@ export const metadata = {
   title: 'Master Data | SuperAdmin',
 };
 
-export default function SuperadminMasterDataPage() {
+export default async function SuperadminMasterDataPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const params = await searchParams;
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <SuperadminMasterDataCatalogMain />
+      <SuperadminMasterDataCatalogMain tab={Array.isArray(params.tab) ? params.tab[0] : params.tab} />
     </Suspense>
   );
 }
