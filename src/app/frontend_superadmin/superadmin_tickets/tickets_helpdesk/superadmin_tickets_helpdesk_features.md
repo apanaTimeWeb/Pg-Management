@@ -15,6 +15,11 @@ portability_score: "NOT_VERIFIED/8"
 
 Support helpdesk is part of the Superadmin role. Existing UI evidence: Ticket list; categories/status filters; detail; creation and actions. Existing local ticket adapter and UI; backend lifecycle and retention contracts unverified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- The workspace has no direct application-host import. `SuperadminTicketsHelpdeskPreviewInput` in `contracts/host-stubs.d.ts` declares the existing sample ticket and metric shapes. Workspace and preview accept those optional display fixtures; omitted values keep the original demonstration, and an explicitly empty ticket list is not replaced by defaults. Selected record state uses the source-backed sample record type.
+- This is not a ticket service or DTO contract. Existing detail thread, contact information and metadata are static demonstration content and not verified per-record data; that reconciliation remains open. Legacy API/hook dependencies, actual ticket lifecycle, server authorization, tenant scope and persistence remain unresolved. No new mutation or transport is invented. Theme tokens remain host CSS.
+
 ### Physical source inventory
 - `api/superadmin_tickets_helpdesk.api.ts`
 - `components/SuperadminTicketsHelpdeskCreateModal.tsx`

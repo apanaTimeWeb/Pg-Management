@@ -10,4 +10,10 @@ describe('tickets/tickets_helpdesk source preview', () => {
     render(<SuperadminTicketsHelpdeskPreviewHarness/>);
     expect(screen.getByRole('button', { name: "Create Ticket" })).toHaveProperty('disabled', true);
   });
+  it('renders an explicitly empty fixture without falling back to sample tickets', () => {
+    render(<SuperadminTicketsHelpdeskPreviewHarness tickets={[]} stats={[]}/>);
+    expect(screen.getByText('No matching sample tickets.')).toBeTruthy();
+    expect(screen.queryByText('Payment Gateway Integration Failed')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Create Ticket' })).toHaveProperty('disabled', true);
+  });
 });

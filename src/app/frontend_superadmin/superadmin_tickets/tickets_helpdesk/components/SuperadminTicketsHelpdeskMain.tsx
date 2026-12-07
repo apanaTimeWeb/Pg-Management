@@ -4,19 +4,21 @@
 import React, { useState } from 'react';
 import { Ticket, Search, Filter, Plus, MessageSquare, Paperclip, MoreVertical, AlertCircle, CheckCircle, Clock, User, Send, ArrowRightCircle } from 'lucide-react';
 
-export function SuperadminTicketsHelpdeskMain() {
+import type { SuperadminTicketsHelpdeskPreviewInput, SuperadminTicketsHelpdeskPreviewRecord } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/contracts/host-stubs';
+
+export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPreviewInput = {}) {
   const [activeTab, setActiveTab] = useState('all');
   const [search, setSearch] = useState('');
-  const [selectedTicket, setSelectedTicket] = useState<any | null>(null);
+  const [selectedTicket, setSelectedTicket] = useState<SuperadminTicketsHelpdeskPreviewRecord | null>(null);
 
-  const stats = [
+  const stats = input.stats ?? [
     { label: 'Open Tickets', value: '24', color: 'text-danger', bg: 'bg-danger-bg' },
     { label: 'Assigned', value: '12', color: 'text-info', bg: 'bg-info-bg' },
     { label: 'In Progress', value: '8', color: 'text-warning', bg: 'bg-warning-bg' },
     { label: 'Resolved (Today)', value: '15', color: 'text-success', bg: 'bg-success-bg' },
   ];
 
-  const tickets = [
+  const tickets = input.tickets ?? [
     { id: 'TKT-1042', subject: 'Payment Gateway Integration Failed', category: 'Payment', priority: 'High', status: 'Open', user: 'Rahul Sharma (Owner)', date: '10 mins ago' },
     { id: 'TKT-1041', subject: 'Unable to login to Dashboard', category: 'Login', priority: 'Critical', status: 'Assigned', user: 'Neha Verma (Student)', date: '1 hour ago' },
     { id: 'TKT-1040', subject: 'Data sync issue with App', category: 'Technical Issue', priority: 'Medium', status: 'In Progress', user: 'Vikas Kumar (Manager)', date: '3 hours ago' },
