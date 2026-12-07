@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { SuperadminPlansSubscriptionsMain } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/components/SuperadminPlansSubscriptionsMain';
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { SuperadminPlansSubscriptionsPreviewHarness } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/tests/harness/SuperadminPlansSubscriptionsPreviewHarness';
 describe('plans/plans_subscriptions source preview', () => {
   it('renders the existing domain workspace without a sibling business screen', () => {
@@ -18,5 +19,14 @@ describe('plans/plans_subscriptions source preview', () => {
     render(<SuperadminPlansSubscriptionsPreviewHarness tab="features"/>);
     expect(screen.getByRole('heading', { name: 'Feature Access Control' })).toBeTruthy();
     expect(screen.getByText(/No verified feature-entitlement service/)).toBeTruthy();
+  });
+  it('delegates hosted view changes without replacing the current route selection locally', () => {
+    const onViewChange = vi.fn();
+    const { rerender } = render(<SuperadminPlansSubscriptionsMain tab="features" onViewChange={onViewChange}/>);
+    fireEvent.click(screen.getByRole('button',{name:"Open pricing plans"}));
+    expect(onViewChange).toHaveBeenCalledWith("plans");
+    expect(screen.queryByRole('heading',{name:"Active Plans"})).toBeNull();
+    rerender(<SuperadminPlansSubscriptionsMain tab="plans" onViewChange={onViewChange}/>);
+    expect(screen.getByRole('heading',{name:"Active Plans"})).toBeTruthy();
   });
 });
