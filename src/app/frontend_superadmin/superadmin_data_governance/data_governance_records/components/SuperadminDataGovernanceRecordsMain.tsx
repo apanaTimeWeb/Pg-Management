@@ -3,18 +3,14 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
 import { Database, UploadCloud, DownloadCloud, CopyX, FileSpreadsheet, FileText, CheckCircle, AlertTriangle, Eye, Merge, XCircle, Search, Users, Building2, Receipt, Activity, Save } from 'lucide-react';
 
 import { SuperadminDataGovernanceRecordsImportPanel } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/components/SuperadminDataGovernanceRecordsImportPanel';
 import { SuperadminDataGovernanceRecordsExportPanel } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/components/SuperadminDataGovernanceRecordsExportPanel';
 
 import {SuperadminDataGovernanceRecordsViews} from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/constants/SuperadminDataGovernanceRecordsViews';
-import type { SuperadminDataGovernanceRecordsNavigation } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/contracts/SuperadminDataGovernanceRecordsNavigation';
-export function SuperadminDataGovernanceRecordsMain({ navigation }: { navigation: SuperadminDataGovernanceRecordsNavigation }) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams.get('tab');
+import type { SuperadminDataGovernanceRecordsHostInput } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/contracts/host-stubs';
+export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery, onNavigate }: SuperadminDataGovernanceRecordsHostInput) {
   const [activeTab, setActiveTab] = useState(SuperadminDataGovernanceRecordsViews.find(v=>v.id===tabQuery)?.id??'import');
 
   useEffect(() => {
@@ -61,7 +57,7 @@ export function SuperadminDataGovernanceRecordsMain({ navigation }: { navigation
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => tab.id === 'duplicates' ? router.push(navigation.duplicatesHref) : setActiveTab(tab.id)}
+              onClick={() => tab.id === 'duplicates' ? onNavigate(navigation.duplicatesHref) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 

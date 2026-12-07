@@ -15,6 +15,12 @@ portability_score: "NOT_VERIFIED/8"
 
 Data governance is part of the Superadmin role. Existing UI evidence: Import data; export data; duplicate detection and review. Existing duplicate workflow and import/export controls require verified server contracts. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
+### Approved External Dependencies & Expected Host Contract
+
+- Route page receives `searchParams: Promise<Record<string, string | string[] | undefined>>`; host passes the first tab value when repeated. Legacy redirect and query preservation remain unchanged.
+- `SuperadminDataGovernanceRecordsHostInput` in `contracts/host-stubs.d.ts` requires a navigation destination and `onNavigate(href: string): void` callback; optional tab selects existing view. The Next.js client route host supplies router.push. Standalone preview receives an explicit callback. Next Link retains its framework package dependency for visible links.
+- No application service or sibling business source is consumed in the workspace; the page-only import of the duplicate route config remains a host route composition dependency. Theme tokens remain host CSS; no real import, export, merge, auth or persistence service is asserted (CONTRACT_MISSING).
+
 ### Physical source inventory
 - `components/SuperadminDataGovernanceRecordsMain.tsx`
 - `config/superadmin_data_governance_records.url_config.ts`
@@ -99,7 +105,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Current module-local RTL preview: `tests/harness/SuperadminDataGovernanceRecordsPreviewHarness.tsx`. Regression test: `tests/SuperadminDataGovernanceRecordsPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_data_governance/data_governance_records/tests/SuperadminDataGovernanceRecordsPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Next.js navigation is supplied by a test-only route shim. Host injects duplicate-review destination through `contracts/SuperadminDataGovernanceRecordsNavigation.ts`; no sibling business import in the workspace. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
+Current module-local RTL preview: `tests/harness/SuperadminDataGovernanceRecordsPreviewHarness.tsx`. Regression test: `tests/SuperadminDataGovernanceRecordsPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_data_governance/data_governance_records/tests/SuperadminDataGovernanceRecordsPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; The preview injects a tab and navigation callback; the route host alone uses the Next router. Host injects duplicate-review destination through `contracts/SuperadminDataGovernanceRecordsNavigation.ts`; no sibling business import in the workspace. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
