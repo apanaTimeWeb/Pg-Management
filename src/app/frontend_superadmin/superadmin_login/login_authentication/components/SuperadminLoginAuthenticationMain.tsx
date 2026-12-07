@@ -2,7 +2,6 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES } from '@/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/config/superadmin_dashboard_overview.url_config';
 import { authApi as api } from '@/app/frontend_superadmin/superadmin_login/login_authentication/api/SuperadminAuth';
 import { setSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminSession';
 import '@/app/homepage.css';
@@ -10,7 +9,8 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Shield, Eye, EyeOff } from 'lucide-react';
 import Link from 'next/link';
 
-export function SuperadminLoginAuthenticationMain() {
+import type { SuperadminLoginAuthenticationNavigation } from '@/app/frontend_superadmin/superadmin_login/login_authentication/contracts/SuperadminLoginAuthenticationNavigation';
+export function SuperadminLoginAuthenticationMain({ navigation }: { navigation: SuperadminLoginAuthenticationNavigation }) {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -26,7 +26,7 @@ export function SuperadminLoginAuthenticationMain() {
     try {
       const user = api.login({ email, password, expectedRole: 'superadmin' });
       setSession(user);
-      router.push(SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES.screen);
+      router.push(navigation.dashboardHref);
     } catch {
       setError('Sign-in failed. Verify your demonstration credentials.');
       setLoading(false);

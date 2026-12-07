@@ -3,7 +3,6 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { SUPERADMIN_DATA_GOVERNANCE_DUPLICATES_ROUTES } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_duplicates/config/superadmin_data_governance_duplicates.url_config';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Database, UploadCloud, DownloadCloud, CopyX, FileSpreadsheet, FileText, CheckCircle, AlertTriangle, Eye, Merge, XCircle, Search, Users, Building2, Receipt, Activity, Save } from 'lucide-react';
 
@@ -11,7 +10,8 @@ import { SuperadminDataGovernanceRecordsImportPanel } from '@/app/frontend_super
 import { SuperadminDataGovernanceRecordsExportPanel } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/components/SuperadminDataGovernanceRecordsExportPanel';
 
 import {SuperadminDataGovernanceRecordsViews} from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/constants/SuperadminDataGovernanceRecordsViews';
-export function SuperadminDataManagementMain() {
+import type { SuperadminDataGovernanceRecordsNavigation } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/contracts/SuperadminDataGovernanceRecordsNavigation';
+export function SuperadminDataManagementMain({ navigation }: { navigation: SuperadminDataGovernanceRecordsNavigation }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
@@ -61,7 +61,7 @@ export function SuperadminDataManagementMain() {
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => tab.id === 'duplicates' ? router.push(SUPERADMIN_DATA_GOVERNANCE_DUPLICATES_ROUTES.root) : setActiveTab(tab.id)}
+              onClick={() => tab.id === 'duplicates' ? router.push(navigation.duplicatesHref) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 
@@ -86,7 +86,7 @@ export function SuperadminDataManagementMain() {
 {activeTab === 'export' && <SuperadminDataGovernanceRecordsExportPanel/>}
 
           {/* DUPLICATE MANAGEMENT TAB */}
-{activeTab === 'duplicates' && <Link href={SUPERADMIN_DATA_GOVERNANCE_DUPLICATES_ROUTES.root} className="block p-4 underline">Open Duplicate Management</Link>}
+{activeTab === 'duplicates' && <Link href={navigation.duplicatesHref} className="block p-4 underline">Open Duplicate Management</Link>}
 
         </div>
       </div>

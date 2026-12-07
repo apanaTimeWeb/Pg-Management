@@ -6,11 +6,10 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CreditCard, Receipt, Activity, CheckCircle, XCircle, AlertCircle, RefreshCcw, Landmark, PieChart, Search, Filter, Download, Send, Eye, MoreVertical, X, Check } from 'lucide-react';
 
-import { SUPERADMIN_BILLING_INVOICES_ROUTES } from '@/app/frontend_superadmin/superadmin_billing/billing_invoices/config/superadmin_billing_invoices.url_config';
 
-import { SUPERADMIN_BILLING_REFUNDS_ROUTES } from '@/app/frontend_superadmin/superadmin_billing/billing_refunds/config/superadmin_billing_refunds.url_config';
 
-export function SuperadminBillingPaymentsMain() {
+import type { SuperadminBillingTransactionsNavigation } from '@/app/frontend_superadmin/superadmin_billing/billing_transactions/contracts/SuperadminBillingTransactionsNavigation';
+export function SuperadminBillingPaymentsMain({ navigation }: { navigation: SuperadminBillingTransactionsNavigation }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');
@@ -70,7 +69,7 @@ export function SuperadminBillingPaymentsMain() {
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => { if (tab.id === 'invoices') router.push(SUPERADMIN_BILLING_INVOICES_ROUTES.root); else if (tab.id === 'refunds') router.push(SUPERADMIN_BILLING_REFUNDS_ROUTES.root); else setActiveTab(tab.id); }}
+              onClick={() => { if (tab.id === 'invoices') router.push(navigation.invoiceHref); else if (tab.id === 'refunds') router.push(navigation.refundHref); else setActiveTab(tab.id); }}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-primary-subtle text-theme-primary shadow-sm' 
@@ -92,13 +91,13 @@ export function SuperadminBillingPaymentsMain() {
 
 
           {/* SINGLE INVOICE VIEW */}
-{activeTab === 'invoices' && <Link href={SUPERADMIN_BILLING_INVOICES_ROUTES.root} className="block p-4 text-text-primary underline">Open Invoices</Link>}
+{activeTab === 'invoices' && <Link href={navigation.invoiceHref} className="block p-4 text-text-primary underline">Open Invoices</Link>}
 
           {/* REFUNDS SECTION & FLOW */}
 
 
           {/* SINGLE REFUND PROCESSING VIEW (Flow) */}
-{activeTab === 'refunds' && <Link href={SUPERADMIN_BILLING_REFUNDS_ROUTES.root} className="block p-4 text-text-primary underline">Open Refunds Management</Link>}
+{activeTab === 'refunds' && <Link href={navigation.refundHref} className="block p-4 text-text-primary underline">Open Refunds Management</Link>}
 
           {/* FALLBACK FOR OTHER TABS */}
           {activeTab !== 'invoices' && activeTab !== 'refunds' && (
