@@ -7,7 +7,7 @@ Baseline `9397aa0af3fdff444daa09e6df752df983069731`; source checkpoint `516d3c59
 | 1 | Critical security, architecture and dependency repairs | BOUNDED_STATIC_SCOPE_DELIVERED / REPAIR_REQUIRED |
 | 2 | UI/UX, theme, localization and accessibility | BOUNDED_STATIC_SCOPE_DELIVERED / REPAIR_REQUIRED |
 | 3 | API contracts, lifecycle and MSW readiness | BOUNDED_STATIC_SCOPE_DELIVERED / CONTRACT_MISSING / REPAIR_REQUIRED |
-| 4 | Final cumulative verification and delivery gates | PENDING |
+| 4 | Final cumulative verification and delivery gates | BOUNDED_STATIC_CHECKPOINT_DELIVERED / REPAIR_REQUIRED / FINAL_RELEASE_BLOCKED |
 
 ## Batch 1 implemented
 
@@ -40,3 +40,8 @@ Implementation candidate `27c6a0e8ce98e40232f7ba59175583c04fa02898`. All 26 capa
 ## Batch 3 — bounded API and lifecycle readiness checkpoint
 
 Implementation candidate `b60f3940450a001cd4dd7cb36783df021ed8b830`. 26 scoped query registries, 26 user-safe route fallbacks (17 new/9 updated), five local stored-record validation boundaries and five owned local fixture scenario registries; 26 feature maps updated. 155 implementation paths physically fetched with matching Git blob hashes, 116 literal imports resolved, zero deleted/outside-role paths. 90 new regression cases authored but not executed. All 26 API maps remain empty; real DTO, tenant authority, idempotency, query transport/invalidation, MSW parity, E2E and earlier UI/host/security blockers remain open. See `PHASE_4_BATCH_3_STATIC_HANDOFF.md`. Batch 4 pending. FINAL_RELEASE_BLOCKED.
+
+
+## Batch 4 — final bounded cumulative checkpoint
+
+Source candidate `acaf5639f054e39b9292f6a36ad0e321c951251b` (62 source paths, 61 modified/1 added, zero removals/outside-role). 26 reserved query registries hardened, 26 query regression cases, role recovery UI/accessibility repairs and three regression cases, three local create preflight guards and three regression cases. 26 configs/124 literal frontend routes, 26 preview harnesses/61 direct aliases, 26 route entries/83 direct aliases freshly checked. All four planned Phase 4 batches have bounded handoffs; source and release blockers remain, no full five-gate qualification. See `PHASE_4_FINAL_CUMULATIVE_COMPLIANCE_REPORT.md`. No runtime verification, production release or main merge.
