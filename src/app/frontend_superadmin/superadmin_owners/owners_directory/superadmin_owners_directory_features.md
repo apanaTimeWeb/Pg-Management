@@ -17,18 +17,18 @@ Owner administration is part of the Superadmin role. Existing UI evidence: Owner
 
 ### Physical source inventory
 - `api/SuperadminOwnerRequests.ts`
-- `components/SuperAdminOwnersFilters.tsx`
-- `components/SuperAdminOwnersTable.tsx`
-- `components/SuperadminOwnerManagementMain.tsx`
+- `components/SuperadminOwnersDirectoryFilters.tsx`
+- `components/SuperadminOwnersDirectoryTable.tsx`
+- `components/SuperadminOwnersDirectoryMain.tsx`
 - `config/superadmin_owners_directory.url_config.ts`
 - `error.tsx`
-- `hooks/SuperadminUseSuperAdminOwnersData.ts`
+- `hooks/useSuperadminOwnersDirectoryData.ts`
 - `loading.tsx`
 - `mocks/superadmin_owners_directory_mock_owners.ts`
 - `mocks/superadmin_owners_directory_mock_requests.ts`
 - `page.tsx`
-- `types/SuperAdminOwners.types.ts`
-- `utils/SuperAdminOwners.constants.ts`
+- `types/SuperadminOwnersDirectory.types.ts`
+- `utils/SuperadminOwnersDirectory.constants.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -36,9 +36,9 @@ Route: `/frontend_superadmin/superadmin_owners/owners_directory`.
 
 Observed capabilities: Owner directory; approvals; create owner; role permissions; owner detail
 
-- `components/SuperAdminOwnersFilters.tsx`
-- `components/SuperAdminOwnersTable.tsx`
-- `components/SuperadminOwnerManagementMain.tsx`
+- `components/SuperadminOwnersDirectoryFilters.tsx`
+- `components/SuperadminOwnersDirectoryTable.tsx`
+- `components/SuperadminOwnersDirectoryMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
@@ -51,7 +51,7 @@ Canonical route contract: `config/superadmin_owners_directory.url_config.ts`. Ex
 
 ## 5. Query Key Registry & Server State
 
-Existing hooks: `hooks/SuperadminUseSuperAdminOwnersData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
+Existing hooks: `hooks/useSuperadminOwnersDirectoryData.ts`. NOT_VERIFIED: tenant-scoped TanStack Query v5 registry and query cache isolation.
 
 ## 6. Mutation Inventory & Lifecycle Operations
 

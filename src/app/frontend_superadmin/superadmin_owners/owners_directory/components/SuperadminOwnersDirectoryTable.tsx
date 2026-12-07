@@ -1,5 +1,5 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminOwnersTable component.
+// RESPONSIBILITY: Renders the SuperadminOwnersDirectoryTable component.
 import React from 'react';
 import { MoreVertical, Users } from 'lucide-react';
 
@@ -7,9 +7,9 @@ import { StatusBadge } from '@/components/ui/statusBadgeConfig';
 import { formatINR } from '@/lib/utils/formatters';
 import { Pagination } from '@/components/ui/Pagination';
 
-import type { SuperAdminOwnersTableProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperAdminOwners.types';
+import type { SuperadminOwnersDirectoryTableProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectory.types';
 
-export const SuperAdminOwnersTable: React.FC<SuperAdminOwnersTableProps> = ({
+export const SuperadminOwnersDirectoryTable: React.FC<SuperadminOwnersDirectoryTableProps> = ({
   owners,
   loading,
   currentPage,

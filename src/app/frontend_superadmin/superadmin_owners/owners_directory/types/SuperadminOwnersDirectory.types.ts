@@ -50,14 +50,14 @@ export interface Owner360Data {
 
 // Props Interfaces for Components
 
-export interface SuperAdminOwnersFiltersProps {
+export interface SuperadminOwnersDirectoryFiltersProps {
   statusFilter: OwnerStatus;
   setStatusFilter: (f: OwnerStatus) => void;
   search: string;
   setSearch: (s: string) => void;
 }
 
-export interface SuperAdminOwnersTableProps {
+export interface SuperadminOwnersDirectoryTableProps {
   owners: OwnerDirectoryItem[];
   loading: boolean;
   currentPage: number;

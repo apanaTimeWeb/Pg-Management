@@ -4,10 +4,10 @@
 
 import { useState, useEffect } from 'react';
 import { MOCK_OWNERS } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/mocks/superadmin_owners_directory_mock_owners';
-import { ITEMS_PER_PAGE } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/SuperAdminOwners.constants';
-import type { OwnerDirectoryItem, OwnerStatus } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperAdminOwners.types';
+import { ITEMS_PER_PAGE } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/SuperadminOwnersDirectory.constants';
+import type { OwnerDirectoryItem, OwnerStatus } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectory.types';
 
-export function SuperadminUseSuperAdminOwnersData() {
+export function useSuperadminOwnersDirectoryData() {
   const [owners] = useState<OwnerDirectoryItem[]>(MOCK_OWNERS as unknown as OwnerDirectoryItem[]);
   const [loading] = useState(false);
   const [search, setSearch] = useState('');

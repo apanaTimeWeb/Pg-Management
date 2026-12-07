@@ -1,13 +1,13 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the SuperAdminOwnersFilters component.
+// RESPONSIBILITY: Renders the SuperadminOwnersDirectoryFilters component.
 import React from 'react';
 import { Search } from 'lucide-react';
 
-import { SUPER_ADMIN_OWNERS_STATUS_FILTERS } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/SuperAdminOwners.constants';
+import { SUPER_ADMIN_OWNERS_STATUS_FILTERS } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/utils/SuperadminOwnersDirectory.constants';
 
-import type { SuperAdminOwnersFiltersProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperAdminOwners.types';
+import type { SuperadminOwnersDirectoryFiltersProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectory.types';
 
-export const SuperAdminOwnersFilters: React.FC<SuperAdminOwnersFiltersProps> = ({
+export const SuperadminOwnersDirectoryFilters: React.FC<SuperadminOwnersDirectoryFiltersProps> = ({
   statusFilter,
   setStatusFilter,
   search,

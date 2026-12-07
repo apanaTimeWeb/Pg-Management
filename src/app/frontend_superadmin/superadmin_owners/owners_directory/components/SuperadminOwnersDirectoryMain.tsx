@@ -10,7 +10,7 @@ import { SuperadminOwnersDirectoryPendingList } from '@/app/frontend_superadmin/
 import { SuperadminOwnersDirectoryCreatePreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryCreatePreview';
 import { SuperadminOwnersDirectoryPermissionsPreview } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/components/SuperadminOwnersDirectoryPermissionsPreview';
 
-export function SuperadminOwnerManagementMain() {
+export function SuperadminOwnersDirectoryMain() {
   const searchParams = useSearchParams();
   const tabQuery = searchParams?.get('tab');
   const [activeTab, setActiveTab] = useState(tabQuery || 'all');
