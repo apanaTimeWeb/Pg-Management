@@ -52,3 +52,42 @@ Source edits were identifier/path normalization and exact local reference replac
 Batch 3: remaining naming repairs; explicitly trace API and auth utility consumers, including known Owner consumers and role layout, before moving their paths. No speculative cross-role contract rewrite. Batch 4: module isolation and actual host contracts (22 missing canonical host-stub artifacts; no empty placeholders). Batch 5: source-level architecture/UI/UX repair and remaining qualification, strictness, accessibility, token and duplicate-workflow findings. Batch 6: cumulative static re-audit with explicit evidence and contract gaps. These are remaining work, not claims of completion.
 
 The user excluded runtime checks from acceptance for this handoff. Backend contracts, server authorization, tenant isolation and full standalone mockability remain unresolved; no fabricated endpoint or production-ready declaration.
+
+
+## Batch 3 — remaining filename normalization, delivered 2026-12-07
+
+Baseline: `3c6639739e1f6a70ec2c0e014c0e138dc18698ac`. Source checkpoint: `d6f649e103396cc1161176e6738c5382732eb00c` (tree `3887a431c722bbbb019eb883816d22a527ffcb3b`). Main read at `bd15096a36e02bb20152bee8239685d82102332f`; no main write. Runtime checks remain explicitly excluded by user. No new workflow, build, install, lint, compiler, browser, deployment or test execution.
+
+| Sub-batch | Work | Corrected filenames | Commit |
+|---|---|---:|---|
+| 3a | audit logs components, types, hook | 6 | ab4fc995393281e36377d325824ce960cb36b2a3 |
+| 3b | dashboard components, type, hook, constants | 7 | 8b1b541376ae68b7b4ffc9fec8461d64ca93ebd4 |
+| 3c | plan/subscription components, types, hooks | 8 | e50653c5480d5946ceebdf5069e1b353b379628c |
+| 3d | settings components, types, hooks | 7 | da5e3c6887114d50f470780bedc1fdd2123d95c7 |
+| 3e | helpdesk components, types, hooks, constants | 8 | d2e003608e5c32c846ebdb44d5a5fa7de153c18c |
+| 3f | owners directory components, types, hook, constants | 6 | e8d3bc557ed7cb600edb5f41f5796769cb730716 |
+| 3g | properties portfolio main | 1 | 1d0886ee08ca4ade554edbdfff47e2200e33d3ed |
+| 3h | login guard component and role layout reference | 1 | e93b8ae0e1f01995164217a58fa32139e8855f27 |
+| 3i | login API adapter and session/guard utilities | 3 | 8ed16c4d2a4623b1341ff73ed81dba6d0b5c9627 |
+| 3j | audit API adapter | 1 | ca881d1d4099c23cb4589d07fb2d847e07343d74 |
+| 3k | dashboard API adapter | 1 | aef71ae3ab318bfb8493977d937ac3a7901d31ce |
+| 3l | plans API adapter and existing Owner consumer import | 1 | 99ef1afa73123d3d837bf1a612adb50e29df423d |
+| 3m | owners API adapter and existing Owner consumer import | 1 | 4ef68a0a77e88a4472d5a43f790778f3e87c2dfe |
+| 3n | properties pricing adapter | 1 | 519c845382214d8d94951a7495c965eac748c8f5 |
+| 3o | settings API adapter | 1 | f1d7007618a330505877a8d2eb955cefba1e452d |
+| 3p | helpdesk API adapter | 1 | d6f649e103396cc1161176e6738c5382732eb00c |
+| **Total** | **Eight capabilities** | **54** | |
+
+### Measured static verification
+
+- Non-truncated recursive source trees compared: 54 old paths removed, 54 canonical paths added, 29 other paths modified (75 added/modified TypeScript or TSX paths, plus eight feature-map docs). These are path/identifier normalizations, not 54 feature deletions. Ten renamed files had identical blob SHAs. No application workflow or data behavior rewrite was intended or verified.
+- All 75 changed TypeScript/TSX paths read back from exact source commit in batches of 14/14/14/14/14/5. 161 literal absolute import occurrences resolved against case-sensitive physical paths; zero missing and zero literal relative occurrences in this scan. Ten cross-boundary import occurrences were observed: two existing cross-role Owner adapter consumers; seven existing role-layout host imports (including repeated type/value imports), and one existing route-host property onboarding configuration import. No new business dependency created by naming edits. This is not compiler symbol validation, dynamic-import coverage, or exhaustive dependency firewall certification.
+- Two outside-Superadmin files modified solely to maintain existing import paths: `src/app/frontend_owner/owner_lib/owner_api/owners/OwnerCreate.ts` and `src/app/frontend_owner/owner_lib/owner_api/owner_properties/OwnerCreate.ts`. Existing cross-role business dependencies are still violations requiring an approved architecture resolution; their behavior was not changed.
+- Ten candidate public/Owner/Login consumers were read; two known direct imports above were found and updated. Eleven targeted navigation, profile, owner-detail and root configuration sources checked after renames; no matching old identifiers in that targeted scan. Repository code-search returned an incomplete empty result; no claim of exhaustive inbound reference coverage across all unchanged files. Unchanged/dynamic consumers may still require additional static review.
+- Business filename candidate scan repeated with the same prefix pattern on all 26 capability folders: 83 original candidates → 29 repaired in Batches 1–2 → 54 repaired in Batch 3 → **0 remaining candidates under this exact prefix check**. All 26 capabilities retain 5–14 business files, physical routes, exact URL config names, documentation trios, and preview harnesses. 43 role-wide test files remain. Only four canonical host-stub artifacts exist.
+- All eight legacy API adapters now follow `superadmin_{capability}.api.ts` filename convention. Their existing exports and implementation logic are retained; these are legacy client adapters, not new or verified backend APIs. Auth utility path corrections do not establish server authentication.
+- No full naming/identifier/type-convention audit claimed beyond the measured filename prefix check. No full interaction, token, accessibility, MSW or portability acceptance.
+
+### Current disposition and next batch
+
+Batch 3 naming implementation and changed-path static checks delivered. Batches 1–3 complete within their stated work scope. Batch 4: host dependency isolation and evidence-backed standalone contracts (22 canonical host-stub artifacts missing; four present not complete proof). Batch 5: remaining static architecture, UI/UX, strictness, source qualification and security/contract findings. Batch 6: final cumulative static audit. G2/G4/G5, legacy browser storage and real server authorization remain unresolved. Do not fabricate contracts or assert full Phase 2 acceptance. Runtime remains deferred by explicit user scope.

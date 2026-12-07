@@ -93,3 +93,8 @@ Historical rows above are retained, not current size claims. At `496106bd8fc5f94
 ## Latest static-only handoff — 2026-12-07
 
 User explicitly excluded runtime/build checks. See [PHASE_2_STATIC_HANDOFF.md](./PHASE_2_STATIC_HANDOFF.md) for current source checkpoint, 26-row gate ledger, 25-file static checks, removal of the dedicated CI workflow, and all remaining static/contract findings. Historical counts and runtime evidence above are retained as history only. Static handoff delivered; full source/contract compliance is not certified.
+
+
+## Batch 3 naming checkpoint — 2026-12-07
+
+Source checkpoint `d6f649e103396cc1161176e6738c5382732eb00c`. The 54 outstanding filename prefix candidates were corrected; 83/83 baseline candidates now satisfy the measured filename prefix pattern. See [PHASE_2_BATCH_REPAIR_LEDGER.md](./PHASE_2_BATCH_REPAIR_LEDGER.md) for the exact commits and 75-file/161-import verification scope. Previous historical filename/path counts are superseded, but full inbound reference, standalone, backend, security, UI/UX and source compliance findings remain. Runtime excluded by user.
