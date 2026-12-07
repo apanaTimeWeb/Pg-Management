@@ -8,14 +8,18 @@ export function resolveSuperadminSourceView(params: SuperadminSourceSearchParams
   return { workspace, tab };
 }
 
-// Extracted workflows retain their existing destination and all non-tab query values.
-export function superadminExtractedWorkflowHref(destination: string, params: SuperadminSourceSearchParams): string {
+// Domain aliases preserve all query values; extracted workflows consume only the tab selector.
+export function superadminSourceRouteHref(destination: string, params: SuperadminSourceSearchParams, omitTab = false): string {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
-    if (key === 'tab') continue;
+    if (omitTab && key === 'tab') continue;
     if (Array.isArray(value)) value.forEach(item => query.append(key, item));
     else if (value !== undefined) query.set(key, value);
   }
   const suffix = query.toString();
   return destination + (suffix ? '?' + suffix : '');
+}
+
+export function superadminExtractedWorkflowHref(destination: string, params: SuperadminSourceSearchParams): string {
+  return superadminSourceRouteHref(destination, params, true);
 }

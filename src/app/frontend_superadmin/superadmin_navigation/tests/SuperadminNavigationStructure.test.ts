@@ -38,7 +38,7 @@ describe('Superadmin canonical role structure', () => {
       const source=readFileSync(file,'utf8');
       for(const match of source.matchAll(/(?:from\s+|import\s+)['"]@\/app\/frontend_superadmin\/([^'"]+)['"]/g)) {
         const target=join(root,match[1] ?? '');
-        if(!['','.ts','.tsx','.json','.css'].some(ext=>existsSync(target+ext))) missing.push(file+' -> '+target);
+        if(!['','.ts','.tsx','.d.ts','.json','.css'].some(ext=>existsSync(target+ext))) missing.push(file+' -> '+target);
       }
     }
     expect(missing).toEqual([]);

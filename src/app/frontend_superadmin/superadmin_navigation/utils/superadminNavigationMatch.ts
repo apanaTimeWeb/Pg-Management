@@ -7,5 +7,11 @@ export function superadminNavigationLinkMatches(pathname: string, search: URLSea
   if (!superadminNavigationPathMatches(pathname, href)) return false;
   const query = href.split('?')[1];
   if (!query) return true;
-  return Array.from(new URLSearchParams(query)).every(([key, value]) => search.get(key) === value);
+  const expected = new URLSearchParams(query);
+  // Repeated scalar selectors are ambiguous; archived views are not active business tabs.
+  if (search.getAll('view').length > 1 || search.get('view') === 'records') return false;
+  return Array.from(expected).every(([key, value]) => {
+    const actual = search.getAll(key);
+    return actual.length === 1 && actual[0] === value;
+  });
 }
