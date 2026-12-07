@@ -1,3 +1,5 @@
-// Preview uses React, lucide-react and module-local source only.
-// No external host imports or confirmed transport contract. Standalone live-service verification remains open.
-export {};
+// Optional preview stage from the existing local stage type. Not a scan or merge API.
+import type { SuperadminDataGovernanceDuplicatesStage } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_duplicates/types/SuperadminDataGovernanceDuplicates.types';
+export interface SuperadminDataGovernanceDuplicatesPreviewInput {
+  initialStage?: SuperadminDataGovernanceDuplicatesStage;
+}

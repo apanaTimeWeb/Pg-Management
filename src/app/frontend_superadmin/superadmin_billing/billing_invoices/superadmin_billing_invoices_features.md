@@ -76,3 +76,8 @@ Phase 2 source extraction checkpoint. NOT release-ready.
 ## Phase 2 remaining repair checkpoint
 
 Local preview harness and bootstrap authored under `tests/harness/`; `contracts/host-stubs.d.ts` records no external application-host services consumed by the isolated preview. The host route wrapper, if present, is not the standalone entry. No invented MSW endpoints. Preview test authored; execution and standalone compilation remain NOT_VERIFIED. G4 live-service mock parity and G5 backend lifecycle alignment remain open.
+
+
+### Batch 5 typed presentation boundary
+
+The screen consumes `SuperadminBillingInvoicesPreviewInput` from `contracts/host-stubs.d.ts`, based on the existing local record type. Omitted records retain the fixture; explicit empty arrays remain empty. No new financial API, authorization or persistence contract is asserted.

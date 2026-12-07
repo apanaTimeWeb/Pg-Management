@@ -1,4 +1,5 @@
-// Standalone preview source consumes React, lucide-react and module-local files only.
-// No external application-host service is imported by this preview. No fake API or ambient any.
-// Actual financial service contract is missing; this declaration does not establish production portability.
-export {};
+// Actual display-fixture contract; no financial API or authorization assertion.
+import type { SuperadminBillingInvoicesRecord } from '@/app/frontend_superadmin/superadmin_billing/billing_invoices/types/SuperadminBillingInvoices.types';
+export interface SuperadminBillingInvoicesPreviewInput {
+  records?: readonly SuperadminBillingInvoicesRecord[];
+}
