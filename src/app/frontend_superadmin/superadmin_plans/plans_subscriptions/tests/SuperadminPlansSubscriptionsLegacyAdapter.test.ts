@@ -45,3 +45,18 @@ it('distinguishes a persisted local update from a subsequent audit write failure
     expect(insert).toHaveBeenCalledTimes(1);
   } finally { read.mockRestore(); update.mockRestore(); insert.mockRestore(); }
 });
+
+
+it('blocks all legacy business storage operations in production before storage access', () => {
+  vi.stubEnv('NODE_ENV', 'production');
+  const read = vi.spyOn(db, 'getAll');
+  const write = vi.spyOn(Storage.prototype, 'setItem');
+  const storageRead = vi.spyOn(Storage.prototype, 'getItem');
+  try {
+    expect(() => plansApi.listPlans()).toThrow('Local demonstration storage is unavailable.');
+    expect(() => plansApi.updatePlan('demo',{price:999})).toThrow('Local demonstration storage is unavailable.');
+    expect(read).not.toHaveBeenCalled();
+    expect(storageRead).not.toHaveBeenCalled();
+    expect(write).not.toHaveBeenCalled();
+  } finally { read.mockRestore(); storageRead.mockRestore(); write.mockRestore(); vi.unstubAllEnvs(); }
+});

@@ -49,3 +49,20 @@ describe('legacy owner-request input preservation', () => {
     } finally { insert.mockRestore(); }
   });
 });
+
+
+it('blocks all legacy business storage operations in production before storage access', () => {
+  vi.stubEnv('NODE_ENV', 'production');
+  const read = vi.spyOn(db, 'getAll');
+  const write = vi.spyOn(Storage.prototype, 'setItem');
+  const storageRead = vi.spyOn(Storage.prototype, 'getItem');
+  try {
+    expect(() => ownerRequestsApi.create({name:'Demo',businessName:'Demo',email:'demo@example.test',phone:'9999999999',city:'Demo',pgCount:1,bedCount:1})).toThrow('Local demonstration storage is unavailable.');
+    expect(() => ownerRequestsApi.list()).toThrow('Local demonstration storage is unavailable.');
+    expect(() => ownerRequestsApi.getById('demo')).toThrow('Local demonstration storage is unavailable.');
+    expect(() => ownerRequestsApi.updateStatus('demo','Approved')).toThrow('Local demonstration storage is unavailable.');
+    expect(read).not.toHaveBeenCalled();
+    expect(storageRead).not.toHaveBeenCalled();
+    expect(write).not.toHaveBeenCalled();
+  } finally { read.mockRestore(); storageRead.mockRestore(); write.mockRestore(); vi.unstubAllEnvs(); }
+});

@@ -23,8 +23,16 @@ export interface OwnerRequest extends BaseEntity {
 // Existing browser demonstration adapter only. Not a server-authorized request service.
 export type OwnerRequestInput = Pick<OwnerRequest, 'name' | 'businessName' | 'email' | 'phone' | 'city' | 'pgCount' | 'bedCount' | 'planId' | 'gst' | 'message'>;
 
+// Development/test compatibility only. No browser business storage in production or server rendering.
+function assertOwnerRequestDemoStorageAvailable(): void {
+  if ((process.env.NODE_ENV !== 'development' && process.env.NODE_ENV !== 'test') || typeof window === 'undefined') {
+    throw new Error('Local demonstration storage is unavailable. A verified server service is required.');
+  }
+}
+
 export const ownerRequestsApi = {
   create(input: OwnerRequestInput) {
+    assertOwnerRequestDemoStorageAvailable();
     const parsed = superadminOwnersDirectoryLegacyRequestSchema.safeParse(input);
     if (!parsed.success) throw new Error('Invalid local owner request.');
     const data = parsed.data;
@@ -52,16 +60,19 @@ export const ownerRequestsApi = {
   },
   
   list() {
+    assertOwnerRequestDemoStorageAvailable();
     return db.query<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, r => !r.isDeleted)
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   },
   
   getById(id: string) {
+    assertOwnerRequestDemoStorageAvailable();
     const record = db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id);
     return record && !record.isDeleted ? record : null;
   },
   
   updateStatus(id: string, status: 'Approved' | 'Rejected' | 'Hold', reason?: string) {
+    assertOwnerRequestDemoStorageAvailable();
     if (status !== 'Approved' && status !== 'Rejected' && status !== 'Hold') throw new Error('Invalid owner request status.');
     if (reason !== undefined && typeof reason !== 'string') throw new Error('Invalid owner request reason.');
     const current = db.getById<OwnerRequest>(STORAGE_KEYS.OWNER_REQUESTS, id);

@@ -18,11 +18,12 @@ export default function SuperAdminLayout({ children }: { children: ReactNode }) 
   const queryClient = useQueryClient();
   const { session } = useSuperadminLoginAuthenticationSession();
   const identity = useMemo<SuperadminProfileIdentity>(() => session?.role === 'superadmin' ? { name: session.name, email: session.email } : null, [session]);
-  const scope = session?.role === 'superadmin' ? JSON.stringify(session) : 'signed-out';
+  // Use opaque identity/role and required-password-change state, not names or email, as the cache lifetime key.
+  const scope = session?.role === 'superadmin' ? JSON.stringify([session.id, session.role, session.mustChangePassword === true]) : 'signed-out';
   return <SuperadminLoginAuthenticationGuard dashboardHref={SUPERADMIN_DASHBOARD_OVERVIEW_ROUTES.screen}>
-    <SuperadminSessionQueryBoundary scope={scope}>
+    {identity ? <SuperadminSessionQueryBoundary scope={scope}>
       <SuperadminRoleContent identity={identity} onLogout={() => { clearSession(); queryClient.clear(); window.location.href = '/'; }}>{children}</SuperadminRoleContent>
-    </SuperadminSessionQueryBoundary>
+    </SuperadminSessionQueryBoundary> : <SuperadminI18nProvider>{children}</SuperadminI18nProvider>}
   </SuperadminLoginAuthenticationGuard>;
 }
 

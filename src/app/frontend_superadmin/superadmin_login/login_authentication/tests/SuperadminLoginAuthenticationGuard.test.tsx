@@ -44,3 +44,15 @@ describe('local demonstration visibility guard', () => {
     } finally { remove.mockRestore(); }
   });
 });
+
+
+it('never mounts the production workspace or redirects using a stored demonstration session', () => {
+  setSession(demo);
+  vi.stubEnv('NODE_ENV','production');
+  try {
+    render(<SuperadminLoginAuthenticationGuard dashboardHref="/frontend_superadmin/superadmin_dashboard/dashboard_overview"><p>Protected preview</p></SuperadminLoginAuthenticationGuard>);
+    expect(screen.getByRole('heading',{name:'Superadmin access unavailable'})).toBeTruthy();
+    expect(screen.queryByText('Protected preview')).toBeNull();
+    expect(replace).not.toHaveBeenCalled();
+  } finally { vi.unstubAllEnvs(); }
+});

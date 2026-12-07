@@ -6,6 +6,11 @@ import { STORAGE_KEYS } from '@/lib/storage/keys';
 const SESSION_KEY = STORAGE_KEYS.CURRENT_SESSION;
 const SESSION_CHANGE_EVENT = 'spg:superadmin-demonstration-session-change';
 
+/** Build-mode containment only; never a server authorization boundary. */
+export function isSuperadminLoginDemonstrationEnabled(): boolean {
+  return process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test';
+}
+
 // Keep role-specific scope claims out of both old stored and new Superadmin snapshots.
 function minimizeSuperadminSession(session: SessionUser): SessionUser {
   if (session.role !== 'superadmin') return session;
@@ -24,8 +29,11 @@ export function parseSuperadminLoginAuthenticationSession(raw: string | null): S
 
 // Primitive snapshot keeps external-store subscriptions stable between changes.
 export function getSessionSnapshot(): string | null {
-  if (typeof window === 'undefined') return null;
-  try { return window.localStorage.getItem(SESSION_KEY); }
+  if (!isSuperadminLoginDemonstrationEnabled() || typeof window === 'undefined') return null;
+  try {
+    const session = parseSuperadminLoginAuthenticationSession(window.localStorage.getItem(SESSION_KEY));
+    return session ? JSON.stringify(session) : null;
+  }
   catch { return null; }
 }
 
@@ -34,7 +42,7 @@ export function getSession(): SessionUser | null {
 }
 
 export function subscribeToSessionChanges(listener: () => void): () => void {
-  if (typeof window === 'undefined') return () => undefined;
+  if (!isSuperadminLoginDemonstrationEnabled() || typeof window === 'undefined') return () => undefined;
   const onStorage = (event: StorageEvent) => {
     if (event.key === SESSION_KEY || event.key === null) listener();
   };
@@ -49,9 +57,9 @@ export function subscribeToSessionChanges(listener: () => void): () => void {
 }
 
 export function setSession(user: SessionUser) {
-  if (typeof window === 'undefined') return;
+  if (!isSuperadminLoginDemonstrationEnabled() || typeof window === 'undefined') throw new Error('Local demonstration sign-in is unavailable. A verified server service is required.');
   const parsed = superadminLoginAuthenticationSessionSchema.safeParse(user);
-  if (!parsed.success) throw new Error('Invalid demonstration session.');
+  if (!parsed.success || parsed.data.role !== 'superadmin') throw new Error('Invalid demonstration session.');
   const session = minimizeSuperadminSession(parsed.data);
   window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
   window.dispatchEvent(new Event(SESSION_CHANGE_EVENT));

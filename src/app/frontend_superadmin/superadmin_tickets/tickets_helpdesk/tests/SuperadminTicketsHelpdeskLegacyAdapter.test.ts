@@ -40,3 +40,19 @@ describe('legacy ticket adapter validation', () => {
     } finally { insert.mockRestore(); }
   });
 });
+
+
+it('blocks all legacy business storage operations in production before storage access', () => {
+  vi.stubEnv('NODE_ENV', 'production');
+  const read = vi.spyOn(db, 'getAll');
+  const write = vi.spyOn(Storage.prototype, 'setItem');
+  const storageRead = vi.spyOn(Storage.prototype, 'getItem');
+  try {
+    expect(() => ticketsApi.listTickets()).toThrow('Local demonstration storage is unavailable.');
+    expect(() => ticketsApi.createTicketOnBehalf({ownerId:'demo',title:'Demo',description:'Demo',priority:'Low'})).toThrow('Local demonstration storage is unavailable.');
+    expect(() => ticketsApi.updateTicketStatus('demo','Resolved')).toThrow('Local demonstration storage is unavailable.');
+    expect(read).not.toHaveBeenCalled();
+    expect(storageRead).not.toHaveBeenCalled();
+    expect(write).not.toHaveBeenCalled();
+  } finally { read.mockRestore(); storageRead.mockRestore(); write.mockRestore(); vi.unstubAllEnvs(); }
+});

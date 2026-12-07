@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { clearSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminLoginAuthenticationSession';
+import { clearSession, isSuperadminLoginDemonstrationEnabled } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminLoginAuthenticationSession';
 import { useSuperadminLoginAuthenticationSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/hooks/useSuperadminLoginAuthenticationSession';
 import { SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES } from '@/app/frontend_superadmin/superadmin_login/login_authentication/config/superadmin_login_authentication.url_config';
 
@@ -15,13 +15,17 @@ export function SuperadminLoginAuthenticationGuard({ children, dashboardHref }: 
   const isLogin = pathname === SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES.root || pathname.startsWith(SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES.root + '/');
   const isSuperadmin = session?.role === 'superadmin';
   const passwordChangeRequired = isSuperadmin && session?.mustChangePassword === true;
-  const redirectTo = !ready || passwordChangeRequired ? null
+  const demonstrationEnabled = isSuperadminLoginDemonstrationEnabled();
+  const redirectTo = !demonstrationEnabled || !ready || passwordChangeRequired ? null
     : !isSuperadmin && !isLogin ? SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES.screen
     : isSuperadmin && isLogin ? dashboardHref : null;
 
   useEffect(() => {
     if (redirectTo) router.replace(redirectTo);
   }, [redirectTo, router]);
+
+  // Production may not mount a privileged workspace from an unverified browser identity.
+  if (!demonstrationEnabled) return <div className="flex min-h-screen items-center justify-center bg-page p-6 text-text-primary"><section className="w-full max-w-md rounded-lg border border-border bg-card p-6"><h1 className="text-xl font-semibold">Superadmin access unavailable</h1><p role="status" className="my-4 text-text-secondary">Production sign-in is unavailable until a verified authentication service is connected. Local demonstration credentials cannot grant access.</p><a href="/" className="inline-flex min-h-11 items-center rounded-md border border-border px-4">Return to home</a></section></div>;
 
   // Never retain a previous allowed-route decision after a session change.
   if (!ready || redirectTo) return <div role="status" className="flex min-h-screen items-center justify-center bg-page text-text-primary">Checking session…</div>;

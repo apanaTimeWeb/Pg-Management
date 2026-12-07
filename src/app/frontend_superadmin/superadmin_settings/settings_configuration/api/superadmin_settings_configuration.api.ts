@@ -29,8 +29,16 @@ export class SuperadminSettingsLocalAuditWriteError extends Error {
   }
 }
 
+// Development/test compatibility only. No browser business storage in production or server rendering.
+function assertSettingsDemoStorageAvailable(): void {
+  if ((process.env.NODE_ENV !== 'development' && process.env.NODE_ENV !== 'test') || typeof window === 'undefined') {
+    throw new Error('Local demonstration storage is unavailable. A verified server service is required.');
+  }
+}
+
 export const settingsApi = {
   getSettings(): PlatformSettings {
+    assertSettingsDemoStorageAvailable();
     const records = db.getAll<PlatformSettings>(SETTINGS_STORAGE_KEY);
     const first = records.find(record => !record.isDeleted);
     if (first) return first;
@@ -56,6 +64,7 @@ export const settingsApi = {
   },
   
   updateSettings(data: Partial<PlatformSettings>) {
+    assertSettingsDemoStorageAvailable();
     const parsed = superadminSettingsConfigurationLegacyDraftSchema.partial().strict().safeParse(data);
     if (!parsed.success || Object.keys(parsed.data).length === 0 || Object.values(parsed.data).some(value => value === undefined)) throw new Error('Invalid local settings update.');
     const current = this.getSettings();

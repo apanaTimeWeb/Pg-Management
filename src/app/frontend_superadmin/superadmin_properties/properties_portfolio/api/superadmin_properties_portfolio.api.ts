@@ -6,12 +6,21 @@ import { superadminPropertiesPortfolioPricingDraftSchema } from '@/app/frontend_
 
 import type { PricingRule } from '@/lib/types/contract';
 
+// Development/test compatibility only. No browser business storage in production or server rendering.
+function assertPricingDemoStorageAvailable(): void {
+  if ((process.env.NODE_ENV !== 'development' && process.env.NODE_ENV !== 'test') || typeof window === 'undefined') {
+    throw new Error('Local demonstration storage is unavailable. A verified server service is required.');
+  }
+}
+
 export const pricingApi = {
   listByProperty: (propertyId: string): PricingRule[] => {
+    assertPricingDemoStorageAvailable();
     return db.getAll<PricingRule>(STORAGE_KEYS.PRICING_RULES).filter(r => r.propertyId === propertyId && !r?.isDeleted);
   },
 
   create: (data: Pick<PricingRule, 'propertyId' | 'name' | 'startMonth' | 'endMonth' | 'adjustmentType' | 'adjustmentValue'>, actorId: string): PricingRule => {
+    assertPricingDemoStorageAvailable();
     const parsed = superadminPropertiesPortfolioPricingDraftSchema.safeParse(data);
     if (!parsed.success || typeof actorId !== 'string' || !actorId.trim()) throw new Error('Invalid local pricing rule.');
     const newRule: PricingRule = {
@@ -28,6 +37,7 @@ export const pricingApi = {
   },
 
   delete: (id: string, actorId: string) => {
+    assertPricingDemoStorageAvailable();
     if (typeof actorId !== 'string' || !actorId.trim()) throw new Error('Invalid local pricing actor.');
     const current = db.getById<PricingRule>(STORAGE_KEYS.PRICING_RULES, id);
     if (!current || current.isDeleted) throw new Error('Pricing rule not found.');

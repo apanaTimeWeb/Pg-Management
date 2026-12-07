@@ -33,8 +33,16 @@ export class SuperadminPlansLocalAuditWriteError extends Error {
   }
 }
 
+// Development/test compatibility only. No browser business storage in production or server rendering.
+function assertPlanDemoStorageAvailable(): void {
+  if ((process.env.NODE_ENV !== 'development' && process.env.NODE_ENV !== 'test') || typeof window === 'undefined') {
+    throw new Error('Local demonstration storage is unavailable. A verified server service is required.');
+  }
+}
+
 export const plansApi = {
   listPlans(): Plan[] {
+    assertPlanDemoStorageAvailable();
     const records = db.getAll<Plan>(STORAGE_KEYS.PLANS);
     if (records.length === 0) {
       // Seed them
@@ -45,6 +53,7 @@ export const plansApi = {
   },
   
   updatePlan(id: string, data: Partial<Plan>) {
+    assertPlanDemoStorageAvailable();
     // Only the existing editable price/limit fields may cross this demonstration boundary.
     const parsed = superadminPlansSubscriptionsLegacyDraftSchema.partial().strict().safeParse(data);
     if (!parsed.success || Object.keys(parsed.data).length === 0 || Object.values(parsed.data).some(value => value === undefined)) throw new Error('Invalid local plan update.');

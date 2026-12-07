@@ -14,8 +14,16 @@ export interface AuditLog extends BaseEntity {
   meta?: unknown;
 }
 
+// Development/test compatibility only. No browser business storage in production or server rendering.
+function assertAuditDemoStorageAvailable(): void {
+  if ((process.env.NODE_ENV !== 'development' && process.env.NODE_ENV !== 'test') || typeof window === 'undefined') {
+    throw new Error('Local demonstration storage is unavailable. A verified server service is required.');
+  }
+}
+
 export const auditApi = {
   write(input: Pick<AuditLog, 'actorId' | 'actorRole' | 'action' | 'entity' | 'entityId' | 'meta'>) {
+    assertAuditDemoStorageAvailable();
     const parsed = superadminAuditLogsLegacyWriteSchema.safeParse(input);
     if (!parsed.success) throw new Error('Invalid local audit record.');
     const params = parsed.data;
@@ -38,6 +46,7 @@ export const auditApi = {
   },
   
   getAll() {
+    assertAuditDemoStorageAvailable();
     return db.getAll<AuditLog>(STORAGE_KEYS.AUDIT_LOGS).filter(record => !record.isDeleted);
   }
 };

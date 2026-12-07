@@ -28,3 +28,19 @@ describe('legacy pricing adapter boundary', () => {
     } finally { read.mockRestore(); update.mockRestore(); }
   });
 });
+
+
+it('blocks all legacy business storage operations in production before storage access', () => {
+  vi.stubEnv('NODE_ENV', 'production');
+  const read = vi.spyOn(db, 'getAll');
+  const write = vi.spyOn(Storage.prototype, 'setItem');
+  const storageRead = vi.spyOn(Storage.prototype, 'getItem');
+  try {
+    expect(() => pricingApi.listByProperty('demo')).toThrow('Local demonstration storage is unavailable.');
+    expect(() => pricingApi.create({propertyId:'demo',name:'Demo',startMonth:1,endMonth:2,adjustmentType:'fixed',adjustmentValue:1},'demo')).toThrow('Local demonstration storage is unavailable.');
+    expect(() => pricingApi.delete('demo','demo')).toThrow('Local demonstration storage is unavailable.');
+    expect(read).not.toHaveBeenCalled();
+    expect(storageRead).not.toHaveBeenCalled();
+    expect(write).not.toHaveBeenCalled();
+  } finally { read.mockRestore(); storageRead.mockRestore(); write.mockRestore(); vi.unstubAllEnvs(); }
+});

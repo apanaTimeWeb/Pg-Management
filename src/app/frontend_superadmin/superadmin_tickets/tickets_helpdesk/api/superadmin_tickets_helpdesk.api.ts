@@ -18,8 +18,16 @@ export interface Ticket {
   [key: string]: unknown;
 }
 
+// Development/test compatibility only. No browser business storage in production or server rendering.
+function assertTicketDemoStorageAvailable(): void {
+  if ((process.env.NODE_ENV !== 'development' && process.env.NODE_ENV !== 'test') || typeof window === 'undefined') {
+    throw new Error('Local demonstration storage is unavailable. A verified server service is required.');
+  }
+}
+
 export const ticketsApi = {
   listTickets() {
+    assertTicketDemoStorageAvailable();
     let SuperadminTickets = db.getAll<Ticket>(STORAGE_KEYS.TICKETS);
     if (SuperadminTickets.length === 0) {
       // Seed dummy SuperadminTickets
@@ -34,6 +42,7 @@ export const ticketsApi = {
   },
   
   createTicketOnBehalf(data: { ownerId: string, title: string, description: string, priority: string }) {
+    assertTicketDemoStorageAvailable();
     // Direct callers must pass the same source-backed draft validation as the form.
     const parsed = superadminTicketsHelpdeskLegacyDraftSchema.safeParse(data);
     if (!parsed.success) {
@@ -61,6 +70,7 @@ export const ticketsApi = {
   },
   
   updateTicketStatus(id: string, status: string) {
+    assertTicketDemoStorageAvailable();
     if (status !== 'Open' && status !== 'In Progress' && status !== 'Resolved') throw new Error('Invalid ticket status.');
     const current = db.getById<Ticket>(STORAGE_KEYS.TICKETS, id);
     if (!current || current.isDeleted) throw new Error('Ticket not found.');
