@@ -82,3 +82,8 @@ G1 = physical distinct route present (not complete navigation/interaction verifi
 ## Final disposition
 
 Static continuation delivered and independently inspectable on review branch. G3 count, physical folder depth, documentation/config/harness presence and changed-file import check PASS within defined scope. G1 physical routes PASS; G2 remains provisional; G4 partial; G5 CONTRACT_MISSING. Runtime tests, build and deployment DEFERRED_BY_USER_SCOPE, not acceptance failures for this static-only handoff. Full architecture compliance is not certified because the remaining source/contract issues above are substantive. No release freeze, main merge or unconditional Phase 3 approval.
+
+
+## Bounded batch continuation
+
+See [PHASE_2_BATCH_REPAIR_LEDGER.md](./PHASE_2_BATCH_REPAIR_LEDGER.md) for the latest 29/83 legacy filename repairs, exact commits, 50-file static readback and 54 remaining naming candidates. All earlier findings remain unless explicitly resolved. Runtime remains excluded by user scope.
