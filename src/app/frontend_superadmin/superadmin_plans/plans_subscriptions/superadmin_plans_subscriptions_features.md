@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Subscription plans is part of the Superadmin role. Existing UI evidence: Pricing plans; active subscriptions; feature access; renewal workflows. Existing local plan adapter; entitlements and billing contracts not verified. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `api/SuperadminPlans.ts`
+- `api/superadmin_plans_subscriptions.api.ts`
 - `components/SuperadminPlansSubscriptionsCard.tsx`
 - `components/SuperadminPlansSubscriptionsEditModal.tsx`
 - `components/SuperadminPlansSubscriptionsGrid.tsx`
@@ -50,7 +50,7 @@ Domain entry: `/frontend_superadmin/superadmin_plans`. Canonical route: `/fronte
 
 ## 4. API Contract & UI Data Requirements
 
-Canonical route contract: `config/superadmin_plans_subscriptions.url_config.ts`. Existing local adapter files: `api/SuperadminPlans.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
+Canonical route contract: `config/superadmin_plans_subscriptions.url_config.ts`. Existing local adapter files: `api/superadmin_plans_subscriptions.api.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
 
 ## 5. Query Key Registry & Server State
 

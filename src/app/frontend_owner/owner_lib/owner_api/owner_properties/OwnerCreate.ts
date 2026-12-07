@@ -2,7 +2,7 @@
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
-import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/SuperadminPlans';
+import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
 import { listByOwner } from '@/app/frontend_owner/owner_lib/owner_api/owner_properties/OwnerRead';
 
 import type { Property } from '@/app/frontend_owner/owner_lib/owner_api/owner_properties/OwnerTypes';

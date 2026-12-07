@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 
-import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/SuperadminPlans';
+import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
 
 import type { SuperadminPlansSubscriptionsPlan } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/types/SuperadminPlansSubscriptions.types';
 
