@@ -11,7 +11,7 @@ import { SuperadminDataGovernanceRecordsExportPanel } from '@/app/frontend_super
 
 import {SuperadminDataGovernanceRecordsViews} from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/constants/SuperadminDataGovernanceRecordsViews';
 import type { SuperadminDataGovernanceRecordsNavigation } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/contracts/SuperadminDataGovernanceRecordsNavigation';
-export function SuperadminDataManagementMain({ navigation }: { navigation: SuperadminDataGovernanceRecordsNavigation }) {
+export function SuperadminDataGovernanceRecordsMain({ navigation }: { navigation: SuperadminDataGovernanceRecordsNavigation }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tabQuery = searchParams.get('tab');

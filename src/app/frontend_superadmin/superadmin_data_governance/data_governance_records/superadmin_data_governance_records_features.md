@@ -16,7 +16,7 @@ portability_score: "NOT_VERIFIED/8"
 Data governance is part of the Superadmin role. Existing UI evidence: Import data; export data; duplicate detection and review. Existing duplicate workflow and import/export controls require verified server contracts. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `components/SuperadminDataManagementMain.tsx`
+- `components/SuperadminDataGovernanceRecordsMain.tsx`
 - `config/superadmin_data_governance_records.url_config.ts`
 - `page.tsx`
 
@@ -26,7 +26,7 @@ Route: `/frontend_superadmin/superadmin_data_governance/data_governance_records`
 
 Observed capabilities: Import data; export data; duplicate detection and review
 
-- `components/SuperadminDataManagementMain.tsx`
+- `components/SuperadminDataGovernanceRecordsMain.tsx`
 Status: NOT_VERIFIED for end-to-end operation.
 
 ## 3. Navigation Contract & User Flows
