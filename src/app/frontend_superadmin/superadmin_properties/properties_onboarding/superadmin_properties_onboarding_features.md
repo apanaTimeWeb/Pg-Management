@@ -81,3 +81,8 @@ Local preview harness and bootstrap authored under `tests/harness/`; `contracts/
 ### Batch 5 typed presentation boundary
 
 The existing cancel callback is now declared in `contracts/host-stubs.d.ts` and consumed by the screen. Route host and standalone harness provide the same callback shape. No property creation or activation contract is invented.
+
+
+### Batch 5 organization draft validation and accessible preview
+
+Zod validates the only source-required field, PG Name; blank or whitespace names cannot advance. All source draft fields remain local and editable. Labels, error association, responsive stepper and draft review were repaired. Steps 2–5 explicitly disclose unavailable contracts and are not marked completed. No unverified fields, license restrictions, provisioning, uploads or save behavior were invented. Tests authored, not executed; the local draft hook is retained rather than claiming RHF migration or live transport parity.

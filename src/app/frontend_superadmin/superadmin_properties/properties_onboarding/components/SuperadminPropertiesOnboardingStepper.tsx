@@ -1,8 +1,8 @@
 'use client';
 import { CheckCircle } from 'lucide-react';
 import type {SuperadminPropertiesOnboardingStep} from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/SuperadminPropertiesOnboarding.types';
-export function SuperadminPropertiesOnboardingStepper({formStep}:{formStep:SuperadminPropertiesOnboardingStep}){return (<div className="w-full flex items-center justify-between relative px-4 mt-2">
-           <div className="absolute top-[15px] left-[50px] right-[50px] h-0.5 bg-border/50 -z-10"></div>
+export function SuperadminPropertiesOnboardingStepper({formStep}:{formStep:SuperadminPropertiesOnboardingStep}){return (<div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 relative mt-2" role="list" aria-label="Onboarding preview steps">
+           <div className="hidden lg:block absolute top-[15px] left-[50px] right-[50px] h-0.5 bg-border/50 -z-10"></div>
            {[
              { num: 1, title: 'Organization Info' },
              { num: 2, title: 'Business Details' },
@@ -11,12 +11,12 @@ export function SuperadminPropertiesOnboardingStepper({formStep}:{formStep:Super
              { num: 5, title: 'Documents Upload' },
              { num: 6, title: 'Final Review' },
            ].map((s) => (
-              <div key={s.num} className="flex flex-col items-center gap-2 relative z-10 w-28">
+              <div key={s.num} role="listitem" aria-current={formStep === s.num ? "step" : undefined} className="flex flex-col items-center gap-2 relative z-10 min-w-0">
                  <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-card ${
-                   formStep > s.num ? 'bg-success text-white' : 
+                   formStep > s.num && s.num === 1 ? 'bg-success-bg text-success' : 
                    formStep === s.num ? 'bg-theme-primary text-white ring-4 ring-theme-primary/20' : 'bg-bg-page border border-border/50 text-secondary'
                  }`}>
-                    {formStep > s.num ? <CheckCircle className="w-4 h-4"/> : s.num}
+                    {formStep > s.num && s.num === 1 ? <CheckCircle className="w-4 h-4"/> : s.num}
                  </div>
                  <span className={`font-bold text-xs text-center leading-tight ${formStep === s.num ? 'text-primary' : 'text-secondary'}`}>{s.title}</span>
               </div>
