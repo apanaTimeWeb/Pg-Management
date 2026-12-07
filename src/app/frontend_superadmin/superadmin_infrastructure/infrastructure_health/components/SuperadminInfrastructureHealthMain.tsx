@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import type { SuperadminInfrastructureHealthHostInput } from '@/app/frontend_superadmin/superadmin_infrastructure/infrastructure_health/contracts/host-stubs';
 import { Activity, AlertTriangle, Bug, Settings, Server, CheckCircle2, Clock, Trash2, Power, Eye, CheckCircle, XCircle, Search, Filter } from 'lucide-react';
 
 import { SuperadminInfrastructureHealthHealthPanel } from '@/app/frontend_superadmin/superadmin_infrastructure/infrastructure_health/components/SuperadminInfrastructureHealthHealthPanel';
@@ -10,9 +10,7 @@ import { SuperadminInfrastructureHealthLogsPanel } from '@/app/frontend_superadm
 import { SuperadminInfrastructureHealthJobsPanel } from '@/app/frontend_superadmin/superadmin_infrastructure/infrastructure_health/components/SuperadminInfrastructureHealthJobsPanel';
 import { SuperadminInfrastructureHealthMaintenancePanel } from '@/app/frontend_superadmin/superadmin_infrastructure/infrastructure_health/components/SuperadminInfrastructureHealthMaintenancePanel';
 
-export function SuperadminInfrastructureHealthMain() {
-  const searchParams = useSearchParams();
-  const tabQuery = searchParams.get('tab');
+export function SuperadminInfrastructureHealthMain({ tab: tabQuery }: SuperadminInfrastructureHealthHostInput = {}) {
   const [activeTab, setActiveTab] = useState(tabQuery || 'health');
 
   useEffect(() => {
