@@ -1,13 +1,34 @@
 'use client';
-import type {SuperadminPropertiesOnboardingOrganizationDraft} from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/SuperadminPropertiesOnboarding.types';
-export function SuperadminPropertiesOnboardingOrganizationForm({draft,onChange,nameError}:{draft:SuperadminPropertiesOnboardingOrganizationDraft;onChange:(field:keyof SuperadminPropertiesOnboardingOrganizationDraft,value:string)=>void;nameError:string|null}){return (                 <>
-                   <h3 className="font-black text-lg text-primary mb-4">Organization Information</h3>
-                   <div className="flex flex-col gap-6">
-                     <div className="space-y-2"><label htmlFor="superadmin-onboarding-name" className="text-xs font-bold text-secondary uppercase">PG Name *</label><input value={draft.name} onChange={event=>onChange('name',event.target.value)} id="superadmin-onboarding-name" aria-label="name" aria-required="true" aria-invalid={Boolean(nameError)} aria-describedby={nameError ? "superadmin-onboarding-name-error" : undefined} required type="text" className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary" placeholder="e.g. Royal Residency"/>{nameError && <p id="superadmin-onboarding-name-error" role="alert" className="text-sm text-danger">{nameError}</p>}</div>
-                     <div className="space-y-2"><label htmlFor="superadmin-onboarding-code" className="text-xs font-bold text-secondary uppercase">PG Code (Auto/Manual)</label><input value={draft.code} onChange={event=>onChange('code',event.target.value)} id="superadmin-onboarding-code" aria-label="code" type="text" className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary" placeholder="e.g. PG-007"/></div>
-                     <div className="space-y-2"><label htmlFor="superadmin-onboarding-license" className="text-xs font-bold text-secondary uppercase">Registration / License Number</label><input value={draft.license} onChange={event=>onChange('license',event.target.value)} id="superadmin-onboarding-license" aria-label="license" type="text" className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary" placeholder="Enter reg number if available"/></div>
-                     <div className="space-y-2"><label htmlFor="superadmin-onboarding-address" className="text-xs font-bold text-secondary uppercase">Complete Address</label><textarea value={draft.address} onChange={event=>onChange('address',event.target.value)} id="superadmin-onboarding-address" aria-label="address" rows={3} className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary resize-none" placeholder="Full address line"></textarea></div>
-                     <div className="space-y-2"><label htmlFor="superadmin-onboarding-city" className="text-xs font-bold text-secondary uppercase">City</label><input value={draft.city} onChange={event=>onChange('city',event.target.value)} id="superadmin-onboarding-city" aria-label="city" type="text" className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary"/></div>
-                     <div className="space-y-2"><label htmlFor="superadmin-onboarding-state" className="text-xs font-bold text-secondary uppercase">State</label><input value={draft.state} onChange={event=>onChange('state',event.target.value)} id="superadmin-onboarding-state" aria-label="state" type="text" className="w-full p-3 rounded-xl bg-card border border-border/50 text-primary"/></div>
-                   </div>
-                 </>);}
+import { useId } from 'react';
+import type { UseFormRegister } from 'react-hook-form';
+import type { SuperadminPropertiesOnboardingOrganizationDraft as Draft } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/SuperadminPropertiesOnboarding.types';
+
+const fields: {key:keyof Draft; label:string; placeholder?:string}[] = [
+  {key:'name',label:'PG Name',placeholder:'e.g. Royal Residency'},
+  {key:'code',label:'PG Code (Auto/Manual)',placeholder:'e.g. PG-007'},
+  {key:'license',label:'Registration / License Number',placeholder:'Enter reg number if available'},
+  {key:'address',label:'Complete Address',placeholder:'Full address line'},
+  {key:'city',label:'City'},
+  {key:'state',label:'State'},
+];
+
+export function SuperadminPropertiesOnboardingOrganizationForm({draft,register,nameError,onNext,formId}:{draft:Draft;register:UseFormRegister<Draft>;nameError:string|null;onNext:()=>Promise<void>;formId:string}) {
+  const id = useId();
+  const inputClass = 'w-full p-3 rounded-xl bg-card border border-border text-text-primary';
+  return <form id={formId} noValidate onSubmit={event=>{event.preventDefault();void onNext();}}>
+    <h3 className="font-bold text-lg text-text-primary mb-4">Organization Information</h3>
+    <div className="flex flex-col gap-6">
+      {fields.map(field => {
+        const fieldId = id+'-'+field.key;
+        const isName = field.key==='name';
+        return <div key={field.key} className="space-y-2">
+          <label htmlFor={fieldId} className="text-xs font-bold text-text-secondary">{field.label}{isName?' *':''}</label>
+          {field.key==='address'
+            ? <textarea {...register(field.key)} id={fieldId} defaultValue={draft[field.key]} rows={3} className={inputClass} placeholder={field.placeholder}/>
+            : <input {...register(field.key)} id={fieldId} defaultValue={draft[field.key]} required={isName} aria-invalid={isName&&Boolean(nameError)} aria-describedby={isName&&nameError?id+'-name-error':undefined} type="text" className={inputClass} placeholder={field.placeholder}/>}
+          {isName&&nameError&&<p id={id+'-name-error'} role="alert" className="text-sm text-danger">{nameError}</p>}
+        </div>;
+      })}
+    </div>
+  </form>;
+}

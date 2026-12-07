@@ -86,3 +86,8 @@ The existing cancel callback is now declared in `contracts/host-stubs.d.ts` and 
 ### Batch 5 organization draft validation and accessible preview
 
 Zod validates the only source-required field, PG Name; blank or whitespace names cannot advance. All source draft fields remain local and editable. Labels, error association, responsive stepper and draft review were repaired. Steps 2–5 explicitly disclose unavailable contracts and are not marked completed. No unverified fields, license restrictions, provisioning, uploads or save behavior were invented. Tests authored, not executed; the local draft hook is retained rather than claiming RHF migration or live transport parity.
+
+
+## Residual Batch 9A
+
+The existing six organization fields now use React Hook Form with the existing Zod schema/resolver, retained values across internal steps, labelled instance-specific inputs, native form submission and pending validation guard. Only the source-required name is validated; no new backend requirements are inferred. Missing steps remain unavailable. Regression assertions updated for asynchronous validation; tests not executed.

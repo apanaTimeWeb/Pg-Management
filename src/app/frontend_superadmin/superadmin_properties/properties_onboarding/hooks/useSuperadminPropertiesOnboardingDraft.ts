@@ -1,24 +1,31 @@
 'use client';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import type { SuperadminPropertiesOnboardingStep, SuperadminPropertiesOnboardingOrganizationDraft } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/types/SuperadminPropertiesOnboarding.types';
 import { superadminPropertiesOnboardingOrganizationSchema } from '@/app/frontend_superadmin/superadmin_properties/properties_onboarding/schemas/superadmin_properties_onboarding_organization.schemas';
 
 export function useSuperadminPropertiesOnboardingDraft() {
   const [step, setStep] = useState<SuperadminPropertiesOnboardingStep>(1);
-  const [draft, setDraft] = useState<SuperadminPropertiesOnboardingOrganizationDraft>({name:'',code:'',license:'',address:'',city:'',state:''});
-  const [nameError, setNameError] = useState<string | null>(null);
+  const form = useForm<SuperadminPropertiesOnboardingOrganizationDraft>({
+    resolver: zodResolver(superadminPropertiesOnboardingOrganizationSchema),
+    defaultValues: {name:'',code:'',license:'',address:'',city:'',state:''},
+    shouldUnregister: false,
+  });
+  const draft = form.watch();
+  const nameError = form.formState.errors.name?.message ?? null;
+  const advance = () => setStep(previous => Math.min(6, previous + 1) as SuperadminPropertiesOnboardingStep);
   function update(field: keyof SuperadminPropertiesOnboardingOrganizationDraft, value: string) {
-    setDraft(previous => ({...previous,[field]:value}));
-    if (field === 'name') setNameError(null);
+    form.setValue(field, value, {shouldDirty:true});
+    form.clearErrors(field);
   }
-  function next() {
-    if (step === 1 && !superadminPropertiesOnboardingOrganizationSchema.safeParse(draft).success) {
-      setNameError('Enter the PG name.');
-      return;
-    }
-    setNameError(null);
-    setStep(previous => Math.min(6, previous + 1) as SuperadminPropertiesOnboardingStep);
+  async function next() {
+    if (step === 1) { await form.handleSubmit(advance)(); return; }
+    advance();
   }
-  function back() { setNameError(null); setStep(previous => Math.max(1, previous - 1) as SuperadminPropertiesOnboardingStep); }
-  return { step, draft, nameError, update, next, back };
+  function back() {
+    form.clearErrors();
+    setStep(previous => Math.max(1, previous - 1) as SuperadminPropertiesOnboardingStep);
+  }
+  return {step,draft,nameError,update,next,back,register:form.register,validating:form.formState.isSubmitting};
 }
