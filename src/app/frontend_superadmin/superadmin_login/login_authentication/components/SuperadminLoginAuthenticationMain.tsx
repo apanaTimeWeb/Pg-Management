@@ -2,8 +2,8 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { authApi as api } from '@/app/frontend_superadmin/superadmin_login/login_authentication/api/SuperadminAuth';
-import { setSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminSession';
+import { authApi as api } from '@/app/frontend_superadmin/superadmin_login/login_authentication/api/superadmin_login_authentication.api';
+import { setSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminLoginAuthenticationSession';
 import '@/app/homepage.css';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Shield, Eye, EyeOff } from 'lucide-react';

@@ -16,14 +16,14 @@ portability_score: "NOT_VERIFIED/8"
 Superadmin authentication is part of the Superadmin role. Existing UI evidence: Sign in; role visibility guard; session; logout coordination. Mock/localStorage auth only. Server authentication and forced password-change endpoint not implemented. This structural checkpoint preserves existing source rather than claiming completed business behavior. Other role domains and unrelated mutation lifecycles are out of scope.
 
 ### Physical source inventory
-- `api/SuperadminAuth.ts`
+- `api/superadmin_login_authentication.api.ts`
 - `components/SuperadminLoginAuthenticationGuard.tsx`
 - `config/superadmin_login_authentication.url_config.ts`
 - `error.tsx`
 - `loading.tsx`
 - `page.tsx`
-- `utils/SuperadminGuards.ts`
-- `utils/SuperadminSession.ts`
+- `utils/SuperadminLoginAuthenticationGuards.ts`
+- `utils/SuperadminLoginAuthenticationSession.ts`
 
 ## 2. Screen Inventory & Component Responsibility Map
 
@@ -40,7 +40,7 @@ Domain entry: `/frontend_superadmin/superadmin_login`. Canonical route: `/fronte
 
 ## 4. API Contract & UI Data Requirements
 
-Canonical route contract: `config/superadmin_login_authentication.url_config.ts`. Existing local adapter files: `api/SuperadminAuth.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
+Canonical route contract: `config/superadmin_login_authentication.url_config.ts`. Existing local adapter files: `api/superadmin_login_authentication.api.ts`. CONTRACT_MISSING: verified external request/response contracts and backend authorization. Do not treat a local adapter or a placeholder host endpoint as verified REST.
 
 ## 5. Query Key Registry & Server State
 

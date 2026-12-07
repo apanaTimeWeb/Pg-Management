@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { getSession, clearSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminSession';
+import { getSession, clearSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminLoginAuthenticationSession';
 import { SUPERADMIN_LOGIN_AUTHENTICATION_ROUTES } from '@/app/frontend_superadmin/superadmin_login/login_authentication/config/superadmin_login_authentication.url_config';
 
 export function SuperadminLoginAuthenticationGuard({ children, dashboardHref }: { children: ReactNode; dashboardHref: string }) {

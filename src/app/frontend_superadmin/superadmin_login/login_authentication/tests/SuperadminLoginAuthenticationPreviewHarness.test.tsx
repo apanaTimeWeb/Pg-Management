@@ -10,8 +10,8 @@ vi.mock('next/navigation', () => ({
 }));
 beforeEach(() => { route.query = ''; route.id = '2'; route.push.mockClear(); });
 // Explicit test-only host stubs. Sign-in is not exercised against browser credentials.
-vi.mock('@/app/frontend_superadmin/superadmin_login/login_authentication/api/SuperadminAuth', () => ({ authApi: { login: () => { throw new Error('Authentication unavailable in preview'); } } }));
-vi.mock('@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminSession', () => ({ setSession: vi.fn() }));
+vi.mock('@/app/frontend_superadmin/superadmin_login/login_authentication/api/superadmin_login_authentication.api', () => ({ authApi: { login: () => { throw new Error('Authentication unavailable in preview'); } } }));
+vi.mock('@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminLoginAuthenticationSession', () => ({ setSession: vi.fn() }));
 vi.mock('@/components/ui/ThemeToggle', () => ({ ThemeToggle: () => null }));
 describe('login/login_authentication source preview', () => {
   it('renders the existing domain workspace without a sibling business screen', () => {
