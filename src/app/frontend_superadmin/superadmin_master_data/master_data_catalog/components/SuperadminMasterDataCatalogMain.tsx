@@ -1,5 +1,6 @@
 'use client';
 
+import { useConfirm } from '@/lib/hooks/useConfirm';
 import { Database, Plus, Search, Filter, Download, Edit, Trash2, Eye, Power, PowerOff, Building2, LayoutGrid, Bed, Wifi, GraduationCap, FileText, FileBadge, Receipt, CreditCard, AlertTriangle, Wrench, CalendarOff, UserPlus, Utensils, IndianRupee, Bell } from 'lucide-react';
 import { SuperadminMasterDataCatalogFormModal } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataCatalogFormModal';
 import { SuperadminMasterDataCatalogDeleteModal } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/components/SuperadminMasterDataCatalogDeleteModal';
@@ -8,7 +9,8 @@ import {useSuperadminMasterDataCatalogState} from '@/app/frontend_superadmin/sup
 import {SuperadminMasterDataCatalogCategories} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/constants/SuperadminMasterDataCatalogCategories';
 import type { SuperadminMasterDataCatalogHostInput } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/contracts/host-stubs';
 export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCatalogHostInput = {}){
- const {activeMaster,setActiveMaster,searchTerm,setSearchTerm,isFormOpen,setIsFormOpen,isDeleteOpen,setIsDeleteOpen,editRecord,setEditRecord,deleteRecord,setDeleteRecord,currentData,handleSave,handleDelete,toggleStatus}=useSuperadminMasterDataCatalogState(tab);
+ const {activeMaster,setActiveMaster,searchTerm,setSearchTerm,isFormOpen,setIsFormOpen,editRecord,setEditRecord,deleteRecord,setDeleteRecord,currentData,handleSave,handleDelete,toggleStatus}=useSuperadminMasterDataCatalogState(tab);
+ const deletion = useConfirm();
  const masterList=SuperadminMasterDataCatalogCategories;
  const activeMasterDetails=masterList.find(m=>m.id===activeMaster);
  const ActiveIcon=activeMasterDetails?.icon||Database;
@@ -23,9 +25,9 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
         activeMasterLabel={activeMasterDetails?.label || ''} 
       />
       <SuperadminMasterDataCatalogDeleteModal 
-        isOpen={isDeleteOpen} 
-        onClose={() => setIsDeleteOpen(false)} 
-        onConfirm={handleDelete} 
+        isOpen={deletion.isOpen} 
+        onClose={deletion.handleCancel} 
+        onConfirm={deletion.handleConfirm} 
         recordName={deleteRecord?.name || ''} 
       />
 
@@ -117,11 +119,11 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
                     </td>
                     <td className="py-4 px-6 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <button onClick={() => { setEditRecord(row); setIsFormOpen(true); }} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg transition-colors tooltip" title="Edit Record"><Edit className="w-4 h-4" /></button>
-                        <button onClick={() => toggleStatus(row)} className={`p-1.5 ${row.status === 'Active' ? 'text-warning hover:bg-warning-bg' : 'text-success hover:bg-success-bg'} rounded-lg transition-colors tooltip`} title={row.status === 'Active' ? 'Deactivate' : 'Activate'}>
+                        <button onClick={() => { setEditRecord(row); setIsFormOpen(true); }} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg transition-colors tooltip" title="Edit Record" aria-label={`Edit ${row.name}`}><Edit className="w-4 h-4" /></button>
+                        <button onClick={() => toggleStatus(row)} className={`p-1.5 ${row.status === 'Active' ? 'text-warning hover:bg-warning-bg' : 'text-success hover:bg-success-bg'} rounded-lg transition-colors tooltip`} title={row.status === 'Active' ? 'Deactivate' : 'Activate'} aria-label={`${row.status === 'Active' ? 'Deactivate' : 'Activate'} ${row.name}`}>
                            {row.status === 'Active' ? <PowerOff className="w-4 h-4" /> : <Power className="w-4 h-4" />}
                         </button>
-                        <button onClick={() => { setDeleteRecord(row); setIsDeleteOpen(true); }} className="p-1.5 text-danger hover:bg-danger-bg rounded-lg transition-colors tooltip" title="Delete Permanently"><Trash2 className="w-4 h-4" /></button>
+                        <button type="button" aria-label={`Delete ${row.name}`} onClick={async () => { if (deletion.isOpen) return; setDeleteRecord(row); if (await deletion.confirm({title:'Delete Record?', message:`Delete ${row.name} from this local preview?`, confirmText:'Delete'})) handleDelete(activeMaster, row.id); else setDeleteRecord(null); }} className="p-1.5 text-danger hover:bg-danger-bg rounded-lg transition-colors tooltip" title="Delete Permanently"><Trash2 className="w-4 h-4" /></button>
                       </div>
                     </td>
                   </tr>

@@ -1,15 +1,17 @@
 'use client';
 import { useEffect, useId } from 'react';
+import { useSuperadminMasterDataCatalogDialog } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/hooks/useSuperadminMasterDataCatalogDialog';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { superadminMasterDataCatalogDraftSchema } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/schemas/superadmin_master_data_catalog_draft.schemas';
 import type { SuperadminMasterDataCatalogFormModalProps } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/SuperadminMasterDataCatalogFormModal.types';
 import { X, Save, AlertCircle } from 'lucide-react';
 
-import type {SuperadminMasterDataCatalogDraft,SuperadminMasterDataCatalogRecord} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/SuperadminMasterDataCatalog.types';
+import type {SuperadminMasterDataCatalogDraft} from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/types/SuperadminMasterDataCatalog.types';
 
 export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, editData, activeMasterLabel }: SuperadminMasterDataCatalogFormModalProps) {
   const id = useId();
+  const dialogRef = useSuperadminMasterDataCatalogDialog(isOpen);
   const { register, handleSubmit, reset, setError, formState: { errors } } = useForm<SuperadminMasterDataCatalogDraft>({
     resolver: zodResolver(superadminMasterDataCatalogDraftSchema),
     defaultValues: { name: '', code: '', status: 'Active' },
@@ -25,10 +27,10 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm motion-safe:animate-in motion-safe:fade-in duration-200">
-      <form noValidate onSubmit={submit} className="bg-card w-full max-w-md rounded-3xl shadow-xl border border-border/50 overflow-auto max-h-[90vh] flex flex-col motion-safe:animate-in motion-safe:zoom-in-95 duration-200">
+    <dialog ref={dialogRef} aria-labelledby={id+"-title"} aria-modal="true" onCancel={event => { event.preventDefault(); onClose(); }} className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md max-h-[90vh] overflow-auto rounded-xl border border-border bg-card text-text-primary shadow-xl backdrop:bg-overlay backdrop:backdrop-blur-sm">
+      <form noValidate onSubmit={submit} className="flex flex-col">
         
-        <div className="flex items-center justify-between p-6 border-b border-border/50 bg-bg-page/50">
+        <div className="flex items-center justify-between p-6 border-b border-border bg-page">
           <h3 id={id+"-title"} className="text-xl font-black text-text-primary">
             {editData ? 'Edit' : 'Add New'} {activeMasterLabel}
           </h3>
@@ -42,8 +44,8 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
             <label htmlFor={id+"-name"} className="text-sm font-bold text-secondary">Name <span className="text-danger">*</span></label>
             <input 
               type="text" 
-              id={id+"-name"} {...register("name")} aria-required="true" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? id+"-name-error" : undefined}
-              className="w-full px-4 py-3 bg-bg-page border border-border/50 rounded-xl text-primary font-medium focus:outline-none focus:ring-2 focus:ring-theme-primary/50" 
+              id={id+"-name"} data-initial-focus {...register("name")} aria-required="true" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? id+"-name-error" : undefined}
+              className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl text-primary font-medium focus:outline-none focus:ring-2 focus:ring-primary" 
               placeholder={`Enter ${activeMasterLabel} name`} 
             />
             {errors.name && <p id={id+"-name-error"} role="alert" className="text-sm text-danger">{errors.name.message}</p>}
@@ -54,7 +56,7 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
             <input 
               type="text" 
               id={id+"-code"} {...register("code")} aria-required="true" aria-invalid={Boolean(errors.code)} aria-describedby={errors.code ? id+"-code-error" : id+"-code-hint"}
-              className="w-full px-4 py-3 bg-bg-page border border-border/50 rounded-xl text-primary font-mono focus:outline-none focus:ring-2 focus:ring-theme-primary/50" 
+              className="w-full px-4 py-3 bg-bg-page border border-border rounded-xl text-primary font-mono focus:outline-none focus:ring-2 focus:ring-primary" 
               placeholder="e.g. BPG, SAC" 
             />
             {errors.code && <p id={id+"-code-error"} role="alert" className="text-sm text-danger">{errors.code.message}</p>}
@@ -63,8 +65,8 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
             </p>
           </div>
 
-          <div className="space-y-2">
-            <label className="text-sm font-bold text-secondary">Status</label>
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-bold text-text-secondary">Status</legend>
             <div className="flex gap-4">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input 
@@ -83,22 +85,22 @@ export function SuperadminMasterDataCatalogFormModal({ isOpen, onClose, onSave, 
                 <span className="text-sm font-bold text-primary">Inactive</span>
               </label>
             </div>
-          </div>
+          </fieldset>
         </div>
 
-        <div className="p-6 border-t border-border/50 bg-bg-page/50 flex justify-end gap-3">
-          <button type="button" onClick={onClose} className="px-5 py-2.5 rounded-xl font-bold text-secondary hover:bg-card border border-border/50 transition-colors">
+        <div className="p-6 border-t border-border bg-page flex justify-end gap-3">
+          <button type="button" onClick={onClose} className="px-5 py-2.5 rounded-xl font-bold text-secondary hover:bg-card border border-border transition-colors">
             Cancel
           </button>
           <button 
             type="submit"
-            className="px-5 py-2.5 rounded-xl font-bold text-white bg-theme-primary hover:bg-theme-primary-hover transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-5 py-2.5 rounded-xl font-bold text-text-primary bg-primary-subtle border border-border hover:bg-overlay transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Save className="w-4 h-4" />
             {editData ? 'Update Record' : 'Save Record'}
           </button>
         </div>
       </form>
-    </div>
+    </dialog>
   );
 }

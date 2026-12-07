@@ -122,3 +122,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_master_data/master_data_
 ### Batch 5 local catalog form validation
 
 The existing name and code required markers, 2–4 character code hint, and unique identifier requirement now drive RHF/Zod validation. Codes normalize to uppercase and local category duplicates are rejected against all records (not just filtered rows). No server uniqueness or persistence claim. Modal labels and inline errors are linked; existing local deletion confirmation remains, with full shared confirmation/focus management pending. Tests authored, not executed.
+
+
+## Residual Batch 8C — catalog dialog boundary
+
+Native dialog top layer, labelled form and destructive alertdialog, initial focus, Escape cancellation and focus restoration added; non-browser DOM harness fallback only. The existing shared useConfirm hook supplies the confirmation promise; local renderer is retained because shared ConfirmDialog lacks native modal focus containment and accessible dialog semantics. Deletion captures category and record identity at request time and remains local-only. Tests authored, not executed. Actual browser keyboard/focus behavior remains deferred.

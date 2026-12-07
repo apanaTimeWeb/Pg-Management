@@ -1,6 +1,7 @@
-// @ts-nocheck
-import React from 'react';
-import { AlertTriangle, Trash2, X } from 'lucide-react';
+'use client';
+import { useId } from 'react';
+import { AlertTriangle, Trash2 } from 'lucide-react';
+import { useSuperadminMasterDataCatalogDialog } from '@/app/frontend_superadmin/superadmin_master_data/master_data_catalog/hooks/useSuperadminMasterDataCatalogDialog';
 
 interface SuperadminMasterDataCatalogDeleteModalProps {
   isOpen: boolean;
@@ -10,36 +11,20 @@ interface SuperadminMasterDataCatalogDeleteModalProps {
 }
 
 export function SuperadminMasterDataCatalogDeleteModal({ isOpen, onClose, onConfirm, recordName }: SuperadminMasterDataCatalogDeleteModalProps) {
+  const id = useId();
+  const ref = useSuperadminMasterDataCatalogDialog(isOpen);
   if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-card w-full max-w-sm rounded-3xl shadow-xl border border-border/50 overflow-hidden flex flex-col animate-in zoom-in-95 duration-200 p-6 text-center">
-        
-        <div className="w-16 h-16 bg-danger-bg rounded-full flex items-center justify-center mx-auto mb-4">
-          <AlertTriangle className="w-8 h-8 text-danger" />
-        </div>
-        
-        <h3 className="text-xl font-black text-primary mb-2">Delete Record?</h3>
-        <p className="text-secondary font-medium mb-8">
-          Are you sure you want to delete <strong className="text-primary">{recordName}</strong>? This action cannot be undone and may affect related data.
-        </p>
-
-        <div className="flex gap-3 w-full">
-          <button 
-            onClick={onClose}
-            className="flex-1 py-3 rounded-xl font-bold text-secondary hover:bg-bg-page border border-border/50 transition-colors"
-          >
-            Cancel
-          </button>
-          <button 
-            onClick={onConfirm}
-            className="flex-1 py-3 rounded-xl font-bold text-white bg-danger hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
-          >
-            <Trash2 className="w-4 h-4" /> Delete
-          </button>
-        </div>
+    <dialog ref={ref} role="alertdialog" aria-modal="true" aria-labelledby={id+'-title'} aria-describedby={id+'-description'} onCancel={event => { event.preventDefault(); onClose(); }} className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm max-h-[90vh] overflow-auto rounded-xl border border-border bg-card p-6 text-center text-text-primary shadow-xl backdrop:bg-overlay backdrop:backdrop-blur-sm">
+      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-danger-bg">
+        <AlertTriangle className="h-8 w-8 text-danger" aria-hidden="true"/>
       </div>
-    </div>
+      <h3 id={id+'-title'} className="mb-2 text-xl font-bold">Delete Record?</h3>
+      <p id={id+'-description'} className="mb-8 text-text-secondary">Delete <strong className="text-text-primary">{recordName}</strong> from this local preview? This cannot be undone within the preview.</p>
+      <div className="flex gap-3">
+        <button type="button" data-initial-focus onClick={onClose} className="min-h-11 flex-1 rounded-lg border border-border px-3 font-medium hover:bg-overlay">Cancel</button>
+        <button type="button" onClick={onConfirm} className="min-h-11 flex flex-1 items-center justify-center gap-2 rounded-lg border border-danger bg-danger-bg px-3 font-bold text-text-primary hover:bg-overlay"><Trash2 className="h-4 w-4 text-danger" aria-hidden="true"/> Delete</button>
+      </div>
+    </dialog>
   );
 }

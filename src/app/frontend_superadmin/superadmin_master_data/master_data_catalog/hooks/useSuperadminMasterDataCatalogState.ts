@@ -24,7 +24,7 @@ export function useSuperadminMasterDataCatalogState(tab?: string){
    setIsFormOpen(false);
    return null;
  };
- const handleDelete=()=>{if(!deleteRecord)return;setRecords(previous=>({...previous,[activeMaster]:(previous[activeMaster]??[]).filter(row=>row.id!==deleteRecord.id)}));setIsDeleteOpen(false);};
+ const handleDelete=(category: string, id: number)=>{setRecords(previous=>({...previous,[category]:(previous[category]??[]).filter(row=>row.id!==id)}));setIsDeleteOpen(false);setDeleteRecord(null);};
  const toggleStatus=(record:SuperadminMasterDataCatalogRecord)=>setRecords(previous=>({...previous,[activeMaster]:(previous[activeMaster]??[]).map(row=>row.id===record.id?{...row,status:row.status==='Active'?'Inactive':'Active'}:row)}));
  return {activeMaster,setActiveMaster,searchTerm,setSearchTerm,isFormOpen,setIsFormOpen,isDeleteOpen,setIsDeleteOpen,editRecord,setEditRecord,deleteRecord,setDeleteRecord,currentData,handleSave,handleDelete,toggleStatus};
 }
