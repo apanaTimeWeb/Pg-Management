@@ -124,8 +124,6 @@ export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNaviga
 
       {/* Right side: role context */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-card border-l border-border items-center justify-center">
-        <div className="absolute -top-[20%] -right-[10%] w-[70%] h-[70%] rounded-full bg-danger-bg0 blur-[120px] opacity-40 mix-blend-screen"></div>
-        <div className="absolute bottom-[10%] -left-[20%] w-[60%] h-[60%] rounded-full bg-[var(--primary-teal)] blur-[120px] opacity-30 mix-blend-screen"></div>
         
         <div className="absolute top-8 right-8 z-20">{themeToggle}</div>
 
