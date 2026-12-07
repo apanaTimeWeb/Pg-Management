@@ -16,4 +16,14 @@ describe('data_governance/data_governance_records source preview', () => {
     fireEvent.click(screen.getByRole('button', { name: /duplicate/i }));
     expect(onNavigate).toHaveBeenCalledWith('/frontend_superadmin/superadmin_data_governance/data_governance_duplicates');
   });
+  it('does not offer a live file uploader or allow imports', () => {
+    render(<SuperadminDataGovernanceRecordsPreviewHarness onNavigate={vi.fn()}/>);
+    expect(screen.getByText('File selection and upload unavailable')).toBeTruthy();
+    expect(screen.getByRole('button',{name:'Start Import Process'})).toHaveProperty('disabled',true);
+  });
+  it('exposes labelled export format choices but not a live export', () => {
+    render(<SuperadminDataGovernanceRecordsPreviewHarness tab="export" onNavigate={vi.fn()}/>);
+    expect(screen.getByRole('combobox',{name:'Format for User Data'})).toBeTruthy();
+    expect(screen.getByRole('button',{name:'Export User Data'})).toHaveProperty('disabled',true);
+  });
 });

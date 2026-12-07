@@ -15,4 +15,15 @@ describe('profile/profile_account source preview', () => {
     render(<SuperadminProfileAccountPreviewHarness tab="security"/>);
     expect(screen.getByRole('button', { name: 'Security & 2FA' })).toHaveProperty('ariaPressed', 'true');
   });
+  it('does not collect credentials through the unavailable password workflow', () => {
+    render(<SuperadminProfileAccountPreviewHarness tab="security"/>);
+    expect(screen.getByLabelText('Current Password')).toHaveProperty('disabled',true);
+    expect(screen.getByLabelText('New Password')).toHaveProperty('disabled',true);
+    expect(screen.getByRole('button',{name:'Update Password'})).toHaveProperty('disabled',true);
+  });
+  it('distinguishes fixture login history from actual account sessions', () => {
+    render(<SuperadminProfileAccountPreviewHarness tab="sessions"/>);
+    expect(screen.getByText(/not your actual devices or sign-ins/)).toBeTruthy();
+    expect(screen.getByRole('button',{name:'Logout All Other Devices'})).toHaveProperty('disabled',true);
+  });
 });
