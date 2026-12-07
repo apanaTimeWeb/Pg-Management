@@ -1,17 +1,11 @@
 // @ts-nocheck
 'use client';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { authApi as api } from '@/app/frontend_superadmin/superadmin_login/login_authentication/api/superadmin_login_authentication.api';
-import { setSession } from '@/app/frontend_superadmin/superadmin_login/login_authentication/utils/SuperadminLoginAuthenticationSession';
-import '@/app/homepage.css';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Shield, Eye, EyeOff } from 'lucide-react';
 import Link from 'next/link';
 
-import type { SuperadminLoginAuthenticationNavigation } from '@/app/frontend_superadmin/superadmin_login/login_authentication/contracts/SuperadminLoginAuthenticationNavigation';
-export function SuperadminLoginAuthenticationMain({ navigation }: { navigation: SuperadminLoginAuthenticationNavigation }) {
-  const router = useRouter();
+import type { SuperadminLoginAuthenticationHostInput } from '@/app/frontend_superadmin/superadmin_login/login_authentication/contracts/host-stubs';
+export function SuperadminLoginAuthenticationMain({ navigation, signIn, onNavigate, themeToggle }: SuperadminLoginAuthenticationHostInput) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -24,9 +18,8 @@ export function SuperadminLoginAuthenticationMain({ navigation }: { navigation: 
     setError('');
     setLoading(true);
     try {
-      const user = api.login({ email, password, expectedRole: 'superadmin' });
-      setSession(user);
-      router.push(navigation.dashboardHref);
+      signIn({ email, password });
+      onNavigate(navigation.dashboardHref);
     } catch {
       setError('Sign-in failed. Verify your demonstration credentials.');
       setLoading(false);
@@ -39,7 +32,7 @@ export function SuperadminLoginAuthenticationMain({ navigation }: { navigation: 
       {/* Left side: Login Form */}
       <div className="w-full lg:w-1/2 flex flex-col justify-center px-8 sm:px-16 lg:px-24 xl:px-32 relative z-10">
         
-        <div className="absolute top-8 right-8 lg:hidden"><ThemeToggle /></div>
+        <div className="absolute top-8 right-8 lg:hidden">{themeToggle}</div>
         <div className="absolute top-8 left-8 lg:left-16">
           <Link href="/" className="font-bold text-2xl tracking-tight text-[var(--primary-navy)]">
             <span style={{ color: 'var(--primary-teal)' }}>Smart</span>PG
@@ -126,7 +119,7 @@ export function SuperadminLoginAuthenticationMain({ navigation }: { navigation: 
         <div className="absolute -top-[20%] -right-[10%] w-[70%] h-[70%] rounded-full bg-red-500 blur-[120px] opacity-40 mix-blend-screen"></div>
         <div className="absolute bottom-[10%] -left-[20%] w-[60%] h-[60%] rounded-full bg-[var(--primary-teal)] blur-[120px] opacity-30 mix-blend-screen"></div>
         
-        <div className="absolute top-8 right-8 z-20"><ThemeToggle /></div>
+        <div className="absolute top-8 right-8 z-20">{themeToggle}</div>
 
         <div className="relative z-10 p-12 max-w-lg text-center text-white">
           <h3 className="text-4xl font-bold mb-4 leading-tight">System Control Center</h3>
