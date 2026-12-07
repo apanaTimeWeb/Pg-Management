@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import { Database, Plus, Search, Filter, Download, Edit, Trash2, Eye, Power, PowerOff, Building2, LayoutGrid, Bed, Wifi, GraduationCap, FileText, FileBadge, Receipt, CreditCard, AlertTriangle, Wrench, CalendarOff, UserPlus, Utensils, IndianRupee, Bell } from 'lucide-react';
@@ -55,6 +54,7 @@ export function SuperadminMasterDataCatalogMain({ tab }: SuperadminMasterDataCat
           {masterList.map((tab) => (
             <button
               key={tab.id}
+              type="button" aria-pressed={activeMaster === tab.id}
               onClick={() => setActiveMaster(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeMaster === tab.id 

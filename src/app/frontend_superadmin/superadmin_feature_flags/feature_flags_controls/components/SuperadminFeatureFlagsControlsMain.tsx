@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -64,6 +63,7 @@ export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: Superadmin
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              type="button" aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
@@ -84,7 +84,7 @@ export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: Superadmin
           
           {/* FEATURE FLAGS TAB */}
           {activeTab === 'flags' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500 relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-info-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2 relative z-10">
                 <ToggleLeft className="w-6 h-6 text-info" /> Global Feature Flags
@@ -103,7 +103,7 @@ export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: Superadmin
                     </div>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input type="checkbox" className="sr-only peer" checked={flags.advReports} onChange={() => toggleFlag('advReports')} />
+                    <input type="checkbox" aria-label="Advanced reports (preview)" className="sr-only peer" checked={flags.advReports} onChange={() => toggleFlag('advReports')} />
                     <div className="w-14 h-7 bg-bg-card border border-border/50 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-theme-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-success"></div>
                   </label>
                 </div>
@@ -118,7 +118,7 @@ export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: Superadmin
                     </div>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input type="checkbox" className="sr-only peer" checked={flags.whatsapp} onChange={() => toggleFlag('whatsapp')} />
+                    <input type="checkbox" aria-label="WhatsApp (preview)" className="sr-only peer" checked={flags.whatsapp} onChange={() => toggleFlag('whatsapp')} />
                     <div className="w-14 h-7 bg-bg-card border border-border/50 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-theme-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-success"></div>
                   </label>
                 </div>
@@ -133,7 +133,7 @@ export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: Superadmin
                     </div>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input type="checkbox" className="sr-only peer" checked={flags.onlinePayment} onChange={() => toggleFlag('onlinePayment')} />
+                    <input type="checkbox" aria-label="Online payment (preview)" className="sr-only peer" checked={flags.onlinePayment} onChange={() => toggleFlag('onlinePayment')} />
                     <div className="w-14 h-7 bg-bg-card border border-border/50 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-theme-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-success"></div>
                   </label>
                 </div>
@@ -148,7 +148,7 @@ export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: Superadmin
                     </div>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input type="checkbox" className="sr-only peer" checked={flags.aiFeatures} onChange={() => toggleFlag('aiFeatures')} />
+                    <input type="checkbox" aria-label="AI features (preview)" className="sr-only peer" checked={flags.aiFeatures} onChange={() => toggleFlag('aiFeatures')} />
                     <div className="w-14 h-7 bg-bg-card border border-border/50 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-theme-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-success"></div>
                   </label>
                 </div>
@@ -159,7 +159,7 @@ export function SuperadminFeatureFlagsControlsMain({ tab: tabQuery }: Superadmin
 
           {/* SYSTEM VERSION TAB */}
           {activeTab === 'system' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500 relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-success-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2"><Server className="w-6 h-6 text-success" /> System & Versioning</div>

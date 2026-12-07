@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -11,7 +10,7 @@ import { SuperadminDataGovernanceRecordsExportPanel } from '@/app/frontend_super
 import {SuperadminDataGovernanceRecordsViews} from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/constants/SuperadminDataGovernanceRecordsViews';
 import type { SuperadminDataGovernanceRecordsHostInput } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/contracts/host-stubs';
 export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery, onNavigate }: SuperadminDataGovernanceRecordsHostInput) {
-  const [activeTab, setActiveTab] = useState(SuperadminDataGovernanceRecordsViews.find(v=>v.id===tabQuery)?.id??'import');
+  const [activeTab, setActiveTab] = useState<(typeof SuperadminDataGovernanceRecordsViews)[number]['id']>(SuperadminDataGovernanceRecordsViews.find(v=>v.id===tabQuery)?.id??'import');
 
   useEffect(() => {
     setActiveTab(SuperadminDataGovernanceRecordsViews.find(v=>v.id===tabQuery)?.id??'import');
@@ -57,6 +56,7 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              type="button" aria-pressed={activeTab === tab.id}
               onClick={() => tab.id === 'duplicates' ? onNavigate(navigation.duplicatesHref) : setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 

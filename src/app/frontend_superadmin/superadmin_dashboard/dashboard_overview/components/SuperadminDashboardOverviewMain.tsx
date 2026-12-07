@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState } from 'react';
@@ -22,7 +21,7 @@ export function SuperadminDashboardOverviewMain(input: SuperadminDashboardOvervi
     { title: 'Total Cooks', value: '180', icon: Users, color: 'text-warning', bg: 'bg-warning-bg', trend: 'Active staff' },
   ];
 
-  const subWidgets = input.subWidgets ?? [
+  const subWidgets: NonNullable<SuperadminDashboardOverviewPreviewInput['subWidgets']> = input.subWidgets ?? [
     { title: 'Active Subs', value: '110', label: 'Subscriptions' },
     { title: 'Trial Subs', value: '8', label: 'In Trial Period' },
     { title: 'Expiring Soon', value: '14', label: 'Next 30 days', alert: true },

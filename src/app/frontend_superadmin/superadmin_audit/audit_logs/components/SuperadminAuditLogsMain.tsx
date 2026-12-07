@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -54,6 +53,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery }: SuperadminAuditLogsHo
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              type="button" aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 
@@ -74,7 +74,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery }: SuperadminAuditLogsHo
           
           {/* AUDIT LOGS TAB */}
           {activeTab === 'auditLogs' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500 relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-info-bg rounded-full blur-3xl"></div>
               
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/50 pb-6 mb-6 relative z-10">
@@ -135,7 +135,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery }: SuperadminAuditLogsHo
 
           {/* LOGIN ACTIVITY TAB */}
           {activeTab === 'loginActivity' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500 relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-success-bg rounded-full blur-3xl"></div>
               
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2 relative z-10">
@@ -184,7 +184,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery }: SuperadminAuditLogsHo
 
           {/* ACTIVE SESSIONS TAB */}
           {activeTab === 'activeSessions' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500 relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-primary-subtle rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2"><Monitor className="w-6 h-6 text-theme-primary" /> Active User Sessions</div>
@@ -227,7 +227,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery }: SuperadminAuditLogsHo
 
           {/* SECURITY ALERTS TAB */}
           {activeTab === 'securityAlerts' && (
-            <div className="bg-card border border-danger/20 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+            <div className="bg-card border border-danger/20 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500 relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-danger-bg rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black text-danger mb-6 border-b border-danger/20 pb-4 flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-2"><ShieldAlert className="w-6 h-6" /> Security Alerts</div>

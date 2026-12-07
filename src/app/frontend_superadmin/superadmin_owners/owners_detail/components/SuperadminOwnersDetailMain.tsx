@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminOwnersDetailMain component.
 import React from 'react';
 import { Building2, FileText, Ticket } from 'lucide-react';

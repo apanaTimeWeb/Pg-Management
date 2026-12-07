@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -61,6 +60,7 @@ export function SuperadminInfrastructureHealthMain({ tab: tabQuery }: Superadmin
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              type="button" aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
                 activeTab === tab.id 

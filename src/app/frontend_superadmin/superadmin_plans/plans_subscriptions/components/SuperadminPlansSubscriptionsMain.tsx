@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -75,7 +74,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
           
           {/* PLANS TAB */}
           {activeTab === 'plans' && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-black text-primary flex items-center gap-2">
                   <Package className="w-6 h-6 text-theme-primary" /> Active Plans
@@ -90,7 +89,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
                     <h3 className={`text-2xl font-black mb-1 ${plan.color}`}>{plan.name}</h3>
                     <div className="flex items-baseline gap-1 mb-4">
                       <span className="text-3xl font-black text-primary">{plan.price.split('/')[0]}</span>
-                      <span className="text-sm font-bold text-secondary">/{plan.price.split('/')[1]}</span>
+                      <span className="text-sm font-bold text-secondary">/{plan.price.split('/')[1] ?? ''}</span>
                     </div>
                     
                     <div className="space-y-4 flex-1">
@@ -136,7 +135,7 @@ export function SuperadminPlansSubscriptionsMain({ tab: tabQuery }: SuperadminPl
 
           {/* SUBSCRIPTIONS TAB */}
           {activeTab === 'subscriptions' && (
-            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="bg-card border border-border/50 rounded-3xl p-8 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500">
               <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2">
                 <Users className="w-6 h-6 text-success" /> Active Subscriptions
               </h2>
