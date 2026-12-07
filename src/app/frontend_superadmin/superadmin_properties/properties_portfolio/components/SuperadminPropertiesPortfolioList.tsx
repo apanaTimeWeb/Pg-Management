@@ -1,0 +1,143 @@
+'use client';
+import { Building2, UserCheck, ShieldAlert, History, Plus, Search, Filter, Eye, MoreVertical, ArrowRightLeft, CheckCircle, XCircle, FileText, Edit, Package, Trash2 } from 'lucide-react';
+import type { SuperadminPropertiesPortfolioListProps } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/types/SuperadminPropertiesPortfolioPreview.types';
+export function SuperadminPropertiesPortfolioList({ activeTab, setActiveTab, openOnboarding, search, setSearch, filteredPGs, setSelectedPG }: SuperadminPropertiesPortfolioListProps) {
+  const tabs = [
+    { id: 'all', label: 'All PGs (Active)', icon: Building2, color: 'text-info', bg: 'bg-info-bg' },
+    { id: 'pending', label: 'Pending PGs', icon: UserCheck, color: 'text-warning', bg: 'bg-warning-bg' },
+    { id: 'suspended', label: 'Suspended / Expired', icon: ShieldAlert, color: 'text-danger', bg: 'bg-danger-bg' },
+    { id: 'archived', label: 'Archived PGs', icon: History, color: 'text-secondary', bg: 'bg-secondary/10' },
+    { id: 'add', label: 'Add New PG', icon: Plus, color: 'text-success', bg: 'bg-success-bg' },
+  ] as const;
+  return (
+              <div className="flex flex-col space-y-6">
+        
+        {/* Top Navigation Tabs */}
+        <div className="bg-card border border-border/50 rounded-3xl p-2 shadow-sm flex items-center overflow-x-auto scrollbar-hide">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => tab.id === 'add' ? openOnboarding() : setActiveTab(tab.id)}
+              className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
+                activeTab === tab.id 
+                  ? 'bg-primary-subtle text-theme-primary shadow-sm' 
+                  : 'text-secondary hover:bg-bg-page hover:text-primary'
+              }`}
+            >
+              <div className={`p-1.5 rounded-lg ${activeTab === tab.id ? tab.bg : 'bg-transparent'}`}>
+                <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-theme-primary' : tab.color}`} />
+              </div>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="w-full flex-1 bg-card border border-border/50 rounded-3xl shadow-sm flex flex-col min-h-[700px] overflow-hidden animate-in fade-in slide-in-from-right-8 duration-500 relative">
+            <div className="p-6 border-b border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-bg-page/50">
+              <div className="flex items-center gap-3">
+                 <h2 className="text-xl font-black text-primary capitalize">{activeTab === 'all' ? 'All PGs' : activeTab}</h2>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input type="search" aria-label="Search properties" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Search PG name, code, owner, city..." className="pl-9 pr-4 py-2 w-72 bg-card border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-theme-primary font-medium" />
+                </div>
+                <button disabled type="button" className="p-2 border border-border/50 bg-card rounded-xl text-secondary hover:text-primary transition-colors tooltip" title="Advanced Filter"><Filter className="w-4 h-4" /></button>
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-auto p-4">
+              <table className="w-full text-left border-collapse whitespace-nowrap">
+                <thead>
+                  <tr className="bg-bg-page/50 border-b border-border/50">
+                    <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">PG Information</th>
+                    <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Owner Details</th>
+                    <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Occupancy</th>
+                    <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-center">Status & Plan</th>
+                    <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-right">Manage</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/30">
+                  {filteredPGs.map((pg, i) => (
+                    <tr key={i} className="hover:bg-bg-page/50 transition-colors">
+                      <td className="py-4 px-4">
+                        <div className="flex items-center gap-3">
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm ${
+                            pg.type === 'Boys' ? 'bg-info-bg text-info' : 
+                            pg.type === 'Girls' ? 'bg-primary-subtle text-theme-primary' : 'bg-purple-bg text-purple'
+                          }`}>
+                            <Building2 className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-primary">{pg.name}</div>
+                            <div className="text-xs text-secondary font-medium">{pg.id} • {pg.city} ({pg.type})</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="py-4 px-4">
+                        <div className="font-bold text-primary">{pg.owner}</div>
+                        <div className="text-xs text-secondary font-medium">{pg.mobile}</div>
+                      </td>
+                      <td className="py-4 px-4">
+                        <div className="flex items-center gap-2">
+                           <div className="w-24 h-2 bg-bg-page rounded-full overflow-hidden border border-border/50">
+                              <div className="h-full bg-theme-primary" style={{width: `${(pg.occupiedBeds / pg.totalBeds) * 100}%`}}></div>
+                           </div>
+                           <span className="text-xs font-bold text-primary">{pg.occupiedBeds}/{pg.totalBeds}</span>
+                        </div>
+                      </td>
+                      <td className="py-4 px-4 text-center">
+                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold mb-1 block w-fit mx-auto ${
+                          pg.status === 'Active' ? 'bg-success-bg text-success' : 
+                          pg.status === 'Pending' ? 'bg-warning-bg text-warning-fg' : 
+                          pg.status === 'Archived' ? 'bg-secondary/10 text-secondary' : 'bg-danger-bg text-danger'
+                        }`}>
+                          {pg.status}
+                        </span>
+                        <div className="text-[10px] font-bold text-secondary uppercase tracking-wider">{pg.plan} Plan</div>
+                      </td>
+                      <td className="py-4 px-4 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <button onClick={() => setSelectedPG(pg)} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg transition-colors tooltip" title="Open PG Details Dashboard"><Eye className="w-4 h-4" /></button>
+                          <div className="relative group/menu">
+                            <button disabled type="button" title="Unavailable: verified service or workflow required" className="p-1.5 text-secondary hover:bg-bg-page rounded-lg transition-colors"><MoreVertical className="w-4 h-4" /></button>
+                            <div className="absolute right-0 mt-2 w-56 bg-card border border-border/50 rounded-xl shadow-xl opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible transition-all z-50">
+                              <div className="p-2 space-y-1 text-left">
+                                <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><ArrowRightLeft className="w-4 h-4 text-info"/> Login as Admin</button>
+                                {activeTab === 'pending' && (
+                                  <>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success"/> Approve Registration</button>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><XCircle className="w-4 h-4 text-danger"/> Reject</button>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><FileText className="w-4 h-4 text-warning"/> Request Correction</button>
+                                  </>
+                                )}
+                                {(activeTab === 'all' || activeTab === 'suspended') && (
+                                  <>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><Edit className="w-4 h-4 text-info"/> Edit PG Config</button>
+                                    {pg.status !== 'Active' && <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><CheckCircle className="w-4 h-4 text-success"/> Unsuspend / Activate</button>}
+                                    {pg.status === 'Active' && <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><ShieldAlert className="w-4 h-4 text-danger"/> Suspend PG</button>}
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><Package className="w-4 h-4 text-purple"/> View Subscription</button>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><History className="w-4 h-4 text-secondary"/> Archive PG</button>
+                                  </>
+                                )}
+                                {activeTab === 'archived' && (
+                                   <>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2"><History className="w-4 h-4 text-info"/> Restore PG</button>
+                                    <div className="h-px w-full bg-border/50 my-1"></div>
+                                    <button disabled type="button" title="Unavailable: verified service or workflow required" className="w-full text-left px-3 py-2 text-sm font-bold text-danger hover:bg-danger-bg rounded-lg flex items-center gap-2"><Trash2 className="w-4 h-4 text-danger"/> Permanent Delete</button>
+                                   </>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+  );
+}

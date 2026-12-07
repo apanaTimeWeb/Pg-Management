@@ -1,0 +1,45 @@
+'use client';
+import { Clock, CheckCircle, XCircle } from 'lucide-react';
+import type { SuperadminOwnerPendingListProps } from '@/app/frontend_superadmin/superadmin_owners/owners_directory/types/SuperadminOwnersDirectoryPreview.types';
+export function SuperadminOwnerPendingList({ dummyPending }: SuperadminOwnerPendingListProps) {
+  return (
+            <div className="bg-card border border-border/50 rounded-3xl shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 overflow-hidden flex flex-col h-full p-6">
+              <h2 className="text-xl font-black text-primary mb-6 border-b border-border/50 pb-4 flex items-center gap-2">
+                <Clock className="w-6 h-6 text-warning" /> Pending Onboarding Requests
+              </h2>
+              
+              <div className="space-y-4">
+                {dummyPending.map((req, i) => (
+                  <div key={i} className="bg-bg-page border border-border/50 rounded-2xl p-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-full bg-warning-bg text-warning flex items-center justify-center font-black text-xl">{req.name.charAt(0)}</div>
+                      <div>
+                        <h3 className="font-bold text-primary text-lg">{req.name} <span className="text-sm text-theme-primary ml-2">• {req.pg}</span></h3>
+                        <div className="text-sm text-secondary font-medium mt-1 flex gap-4">
+                          <span>{req.mobile}</span>
+                          <span>{req.email}</span>
+                          <span>Req: {req.requestDate}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-2 min-w-[200px]">
+                      <div className="flex justify-between items-center text-xs font-bold">
+                         <span className="text-secondary">Docs Verified:</span> 
+                         {req.docsVerified ? <span className="text-success flex items-center gap-1"><CheckCircle className="w-3 h-3"/> Yes</span> : <span className="text-danger flex items-center gap-1"><XCircle className="w-3 h-3"/> No</span>}
+                      </div>
+                      <div className="flex justify-between items-center text-xs font-bold">
+                         <span className="text-secondary">Contact Verified:</span> 
+                         {req.contactVerified ? <span className="text-success flex items-center gap-1"><CheckCircle className="w-3 h-3"/> Yes</span> : <span className="text-danger flex items-center gap-1"><XCircle className="w-3 h-3"/> No</span>}
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                       <button type="button" disabled aria-disabled="true" className="bg-success hover:bg-success/90 text-white px-4 py-2 rounded-xl text-sm font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Approve</button>
+                       <button type="button" disabled aria-disabled="true" className="bg-danger-bg hover:bg-danger-bg text-danger px-4 py-2 rounded-xl text-sm font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Reject</button>
+                       <button type="button" disabled aria-disabled="true" className="bg-card border border-border/50 hover:bg-bg-page px-4 py-2 rounded-xl text-sm font-bold text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Resend Invite</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+  );
+}
