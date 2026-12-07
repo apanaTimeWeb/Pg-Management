@@ -56,3 +56,32 @@ Counts exclude routes, docs, configs, contracts, mocks, locales and tests per Ar
 ## Unresolved acceptance blockers
 
 G4: standalone harness and complete ambient host contracts for remaining 22 capabilities; full standalone compilation and MSW parity for every real transport contract. G5: authoritative backend lifecycle/permissions/tenant policy/API envelope, missing verified operations, retention, data and authorization. No fake endpoints. P0 client localStorage authentication and business persistence, production authorization, unsafe legacy adapters and unverified destructive workflows remain open. G1/G2 final qualification of remaining independent tabs, canonical screen reconciliation, complete naming/size checks, dependency firewall sweep and UI/UX semantic tokens/accessibility still require evidence. Previous audit findings retained; no phase freeze or release-ready declaration.
+
+
+## Subsequent repair checkpoint — 2026-12-07
+
+Status: **PARTIAL / REPAIR_REQUIRED**. Baseline `a4a99f1a05a6155dcacdbbbe5fc829067fc5e5bb`.
+
+| Commit | Scope |
+|---|---|
+| `8c30423ea0e1def8bc1d5997e402e87cea4805a5` | 15 generic legacy record screens: explicit archive/sample warning, disabled nonfunctional service controls, supported local sample status filters, stable row keys and search labels where matched |
+| `b02c4973e9e0dc97953eb906dba2a661c6dd2157` | 16 domain routes: domain-specific workspace default for no-tab navigation; retain archived records via `?view=records`, explicit workspace and valid tab routes |
+| `ad6e97e387f3aa4085efe6600b3aa877f2daee84` | Profile identity injection from role host; remove direct profile dependency on login-session utility; label personal inputs, refresh form defaults on identity change; add unexecuted identity test; billing archive warning and disabled unsupported Logs tab |
+| `f1013281b592bb3d32278f32ac722370847fd4d9` | Owners and helpdesk local fixture search and empty states; helpdesk status filtering and explicit keyboard-accessible detail button; disable previously nonfunctional owner, plan and ticket action buttons; add unexecuted helpdesk preview test |
+
+Generic records are explicitly archived, not domain records; the old source remains physically available. Default-route reconciliation is not proof that all duplicate business concepts are removed. Unsupported actions are not replaced by invented APIs. Existing local preview navigation and data are retained; source-level preservation is not runtime equivalence. Profile identity is presentation-only. Legacy browser-based authentication remains in the role host.
+
+### Physical verification
+
+- Compared complete, non-truncated baseline and latest source Git trees: 43 paths changed (40 modified, 3 added); 0 deleted; 0 changes outside Superadmin.
+- 22 role root directories including navigation; 26 physical capability folders; all retain 5–20 executable business source files (observed range 5–10). 480 Superadmin files before this report amendment.
+- Re-read all 16 archived records components: archive warning present and no opening button tag without disabled or onClick in the static scan. Not proof of behavioral closure.
+- Re-read 16 affected page entries, six profile/host/test files and 16 archive components: 69 static absolute import occurrences resolved physically at `ad6e97e387f3aa4085efe6600b3aa877f2daee84`; no direct login import in five inspected profile files. Latest three modified main components introduce no new imports; the new helpdesk test imports its existing local component.
+- Audited 42 direct files under API/hooks/utils/state/stores at that same source checkpoint: no literal absolute import to a sibling Superadmin business capability in those files. This is a limited scan, not a complete firewall audit. External host dependencies include `@/lib/storage/db`, `@/lib/storage/keys`, `@/lib/utils/id`, `@/lib/types/models` and `@/lib/types/contract`. Legacy storage adapters remain in audit, dashboard, login, owner requests, plans, pricing, settings and tickets. Browser-based authentication and local business persistence remain P0 production blockers.
+- No matching Superadmin/tickets/plans server route or OpenAPI/Swagger path found in the inspected frontend Git tree. Separate authoritative backend contracts not established.
+- Latest source branch read back at `f1013281b592bb3d32278f32ac722370847fd4d9`; only review ref updated. No write to main.
+- Direct Git checkout failed DNS resolution. GitHub Actions runs for latest source commit: 0; CI only triggers on main pushes or PRs targeting main. Vercel status failed at baseline and `ad6e97e387f3aa4085efe6600b3aa877f2daee84`; latest source status pending when inspected. Deployment failure logs unavailable; cause unverified. TypeScript, lint, build, Vitest, MSW, standalone runtime, E2E and accessibility tests NOT_EXECUTED. New tests GENERATED_NOT_EXECUTED. No deployment or runtime PASS claim.
+
+### Remaining gates
+
+G1/G2: source-supported route grouping retained; independent tab lifecycle qualification still provisional where evidence is missing. G3: physical target-range count PASS for all 26, not full autonomy. G4: four prior isolated preview harnesses and newly authored profile/helpdesk tests remain unexecuted; complete standalone host contracts, actual isolated compilation, real transport/MSW scenarios and coverage outstanding. G5: targeted profile dependency removed; whole-role firewall, authenticated backend lifecycle, tenant/permission policies and real DTO/API contracts unverified. Previous P0/P1 findings remain open. Do not freeze Phase 2 or advance to Phase 3 on this evidence.
