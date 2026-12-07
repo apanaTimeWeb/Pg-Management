@@ -83,7 +83,7 @@ Previous source locations are recorded in the role migration ledger. Preserve ol
 
 ## 16. Test Coverage Map & Quality Gates
 
-Existing fixture files: none. Existing tests: none. Runtime tests, MSW parity and regressions are not verified.
+Existing fixture files: none. Existing preview test: `tests/SuperadminAffiliatesPartnersPreviewHarness.test.tsx` (authored, unexecuted). Runtime tests, MSW parity and regressions are not verified.
 
 ## 17. Architecture Exceptions (ADRs)
 
@@ -99,7 +99,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Host command: `npm run test -- src/app/frontend_superadmin/superadmin_affiliates/affiliates_partners` (run only after tests and dependencies exist). `npx tsc --noEmit` and `npm run build` required. Standalone harness, ambient host stubs and canonical MSW scenarios are not yet implemented/verified; no fabricated credentials or mock scenario flags.
+Current module-local RTL preview: `tests/harness/SuperadminAffiliatesPartnersPreviewHarness.tsx`. Regression test: `tests/SuperadminAffiliatesPartnersPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_affiliates/affiliates_partners/tests/SuperadminAffiliatesPartnersPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; Next.js navigation is supplied by a test-only route shim.  No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 

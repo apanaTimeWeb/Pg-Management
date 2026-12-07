@@ -96,7 +96,7 @@ Previous source locations are recorded in the role migration ledger. Preserve ol
 
 ## 16. Test Coverage Map & Quality Gates
 
-Existing fixture files: `mocks/superadmin_dashboard_overview_mock_dashboard_stats.ts`. Existing tests: none. Runtime tests, MSW parity and regressions are not verified.
+Existing fixture files: `mocks/superadmin_dashboard_overview_mock_dashboard_stats.ts`. Existing preview test: `tests/SuperadminDashboardOverviewPreviewHarness.test.tsx` (authored, unexecuted). Runtime tests, MSW parity and regressions are not verified.
 
 ## 17. Architecture Exceptions (ADRs)
 
@@ -112,7 +112,7 @@ VERIFIED: capability directory at depth 1 and role-level source placement. NOT_V
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Host command: `npm run test -- src/app/frontend_superadmin/superadmin_dashboard/dashboard_overview` (run only after tests and dependencies exist). `npx tsc --noEmit` and `npm run build` required. Standalone harness, ambient host stubs and canonical MSW scenarios are not yet implemented/verified; no fabricated credentials or mock scenario flags.
+Current module-local RTL preview: `tests/harness/SuperadminDashboardOverviewPreviewHarness.tsx`. Regression test: `tests/SuperadminDashboardOverviewPreviewHarness.test.tsx`. Run `npm run test -- src/app/frontend_superadmin/superadmin_dashboard/dashboard_overview/tests/SuperadminDashboardOverviewPreviewHarness.test.tsx` from the repository root after installing dependencies. Preview uses existing source records and/or existing unavailable-service states; no framework routing stub is required. Existing legacy API storage adapter and `@/components/ui/charts/BarChart` remain host dependencies. No invented transport response, authentication, or mutation is asserted. Browser bootstrap, isolated dependency installation/compilation, authoritative transport contract and MSW parity (ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, UNAUTHORIZED_401, NETWORK_TIMEOUT where applicable) are NOT_VERIFIED. Test authored, not executed.
 
 ## 21. Module Portability & Host Integration Guide
 
