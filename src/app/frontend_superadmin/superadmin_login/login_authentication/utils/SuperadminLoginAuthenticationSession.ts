@@ -46,7 +46,12 @@ export function setSession(user: SessionUser) {
   if (typeof window === 'undefined') return;
   const parsed = superadminLoginAuthenticationSessionSchema.safeParse(user);
   if (!parsed.success) throw new Error('Invalid demonstration session.');
-  window.localStorage.setItem(SESSION_KEY, JSON.stringify(parsed.data));
+  // Superadmin preview needs only display identity and forced-password-change state.
+  // Do not persist tenant assignments or other role-specific scope claims from this adapter.
+  const session = parsed.data.role === 'superadmin'
+    ? { id: parsed.data.id, role: parsed.data.role, name: parsed.data.name, email: parsed.data.email, mustChangePassword: parsed.data.mustChangePassword }
+    : parsed.data;
+  window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
   window.dispatchEvent(new Event(SESSION_CHANGE_EVENT));
 }
 

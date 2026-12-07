@@ -1,10 +1,11 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the SuperadminI18n component.
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-type Language = 'en' | 'hi';
+import { readSuperadminLanguage, writeSuperadminLanguage } from '@/app/frontend_superadmin/SuperadminLanguagePreference';
+import type { SuperadminLanguage } from '@/app/frontend_superadmin/SuperadminLanguagePreference';
+type Language = SuperadminLanguage;
 
 const en = {
   dashboard: 'Dashboard',
@@ -40,7 +41,7 @@ export type DictKey = keyof typeof en;
 interface I18nContextProps {
   lang: Language;
   setLang: (lang: Language) => void;
-  t: (key: DictKey) => string;
+  t: (key: string) => string;
 }
 
 const I18nContext = createContext<I18nContextProps | undefined>(undefined);
@@ -49,19 +50,19 @@ export const SuperadminI18nProvider = ({ children }: { children: React.ReactNode
   const [lang, setLangState] = useState<Language>('en');
 
   useEffect(() => {
-    const saved = localStorage.getItem('spg_ui_superadmin_lang') as Language;
-    if (saved === 'en' || saved === 'hi') {
-      setLangState(saved);
-    }
+    const saved = readSuperadminLanguage();
+    if (saved) setLangState(saved);
   }, []);
 
   const setLang = (newLang: Language) => {
     setLangState(newLang);
-    localStorage.setItem('spg_ui_superadmin_lang', newLang);
+    writeSuperadminLanguage(newLang);
   };
 
-  const t = (key: DictKey): string => {
-    return dictionaries[lang][key] || dictionaries.en[key] || key;
+  const t = (key: string): string => {
+    if (!Object.prototype.hasOwnProperty.call(dictionaries.en, key)) return key;
+    const known = key as DictKey;
+    return dictionaries[lang][known] || dictionaries.en[known];
   };
 
   return (

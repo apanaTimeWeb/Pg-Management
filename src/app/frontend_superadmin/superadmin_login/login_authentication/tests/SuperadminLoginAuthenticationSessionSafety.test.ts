@@ -45,6 +45,21 @@ describe('untrusted demonstration identity', () => {
       else window.localStorage.setItem('spg_current_session', previous);
     }
   });
+  it('does not persist tenant assignment claims in a Superadmin demonstration session', () => {
+    const previous = window.localStorage.getItem('spg_current_session');
+    try {
+      setSession({ id:'demo', role:'superadmin', name:'Demo', email:'demo@example.test', ownerId:'owner', propertyId:'property', assignedPropertyIds:['property'], linkedStudentId:'student', mustChangePassword:true });
+      const session = getSession();
+      expect(session).toMatchObject({id:'demo',role:'superadmin',mustChangePassword:true});
+      expect(session).not.toHaveProperty('ownerId');
+      expect(session).not.toHaveProperty('propertyId');
+      expect(session).not.toHaveProperty('assignedPropertyIds');
+      expect(session).not.toHaveProperty('linkedStudentId');
+    } finally {
+      if (previous === null) window.localStorage.removeItem('spg_current_session');
+      else window.localStorage.setItem('spg_current_session', previous);
+    }
+  });
   it('rejects malformed and incomplete identities', () => {
     for (const raw of ['{', 'null', '[]', '{"role":"superadmin"}', '{"id":"1","name":"Demo","email":"demo@example.test","role":"superadmin","mustChangePassword":"false"}']) {
       expect(parseSuperadminLoginAuthenticationSession(raw)).toBeNull();

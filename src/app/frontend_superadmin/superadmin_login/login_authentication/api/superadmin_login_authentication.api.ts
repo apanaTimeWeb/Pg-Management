@@ -20,10 +20,6 @@ export const authApi = {
       role: user.role,
       name: user.name,
       email: user.email,
-      propertyId: user.propertyId,
-      ownerId: user.ownerId,
-      assignedPropertyIds: user.assignedPropertyIds,
-      linkedStudentId: user.linkedStudentId,
       mustChangePassword: user.mustChangePassword
     };
 

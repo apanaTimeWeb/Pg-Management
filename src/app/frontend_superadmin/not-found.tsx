@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the not-found component.
 import Link from 'next/link';
 import { ShieldAlert } from 'lucide-react';
@@ -15,7 +14,7 @@ export default function SuperAdminNotFound() {
       </p>
       <Link 
         href="/frontend_superadmin/superadmin_dashboard" 
-        className="bg-primary text-white px-6 py-2.5 rounded-[var(--radius-md,8px)] font-medium hover:bg-primary-hover motion-safe:transition-colors"
+        className="bg-primary-subtle text-text-primary border border-border px-6 py-2.5 rounded-[var(--radius-md,8px)] font-medium hover:bg-overlay motion-safe:transition-colors"
       >
         Return to Dashboard
       </Link>

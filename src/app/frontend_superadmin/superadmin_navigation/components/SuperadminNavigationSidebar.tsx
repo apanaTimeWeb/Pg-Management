@@ -5,7 +5,6 @@ import { ChevronDown, ShieldAlert, X } from 'lucide-react';
 import { useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useSuperadminI18n } from '@/app/frontend_superadmin/SuperadminI18n';
-import type { DictKey } from '@/app/frontend_superadmin/SuperadminI18n';
 import { superadminNavigationGroups } from '@/app/frontend_superadmin/superadmin_navigation/config/superadmin_navigation.config';
 import { superadminNavigationPathMatches, superadminNavigationLinkMatches } from '@/app/frontend_superadmin/superadmin_navigation/utils/superadminNavigationMatch';
 
@@ -14,7 +13,7 @@ export function SuperadminNavigationSidebar({ onNavigate, mobile = false }: { on
   const search = useSearchParams();
   const { t } = useSuperadminI18n();
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
-  const label = (key: string, fallback: string) => { const translated = t(key as DictKey); return translated === key ? fallback : translated; };
+  const label = (key: string, fallback: string) => { const translated = t(key); return translated === key ? fallback : translated; };
   return (
     <nav aria-label="Superadmin navigation" className="flex h-full flex-col bg-sidebar text-text-primary">
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
