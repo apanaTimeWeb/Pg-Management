@@ -31,4 +31,12 @@ describe('properties/properties_portfolio source preview', () => {
     expect(screen.getByText('Green Valley PG')).toBeTruthy();
     expect(screen.queryByText('Sunshine Boys PG')).toBeNull();
   });
+  it('delegates the add compatibility link through the injected navigation port', () => {
+    const onNavigate = vi.fn();
+    render(<SuperadminPropertiesPortfolioPreviewHarness tab="add" onNavigate={onNavigate}/>);
+    const link = screen.getByRole('link',{name:"Open property onboarding"});
+    expect(link.getAttribute('href')).toBe("/frontend_superadmin/superadmin_properties/properties_onboarding");
+    fireEvent.click(link);
+    expect(onNavigate).toHaveBeenCalledWith("/frontend_superadmin/superadmin_properties/properties_onboarding");
+  });
 });

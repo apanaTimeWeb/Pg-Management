@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { CreditCard, Receipt, Activity, CheckCircle, XCircle, AlertCircle, RefreshCcw, Landmark, PieChart, Search, Filter, Download, Send, Eye, MoreVertical, X, Check } from 'lucide-react';
 
 
@@ -92,13 +91,13 @@ export function SuperadminBillingTransactionsMain({ navigation, tab: tabQuery, o
 
 
           {/* SINGLE INVOICE VIEW */}
-{activeTab === 'invoices' && <Link href={navigation.invoiceHref} className="block p-4 text-text-primary underline">Open Invoices</Link>}
+{activeTab === 'invoices' && <a href={navigation.invoiceHref} className="block p-4 text-text-primary underline" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.invoiceHref); }}>Open Invoices</a>}
 
           {/* REFUNDS SECTION & FLOW */}
 
 
           {/* SINGLE REFUND PROCESSING VIEW (Flow) */}
-{activeTab === 'refunds' && <Link href={navigation.refundHref} className="block p-4 text-text-primary underline">Open Refunds Management</Link>}
+{activeTab === 'refunds' && <a href={navigation.refundHref} className="block p-4 text-text-primary underline" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.refundHref); }}>Open Refunds Management</a>}
 
           {/* FALLBACK FOR OTHER TABS */}
           {activeTab !== 'invoices' && activeTab !== 'refunds' && (

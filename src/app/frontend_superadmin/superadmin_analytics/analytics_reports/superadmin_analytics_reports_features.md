@@ -144,3 +144,8 @@ This user-approved static-only continuation does not execute runtime tests or bu
 ## Residual Batch 10
 
 Legacy analytics snapshot's missing identifiers now resolve from exact existing source fixtures locally; typed return, no sibling import or live analytics response implied. Regression test authored, not executed.
+
+
+## Phase 3 Batch 1 — presentation and preview contract repair
+
+The three global report selectors have accessible labels and an explicit preview-only description. The existing unsupported custom-date option remains visible but disabled because no custom-date workflow exists. Other choices remain editable; no reporting data is fabricated. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.

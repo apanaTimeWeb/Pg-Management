@@ -147,3 +147,8 @@ Existing owner-request create adapter now retains explicitly declared source inp
 ## Residual Batch 12
 
 Legacy adapter excludes soft-deleted requests in detail and status updates; existing status union is enforced at the boundary. Missing/deleted updates return null. No new approval transition or authorization rules. Regression source expanded, not executed.
+
+
+## Phase 3 Batch 1 — presentation and preview contract repair
+
+The existing unavailable account actions now use a keyboard-accessible native disclosure instead of a hover-only disabled menu, with all mutation controls still disabled; view profile has a row-specific label and selection clears when leaving the all-owner view. Table header scopes added. No account or authorization behavior invented. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.

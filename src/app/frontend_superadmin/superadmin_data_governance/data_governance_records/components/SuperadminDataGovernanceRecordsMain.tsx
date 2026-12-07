@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { Database, UploadCloud, DownloadCloud, CopyX, FileSpreadsheet, FileText, CheckCircle, AlertTriangle, Eye, Merge, XCircle, Search, Users, Building2, Receipt, Activity, Save } from 'lucide-react';
 
 import { SuperadminDataGovernanceRecordsImportPanel } from '@/app/frontend_superadmin/superadmin_data_governance/data_governance_records/components/SuperadminDataGovernanceRecordsImportPanel';
@@ -85,7 +84,7 @@ export function SuperadminDataGovernanceRecordsMain({ navigation, tab: tabQuery,
 {activeTab === 'export' && <SuperadminDataGovernanceRecordsExportPanel/>}
 
           {/* DUPLICATE MANAGEMENT TAB */}
-{activeTab === 'duplicates' && <Link href={navigation.duplicatesHref} className="block p-4 underline">Open Duplicate Management</Link>}
+{activeTab === 'duplicates' && <a href={navigation.duplicatesHref} className="block p-4 underline" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.duplicatesHref); }}>Open Duplicate Management</a>}
 
         </div>
       </div>

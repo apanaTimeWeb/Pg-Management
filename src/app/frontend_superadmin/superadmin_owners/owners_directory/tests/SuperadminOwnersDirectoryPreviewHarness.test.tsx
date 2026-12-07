@@ -18,4 +18,17 @@ describe('owners/owners_directory source preview', () => {
     expect(onViewChange).toHaveBeenCalledWith("create");
     rerender(<SuperadminOwnersDirectoryMain tab="create" onViewChange={onViewChange}/>);
   });
+  it('provides a native disclosure for unavailable account actions and resets a departed owner detail', () => {
+    const {rerender} = render(<SuperadminOwnersDirectoryPreviewHarness tab="all"/>);
+    const actions = screen.getByLabelText('Unavailable account actions for Rahul Sharma');
+    expect(actions.tagName).toBe('SUMMARY');
+    expect(actions.closest('details')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'View profile for Rahul Sharma'}));
+    expect(screen.getByRole('heading',{name:'Admin Profile'})).toBeTruthy();
+    rerender(<SuperadminOwnersDirectoryPreviewHarness tab="pending"/>);
+    expect(screen.getByRole('heading',{name:'Pending Onboarding Requests'})).toBeTruthy();
+    rerender(<SuperadminOwnersDirectoryPreviewHarness tab="all"/>);
+    expect(screen.queryByRole('heading',{name:'Admin Profile'})).toBeNull();
+    expect(screen.getByRole('button',{name:'View profile for Rahul Sharma'})).toBeTruthy();
+  });
 });

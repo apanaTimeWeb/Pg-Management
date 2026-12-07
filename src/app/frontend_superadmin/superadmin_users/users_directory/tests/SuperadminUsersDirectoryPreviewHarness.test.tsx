@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { SuperadminUsersDirectoryFixture } from '@/app/frontend_superadmin/superadmin_users/users_directory/mocks/SuperadminUsersDirectoryFixture';
 import { SuperadminUsersDirectoryPreviewHarness } from '@/app/frontend_superadmin/superadmin_users/users_directory/tests/harness/SuperadminUsersDirectoryPreviewHarness';
 describe('users/users_directory source preview', () => {
   it('renders the existing domain workspace without a sibling business screen', () => {
@@ -10,5 +11,27 @@ describe('users/users_directory source preview', () => {
     render(<SuperadminUsersDirectoryPreviewHarness tab="students"/>);
     expect(screen.getByText('Neha Verma')).toBeTruthy();
     expect(screen.queryByText('Vikas Kumar')).toBeNull();
+  });
+  it('uses explicitly empty supplied records without sample fallback', () => {
+    render(<SuperadminUsersDirectoryPreviewHarness records={[]}/>);
+    expect(screen.getByText('No matching sample users.')).toBeTruthy();
+    expect(screen.queryByText('Neha Verma')).toBeNull();
+  });
+  it('reconciles selected user data with supplied updates and route changes', () => {
+    const first = {...SuperadminUsersDirectoryFixture[0],name:'Initial sample'};
+    const {rerender} = render(<SuperadminUsersDirectoryPreviewHarness tab="students" records={[first]}/>);
+    fireEvent.click(screen.getByRole('button',{name:'View profile for Initial sample'}));
+    expect(screen.getByRole('heading',{name:'Initial sample'})).toBeTruthy();
+    const updated = {...first,name:'Updated sample'};
+    rerender(<SuperadminUsersDirectoryPreviewHarness tab="students" records={[updated]}/>);
+    expect(screen.getByRole('heading',{name:'Updated sample'})).toBeTruthy();
+    rerender(<SuperadminUsersDirectoryPreviewHarness tab="managers" records={[updated]}/>);
+    expect(screen.queryByRole('heading',{name:'User Profile'})).toBeNull();
+    expect(screen.getByText('No matching sample users.')).toBeTruthy();
+    rerender(<SuperadminUsersDirectoryPreviewHarness tab="students" records={[updated]}/>);
+    fireEvent.click(screen.getByRole('button',{name:'View profile for Updated sample'}));
+    rerender(<SuperadminUsersDirectoryPreviewHarness tab="students" records={[]}/>);
+    expect(screen.queryByRole('heading',{name:'User Profile'})).toBeNull();
+    expect(screen.getByText('No matching sample users.')).toBeTruthy();
   });
 });

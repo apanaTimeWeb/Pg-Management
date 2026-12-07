@@ -129,3 +129,8 @@ This user-approved static-only continuation does not execute runtime tests or bu
 ## Residual Batch 12
 
 Legacy pricing drafts validated using the existing PricingRule field definitions and documented month bounds; unknown fields rejected and missing/deleted deletion targets fail. Negative adjustments and wraparound months remain accepted pending policy confirmation. This is local input integrity, not financial authorization. Regression source authored, not executed.
+
+
+## Phase 3 Batch 1 — presentation and preview contract repair
+
+Onboarding compatibility link now delegates normal clicks through the existing host navigation callback, retains native href behavior and removes next/link from standalone presentation. Existing destination, sample selection and unavailable writes retained. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.

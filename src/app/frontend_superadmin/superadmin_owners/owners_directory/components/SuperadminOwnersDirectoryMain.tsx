@@ -25,6 +25,7 @@ export function SuperadminOwnersDirectoryMain({ tab: tabQuery, onViewChange }: S
     setActiveTab(resolvedTab);
   }, [resolvedTab, tabQuery]);
   const [selectedOwner, setSelectedOwner] = useState<SuperadminOwnersDirectorySample | null>(null);
+  useEffect(() => { if (activeTab !== 'all') setSelectedOwner(null); }, [activeTab]);
   const [search, setSearch] = useState('');
 
 
@@ -63,7 +64,7 @@ export function SuperadminOwnersDirectoryMain({ tab: tabQuery, onViewChange }: S
               Control the top-level accounts (PG Owners), configure global permissions, and manage onboarding.
             </p>
           </div>
-          <button onClick={() => onViewChange ? onViewChange('create') : setActiveTab('create')} className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
+          <button type="button" onClick={() => onViewChange ? onViewChange('create') : setActiveTab('create')} className="bg-bg-page backdrop-blur text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap">
             <UserPlus className="w-5 h-5" /> Add New Admin
           </button>
         </div>

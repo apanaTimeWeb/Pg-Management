@@ -39,4 +39,12 @@ describe('data_governance/data_governance_records source preview', () => {
     expect(screen.getByRole('button',{name:"Export Data"}).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('heading',{name:'Export Data'})).toBeTruthy();
   });
+  it('delegates the duplicates compatibility link through the injected navigation port', () => {
+    const onNavigate = vi.fn();
+    render(<SuperadminDataGovernanceRecordsPreviewHarness tab="duplicates" onNavigate={onNavigate}/>);
+    const link = screen.getByRole('link',{name:"Open Duplicate Management"});
+    expect(link.getAttribute('href')).toBe("/frontend_superadmin/superadmin_data_governance/data_governance_duplicates");
+    fireEvent.click(link);
+    expect(onNavigate).toHaveBeenCalledWith("/frontend_superadmin/superadmin_data_governance/data_governance_duplicates");
+  });
 });

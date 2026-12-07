@@ -4,7 +4,7 @@ import {useSuperadminUsersDirectorySelection} from '@/app/frontend_superadmin/su
 import {SuperadminUsersDirectoryTable} from '@/app/frontend_superadmin/superadmin_users/users_directory/components/SuperadminUsersDirectoryTable';
 import {SuperadminUsersDirectoryDetail} from '@/app/frontend_superadmin/superadmin_users/users_directory/components/SuperadminUsersDirectoryDetail';
 import type { SuperadminUsersDirectoryHostInput } from '@/app/frontend_superadmin/superadmin_users/users_directory/contracts/host-stubs';
-export function SuperadminUsersDirectoryMain({ tab }: SuperadminUsersDirectoryHostInput = {}){const {view,selected,select,records,search,setSearch}=useSuperadminUsersDirectorySelection(tab);
+export function SuperadminUsersDirectoryMain({ tab, records: suppliedRecords }: SuperadminUsersDirectoryHostInput = {}){const {view,selected,select,records,search,setSearch}=useSuperadminUsersDirectorySelection(tab, suppliedRecords);
   return (
     <div className="w-full h-full space-y-6 pb-20">
       <p role="status" className="rounded-lg border border-border bg-card p-3 text-sm text-text-secondary">User directory preview only. Records are samples or supplied display data, not authenticated user records. No account actions are connected.</p>

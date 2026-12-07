@@ -114,3 +114,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_billing/billing_transact
 ## 22. Deliverables & Version History
 
 2026-12-07: source-preserving directory migration. Portability score: NOT_VERIFIED / 8. No release or final ZIP claim.
+
+
+## Phase 3 Batch 1 — presentation and preview contract repair
+
+Invoice/refund compatibility links now use native anchors with the existing host onNavigate port for ordinary clicks. Modifier/non-primary link behavior retains the real destination. The standalone presentation no longer imports next/link. Host route destinations and unavailable financial operations are unchanged. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.

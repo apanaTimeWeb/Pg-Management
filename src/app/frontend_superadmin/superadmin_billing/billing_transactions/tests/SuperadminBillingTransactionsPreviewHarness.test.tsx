@@ -43,4 +43,20 @@ describe('billing/billing_transactions source preview', () => {
     expect(screen.getByText('gateways')).toBeTruthy();
     expect(screen.getByRole('button',{name:'Export All'})).toHaveProperty('disabled',true);
   });
+  it('delegates the invoices compatibility link through the injected navigation port', () => {
+    const onNavigate = vi.fn();
+    render(<SuperadminBillingTransactionsPreviewHarness tab="invoices" onNavigate={onNavigate}/>);
+    const link = screen.getByRole('link',{name:"Open Invoices"});
+    expect(link.getAttribute('href')).toBe("/frontend_superadmin/superadmin_billing/billing_invoices");
+    fireEvent.click(link);
+    expect(onNavigate).toHaveBeenCalledWith("/frontend_superadmin/superadmin_billing/billing_invoices");
+  });
+  it('delegates the refunds compatibility link through the injected navigation port', () => {
+    const onNavigate = vi.fn();
+    render(<SuperadminBillingTransactionsPreviewHarness tab="refunds" onNavigate={onNavigate}/>);
+    const link = screen.getByRole('link',{name:"Open Refunds Management"});
+    expect(link.getAttribute('href')).toBe("/frontend_superadmin/superadmin_billing/billing_refunds");
+    fireEvent.click(link);
+    expect(onNavigate).toHaveBeenCalledWith("/frontend_superadmin/superadmin_billing/billing_refunds");
+  });
 });

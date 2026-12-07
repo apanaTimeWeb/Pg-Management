@@ -51,21 +51,21 @@ export function SuperadminAnalyticsReportsMain({ tab: tabQuery, onViewChange }: 
           {/* Global Filters & Export */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 bg-bg-page p-1.5 rounded-xl backdrop-blur-md border border-border">
-              <select className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1">
+              <select aria-label="Preview report period" aria-describedby="superadmin-analytics-filter-note" className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1">
                 <option className="text-primary">Last 30 Days</option>
                 <option className="text-primary">This Year</option>
-                <option className="text-primary">Custom Date</option>
+                <option disabled className="text-primary">Custom Date (unavailable)</option>
               </select>
             </div>
             <div className="flex items-center gap-2 bg-bg-page p-1.5 rounded-xl backdrop-blur-md border border-border">
-              <select className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1">
+              <select aria-label="Preview property status" aria-describedby="superadmin-analytics-filter-note" className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1">
                 <option className="text-primary">All PGs</option>
                 <option className="text-primary">Active PGs</option>
                 <option className="text-primary">Suspended PGs</option>
               </select>
             </div>
             <div className="flex items-center gap-2 bg-bg-page p-1.5 rounded-xl backdrop-blur-md border border-border">
-              <select className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1">
+              <select aria-label="Preview subscription plan" aria-describedby="superadmin-analytics-filter-note" className="bg-transparent text-text-primary font-bold text-sm outline-none cursor-pointer px-2 py-1">
                 <option className="text-primary">All Plans</option>
                 <option className="text-primary">Pro Plan</option>
                 <option className="text-primary">Basic Plan</option>
@@ -78,6 +78,8 @@ export function SuperadminAnalyticsReportsMain({ tab: tabQuery, onViewChange }: 
           </div>
         </div>
       </div>
+
+      <p id="superadmin-analytics-filter-note" className="text-sm text-text-secondary">These selectors are preview choices only; sample analytics do not change without a verified reporting service.</p>
 
       <div className="flex flex-col space-y-6">
         

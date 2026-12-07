@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Ticket, Search, Filter, Plus, MessageSquare, Paperclip, MoreVertical, AlertCircle, CheckCircle, Clock, User, Send, ArrowRightCircle } from 'lucide-react';
 
 import { SuperadminTicketsHelpdeskPreviewDetail } from '@/app/frontend_superadmin/superadmin_tickets/tickets_helpdesk/components/SuperadminTicketsHelpdeskPreviewDetail';
@@ -9,7 +9,7 @@ import type { SuperadminTicketsHelpdeskPreviewInput, SuperadminTicketsHelpdeskPr
 export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPreviewInput = {}) {
   const [activeTab, setActiveTab] = useState('all');
   const [search, setSearch] = useState('');
-  const [selectedTicket, setSelectedTicket] = useState<SuperadminTicketsHelpdeskPreviewRecord | null>(null);
+  const [selectedTicketId, setSelectedTicketId] = useState<string | null>(null);
 
   const stats = input.stats ?? [
     { label: 'Open Tickets', value: '24', color: 'text-danger', bg: 'bg-danger-bg' },
@@ -26,6 +26,8 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
     { id: 'TKT-1038', subject: 'Bug in Subscription Renewal', category: 'Bug', priority: 'High', status: 'Resolved', user: 'System Alert', date: '2 days ago' },
   ];
 
+  const selectedTicket = tickets.find(ticket => ticket.id === selectedTicketId) ?? null;
+  useEffect(() => { if (selectedTicketId !== null && !selectedTicket) setSelectedTicketId(null); }, [selectedTicketId, selectedTicket]);
   const query = search.trim().toLowerCase();
   const visibleTickets = tickets.filter(ticket =>
     (activeTab === 'all' || ticket.status.toLowerCase() === activeTab) &&
@@ -50,7 +52,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
               Manage platform issues, communicate with users, and track ticket lifecycles efficiently.
             </p>
           </div>
-          <button type="button" disabled aria-disabled="true" className="bg-card text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-white/90 motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
+          <button type="button" disabled aria-disabled="true" className="bg-card text-text-primary border border-border px-6 py-3 rounded-xl font-bold shadow-md hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
             <Plus className="w-5 h-5" /> Create Ticket
           </button>
         </div>
@@ -60,8 +62,9 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
         <>
           {/* KPI Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {stats.length === 0 && <p role="status" className="col-span-full rounded-xl border border-border p-5 text-text-secondary">No ticket metrics available.</p>}
             {stats.map((stat, i) => (
-              <div key={i} className={`p-5 rounded-2xl border border-border/50 bg-bg-page flex items-center justify-between hover:border-${stat.color.split('-')[1] ?? 'secondary'}/30 motion-safe:transition-colors`}>
+              <div key={i} className={`p-5 rounded-2xl border border-border/50 bg-bg-page flex items-center justify-between hover:border-border motion-safe:transition-colors`}>
                 <div>
                   <p className="text-xs font-bold text-secondary uppercase tracking-wider mb-1">{stat.label}</p>
                   <h3 className={`text-2xl font-black ${stat.color}`}>{stat.value}</h3>
@@ -98,16 +101,16 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
               <table className="w-full text-left border-collapse whitespace-nowrap">
                 <thead>
                   <tr className="bg-bg-page/50 border-b border-border/50">
-                    <th className="py-4 px-6 text-xs font-bold text-secondary uppercase tracking-wider">Ticket Details</th>
-                    <th className="py-4 px-6 text-xs font-bold text-secondary uppercase tracking-wider">Category & Priority</th>
-                    <th className="py-4 px-6 text-xs font-bold text-secondary uppercase tracking-wider">Status</th>
-                    <th className="py-4 px-6 text-xs font-bold text-secondary uppercase tracking-wider text-right">Action</th>
+                    <th scope="col" className="py-4 px-6 text-xs font-bold text-secondary uppercase tracking-wider">Ticket Details</th>
+                    <th scope="col" className="py-4 px-6 text-xs font-bold text-secondary uppercase tracking-wider">Category & Priority</th>
+                    <th scope="col" className="py-4 px-6 text-xs font-bold text-secondary uppercase tracking-wider">Status</th>
+                    <th scope="col" className="py-4 px-6 text-xs font-bold text-secondary uppercase tracking-wider text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/30">
                   {visibleTickets.length === 0 && <tr><td colSpan={4} className="p-6 text-center text-secondary">No matching sample tickets.</td></tr>}
                   {visibleTickets.map(tkt => (
-                    <tr key={tkt.id} className="hover:bg-bg-page/50 motion-safe:transition-colors cursor-pointer group" onClick={() => setSelectedTicket(tkt)}>
+                    <tr key={tkt.id} className="hover:bg-bg-page/50 motion-safe:transition-colors cursor-pointer group" onClick={() => setSelectedTicketId(tkt.id)}>
                       <td className="py-4 px-6">
                         <div className="flex flex-col">
                           <span className="font-bold text-primary group-hover:text-theme-primary motion-safe:transition-colors">{tkt.subject}</span>
@@ -131,7 +134,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
                         </span>
                       </td>
                       <td className="py-4 px-6 text-right">
-                        <button type="button" onClick={() => setSelectedTicket(tkt)} aria-label={`View ${tkt.id}`} className="text-theme-primary font-bold text-sm hover:underline">View</button>
+                        <button type="button" onClick={() => setSelectedTicketId(tkt.id)} aria-label={`View ${tkt.id}`} className="text-theme-primary font-bold text-sm hover:underline">View</button>
                       </td>
                     </tr>
                   ))}
@@ -141,7 +144,7 @@ export function SuperadminTicketsHelpdeskMain(input: SuperadminTicketsHelpdeskPr
           </div>
         </>
       ) : (
-        <SuperadminTicketsHelpdeskPreviewDetail key={selectedTicket.id} selectedTicket={selectedTicket} onBack={() => setSelectedTicket(null)} showSourceThread={input.tickets === undefined && selectedTicket.id === 'TKT-1042'}/>
+        <SuperadminTicketsHelpdeskPreviewDetail key={selectedTicket.id} selectedTicket={selectedTicket} onBack={() => setSelectedTicketId(null)} showSourceThread={input.tickets === undefined && selectedTicket.id === 'TKT-1042'}/>
       )}
 
     </div>

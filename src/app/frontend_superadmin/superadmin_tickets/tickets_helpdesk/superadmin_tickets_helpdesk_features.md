@@ -148,3 +148,8 @@ Legacy create-ticket form migrated to RHF/Zod with existing priority and require
 ## Residual Batch 12
 
 Legacy list excludes soft-deleted tickets and status updates fail for deleted/missing records. Existing status union and browser demonstration persistence retained. No authoritative ticket lifecycle or tenant isolation asserted. Regression source expanded, not executed.
+
+
+## Phase 3 Batch 1 — presentation and preview contract repair
+
+Selected detail is reconciled by ID against current supplied ticket records; removing the record clears detail, and replacing an existing record refreshes display. Empty KPI input now renders an honest status; table header scopes and static semantic hover styling added. No ticket writes, thread data or permission policy inferred. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.

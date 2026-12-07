@@ -20,4 +20,15 @@ describe('audit/audit_logs source preview', () => {
     rerender(<SuperadminAuditLogsMain tab="loginActivity" onViewChange={onViewChange}/>);
     expect(screen.getByRole('heading',{name:"Login Activity"})).toBeTruthy();
   });
+  it('filters only the existing audit fixture by actor, action or property', () => {
+    render(<SuperadminAuditLogsPreviewHarness/>);
+    const search = screen.getByRole('searchbox',{name:'Search sample audit logs'});
+    fireEvent.change(search,{target:{value:'  SUNSHINE  '}});
+    expect(screen.getByText('Deleted Tenant')).toBeTruthy();
+    expect(screen.queryByText('Changed Plan')).toBeNull();
+    fireEvent.change(search,{target:{value:'missing audit fixture'}});
+    expect(screen.getByText('No matching sample audit logs.')).toBeTruthy();
+    fireEvent.change(search,{target:{value:''}});
+    expect(screen.getByText('Changed Plan')).toBeTruthy();
+  });
 });

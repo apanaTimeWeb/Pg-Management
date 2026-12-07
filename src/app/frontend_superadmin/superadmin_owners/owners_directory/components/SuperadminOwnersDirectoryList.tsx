@@ -18,11 +18,11 @@ export function SuperadminOwnersDirectoryList({ search, setSearch, visibleOwners
                 <table className="w-full text-left border-collapse whitespace-nowrap">
                   <thead>
                     <tr className="bg-bg-page/50 border-b border-border/50">
-                      <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Admin Info</th>
-                      <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">PG / Plan</th>
-                      <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-center">Status</th>
-                      <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Last Login</th>
-                      <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-right">Actions</th>
+                      <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Admin Info</th>
+                      <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">PG / Plan</th>
+                      <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-center">Status</th>
+                      <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Last Login</th>
+                      <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/30">
@@ -54,12 +54,12 @@ export function SuperadminOwnersDirectoryList({ search, setSearch, visibleOwners
                         <td className="py-4 px-4 text-sm text-secondary font-medium">{own.lastLogin}</td>
                         <td className="py-4 px-4 text-right">
                           <div className="flex items-center justify-end gap-2">
-                            <button onClick={() => setSelectedOwner(own)} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip" title="View Profile"><Eye className="w-4 h-4" /></button>
+                            <button type="button" aria-label={`View profile for ${own.name}`} onClick={() => setSelectedOwner(own)} className="p-1.5 text-theme-primary hover:bg-primary-subtle rounded-lg motion-safe:transition-colors tooltip" title="View Profile"><Eye className="w-4 h-4" /></button>
                             <button type="button" disabled aria-disabled="true" className="p-1.5 text-info hover:bg-info-bg rounded-lg motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Edit Admin"><Edit className="w-4 h-4" /></button>
                             <button type="button" disabled aria-disabled="true" className="p-1.5 text-danger hover:bg-danger-bg rounded-lg motion-safe:transition-colors tooltip disabled:opacity-50 disabled:cursor-not-allowed" title="Delete Admin"><Trash2 className="w-4 h-4" /></button>
-                            <div className="relative group/menu">
-                              <button type="button" disabled aria-disabled="true" className="p-1.5 text-secondary hover:bg-bg-page rounded-lg motion-safe:transition-colors disabled:opacity-50 disabled:cursor-not-allowed"><MoreVertical className="w-4 h-4" /></button>
-                              <div className="absolute right-0 mt-2 w-48 bg-card border border-border/50 rounded-xl shadow-xl opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible motion-safe:transition-all z-50">
+                            <details className="relative text-left">
+                              <summary aria-label={`Unavailable account actions for ${own.name}`} className="cursor-pointer rounded-md border border-border px-2 py-1 text-sm text-text-secondary">Actions</summary>
+                              <div className="mt-2 w-48 rounded-lg border border-border bg-card">
                                 <div className="p-2 space-y-1 text-left">
                                   {own.status !== 'Active' && <button type="button" disabled aria-disabled="true" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"><CheckCircle className="w-4 h-4 text-success"/> Activate</button>}
                                   {own.status === 'Active' && <button type="button" disabled aria-disabled="true" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"><ShieldAlert className="w-4 h-4 text-danger"/> Suspend</button>}
@@ -69,7 +69,7 @@ export function SuperadminOwnersDirectoryList({ search, setSearch, visibleOwners
                                   <button type="button" disabled aria-disabled="true" className="w-full text-left px-3 py-2 text-sm font-bold text-primary hover:bg-bg-page rounded-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"><History className="w-4 h-4 text-secondary"/> Login History</button>
                                 </div>
                               </div>
-                            </div>
+                            </details>
                           </div>
                         </td>
                       </tr>

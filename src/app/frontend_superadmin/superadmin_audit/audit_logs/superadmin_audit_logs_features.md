@@ -130,3 +130,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_audit/audit_logs`; regis
 ## Residual Batch 13
 
 Legacy audit adapter projects existing known input fields explicitly; generated identity is not caller-overridable and unknown top-level fields are omitted. Local read excludes soft-deleted records. This does not establish actor authenticity, metadata redaction, retention or authoritative audit policy. Regression source authored, not executed.
+
+
+## Phase 3 Batch 1 — presentation and preview contract repair
+
+The existing audit search now filters only the three source sample events by actor, action and property, with an explicit empty result; security badges explicitly identify samples and table header scopes are supplied. No server search, security assurance or audit authorization claimed. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.

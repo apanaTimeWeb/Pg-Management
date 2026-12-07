@@ -114,3 +114,8 @@ Transfer folder `src/app/frontend_superadmin/superadmin_data_governance/data_gov
 ## 22. Deliverables & Version History
 
 2026-12-07: source-preserving directory migration. Portability score: NOT_VERIFIED / 8. No release or final ZIP claim.
+
+
+## Phase 3 Batch 1 — presentation and preview contract repair
+
+Duplicate-review compatibility link now delegates normal clicks through the existing host navigation callback, retains native href behavior and removes next/link from standalone presentation. Existing import/export and duplicate writes remain unavailable. Regression source updated; execution DEFERRED_TO_HOST_RUNTIME. External backend contracts and full portability remain unverified.

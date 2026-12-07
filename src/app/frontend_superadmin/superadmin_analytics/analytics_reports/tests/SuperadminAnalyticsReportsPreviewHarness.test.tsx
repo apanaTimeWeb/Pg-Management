@@ -20,4 +20,14 @@ describe('analytics/analytics_reports source preview', () => {
     rerender(<SuperadminAnalyticsReportsMain tab="users" onViewChange={onViewChange}/>);
     expect(screen.getByRole('heading',{name:"User Analytics"})).toBeTruthy();
   });
+  it('labels each sample selector and does not pretend to support custom reporting dates', () => {
+    render(<SuperadminAnalyticsReportsPreviewHarness/>);
+    const period = screen.getByRole('combobox',{name:'Preview report period'});
+    fireEvent.change(period,{target:{value:'This Year'}});
+    expect(period).toHaveProperty('value','This Year');
+    expect(screen.getByRole('combobox',{name:'Preview property status'})).toBeTruthy();
+    expect(screen.getByRole('combobox',{name:'Preview subscription plan'})).toBeTruthy();
+    expect(screen.getByRole('option',{name:'Custom Date (unavailable)'})).toHaveProperty('disabled',true);
+    expect(screen.getByText(/sample analytics do not change/)).toBeTruthy();
+  });
 });

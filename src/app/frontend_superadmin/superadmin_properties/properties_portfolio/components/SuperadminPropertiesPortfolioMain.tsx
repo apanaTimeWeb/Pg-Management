@@ -1,7 +1,6 @@
 'use client';
 
 import {useSuperadminPropertiesPortfolioSelection} from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/hooks/useSuperadminPropertiesPortfolioSelection';
-import Link from 'next/link';
 import { Building2, Download, Plus } from 'lucide-react';
 import { SuperadminPropertiesPortfolioList } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/components/SuperadminPropertiesPortfolioList';
 import { SuperadminPropertiesPortfolioSelected } from '@/app/frontend_superadmin/superadmin_properties/properties_portfolio/components/SuperadminPropertiesPortfolioSelected';
@@ -48,7 +47,7 @@ export function SuperadminPropertiesPortfolioMain({ navigation, tab, onNavigate,
       {!selectedPG && activeTab !== 'add' && <SuperadminPropertiesPortfolioList activeTab={activeTab} setActiveTab={setActiveTab} openOnboarding={() => onNavigate(navigation.onboardingHref)} search={search} setSearch={setSearch} filteredPGs={filteredPGs} setSelectedPG={setSelectedPG} />}
 
       {/* ADD NEW PG FLOW */}
-{activeTab === 'add' && <Link href={navigation.onboardingHref} className="block p-4 underline">Open property onboarding</Link>}
+{activeTab === 'add' && <a href={navigation.onboardingHref} className="block p-4 underline" onClick={event => { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onNavigate(navigation.onboardingHref); }}>Open property onboarding</a>}
 
       {/* SINGLE PG DETAILED OVERVIEW */}
       {selectedPG && <SuperadminPropertiesPortfolioSelected selectedPG={selectedPG} setSelectedPG={setSelectedPG} />}

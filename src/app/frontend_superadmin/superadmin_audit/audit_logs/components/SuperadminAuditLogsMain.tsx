@@ -14,6 +14,13 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
   const resolvedTab = tabs.find(tab => tab.id === tabQuery)?.id ?? 'auditLogs';
   const [localActiveTab, setActiveTab] = useState(resolvedTab);
   const activeTab = onViewChange ? resolvedTab : localActiveTab;
+  const [search, setSearch] = useState('');
+  const query = search.trim().toLowerCase();
+  const visibleLogs = [
+                  { who: 'Superadmin (Rahul)', action: 'Changed Plan', pg: 'ABC Hostel', old: 'Basic', new: 'Pro', time: '02 Oct 2026, 10:32 PM', ip: '45.112.x.x', device: 'Windows / Chrome' },
+                  { who: 'Owner (Amit Singh)', action: 'Deleted Tenant', pg: 'Sunshine PG', old: 'Tenant ID: 145', new: 'Deleted', time: '02 Oct 2026, 09:15 PM', ip: '102.45.x.x', device: 'iPhone / Safari' },
+                  { who: 'Manager (Vikas)', action: 'Updated Rent', pg: 'Blue Lagoon', old: '₹5,000', new: '₹5,500', time: '01 Oct 2026, 11:45 AM', ip: '27.100.x.x', device: 'Android / Chrome' },
+                ].filter(log => [log.who, log.action, log.pg].some(value => value.toLowerCase().includes(query)));
 
   useEffect(() => {
     setActiveTab(resolvedTab);
@@ -40,10 +47,10 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <div className="inline-flex items-center gap-2 bg-success-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-success/30">
-              <CheckCircle className="w-4 h-4" /> System Secure
+              <CheckCircle className="w-4 h-4" /> Sample: System Secure
             </div>
             <div className="inline-flex items-center gap-2 bg-danger-bg text-text-primary px-4 py-2 rounded-xl text-sm font-bold backdrop-blur-md shadow-sm border border-danger/30">
-              <AlertTriangle className="w-4 h-4" /> 3 Security Alerts
+              <AlertTriangle className="w-4 h-4" /> Sample: 3 Security Alerts
             </div>
           </div>
         </div>
@@ -87,7 +94,7 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
                 <div className="flex gap-2">
                   <div className="relative">
                     <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input type="text" placeholder="Search by Who, What, PG..." className="pl-9 pr-4 py-2 bg-bg-page border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-info font-medium" />
+                    <input type="search" aria-label="Search sample audit logs" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search by Who, What, PG..." className="pl-9 pr-4 py-2 bg-bg-page border border-border/50 rounded-xl text-sm focus:ring-2 focus:ring-info font-medium" />
                   </div>
                   <button disabled type="button" title="Unavailable: verified service or workflow required" className="p-2 border border-border/50 bg-bg-page rounded-xl text-secondary hover:text-primary motion-safe:transition-colors">
                     <Filter className="w-4 h-4" />
@@ -96,11 +103,8 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
               </div>
 
               <div className="space-y-4 relative z-10">
-                {[
-                  { who: 'Superadmin (Rahul)', action: 'Changed Plan', pg: 'ABC Hostel', old: 'Basic', new: 'Pro', time: '02 Oct 2026, 10:32 PM', ip: '45.112.x.x', device: 'Windows / Chrome' },
-                  { who: 'Owner (Amit Singh)', action: 'Deleted Tenant', pg: 'Sunshine PG', old: 'Tenant ID: 145', new: 'Deleted', time: '02 Oct 2026, 09:15 PM', ip: '102.45.x.x', device: 'iPhone / Safari' },
-                  { who: 'Manager (Vikas)', action: 'Updated Rent', pg: 'Blue Lagoon', old: '₹5,000', new: '₹5,500', time: '01 Oct 2026, 11:45 AM', ip: '27.100.x.x', device: 'Android / Chrome' },
-                ].map((log, i) => (
+                {visibleLogs.length === 0 && <p role="status" className="rounded-xl border border-border p-6 text-center text-text-secondary">No matching sample audit logs.</p>}
+                {visibleLogs.map((log, i) => (
                   <div key={i} className="bg-bg-page border border-border/50 rounded-2xl p-5 hover:border-info/30 motion-safe:transition-colors">
                     <div className="flex items-center justify-between mb-3 border-b border-border/50 pb-3">
                       <div className="flex items-center gap-3">
@@ -149,11 +153,11 @@ export function SuperadminAuditLogsMain({ tab: tabQuery, onViewChange }: Superad
                 <table className="w-full text-left border-collapse whitespace-nowrap">
                   <thead>
                     <tr className="border-b border-border/50">
-                      <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">User</th>
-                      <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Event</th>
-                      <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Device & IP</th>
-                      <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Location</th>
-                      <th className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Time</th>
+                      <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">User</th>
+                      <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Event</th>
+                      <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Device & IP</th>
+                      <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Location</th>
+                      <th scope="col" className="py-3 px-4 text-xs font-bold text-secondary uppercase tracking-wider">Time</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/30">
