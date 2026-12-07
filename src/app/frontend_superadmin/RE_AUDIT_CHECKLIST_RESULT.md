@@ -97,3 +97,8 @@ Source commit `da9b7700df98360b471a98b6450f020a8c56bdf8`; see PHASE_2_BATCH_REPA
 ## Residual Batch 8 checkpoint
 
 Source commit `a49c54775657b5e7b6dfce1ce2a6971aa74016f4`. See PHASE_2_BATCH_REPAIR_LEDGER.md for 16 archive repairs, catalog native dialog/useConfirm flow, 3 validated local action boundaries, 4 new regression files, 35 source readbacks and 34 resolved literal imports. Measured G3 range 5–15 across 26 capabilities; full source compliance, duplicate semantic reconciliation, global token contract, RHF coverage, server/tenant and standalone contracts remain open. No source outside Superadmin changed, no runtime execution.
+
+
+## Residual Batch 9 checkpoint
+
+Source commit `137c7fe71f3d0a78ace13e6febce11f556cf3487`. See PHASE_2_BATCH_REPAIR_LEDGER.md for onboarding RHF migration, 14 active preview component repairs, six expanded test files, 23 changed TS/TSX readbacks and 30 resolved literal repository imports. Physical tree: 600 tracked role files, 449 TS paths, 53 test files; no source additions/deletions. Remaining source compliance and contract gaps remain open; no unconditional Phase 2 approval or runtime execution.
