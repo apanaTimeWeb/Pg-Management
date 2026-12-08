@@ -1,6 +1,0 @@
-'use client';
-import type { AdminAccommodationPropertiesFieldsProps } from './AdminAccommodationPropertiesCreateBasicInfo';
-const amenities=[['Wifi','वाई-फ़ाई'],['Power Backup','बिजली बैकअप'],['CCTV','सीसीटीवी'],['AC','एसी'],['Washing Machine','वॉशिंग मशीन'],['RO Water','आरओ पानी'],['Parking','पार्किंग'],['Gym','जिम'],['TV','टीवी'],['Lounge','लाउंज'],['Meals','भोजन'],['Laundry','लॉन्ड्री'],['Security','सुरक्षा'],['High-Speed WiFi','तेज़ वाई-फ़ाई'],['In-house Kitchen','आंतरिक रसोई'],['Laundry Service','लॉन्ड्री सेवा'],['AC Rooms','एसी कमरे'],['CCTV Security','सीसीटीवी सुरक्षा']] as const;
-export function AdminAccommodationPropertiesCreateAmenities({draft,change,errors,t}:AdminAccommodationPropertiesFieldsProps){
- return <fieldset className="space-y-3"><legend className="text-lg font-semibold">{t('Amenities provided','उपलब्ध सुविधाएँ')}</legend><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{amenities.map(([key,hi])=><label key={key} className="flex items-center gap-2 rounded-lg border border-border bg-card p-3"><input type="checkbox" checked={draft.amenities.includes(key)} onChange={e=>change('amenities',e.target.checked?[...new Set([...draft.amenities,key])]:draft.amenities.filter(a=>a!==key))}/>{t(key,hi)}</label>)}</div>{errors.amenities&&<p role="alert" className="text-danger text-sm">{errors.amenities}</p>}</fieldset>;
-}
