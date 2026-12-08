@@ -1,0 +1,14 @@
+# Owner Dashboard Overview — Forbidden imports and operations
+
+Scope: `frontend_owner/owner_dashboard/dashboard_overview`, PF-005 partial repair. No production imports from `frontend_admin`, other role trees, mocks, test harnesses, fixtures or scenarios. No sibling leaf business imports, barrel files, hidden global business state, invented endpoint, mock transport fallback, client-asserted authorization or local business persistence. Test files may consume only leaf support, explicit isolated host adapters and test libraries; test origin is reserved `.invalid` and GET-only. No production bootstrap registration.
+
+## Actual temporary host exceptions (PF-EX-001)
+| Existing consumer | Direct dependency | Status |
+|---|---|---|
+| ExecutiveView | `@/app/frontend_owner/owner_components/OwnerPropertyContext` | Temporary role context |
+| useOwnerDashboardOverviewData | same property context, `@/app/frontend_owner/owner_lib/owner_auth/OwnerSession`, `@/app/frontend_owner/owner_lib/owner_api/OwnerDashboard` | Temporary legacy synchronous source |
+| StatCards | type-only `OwnerDashboardMetrics` from shared service | Temporary type edge |
+| Original wrappers | canonical components | Temporary compatibility, no deletion |
+| Property management Main | shared dashboard service | Known external consumer; service unchanged |
+
+Approved temporary sequencing expires at verified PF-114 cutover review. Existing `getSession` and `seedIfNeeded` dependencies are security findings, not authorizations. Do not move shared service or change external consumers without verified atomic scope. No new protected route until trusted server authorization. No cleanup without explicit approval and complete reference/parity evidence. Do not add ambient aliases that shadow actual host implementations. New host contract inventory is module-scoped; standalone resolution is still open. Use absolute direct imports, no wildcard exports. Locale catalogs and validation remain staged until actual consumers can be edited. Existing hardcoded samples, chart colors, localization, typed production reads, scoped server cache, demo removal and host isolation are not waived. Final zero cross-module business import certification NOT_VERIFIED.
