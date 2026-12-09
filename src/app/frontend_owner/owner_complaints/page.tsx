@@ -1,8 +1,6 @@
-// @ts-nocheck
-// RESPONSIBILITY: Renders the Complaints Oversight page.
+import { OwnerComplaintsTicketsOversightMain } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsOversightMain';
 
-import { OwnerComplaintsMain } from '@/app/frontend_owner/owner_complaints/owner_complaints_components/OwnerComplaintsMain';
-
+/** Compatibility entry: retain the existing Oversight URL until domain route closure. */
 export default function OwnerComplaintsPage() {
-  return <OwnerComplaintsMain />;
+  return <OwnerComplaintsTicketsOversightMain />;
 }

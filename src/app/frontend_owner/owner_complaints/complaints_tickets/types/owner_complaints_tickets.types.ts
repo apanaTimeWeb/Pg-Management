@@ -9,3 +9,28 @@ export interface OwnerComplaintsTicketsSampleRow {
   status: string;
   priority: string;
 }
+
+/** Existing browser-store UI fields; not a server DTO. */
+export interface OwnerComplaintsTicketsOversightRecord {
+  id: string;
+  propertyId: string;
+  studentId: string;
+  title: string;
+  description?: string;
+  category: string;
+  priority: string;
+  status: string;
+  createdAt: string;
+  updatedAt?: string;
+  isDeleted?: boolean;
+}
+export interface OwnerComplaintsTicketsOversightStudent { id: string; name?: string }
+export interface OwnerComplaintsTicketsOversightMetrics {
+  total: number;
+  resolved: number;
+  pending: number;
+  inProgress: number;
+  resolutionRate: number;
+}
+export interface OwnerComplaintsTicketsOversightCategory { name: string; count: number }
+export type OwnerComplaintsTicketsOversightNextStatus = 'in_progress' | 'resolved';

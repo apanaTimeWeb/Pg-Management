@@ -5,13 +5,13 @@ module_version: 1
 baseline_commit: 4056a1629e336f573384bc1c1b9536ff139b9f42
 documentation_status: bounded_structural_migration
 ---
-# Owner Complaints Tickets — S08A Feature Map
+# Owner Complaints Tickets — S08B Feature Map
 
 ## 1. Identity & scope
-One leaf for complaint ticket lifecycle. This checkpoint migrates the three sample views. Existing Complaint Oversight is a distinct implementation for the same lifecycle, retained at its original root route until the next bounded group.
+One leaf for complaint ticket lifecycle. S08A migrated three sample views. S08B relocates the distinct existing Complaint Oversight implementation into the same lifecycle. Its original root route now directly mounts the canonical Oversight component.
 
 ## 2. Routes
-Canonical /frontend_owner/owner_complaints/complaints_tickets, view=complaints (default), assignments, history. Invalid/array view falls back to complaints. Existing complaints_maintenance/complaints, assignments and history route-only wrappers mount the exact same leaf with fixed view. Existing sidebar destinations unchanged to preserve route highlighting.
+Canonical /frontend_owner/owner_complaints/complaints_tickets, view=complaints (default), assignments, history, oversight. Invalid/array view falls back to complaints. Existing complaints_maintenance/complaints, assignments and history route-only wrappers mount the exact same leaf with fixed view. Existing sidebar destinations unchanged to preserve route highlighting.
 
 ## 3. Functional map
 | View | Original behavior retained |
@@ -19,28 +19,29 @@ Canonical /frontend_owner/owner_complaints/complaints_tickets, view=complaints (
 | Complaints | Three initial records, title/ID search, Raise Ticket opens modal, Submit inserts predefined sample complaint |
 | Assignments | Same initial records and search, original Raise Ticket/View/Edit controls have no handler |
 | History | Same initial records and search, original Raise Ticket/View/Edit controls have no handler |
+| Oversight | Existing browser-stored complaints, property/status/priority filters, refresh, KPI cards, bar/donut charts, details and Start/Resolve actions |
 Modal fields were previously unbound; do not claim actual user-input persistence or assignment/history filtering.
 
 ## 4. Component tree
-Page or compatibility route -> OwnerComplaintsTicketsSampleMain -> SampleTable + conditional SampleModal. Main owns view selection presentation. Hook owns transient state.
+Page or compatibility route -> OwnerComplaintsTicketsSampleMain -> SampleTable + conditional SampleModal. Main owns view selection presentation. Hook owns transient state. Oversight page -> OwnerComplaintsTicketsOversightMain -> Statistics, Charts, Filters, Table and conditional DetailModal; useOwnerComplaintsTicketsOversight owns data/state orchestration.
 
 ## 5. Data model
-OwnerComplaintsTicketsSampleRow: id, title, category, room, reportedBy, date, status, priority (all strings). Existing sample fields preserved, no inferred server DTO.
+OwnerComplaintsTicketsSampleRow: id, title, category, room, reportedBy, date, status, priority (all strings). Existing sample fields preserved. OversightRecord, OversightStudent, Metrics, Category and NextStatus are local shapes of fields already consumed by existing code, not server DTOs.
 
 ## 6. External dependencies
-React useState and Next route rendering, lucide-react icons, global theme classes. No business host imports in the migrated sample implementation. Existing owner parent shell/guard remains authoritative for demo access.
+React useState and Next route rendering, lucide-react icons, global theme classes. No business host imports in sample implementation. Oversight hook retains OwnerPropertyContext and OwnerSession; Charts uses existing next/dynamic, react-apexcharts and apexcharts. Host contracts document these dependencies. Existing owner parent shell/guard remains authoritative for demo access.
 
 ## 7. URL/API configuration
 config/owner_complaints_tickets.url_config.ts exports canonical route constants and empty API map. Existing compatibility wrappers retain their original URLs; sidebar rewiring deferred. No verified HTTP contract.
 
 ## 8. Queries
-No network or browser storage. Search is local case-insensitive match on title or ticket ID, as before.
+Sample search remains local title/ID match without network/storage. Oversight retains reads of spg_complaints and spg_users, excludes deleted complaints, filters selected property exactly as before, reloads on property change and Refresh. No new HTTP.
 
 ## 9. Mutations
-Complaints only: original predefined sample insertion and modal close; no persistence. Other controls remain no-ops. Existing Oversight status updates untouched outside scope.
+Complaints only: original predefined sample insertion and modal close; no persistence. Other controls remain no-ops. Oversight status updates relocated unchanged: map existing complaint by id, assign status and updatedAt, write spg_complaints, reload, refresh selected modal status. No new mutation or authorization logic.
 
 ## 10. State
-useOwnerComplaintsTicketsSample owns tickets, searchTerm, isModalOpen. Canonical route keys Main by selected view to reset state between views, matching independent old pages.
+useOwnerComplaintsTicketsSample owns tickets, searchTerm, isModalOpen. Canonical route keys Main by selected view to reset state between views, matching independent old pages. Oversight hook retains existing complaints/users, filters, loading and selected complaint state. KPI and category calculations unchanged.
 
 ## 11. Permissions
 Existing owner parent layout remains in place; no new role grants, route aliases outside it, or server authorization claim.
@@ -49,10 +50,10 @@ Existing owner parent layout remains in place; no new role grants, route aliases
 Original uncontrolled Issue Title, Category and Room retained; Submit inserts predefined data, not entered values. Form modernization not part of structural relocation.
 
 ## 13. Error and loading
-Synchronous fixture data; existing sample views had no async fetch state. No new async contract or artificial server errors.
+Synchronous sample fixture data. Oversight retains existing loading spinner and chart/table empty messages. No new async/error contract.
 
 ## 14. Empty state
-Original five-column No tickets found row retained; colSpan numeric. Stable ticket ID keys replace array index.
+Original five-column No tickets found row retained; colSpan numeric. Stable ticket ID keys replace array index. Oversight retains original seven-column empty row and both chart empty messages.
 
 ## 15. Theme
 Observed literal and semantic classes documented in theme contract. No styling redesign.
@@ -73,7 +74,10 @@ Source-only extraction: compared all three original fixture literals and table m
 Not implemented in this structural checkpoint. No fake MSW endpoints. Runtime and standalone qualification outside current scope.
 
 ## 21. Host integration
-Keep owner parent layout, theme and existing route entries. Mount canonical page or compatibility wrapper. No shared business dependencies for sample leaf. Existing Oversight still needs relocation.
+Keep owner parent layout, theme and existing route entries. Mount canonical page or compatibility wrapper. No shared business dependencies for sample views. Oversight requires existing host property context, session helper, browser-store data, chart dependencies and theme. Keep compatibility entry and old export until reference closure.
 
 ## 22. Deliverables and version history
-S08A: 18 physical paths (14 added, 4 modified); includes canonical source, 3 compatibility wrappers, domain/leaf doc trio and explicit sample host contract. S08B pending: Oversight source segregation and domain root closure. No claim of full rulebook compliance, runtime or release approval.
+S08A: 18 physical paths (14 added, 4 modified); includes canonical source, 3 compatibility wrappers, domain/leaf doc trio and explicit sample host contract. S08B relocates Oversight; S08C pending: domain root and legacy reference closure. No claim of full rulebook compliance, runtime or release approval.
+
+### S08B — Structural relocation record
+Baseline 9ce0b7664f73a88c1d5b689d761c1be048ef5f2f. Eight new business source files: six Oversight components (Main, Statistics, Charts, Filters, Table, DetailModal), hook, constants. Existing types extended. Original 325-line source reduced to compatibility export; Main is 43 lines. Existing root route points directly to Main; config adds oversight view, canonical default and sample routes unchanged. All five KPI values and category aggregation formulas retained (total/resolved/open/in-progress/resolution percentage and category counts); chart options and series preserved. Existing storage keys, session read including legacy migration side effect, property filter, user-name fallback, status update and selected detail behavior retained. Removed explicit any and suppression in relocated business source; ApexOptions imported from already declared apexcharts. Type annotations are source design only; package type compatibility and runtime not checked. No new endpoint, store, permission, navigation activation or dependency. Source inspection only: 11 source block comparisons passed (statistics, charts, chart options, filters, table, modal, hook reconstruction, header, loading, route selection and empty API map), 18 absolute imports resolved to candidate or existing paths; no runtime verification, backend, CI or security audit. 18 paths (8 additions, 10 modifications). Temporary facade remains because full reference closure unavailable. Domain shell and master docs reconciliation deferred S08C. Existing literal colors/opacity, native accessibility, local-store and isolation issues intentionally not repaired in this structural group.
