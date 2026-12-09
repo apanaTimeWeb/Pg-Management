@@ -11,13 +11,13 @@ const MOCK_ACCOUNTS = [
   { id: 'TRX-5004', title: 'Security Deposit Received', category: 'Deposits', amount: 30000, date: '15 Oct 2026', type: 'Income', status: 'Completed' },
 ];
 
-export default function OwnerAccountingTransactionsMain({ view }: { view: 'income' | 'expenses' }) {
+export default function OwnerAccountingTransactionsMain({ view }: { view: 'income' | 'expenses' | 'reports' }) {
   const [accounts, setAccounts] = useState(MOCK_ACCOUNTS);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const filteredData = accounts.filter(trx => {
-    if (trx.type !== (view === 'income' ? 'Income' : 'Expense')) return false;
+    if (view !== 'reports' && trx.type !== (view === 'income' ? 'Income' : 'Expense')) return false;
     if (searchTerm && !trx.title.toLowerCase().includes(searchTerm.toLowerCase()) && !trx.id.toLowerCase().includes(searchTerm.toLowerCase())) return false;
     return true;
   });
@@ -28,7 +28,7 @@ export default function OwnerAccountingTransactionsMain({ view }: { view: 'incom
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><Calculator className="w-6 h-6 text-[#1A3A5C]"/> Accounts: {view === 'income' ? 'Income' : 'Expenses'}</h1>
+          <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><Calculator className="w-6 h-6 text-[#1A3A5C]"/> Accounts: {view === 'income' ? 'Income' : view === 'expenses' ? 'Expenses' : 'Reports'}</h1>
           <p className="text-[var(--text-disabled)] text-sm mt-1">Manage {view} and financial tracking.</p>
         </div>
         
@@ -47,14 +47,14 @@ export default function OwnerAccountingTransactionsMain({ view }: { view: 'incom
           <div className="bg-card rounded-2xl shadow-xl w-full max-w-sm overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="p-5 border-b border-border/50 flex items-center justify-between bg-[#1A3A5C] text-white">
               <h2 className="text-xl font-bold flex items-center gap-2">
-                <Plus className={view === 'income' ? 'w-5 h-5 text-green-500' : 'w-5 h-5 text-red-500'} /> Add {view === 'income' ? 'Income' : 'Expense'}
+                <Plus className={view === 'income' ? 'w-5 h-5 text-green-500' : view === 'expenses' ? 'w-5 h-5 text-red-500' : 'w-5 h-5 text-blue-500'} /> Add {view === 'income' ? 'Income' : view === 'expenses' ? 'Expense' : 'Report Record'}
               </h2>
               <button onClick={() => setIsModalOpen(false)} className="p-1.5 hover:bg-white/10 rounded-lg transition-colors">X</button>
             </div>
             <div className="p-6 space-y-4 bg-page/50">
               <div>
                 <label className="block text-xs font-bold text-secondary uppercase mb-2">Title</label>
-                <input type="text" placeholder={view === 'income' ? 'e.g. Rent Received' : 'e.g. Plumber Fee'} className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
+                <input type="text" placeholder={view === 'income' ? 'e.g. Rent Received' : view === 'expenses' ? 'e.g. Plumber Fee' : 'e.g. Audit Fee'} className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-secondary uppercase mb-2">Amount</label>
@@ -65,7 +65,7 @@ export default function OwnerAccountingTransactionsMain({ view }: { view: 'incom
               <button onClick={() => setIsModalOpen(false)} className="px-5 py-2 bg-[var(--bg-overlay)] text-secondary rounded-xl font-bold hover:bg-gray-200 transition-colors">Cancel</button>
               <button onClick={() => { 
                 setAccounts([{
-                  id: `TRX-${5000 + accounts.length + 1}`, title: view === 'income' ? 'New Income' : 'New Expense', category: 'General', amount: view === 'income' ? 15000 : 1500, date: new Date().toLocaleDateString(), type: view === 'income' ? 'Income' : 'Expense', status: 'Completed'
+                  id: `TRX-${5000 + accounts.length + 1}`, title: view === 'income' ? 'New Income' : view === 'expenses' ? 'New Expense' : 'New Audit Record', category: 'General', amount: view === 'income' ? 15000 : 1500, date: new Date().toLocaleDateString(), type: view === 'income' ? 'Income' : 'Expense', status: 'Completed'
                 }, ...accounts]);
                 setIsModalOpen(false); 
               }} className="px-5 py-2 bg-[#1A3A5C] text-white rounded-xl font-bold">Save</button>
@@ -75,16 +75,18 @@ export default function OwnerAccountingTransactionsMain({ view }: { view: 'incom
       )}
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-card p-4 rounded-xl border border-border shadow-sm flex items-center gap-4">
-          <div className={view === 'income' ? 'p-3 rounded-lg bg-green-100 text-green-600' : 'p-3 rounded-lg bg-red-100 text-red-600'}>
-            {view === 'income' ? <ArrowUpRight className="w-6 h-6" /> : <ArrowDownRight className="w-6 h-6" />}
+      <div className={view === 'reports' ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'grid grid-cols-1 md:grid-cols-3 gap-4'}>
+        {(view === 'reports' ? ['Income', 'Expense'] : [view === 'income' ? 'Income' : 'Expense']).map(type => (
+          <div key={type} className="bg-card p-4 rounded-xl border border-border shadow-sm flex items-center gap-4">
+            <div className={type === 'Income' ? 'p-3 rounded-lg bg-green-100 text-green-600' : 'p-3 rounded-lg bg-red-100 text-red-600'}>
+              {type === 'Income' ? <ArrowUpRight className="w-6 h-6" /> : <ArrowDownRight className="w-6 h-6" />}
+            </div>
+            <div>
+              <p className="text-xs font-bold text-secondary uppercase">Total {type === 'Income' ? 'Income' : 'Expenses'}</p>
+              <h3 className="text-xl font-black text-primary">₹ {(view === 'reports' ? filteredData.filter(d => d.type === type) : filteredData).reduce((acc, cur) => acc + cur.amount, 0).toLocaleString('en-IN')}</h3>
+            </div>
           </div>
-          <div>
-            <p className="text-xs font-bold text-secondary uppercase">Total {view === 'income' ? 'Income' : 'Expenses'}</p>
-            <h3 className="text-xl font-black text-primary">₹ {filteredData.reduce((acc, cur) => acc + cur.amount, 0).toLocaleString('en-IN')}</h3>
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Main Content Card */}

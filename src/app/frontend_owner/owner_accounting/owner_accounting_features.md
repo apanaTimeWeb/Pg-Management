@@ -1,15 +1,17 @@
 # Owner Accounting — Domain Map
 
-Status: PARTIAL — bounded structural migration RBG-S06D.
+Status: PARTIAL — bounded structural migration RBG-S06D and RBG-S06E.
 
 ## Ownership
 Internal accounting, distinct from student billing. Actual transaction, payment, expense, deposit and reporting aggregate boundaries require verified contracts. Legacy sample records are not authoritative accounting classification.
 
 ## Candidate capabilities
 - `accounting_transactions/`: Income and Expenses relocated from legacy pages. Original 165-line mock implementations have the same transaction collection, table, controls and local state, with eleven exact source differences parameterized. The previously planned `accounting_income/` and `accounting_expenses/` remain unqualified as independent capabilities; no duplicate nano-modules created.
-- `accounting_reports/`: existing `accounts/reports` remains pending separate RBG.
+- Financial Reports (`accounts/reports`): relocated into `accounting_transactions/` as the third transaction view. Source comparison shows the same sample collection, table and local record mutation, with a combined income/expense list, two search-filtered totals and a distinct audit-record mock insertion. No separate `accounting_reports/` nano-module created; independent production reporting contract remains unverified. General `owner_reports/` analytics and business intelligence remain unchanged.
 - `accounting_tax/`: existing `owner_tax` remains pending separate RBG and contract qualification.
 - `accounts/vendors`: separate Vendors candidate; legacy source remains unchanged.
 - `owner_finance`: existing mixed service-backed income/payments, expenses, invoices, deposits, charts and KPIs remain at their current paths pending consumer and aggregate ownership closure. `OwnerTransactions.ts` mutates payment/invoice/student and expense records; no service decomposition attempted here.
 
 Baseline: `34a7fe3ef0a0fa8c2be804e931002962f1baae7e`. Full documentation, schema/API, business isolation, runtime and delivery verification pending. Candidate naming is provisional; no claim of a common production accounting aggregate.
+
+RBG-S06E baseline: `b08f4477eb9f1dd54edda7c8d66a1b5bc37b905b`. Nine changed paths planned. The legacy Reports URL is retained through a temporary redirect. Vendors, Tax, mixed Finance and general Reports remain outside the scope.

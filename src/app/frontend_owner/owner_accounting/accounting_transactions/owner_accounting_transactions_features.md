@@ -1,6 +1,6 @@
 # Accounting transactions — Feature migration record
 
-Status: PARTIAL / NOT_VERIFIED — RBG-S06D.
+Status: PARTIAL / NOT_VERIFIED — RBG-S06D and RBG-S06E.
 
 ## Structural findings and bounded closure
 1. Income business implementation directly in legacy `accounts/income/page.tsx`; relocated into canonical component.
@@ -24,3 +24,20 @@ Status: PARTIAL / NOT_VERIFIED — RBG-S06D.
 - Canonical documentation, semantic tokens, schema/API, financial authorization/idempotency, localization, MSW, isolated harness, build/typecheck and runtime checks pending.
 
 Baseline: `34a7fe3ef0a0fa8c2be804e931002962f1baae7e`. Planned workload: 16 changed paths, including two legacy deletions. Pre-commit source/tree parity required.
+
+## RBG-S06E — Financial Reports structural findings
+
+1. Accounting financial reports business implementation lived directly in `accounts/reports/page.tsx`; relocated into the canonical transaction component.
+2. Reports duplicated the transaction dataset, search, table, controls and local mutation; parameterized view differences instead of adding a duplicate implementation.
+3. Reports-specific behavior (all transaction types, two search-filtered totals, two-column metric layout, blue Add Report Record icon/label, Audit Fee placeholder, fixed New Audit Record/1500/Expense/Completed mock insert) preserved; metrics rendering consolidated with view-specific card selection.
+4. Canonical route dispatch lacked reports; validated query dispatch and keyed remount extended.
+5. Typed route map lacked financial reports destination; added.
+6. Domain shell omitted financial reports link; added.
+7. Role sidebar used old literal Reports path; replaced with typed config and temporary host redirect.
+8. Domain/leaf docs omitted the combined transaction report workflow and ownership limitations; updated from source evidence.
+
+## Source preservation and remaining limitations
+- Reports shows both transaction types, unlike Income and Expenses. Search filters the table and each corresponding total; no new accounting calculations or verified statements introduced. The original mock insertion, labels, styling and controls are retained, including unbound form inputs and unwired CSV/month/filter/row actions.
+- Independent local state is retained through the existing keyed remount. Income/Expenses view defaults remain unchanged. The combined report is a view of the existing demo transactions, not proof of a unified production reporting aggregate; the executable-file count and final 5-gate qualification remain open. General Reports & Analytics, Business Intelligence, Vendors, Tax, Billing, Security Deposit and mixed Finance are untouched.
+- Existing source mock classifies a deposit as income; not silently reclassified. Financial correctness, permissions, APIs, idempotency, full documentation, standalone harness, build/typecheck and runtime remain NOT_VERIFIED.
+- Baseline: `b08f4477eb9f1dd54edda7c8d66a1b5bc37b905b`. Planned workload: 9 changed paths. Exact source-difference specialization and physical tree/scope verification before commit; no runtime execution claim.

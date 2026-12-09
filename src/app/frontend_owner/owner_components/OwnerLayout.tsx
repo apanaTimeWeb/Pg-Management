@@ -88,7 +88,7 @@ const NAV_ITEMS = [
       { label: 'Income', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.income },
       { label: 'Expenses', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.expenses },
       { label: 'Vendors', href: '/frontend_owner/accounts/vendors' },
-      { label: 'Financial Reports', href: '/frontend_owner/accounts/reports' },
+      { label: 'Financial Reports', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.reports },
   ]},
   { key: 'staff', label: 'Staff', icon: UserCog, subItems: [
       { label: 'All Staff', href: '/frontend_owner/staff/all' },
