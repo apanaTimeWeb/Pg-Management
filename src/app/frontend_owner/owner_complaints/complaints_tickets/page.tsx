@@ -1,10 +1,10 @@
 import { OwnerComplaintsTicketsSampleMain } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsSampleMain';
-
 import { OwnerComplaintsTicketsOversightMain } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsOversightMain';
+import { resolveOwnerComplaintsTicketsView, type OwnerComplaintsTicketsRouteQuery } from '@/app/frontend_owner/owner_complaints/complaints_tickets/config/owner_complaints_tickets.url_config';
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ view?: string | string[] }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<OwnerComplaintsTicketsRouteQuery> }) {
   const { view } = await searchParams;
-  if (view === 'oversight') return <OwnerComplaintsTicketsOversightMain />;
-  const selected = view === 'assignments' || view === 'history' ? view : 'complaints';
+  const selected = resolveOwnerComplaintsTicketsView(view);
+  if (selected === 'oversight') return <OwnerComplaintsTicketsOversightMain />;
   return <OwnerComplaintsTicketsSampleMain key={selected} view={selected} />;
 }

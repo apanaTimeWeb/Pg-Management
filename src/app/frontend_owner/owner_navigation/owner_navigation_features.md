@@ -25,3 +25,6 @@ Role navigation (infrastructure). Role infrastructure, not counted as a business
 - Candidate names are the approved migration baseline, not a verified backend contract.
 - Existing routes remain authoritative until their atomic migration batch is completed.
 - Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+
+## S08C — Complaint navigation contract adoption
+OwnerLayout imports OWNER_COMPLAINTS_TICKETS_ROUTES and resolveOwnerComplaintsTicketsView from the feature URL configuration only. Three existing complaint sidebar items target canonical query views; existing Maintenance link and other groups unchanged. Query-aware active matching scoped to complaint group via Suspense-wrapped child. Domain tabs expose the existing Oversight view as well. Dashboard quick action/config consume canonical route contract. No navigation infrastructure relocation or runtime claims; role-wide navigation ownership remains planned.

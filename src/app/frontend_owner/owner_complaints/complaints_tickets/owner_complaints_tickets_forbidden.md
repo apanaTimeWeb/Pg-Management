@@ -8,3 +8,6 @@
 
 ### S08B
 All Oversight business code belongs inside complaints_tickets. Do not create a separate chart, filter, status or detail submodule. Keep local data-backed Oversight distinct from sample fixtures. Do not modify storage keys, property selection, status transitions, chart behavior, host session helper or existing routes during relocation. Temporary compatibility export only until reference closure. No new API, backend/security audit, runtime or CI work.
+
+### S08C
+Do not reintroduce business components at domain root, duplicate route bodies, hardcoded old complaint destinations or per-view submodules. Legacy entry points only redirect using the typed helper and original fixed view. Preserve sample and Oversight source behavior; no removal of unverified compatibility export. Do not alter unrelated sidebar groups or Maintenance. No runtime certification.

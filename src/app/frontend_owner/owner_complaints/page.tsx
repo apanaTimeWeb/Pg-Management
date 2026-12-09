@@ -1,6 +1,7 @@
-import { OwnerComplaintsTicketsOversightMain } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsOversightMain';
+import { redirect } from 'next/navigation';
+import { ownerComplaintsTicketsRedirect, type OwnerComplaintsTicketsRouteQuery } from '@/app/frontend_owner/owner_complaints/complaints_tickets/config/owner_complaints_tickets.url_config';
 
-/** Compatibility entry: retain the existing Oversight URL until domain route closure. */
-export default function OwnerComplaintsPage() {
-  return <OwnerComplaintsTicketsOversightMain />;
+/** Route-only compatibility entry; preserve original view and unrelated query parameters. */
+export default async function Page({ searchParams }: { searchParams: Promise<OwnerComplaintsTicketsRouteQuery> }) {
+  redirect(ownerComplaintsTicketsRedirect('oversight', await searchParams));
 }

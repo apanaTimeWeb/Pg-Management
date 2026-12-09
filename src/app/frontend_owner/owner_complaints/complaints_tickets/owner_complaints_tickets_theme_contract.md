@@ -12,3 +12,6 @@ The raw colors, opacity, brand foreground, disabled/hover-only controls and moda
 
 ### S08B observed Oversight theme
 Statistics, Charts, Filters, Table, DetailModal and Main preserve original markup and classes. Existing bg-card/page/input, border-border, text-primary/secondary, success/warning/danger text and backgrounds; literal #2D7D9A, #94A3B8, #fff, #EF4444, #F59E0B, #22C55E and rgba(45,125,154,0.1/0.2), rgba(255,255,255,0.05), dark chart theme, black/60 modal, page/50, primary/30, hover opacity variants remain known legacy exceptions. No global CSS or palette change. No theme certification or browser verification.
+
+### S08C
+New domain shell uses existing border-border, text-text-primary, hover:bg-page and focus-visible:outline-border-focus. No leaf business component CSS, charts, fixture or UI logic changed. Sidebar selection matching changed only for complaint query views, not sidebar palette. Legacy styling exceptions above remain documented.

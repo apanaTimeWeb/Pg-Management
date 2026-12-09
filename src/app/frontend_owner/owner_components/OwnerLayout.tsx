@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { LayoutDashboard, Building2, Bed, Users, Wallet, UtensilsCrossed, Settings, LogOut, Bell, Building, Menu, X, Wrench, CalendarCheck, MessageSquare, Megaphone, TrendingUp, Search, Plus, User, ClipboardCheck, DoorOpen, ShieldCheck, Calculator, UserCog, PlaneTakeoff, Package, FileText, History as HistoryIcon, ChevronDown, ChevronRight, Check } from 'lucide-react';
 
 import { getSession, clearSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
@@ -49,6 +49,8 @@ import { OWNER_VENDORS_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_vendo
 import { OWNER_ACCOUNTING_TAX_ROUTES } from '@/app/frontend_owner/owner_accounting/accounting_tax/config/owner_accounting_tax.url_config';
 
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
+
+import { OWNER_COMPLAINTS_TICKETS_ROUTES, resolveOwnerComplaintsTicketsView } from '@/app/frontend_owner/owner_complaints/complaints_tickets/config/owner_complaints_tickets.url_config';
 
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
@@ -107,10 +109,10 @@ const NAV_ITEMS = [
   { key: 'leave_outing', label: 'Leave / Outing', href: OWNER_LEAVE_OUTING_REQUESTS_URLS.page, icon: PlaneTakeoff },
   { key: 'visitors', label: 'Visitors', href: OWNER_VISITORS_REGISTER_URLS.page, icon: Users },
   { key: 'complaints_maintenance', label: 'Complaints & Maint.', icon: Wrench, subItems: [
-      { label: 'Complaints', href: '/frontend_owner/complaints_maintenance/complaints' },
+      { label: 'Complaints', href: OWNER_COMPLAINTS_TICKETS_ROUTES.complaints },
       { label: 'Maintenance', href: '/frontend_owner/complaints_maintenance/maintenance' },
-      { label: 'Assignments', href: '/frontend_owner/complaints_maintenance/assignments' },
-      { label: 'History', href: '/frontend_owner/complaints_maintenance/history' },
+      { label: 'Assignments', href: OWNER_COMPLAINTS_TICKETS_ROUTES.assignments },
+      { label: 'History', href: OWNER_COMPLAINTS_TICKETS_ROUTES.history },
   ]},
   { key: 'inventory', label: 'Inventory', icon: Package, subItems: [
       { label: 'Items', href: '/frontend_owner/inventory/items' },
@@ -128,7 +130,7 @@ const NAV_ITEMS = [
   { key: 'my_profile', label: 'My Profile', href: OWNER_PROFILE_DETAILS_URLS.page, icon: User },
 ];
 
-function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpen }: any) {
+function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpen, complaintView }: any) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   
@@ -173,7 +175,10 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
         {isOpen && (
           <div className="mt-1 pl-4 space-y-1">
             {item.subItems.map((sub: any) => {
-              const isSubActive = pathname === sub.href || pathname.startsWith(sub.href + '/');
+              const isComplaintView = item.key === 'complaints_maintenance' && sub.href.startsWith(OWNER_COMPLAINTS_TICKETS_ROUTES.page + '?');
+              const isSubActive = isComplaintView
+                ? pathname === OWNER_COMPLAINTS_TICKETS_ROUTES.page && complaintView !== undefined && sub.href === OWNER_COMPLAINTS_TICKETS_ROUTES[complaintView]
+                : pathname === sub.href || pathname.startsWith(sub.href + '/');
               return (
                 <Link
                   key={sub.href}
@@ -211,6 +216,14 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
       </Link>
     </div>
   );
+}
+
+/** Only the Complaint group reads query state; unrelated sidebar behavior is unchanged. */
+function ComplaintNavItem(props: React.ComponentProps<typeof NavItemComponent>) {
+  const searchParams = useSearchParams();
+  const values = searchParams.getAll('view');
+  const view = resolveOwnerComplaintsTicketsView(values.length === 1 ? values[0] : values);
+  return <NavItemComponent {...props} complaintView={view} />;
 }
 
 export function OwnerLayout({ children }: { children: React.ReactNode }) {
@@ -334,15 +347,14 @@ export function OwnerLayout({ children }: { children: React.ReactNode }) {
         </div>
         
         <nav className="px-3 py-4">
-          {NAV_ITEMS.map((item) => (
-            <NavItemComponent 
-              key={item.key} 
-              item={item} 
-              pathname={pathname}
-              isMobileMenuOpen={isMobileMenuOpen}
-              setIsMobileMenuOpen={setIsMobileMenuOpen}
-            />
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const props = { item, pathname, isMobileMenuOpen, setIsMobileMenuOpen };
+            return item.key === 'complaints_maintenance' ? (
+              <React.Suspense key={item.key} fallback={<NavItemComponent {...props} />}>
+                <ComplaintNavItem {...props} />
+              </React.Suspense>
+            ) : <NavItemComponent key={item.key} {...props} />;
+          })}
         </nav>
       </aside>
 

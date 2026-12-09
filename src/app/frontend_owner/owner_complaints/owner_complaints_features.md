@@ -1,21 +1,31 @@
 # Owner Complaints — Domain Map
 
-**Migration status:** S08B — sample ticket views and existing Complaint Oversight structurally consolidated.
-Baseline: 4056a1629e336f573384bc1c1b9536ff139b9f42.
+**Migration status:** S08C — bounded structural closure; legacy export removal not verified.
+Baseline: 26c62ced87351f859aebcb60f151fdb95aea6d13.
 
 ## Ownership
-One candidate autonomous capability: `complaints_tickets/`. Complaint listing, assignments and history currently share the identical sample ticket rows/table and are views of the same entity, not separate submodules. The existing data-backed Complaint Oversight also belongs to this lifecycle; its distinct charts, filtering, detail and status updates are relocated into complaints_tickets. Maintenance contracts/preventive tasks belong to the separate planned `owner_maintenance/` domain; no change here.
+One canonical capability: `complaints_tickets/`. Complaint sample, assignments, history and existing browser-store Oversight are four views of the same ticket lifecycle, not four submodules. All business implementation belongs to the leaf. Maintenance remains a separate domain; its route and code are unchanged.
 
 ## Route map
-| Existing route | Canonical ownership |
+| Entry | Destination/view |
 |---|---|
-| /frontend_owner/complaints_maintenance/complaints | complaints_tickets sample complaints |
-| /frontend_owner/complaints_maintenance/assignments | complaints_tickets sample assignments |
-| /frontend_owner/complaints_maintenance/history | complaints_tickets sample history |
-| /frontend_owner/owner_complaints | Relocated Complaint Oversight, original URL retained |
-| /frontend_owner/owner_complaints/complaints_tickets | Canonical sample or oversight view query |
+| /frontend_owner/owner_complaints | redirect to canonical ?view=oversight (original root behavior) |
+| /frontend_owner/owner_complaints/complaints_tickets | sample complaints default |
+| canonical ?view=complaints | sample complaints |
+| canonical ?view=assignments | sample assignments |
+| canonical ?view=history | sample history |
+| canonical ?view=oversight | existing Oversight |
+| /frontend_owner/complaints_maintenance/complaints | redirect to canonical ?view=complaints |
+| /frontend_owner/complaints_maintenance/assignments | redirect to canonical ?view=assignments |
+| /frontend_owner/complaints_maintenance/history | redirect to canonical ?view=history |
+| /frontend_owner/complaints_maintenance/maintenance | unchanged |
 
-Three old URLs now use route-only compatibility entries, so sidebar links and selected states are unchanged. No redirects or sidebar change in S08A. All sample and Oversight business implementations are leaf-local. The old OwnerComplaintsMain file is only a temporary compatibility export for unverified imports; domain root quarantine remains pending. No new backend contract, state persistence, CI or runtime verification. See leaf documentation trio. Source-only structure comparison and Git path ledger; 18 physical paths, no source behavior certification. Historical S08A scope above. Subsequent S08C: domain shell, legacy reference closure, and final structural documentation reconciliation.
+Legacy redirects force the original view and retain unrelated query parameters, including repeated values. Domain layout contains four existing view links. OwnerLayout imports the typed URL config, updates only three complaint sidebar links and scopes query-aware highlighting to the Complaints & Maint. group; Maintenance link stays unchanged. Dashboard quick action and its URL config now use the canonical complaint destination. No other navigation behavior intentionally changed.
 
-## S08B structural checkpoint
-Baseline: 9ce0b7664f73a88c1d5b689d761c1be048ef5f2f. Original 325-line Oversight component now has 43-line Main, Statistics, Charts, Filters, Table, DetailModal, dedicated hook, typed records and constants inside complaints_tickets. Existing root page directly mounts the canonical Main; canonical leaf supports ?view=oversight without changing the default sample view. Three existing sample routes and navigation remain unchanged. No new data source, status behavior, auth, API or CI changes. Browser-store semantics and existing host session/property dependencies retained; no tenant or runtime claims. Exact 18 physical paths (8 additions, 10 modifications); source-only comparisons and tree scope verification. Master forbidden/theme docs retain earlier S08A observations until S08C. No complete root-quarantine or full rulebook claim.
+## Historical checkpoints
+- S08A: sample consolidation, 18 paths, 14 added/4 modified, commit 9ce0b7664f73a88c1d5b689d761c1be048ef5f2f.
+- S08B: Oversight extraction, 18 paths, 8 added/10 modified, commit 26c62ced87351f859aebcb60f151fdb95aea6d13.
+- S08C: domain shell, redirect-only entries, navigation URL consumers, both documentation trios, integration/structural checklist. 18 paths, 2 additions/16 modifications; no business component/hook/fixture changes in leaf.
+
+## Closure
+14 business source files (9 components, 2 hooks, 1 constants, 1 types, 1 fixture; excluding config and route/contract/docs), within 5–20 target. No nested business submodules. Root layout and page are pure shell/redirect. A two-line compatibility export remains in owner_complaints_components/OwnerComplaintsMain.tsx: default-branch search returned no matches but cannot establish migration-branch reference closure. Therefore literal root quarantine and zero-facade gate remain partial, not fully compliant. Known sidebar/dashboard URL references updated; other legacy callers remain supported by redirects. See leaf contracts/INTEGRATION_GUIDE.md. Existing host and local browser-store dependencies, styling exceptions, demo semantics and runtime qualification are outside this structural-only scope. No backend, security audit, CI or runtime verification.

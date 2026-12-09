@@ -15,6 +15,7 @@ import {
   DoorOpen
 } from 'lucide-react';
 import Link from 'next/link';
+import { OWNER_DASHBOARD_OVERVIEW_ROUTES } from '@/app/frontend_owner/owner_dashboard/dashboard_overview/config/owner_dashboard_overview.url_config';
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 
 export function OwnerDashboardOverviewExecutiveView() {
@@ -191,7 +192,7 @@ export function OwnerDashboardOverviewExecutiveView() {
               </h2>
             </div>
             <div className="divide-y divide-border">
-              <Link href="/frontend_owner/complaints_maintenance/complaints" className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus flex items-start gap-3 p-4 hover:bg-page motion-safe:transition-colors group">
+              <Link href={OWNER_DASHBOARD_OVERVIEW_ROUTES.complaints} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus flex items-start gap-3 p-4 hover:bg-page motion-safe:transition-colors group">
                 <div className="p-2 rounded-lg bg-danger-bg text-primary-text mt-0.5"><AlertTriangle className="w-4 h-4" /></div>
                 <div>
                   <h4 className="text-sm font-bold text-primary-text group-hover:text-primary-text motion-safe:transition-colors">4 Unresolved Complaints</h4>

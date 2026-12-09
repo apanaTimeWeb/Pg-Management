@@ -1,4 +1,7 @@
-import { OwnerComplaintsTicketsSampleMain } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsSampleMain';
+import { redirect } from 'next/navigation';
+import { ownerComplaintsTicketsRedirect, type OwnerComplaintsTicketsRouteQuery } from '@/app/frontend_owner/owner_complaints/complaints_tickets/config/owner_complaints_tickets.url_config';
 
-/** Compatibility route: keeps the existing URL and delegates to the canonical leaf. */
-export default function Page() { return <OwnerComplaintsTicketsSampleMain view="history" />; }
+/** Route-only compatibility entry; preserve original view and unrelated query parameters. */
+export default async function Page({ searchParams }: { searchParams: Promise<OwnerComplaintsTicketsRouteQuery> }) {
+  redirect(ownerComplaintsTicketsRedirect('history', await searchParams));
+}
