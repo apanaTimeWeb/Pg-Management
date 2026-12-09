@@ -1,24 +1,10 @@
 # Owner Attendance — Domain Map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
+Status: PARTIAL — bounded structural migration RBG-S05B.
 
-## Ownership
-
-Attendance. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
-
-## Existing sources
-
-- `attendance`
-- `owner_attendance`
-
-## Candidate autonomous capabilities
-
-- `attendance_records`
-
-## Evidence and scope
-
-- Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
-- Existing behavior and unique features must be preserved; no feature eviction.
-- Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+- Canonical candidate: `attendance_records/`.
+- Student marking screen (local sample records) and staff monitoring screen (existing staff attendance service reads) have been physically relocated as separate components. No shared state, mock-data merge, invented API or altered service behavior.
+- Canonical base URL displays students; `?view=staff` displays staff. The old `/frontend_owner/owner_attendance` entry preserves staff monitoring; the old `/frontend_owner/attendance` entry redirects to students.
+- Domain boundary is provisional: student and staff data/lifecycle contracts differ at source level, but no verified student backend aggregate was supplied. Reassess the 3-point independence test and 5-gate qualification before final isolation; do not claim one shared aggregate.
+- Temporary compatibility import, legacy url_config and existing loading/error boundaries remain pending branch-wide consumer and root-quarantine closure.
+- Baseline: `7daaf0f756398eb206fbaf32873f226da06c3721`. Complete documentation and runtime verification pending.

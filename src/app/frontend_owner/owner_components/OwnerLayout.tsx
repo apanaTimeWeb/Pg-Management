@@ -38,6 +38,8 @@ import { OWNER_ADMISSIONS_APPLICATIONS_URLS } from '@/app/frontend_owner/owner_a
 
 import { OWNER_CHECKIN_CHECKOUT_RECORDS_ROUTES } from '@/app/frontend_owner/owner_checkin_checkout/checkin_checkout_records/config/owner_checkin_checkout_records.url_config';
 
+import { OWNER_ATTENDANCE_RECORDS_ROUTES } from '@/app/frontend_owner/owner_attendance/attendance_records/config/owner_attendance_records.url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
@@ -90,7 +92,7 @@ const NAV_ITEMS = [
       { label: 'Cooks', href: '/frontend_owner/staff/cooks' },
   ]},
   { key: 'mess_food', label: 'Mess / Food', href: '/frontend_owner/mess_food', icon: UtensilsCrossed },
-  { key: 'attendance', label: 'Attendance', href: '/frontend_owner/attendance', icon: CalendarCheck },
+  { key: 'attendance', label: 'Attendance', href: OWNER_ATTENDANCE_RECORDS_ROUTES.students, icon: CalendarCheck },
   { key: 'leave_outing', label: 'Leave / Outing', href: OWNER_LEAVE_OUTING_REQUESTS_URLS.page, icon: PlaneTakeoff },
   { key: 'visitors', label: 'Visitors', href: OWNER_VISITORS_REGISTER_URLS.page, icon: Users },
   { key: 'complaints_maintenance', label: 'Complaints & Maint.', icon: Wrench, subItems: [

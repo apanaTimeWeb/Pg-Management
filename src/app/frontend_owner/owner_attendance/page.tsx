@@ -1,8 +1,5 @@
-// @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerPage component. Receives data via props/hooks.
+import { redirect } from 'next/navigation';
+import { OWNER_ATTENDANCE_RECORDS_ROUTES as routes } from '@/app/frontend_owner/owner_attendance/attendance_records/config/owner_attendance_records.url_config';
 
-import { OwnerAttendanceMain } from '@/app/frontend_owner/owner_attendance/owner_attendance_components/OwnerAttendanceMain';
-
-export default function OwnerAttendancePage() {
-  return <OwnerAttendanceMain />;
-}
+/** Preserve the old owner_attendance entry's staff monitoring destination. */
+export default function Page() { redirect(routes.staff); }

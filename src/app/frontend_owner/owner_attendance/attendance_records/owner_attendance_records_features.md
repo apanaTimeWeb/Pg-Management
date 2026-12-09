@@ -1,0 +1,26 @@
+# Attendance records — Feature migration record
+
+Status: PARTIAL / NOT_VERIFIED — RBG-S05B.
+
+## Structural findings and bounded closure
+1. Student attendance business implementation lived directly in legacy `attendance/page.tsx`; moved into canonical student component.
+2. Staff attendance business implementation lived in domain-level `owner_attendance_components/OwnerAttendanceMain.tsx`; moved into canonical staff component with temporary compatibility re-export.
+3. Canonical attendance leaf route was missing; route entry created.
+4. Domain root previously rendered business UI directly instead of redirecting; changed to preserve its staff destination through a thin redirect.
+5. Domain layout lacked attendance navigation; independent student/staff view links added.
+6. Canonical typed route config missing and sidebar used legacy literal path; typed routes established and sidebar updated.
+7. Domain forbidden/theme and leaf documentation trio missing; partial evidence-based documentation added (canonical 22-section closure pending).
+8. Host contract inventory absent; verified existing import inventory declared (standalone compilation NOT_VERIFIED).
+
+## Preserved behavior
+- Student: sample attendance, date input, search, present/absent/leave metrics, row marking, bulk-mark confirmation, filter control, empty state.
+- Staff: staff and attendance reads by owner/date, selected-property filter, name/role search, pagination, timestamp/status display, loading and empty states.
+- Separate student and staff route views; no data merger. Existing source model and service behaviors retained.
+
+## Open findings
+- Student date selector is not applied to the sample-record filter; filter control lacks a handler. Bulk-mark prompt says unmarked but implementation updates absent records. Local state only; no verified student attendance service contract.
+- Staff reads existing browser-store services and role context, contains ts-nocheck and any usage, and matches attendance by staffUserId without verifying staffId fallback/property distinction. Existing loading and error handling limitations remain.
+- Student and staff aggregate/workflow independence needs verified contracts before final domain qualification. This is one provisional structural leaf, not proof of a shared aggregate.
+- Temporary compatibility adapter, root URL config and loading/error boundaries remain. Canonical docs, local schema/API, localization, MSW, tests, standalone harness and runtime verification pending.
+
+Baseline: `7daaf0f756398eb206fbaf32873f226da06c3721`. RBG file budget: 17 changed paths (additions + modifications + deletions). No final architecture compliance claim.

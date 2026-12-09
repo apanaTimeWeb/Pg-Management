@@ -10,7 +10,7 @@ const MOCK_ATTENDANCE = [
   { id: 'STU-104', name: 'Priya Verma', room: '104C', status: 'Present', time: '08:45 AM', date: '05 Oct 2026' },
 ];
 
-export default function StudentAttendancePage() {
+export default function OwnerAttendanceRecordsStudentMain() {
   const [attendance, setAttendance] = useState(MOCK_ATTENDANCE);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
