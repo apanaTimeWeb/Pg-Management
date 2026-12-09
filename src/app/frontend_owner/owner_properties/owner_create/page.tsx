@@ -1,8 +1,3 @@
-// @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerPage component. Receives data via props/hooks.
-
-import { OwnerPropertiesCreateMain } from '@/app/frontend_owner/owner_properties/owner_create/OwnerPropertiesCreate_components/OwnerPropertiesCreateMain';
-
-export default function CreatePropertyPage() {
-  return <OwnerPropertiesCreateMain />;
-}
+import { redirect } from 'next/navigation';
+import { OWNER_PROPERTIES_DIRECTORY_URLS as routes } from '@/app/frontend_owner/owner_properties/properties_directory/config/owner_properties_directory.url_config';
+export default function Page() { redirect(routes.create); }

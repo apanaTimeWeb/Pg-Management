@@ -1,27 +1,10 @@
 # Owner Properties — Domain Map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
+Status: PARTIAL — canonical component relocation.
 
-## Ownership
+- properties_directory: original property overview and service directory, create wizard and dynamic detail.
+- properties_buildings: building and floor creation views.
+- properties_floors: floor records and building filters.
+- properties_information: PG details and editing.
 
-Properties. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
-
-## Existing sources
-
-- `pg_management`
-- `owner_properties`
-
-## Candidate autonomous capabilities
-
-- `properties_directory`
-- `properties_buildings`
-- `properties_floors`
-- `properties_information`
-
-## Evidence and scope
-
-- Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
-- Existing behavior and unique features must be preserved; no feature eviction.
-- Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+Legacy component adapters, dynamic route redirects, root loading/error and url_config remain pending consumer closure and root quarantine. Actual property/building/floor aggregate contracts are not verified. No API behavior invented.

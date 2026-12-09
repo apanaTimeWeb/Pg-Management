@@ -6,6 +6,18 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      { source: '/frontend_owner/pg_management/properties', destination: '/frontend_owner/owner_properties/properties_directory?view=overview', permanent: false },
+      { source: '/frontend_owner/pg_management/buildings', destination: '/frontend_owner/owner_properties/properties_buildings', permanent: false },
+      { source: '/frontend_owner/pg_management/floors', destination: '/frontend_owner/owner_properties/properties_floors', permanent: false },
+      { source: '/frontend_owner/pg_management/info', destination: '/frontend_owner/owner_properties/properties_information', permanent: false },
+      { source: '/frontend_owner/rooms_beds/rooms', destination: '/frontend_owner/owner_rooms/rooms_directory?view=overview', permanent: false },
+      { source: '/frontend_owner/rooms_beds/beds', destination: '/frontend_owner/owner_beds/beds_directory', permanent: false },
+      { source: '/frontend_owner/rooms_beds/occupancy', destination: '/frontend_owner/owner_beds/beds_directory?view=Occupied', permanent: false },
+      { source: '/frontend_owner/rooms_beds/available', destination: '/frontend_owner/owner_beds/beds_directory?view=Available', permanent: false },
+      { source: '/frontend_owner/rooms_beds/maintenance', destination: '/frontend_owner/owner_beds/beds_directory?view=Maintenance', permanent: false },
+      { source: '/frontend_owner/owner_properties/create', destination: '/frontend_owner/owner_properties/properties_directory/create', permanent: false },
+      { source: '/owner/properties/:id', destination: '/frontend_owner/owner_properties/properties_directory/:id', permanent: false },
+      { source: '/owner/rooms/:id', destination: '/frontend_owner/owner_rooms/rooms_directory/:id', permanent: false },
       { source: '/frontend_owner/reports', destination: '/frontend_owner/owner_reports/reports_analytics', permanent: false },
       { source: '/frontend_owner/my_profile', destination: '/frontend_owner/owner_profile/profile_details', permanent: false },
       { source: '/frontend_owner/notifications', destination: '/frontend_owner/owner_notifications/notifications_inbox', permanent: false },

@@ -1,8 +1,3 @@
-// @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerPage component. Receives data via props/hooks.
-
-import { OwnerPropertiesDetailsMain } from '@/app/frontend_owner/owner_properties/[id]/OwnerPropertiesDetails_components/OwnerPropertiesDetailsMain';
-
-export default function PropertyDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  return <OwnerPropertiesDetailsMain params={params} />;
-}
+import { redirect } from 'next/navigation';
+import { OWNER_PROPERTIES_DIRECTORY_URLS as routes } from '@/app/frontend_owner/owner_properties/properties_directory/config/owner_properties_directory.url_config';
+export default async function Page({ params }: { params: Promise<{ id: string }> }) { const { id } = await params; redirect(routes.detail(id)); }

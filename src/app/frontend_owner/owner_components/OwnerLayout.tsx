@@ -25,20 +25,27 @@ import { OWNER_REPORTS_ANALYTICS_URLS } from '@/app/frontend_owner/owner_reports
 import { OWNER_PROFILE_DETAILS_URLS } from '@/app/frontend_owner/owner_profile/profile_details/config/owner_profile_details.url_config';
 import { OWNER_NOTIFICATIONS_INBOX_URLS } from '@/app/frontend_owner/owner_notifications/notifications_inbox/config/owner_notifications_inbox.url_config';
 
+import { OWNER_PROPERTIES_DIRECTORY_URLS } from '@/app/frontend_owner/owner_properties/properties_directory/config/owner_properties_directory.url_config';
+import { OWNER_PROPERTIES_BUILDINGS_URLS } from '@/app/frontend_owner/owner_properties/properties_buildings/config/owner_properties_buildings.url_config';
+import { OWNER_PROPERTIES_FLOORS_URLS } from '@/app/frontend_owner/owner_properties/properties_floors/config/owner_properties_floors.url_config';
+import { OWNER_PROPERTIES_INFORMATION_URLS } from '@/app/frontend_owner/owner_properties/properties_information/config/owner_properties_information.url_config';
+import { OWNER_ROOMS_DIRECTORY_URLS } from '@/app/frontend_owner/owner_rooms/rooms_directory/config/owner_rooms_directory.url_config';
+import { OWNER_BEDS_DIRECTORY_URLS } from '@/app/frontend_owner/owner_beds/beds_directory/config/owner_beds_directory.url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
-      { label: 'Properties', href: '/frontend_owner/pg_management/properties' },
-      { label: 'Buildings', href: '/frontend_owner/pg_management/buildings' },
-      { label: 'Floors', href: '/frontend_owner/pg_management/floors' },
-      { label: 'PG Information', href: '/frontend_owner/pg_management/info' },
+      { label: 'Properties', href: OWNER_PROPERTIES_DIRECTORY_URLS.overview },
+      { label: 'Buildings', href: OWNER_PROPERTIES_BUILDINGS_URLS.page },
+      { label: 'Floors', href: OWNER_PROPERTIES_FLOORS_URLS.page },
+      { label: 'PG Information', href: OWNER_PROPERTIES_INFORMATION_URLS.page },
   ]},
   { key: 'rooms_beds', label: 'Rooms & Beds', icon: Bed, subItems: [
-      { label: 'Rooms', href: '/frontend_owner/rooms_beds/rooms' },
-      { label: 'Beds', href: '/frontend_owner/rooms_beds/beds' },
-      { label: 'Occupancy', href: '/frontend_owner/rooms_beds/occupancy' },
-      { label: 'Available Beds', href: '/frontend_owner/rooms_beds/available' },
-      { label: 'Maintenance Beds', href: '/frontend_owner/rooms_beds/maintenance' },
+      { label: 'Rooms', href: OWNER_ROOMS_DIRECTORY_URLS.overview },
+      { label: 'Beds', href: OWNER_BEDS_DIRECTORY_URLS.page },
+      { label: 'Occupancy', href: OWNER_BEDS_DIRECTORY_URLS.occupancy },
+      { label: 'Available Beds', href: OWNER_BEDS_DIRECTORY_URLS.available },
+      { label: 'Maintenance Beds', href: OWNER_BEDS_DIRECTORY_URLS.maintenance },
   ]},
   { key: 'students', label: 'Students', icon: Users, subItems: [
       { label: 'All Students', href: '/frontend_owner/students/all' },
