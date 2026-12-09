@@ -12,3 +12,9 @@
 - S07F follow-up: credential visibility must default to masked, with accessible non-submit reveal/hide (Rule 23). Do not restore credential copy even on deliberate click.
 
 - S07G: never consume the existing 501 auth stubs as working authentication, invent staff HTTP endpoints, enter real credentials in the demo or claim server sign-in, invitations, verified first-login enforcement, atomic provisioning or idempotency. Do not restore false 2xx or echo auth payloads. Production remains blocked pending verified backend contracts.
+
+
+### S07K form safety
+- Do not bypass native constraints, field validation, service owner/property checks or owner-keyed reset. Never echo credentials in errors, persist form drafts or restore clipboard actions.
+- Dirty navigation protection covers ordinary same-origin links and browser unload only; do not claim programmatic navigation/history coverage or full Rule 79 compliance without browser evidence.
+- RHF/Zod/resolver are mandatory under Rule 15B; the interim typed validator is not compliance. Do not declare locked packages installed or fabricate runtime/test results. No fake schema/HTTP contract, fake backend errors or real staff credentials in the demo.

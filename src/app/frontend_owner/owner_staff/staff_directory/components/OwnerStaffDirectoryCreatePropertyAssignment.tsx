@@ -1,21 +1,23 @@
 // RESPONSIBILITY: Renders the OwnerStaffDirectoryCreatePropertyAssignment component. Receives data via props/hooks.
 
-import type { OwnerStaffDirectoryCreateForm, OwnerStaffDirectoryPropertyOption } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory_create.types';
+import type { OwnerStaffDirectoryCreateForm, OwnerStaffDirectoryFieldErrors, OwnerStaffDirectoryPropertyOption } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory_create.types';
 
 export interface OwnerStaffDirectoryCreatePropertyAssignmentProps {
   properties: OwnerStaffDirectoryPropertyOption[];
   formData: OwnerStaffDirectoryCreateForm;
+  fieldErrors?: OwnerStaffDirectoryFieldErrors;
   handlePropertyToggle: (propId: string) => void;
 }
 
-export function OwnerStaffDirectoryCreatePropertyAssignment({ properties, formData, handlePropertyToggle }: OwnerStaffDirectoryCreatePropertyAssignmentProps) {
+export function OwnerStaffDirectoryCreatePropertyAssignment({ properties, formData, handlePropertyToggle, fieldErrors }: OwnerStaffDirectoryCreatePropertyAssignmentProps) {
   return (
     <div className="bg-card border border-border rounded-lg overflow-hidden">
       <div className="p-4 border-b border-border bg-primary-subtle">
         <h2 className="text-base font-semibold text-text-primary">Property Assignment</h2>
         <p className="text-xs text-secondary mt-0.5">Select local demo property assignments for this staff member.</p>
       </div>
-      <div className="p-6">
+      <fieldset className="p-6 min-w-0" aria-invalid={!!fieldErrors?.assignedPropertyIds} aria-describedby={fieldErrors?.assignedPropertyIds ? 'staff-create-properties-error' : undefined}>
+        <legend className="sr-only">Assigned properties</legend>
         {properties.length === 0 ? (
           <p role="status" className="text-sm text-text-primary">You have no properties. Please create a property first.</p>
         ) : (
@@ -42,7 +44,8 @@ export function OwnerStaffDirectoryCreatePropertyAssignment({ properties, formDa
             ))}
           </div>
         )}
-      </div>
+        {fieldErrors?.assignedPropertyIds && <p id="staff-create-properties-error" className="text-xs text-text-primary mt-1">{fieldErrors.assignedPropertyIds}</p>}
+      </fieldset>
     </div>
   );
 }

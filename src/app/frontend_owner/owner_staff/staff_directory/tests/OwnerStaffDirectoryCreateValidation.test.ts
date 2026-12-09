@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changeOwnerStaffDirectoryRole, initialOwnerStaffDirectoryForm, validateOwnerStaffDirectoryCreate } from '@/app/frontend_owner/owner_staff/staff_directory/utils/OwnerStaffDirectoryCreateValidation';
+import { changeOwnerStaffDirectoryRole, initialOwnerStaffDirectoryForm, isOwnerStaffDirectoryFormDirty, validateOwnerStaffDirectoryCreate } from '@/app/frontend_owner/owner_staff/staff_directory/utils/OwnerStaffDirectoryCreateValidation';
 import type { OwnerStaffDirectoryCreateForm, OwnerStaffDirectoryPropertyOption } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory_create.types';
 
 const properties: OwnerStaffDirectoryPropertyOption[] = [
@@ -70,5 +70,19 @@ describe('Owner Staff creation validation', () => {
     const result = validate({ roleType: 'cook', permissions });
     expect(result.ok).toBe(true);
     if (result.ok) expect(result.data.permissions).toEqual({ canEditRent: false, canAddExpense: false, canOnboardStudent: false, canBroadcast: false, canCollectCash: false });
+  });
+});
+
+describe('Field errors and dirty state', () => {
+  it('collects all missing fields together without echoing entered credentials', () => {
+    const result = validateOwnerStaffDirectoryCreate(initialOwnerStaffDirectoryForm(), 'a', properties);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(Object.keys(result.fieldErrors)).toEqual(['name', 'phone', 'email', 'password', 'assignedPropertyIds']);
+  });
+  it('tracks actual changes without depending on assignment order', () => {
+    const baseline = { ...valid(), assignedPropertyIds: ['p1', 'p2'] };
+    expect(isOwnerStaffDirectoryFormDirty({ ...baseline, assignedPropertyIds: ['p2', 'p1'] }, baseline)).toBe(false);
+    expect(isOwnerStaffDirectoryFormDirty({ ...baseline, password: 'different-fixture' }, baseline)).toBe(true);
+    expect(isOwnerStaffDirectoryFormDirty({ ...baseline, permissions: { ...baseline.permissions, canEditRent: true } }, baseline)).toBe(true);
   });
 });

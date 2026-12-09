@@ -89,3 +89,35 @@ describe('Owner Staff creation owner-scoped orchestration', () => {
     expect(result.current.successData?.ownerId).toBe('a');
   });
 });
+
+describe('Field validation and unsaved state', () => {
+  it('native invalid event activates errors without service writes, then errors clear on correction', () => {
+    const { result } = renderHook(() => useOwnerStaffDirectoryCreate('a', properties));
+    act(() => result.current.handleInvalid());
+    expect(result.current.fieldErrors.name).toBeTruthy();
+    expect(mock.create).not.toHaveBeenCalled();
+    act(() => result.current.setFormData(prev => ({ ...prev, name: 'Synthetic' })));
+    expect(result.current.fieldErrors.name).toBeUndefined();
+    expect(result.current.fieldErrors.password).toBeTruthy();
+    expect(result.current.isDirty).toBe(true);
+  });
+  it('clears dirty state after successful creation', () => {
+    const { result } = renderHook(() => useOwnerStaffDirectoryCreate('a', properties));
+    expect(result.current.isDirty).toBe(false);
+    act(() => result.current.setFormData(valid()));
+    expect(result.current.isDirty).toBe(true);
+    act(() => result.current.handleSubmit(event()));
+    expect(result.current.isDirty).toBe(false);
+  });
+  it('clears dirty and field error state on observed owner change', () => {
+    const { result, rerender } = renderHook(({ owner }: { owner: string }) => useOwnerStaffDirectoryCreate(owner, properties), { initialProps: { owner: 'a' } });
+    act(() => result.current.setFormData(prev => ({ ...prev, name: 'Synthetic' })));
+    act(() => result.current.handleInvalid());
+    expect(result.current.isDirty).toBe(true);
+    mock.owner = 'b';
+    rerender({ owner: 'b' });
+    expect(result.current.isDirty).toBe(false);
+    expect(result.current.fieldErrors).toEqual({});
+    expect(result.current.formData.name).toBe('');
+  });
+});

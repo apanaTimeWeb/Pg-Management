@@ -45,3 +45,17 @@ describe('Owner Staff credential visibility and handoff', () => {
     expect(screen.getByRole('link', { name: 'Back to Team Directory' }).getAttribute('href')).toBe('/frontend_owner/owner_staff/staff_directory?view=team');
   });
 });
+
+describe('Credential field errors', () => {
+  it('associates errors with the labelled inputs while retaining password masking', () => {
+    render(<OwnerStaffDirectoryCreateCredentials formData={{ email: '', password: '' }} setFormData={() => {}} fieldErrors={{ email: 'Invalid email', password: 'Invalid password' }} />);
+    const email = screen.getByLabelText('Login Email *');
+    const password = screen.getByLabelText('Temporary Password *');
+    expect(email.getAttribute('aria-invalid')).toBe('true');
+    expect(email.getAttribute('aria-describedby')).toBe('staff-create-email-error');
+    expect(password.getAttribute('aria-invalid')).toBe('true');
+    expect(password.getAttribute('aria-describedby')).toBe('staff-create-password-error');
+    expect(password.getAttribute('type')).toBe('password');
+    expect(screen.getByText('Invalid password')).toBeTruthy();
+  });
+});
