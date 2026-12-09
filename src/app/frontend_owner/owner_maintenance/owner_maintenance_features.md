@@ -1,25 +1,20 @@
 # Owner Maintenance — Domain Map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
+**Migration status:** RBG-S09A — sample preventive task structural migration complete; domain closure pending.
+Baseline: a54c7b244b0f2faa5fcde22d62f025c27d7ce9c7.
 
 ## Ownership
+Two candidate autonomous leaves: maintenance_contracts (AMC contracts) and maintenance_preventive (preventive schedule and existing sample task view). Existing root mixed management screen also includes complaint log and KPI context; preserve it until ownership reconciliation with owner_complaints. Do not create a third maintenance business leaf merely for the log.
 
-Maintenance. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
+## Existing routes
+| Entry | Current implementation |
+|---|---|
+| /frontend_owner/complaints_maintenance/maintenance | Route-only wrapper to canonical preventive sample Main; original sidebar remains |
+| /frontend_owner/owner_maintenance/maintenance_preventive | Canonical sample task Main |
+| /frontend_owner/owner_maintenance | Original mixed AMC, preventive schedule and complaint log; unchanged |
 
-## Existing sources
+## S09A scope and next steps
+Sample task source split into Main, Table, Modal, hook, typed fixture, types, root URL config and leaf documentation. Domain docs established. Sample search, predefined insertion, date formatting, modal and no-op controls preserved; no new API. Existing mixed management screen, storage and navigation unchanged. S09B: AMC contracts extraction; S09C: stored preventive schedule extraction; subsequent bounded domain closure reconciles complaint log/KPI ownership, pure domain shell, navigation and legacy URLs. The proposed sequence is based on observed source, not verified backend boundaries.
 
-- `complaints_maintenance/maintenance`
-- `owner_maintenance`
-
-## Candidate autonomous capabilities
-
-- `maintenance_contracts`
-- `maintenance_preventive`
-
-## Evidence and scope
-
-- Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
-- Existing behavior and unique features must be preserved; no feature eviction.
-- Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+## Verification scope
+Source structural inspection and candidate tree/import checks only. No runtime, backend, security audit, CI or release qualification.

@@ -1,0 +1,5 @@
+import { OwnerMaintenancePreventiveSampleMain } from '@/app/frontend_owner/owner_maintenance/maintenance_preventive/owner_maintenance_preventive_components/OwnerMaintenancePreventiveSampleMain';
+
+export default function Page() {
+  return <OwnerMaintenancePreventiveSampleMain />;
+}

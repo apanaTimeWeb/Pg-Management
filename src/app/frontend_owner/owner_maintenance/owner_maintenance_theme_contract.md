@@ -1,0 +1,2 @@
+# Owner Maintenance — Domain Theme Contract
+Existing owner shell and theme inherited. S09A is sample source extraction, not visual modernization. See maintenance_preventive theme contract for observed legacy exceptions. Existing mixed management UI unchanged; no visual certification.
