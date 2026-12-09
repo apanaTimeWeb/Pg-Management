@@ -2,6 +2,7 @@
 
 import { ShieldCheck, Utensils, Shield, Sparkles } from 'lucide-react';
 import Link from 'next/link';
+import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 import type { TeamMember, StaffRoleType } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
 
 /** Existing staff profile summary card and legacy detail link. */
@@ -62,7 +63,7 @@ export function OwnerStaffDirectoryTeamCard({ member }: { member: TeamMember }) 
 
                 <div className="pt-4 border-t border-border mt-auto">
                   <Link 
-                    href={`/owner/team/${member.user.id}`} 
+                    href={OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamDetails(member.user.id)} 
                     className="text-sm font-medium text-primary hover:underline flex items-center gap-1 group-hover:translate-x-1 transition-transform w-fit"
                   >
                     View Profile &rarr;

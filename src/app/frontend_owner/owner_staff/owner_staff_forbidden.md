@@ -1,6 +1,6 @@
-# Owner Staff — Boundaries
+# Owner Staff — Domain Boundaries (S07E)
 
-- Do not merge staff profiles or role management with salary disbursements, billing or accounting.
-- Do not invent staff API, permissions, credentials or account creation behavior. Do not expose or expand legacy insecure provisioning paths.
-- Preserve existing controls and distinguish sample directory records from service-backed staff accounts.
-- No new business persistence or cross-domain business dependencies; no final compliance claim.
+- Only the domain shell, root redirect, master doc trio and autonomous capability folders belong at this root. No parent shared business modules, nested capabilities for individual create/detail/wizard actions, duplicate business implementations or sibling feature imports.
+- Keep sample employee rows separate from service-backed Team records and payroll/accounting. Do not invent staff API, permission semantics, production credentials or real provisioning.
+- Do not activate unresolved Team links or expand sidebar exposure before server authorization and secure provisioning; preserve existing actual routes during reference-closure audit.
+- Local session, client role and browser-store scope are not authorization. Do not report security, portability, deployment or runtime PASS without evidence. Use leaf forbidden rules and bounded RBG records.

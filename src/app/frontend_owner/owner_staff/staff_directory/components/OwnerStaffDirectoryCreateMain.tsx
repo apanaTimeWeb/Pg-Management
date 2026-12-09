@@ -89,7 +89,7 @@ export function OwnerStaffDirectoryCreateMain() {
     try {
       teamApi.createTeamMember({...formData, joinDate: formData.joinDate || ''}, user.id);
       
-      const loginUrl = (formData as any).roleType === 'manager' ? '/manager/login' : '/staff/login';
+      const loginUrl = (formData as any).roleType === 'manager' ? OWNER_STAFF_DIRECTORY_ROUTES.managerLogin : OWNER_STAFF_DIRECTORY_ROUTES.staffLogin;
       setSuccessData({
         email: (formData as any).email,
         password: (formData as any).password,

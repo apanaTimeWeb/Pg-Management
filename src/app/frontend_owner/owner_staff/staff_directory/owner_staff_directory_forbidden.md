@@ -1,10 +1,9 @@
-# Staff directory — Boundaries
+# Owner Staff Directory — Forbidden patterns (S07E)
 
-- No fabricated staff API, role or credential provisioning, permission expansion or payroll operation.
-- No merging sample rows into existing Team service data; preserve original role views and controls.
-- No new business persistence or production compliance assertion without verified contracts and runtime.
-
-## Staff Details (RBG-S07C)
-- Do not use the client session, URL ID, visible permission matrix or browser-store lookup as proof of server authorization or tenant isolation.
-- Do not activate unverified legacy card aliases, add profile links or expose a new staff entry point until the existing owner-scoping issue is resolved.
-- Do not invent HTTP endpoints for the browser-store service or treat mock redirect/unit tests as proof of runtime, deployment or security readiness.
+- No sibling/other-role business imports, parent shared business folders, barrel files, duplicate implementations or new standalone create/detail/wizard submodules. Use leaf-local components and strict WET when other features need similar business UI.
+- Do not invent staff HTTP endpoints, API envelopes, permissions, credentials, mock server authorization or production readiness. Existing host service, context and temporary legacy adapters are unresolved migration exceptions, not approval.
+- Do not activate unresolved /owner/team links or broaden sidebar access before verified authorization; do not delete actual legacy route entries or compatibility adapters until consumer closure is established.
+- Never trust user ID, localStorage/demo session, property selection, visible permission matrix or browser-store lookup as server authorization. Do not expose plaintext credentials or use fallback passwords in production; do not run real provisioning in tests.
+- Keep sample rows separate from service-backed Team data. No payroll, payment, credential persistence or account mutation beyond existing behavior in this structural checkpoint.
+- No new raw color/opacity, arbitrary token, insecure client persistence, untyped API or hardcoded URL; existing findings remain in feature map. No claims that isolated redirect tests verify browser or server security.
+- Maintain 18-path bounded RBG, explicit source/runtime evidence, no fake 8/8 score. Retain documentation trio and local test ownership.

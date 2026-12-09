@@ -1,3 +1,3 @@
-# Owner Staff — Partial theme contract
+# Owner Staff — Master theme contract (S07E)
 
-Original directory styling and view-specific modal fields retained. Domain navigation uses existing semantic class conventions. Hardcoded color/token remediation, focus, contrast, responsive layout, localization and accessibility remain NOT_VERIFIED.
+Domain shell uses border-border (--border), text-text-primary (--text-primary), hover:bg-page (--bg-page), focus-visible:outline-border-focus (--border-focus). Domain route has no business styling. Leaf-specific token inventory and existing raw colors/opacity/contrast/focus exceptions are recorded in staff_directory/owner_staff_directory_theme_contract.md. No new token values in S07E; sample UI and existing fallback class lists preserved. Dark mode, accessibility, breakpoints and CLS remain NOT_VERIFIED. Do not claim compliant tokens merely because the shell uses semantic aliases.

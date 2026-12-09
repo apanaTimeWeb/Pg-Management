@@ -21,6 +21,20 @@ describe('Owner staff directory route contract', () => {
     );
   });
 
+  it('builds the canonical create route without using the detail builder', () => {
+    expect(OWNER_STAFF_DIRECTORY_ROUTES.create).toBe(base + '/create');
+  });
+
+  it('preserves unresolved Team aliases without activating them', () => {
+    expect(OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamCreate).toBe('/owner/team/create');
+    expect(OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamDetails('a/b')).toBe('/owner/team/a/b');
+  });
+
+  it('preserves role login handoff paths', () => {
+    expect(OWNER_STAFF_DIRECTORY_ROUTES.managerLogin).toBe('/manager/login');
+    expect(OWNER_STAFF_DIRECTORY_ROUTES.staffLogin).toBe('/staff/login');
+  });
+
   it('does not advertise an unverified HTTP endpoint', () => {
     expect(OWNER_STAFF_DIRECTORY_API).toEqual({});
   });

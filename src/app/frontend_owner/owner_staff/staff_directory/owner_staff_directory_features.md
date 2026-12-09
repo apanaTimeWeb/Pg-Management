@@ -1,3 +1,262 @@
+---
+feature: "owner_staff_directory"
+owner_role: "owner"
+module_version: 1
+api_contract_source: "normative-rules; no verified HTTP staff contract"
+last_verified_date: "2026-12-09"
+last_verified_commit: "b5695c82eab94a9a16bee092ec07137ded17eb34"
+documentation_status: "partial-source-audit; runtime-not-verified"
+portability_score: "0/8 fully verified"
+---
+
+# Owner Staff Directory — Consolidated Feature Map (RBG-S07E)
+
+Status: **REPAIR_REQUIRED / PARTIAL / NOT_VERIFIED**. This record describes the bounded candidate built on the recorded baseline, not an approved production release.
+
+## 1. Scope and Non-Scope (Module Purpose, System Context & Dependencies)
+The owner can inspect sample employees by role, browse the separate browser-store Team directory, view a staff profile and enter the existing onboarding form. Sample rows are local demonstrations, not authoritative staff accounts; never merge them with the service-backed Team list. The detail/create routes are sub-views of this entity lifecycle, not separate modules. Payroll, disbursements, real authentication/provisioning, backend access control and new permission definitions are out of scope for structural repair.
+
+### Feature Ownership & System Context
+- Owner Staff / directory; no verified staff HTTP service or authoritative SQL table. Legacy OwnerTeam service uses browser storage keys USERS, STAFF and AUDIT_LOGS; no background job is invoked.
+- Canonical role/domain/leaf: `src/app/frontend_owner/owner_staff/staff_directory/`.
+- 18 executable components after extracting the sample modal and table; 5–20 target satisfied. The four flows share the same domain and routes; full five-gate autonomy remains unverified.
+
+### Dependency Manifest
+React local state, Next navigation, Lucide icons, native inputs and legacy service/context; TanStack Query, Zustand, RHF/Zod, MSW and verified HTTP API are not implemented. No sibling business feature imports found in the 16 baseline components plus new sample components; role-level business dependencies still violate standalone portability.
+
+| Folder / artifact | Actual responsibility |
+|---|---|
+| page.tsx, [id]/page.tsx, create/page.tsx | Thin server route entries |
+| loading.tsx, error.tsx | Restored legacy fallback UI at canonical leaf; no not-found route stub |
+| components/ | 18 leaf-owned UI/orchestration files |
+| config/ | Typed URL and empty HTTP API contract |
+| contracts/ | Host import inventory, not ambient standalone declarations |
+| tests/ | Two route contract specs, test-only imports of legacy entries |
+| documentation trio | Feature map, restrictions and observed token inventory |
+
+### Approved External Dependencies & Expected Host Contract
+Legacy exceptions (not approval as canonical core): `owner_lib/owner_api/OwnerTeam` exposes `listByOwner(ownerId): TeamMember[]`, `getTeamMemberById(userId): TeamMember|null`, `createTeamMember(dto, actorId): TeamMember` synchronously; exported StaffRoleType, StaffPermissions, StaffProfile, CreateStaffDto, TeamMember. `owner_lib/owner_auth/OwnerSession.getSession(): SessionUser|null` supplies id and role from localStorage. `owner_components/OwnerPropertyContext.useOwnerPropertyContext()` supplies properties (id/name/address), selectedPropertyId and setter. `@/components/ui/Pagination` takes currentPage, totalPages, onPageChange; `@/lib/hooks/useTableSync` returns page/setPage/search/setSearch/debouncedSearch. Host OwnerRequireOwner wraps all owner routes with a client guard. Next router, React and Lucide are package dependencies. No server session/tenant contract can be inferred from these mocks.
+
+## 2. Screen Inventory & Component Responsibility Map
+| Screen | Route suffix (base: /frontend_owner/owner_staff/staff_directory) | Behavior / data source | Status |
+|---|---|---|---|
+| All Staff | / | Sample name/ID search, local add modal | Demo |
+| Managers | ?view=managers | Exact Property Manager filter | Demo |
+| Cooks | ?view=cooks | Role substring Cook, including Head Cook | Demo |
+| Team | ?view=team | listByOwner; search, role/property filter, nine-card pages | Legacy browser store |
+| Profile | /[id] | getTeamMemberById; read-only profile, employment, branches, permissions | Unscoped lookup; P0 |
+| Create | /create | Single form -> createTeamMember -> credential success | Insecure demo provisioning; P0 |
+
+### Component Responsibility Map
+All files begin OwnerStaffDirectory and end .tsx.
+| Suffix | Responsibility |
+|---|---|
+| Main | Sample rows, filters, modal state/save, toolbar |
+| SampleModal | Sample name/role inputs and close/save controls |
+| SampleTable | Sample employee rows, status, actions, empty message |
+| TeamMain | Session read, list, filters, URL sync, pagination and loading |
+| TeamFilters | Name/phone, role and property controls |
+| TeamCard | Staff summary, role appearance and existing profile link |
+| DetailsMain | User ID lookup, assigned properties, not-found/loading/back |
+| DetailsProfile | Initials, role, phone and email |
+| DetailsEmployment | Salary, shift, date joined |
+| DetailsBranches | Assigned property list or empty state |
+| DetailsPermissions | Read-only five permission indicators |
+| CreateMain | Form state, toggles, validation, submission and success |
+| CreatePersonalDetails | Name, phone, manager/cook role choice |
+| CreatePropertyAssignment | Property checkboxes and no-properties state |
+| CreateCredentials | Email and temporary password |
+| CreateEmploymentTerms | Salary, joining date and shift |
+| CreateManagerPermissions | Five checkboxes shown for manager |
+| CreateSuccess | Credential handoff, copy, back |
+
+## 3. Navigation Contract & User Flows
+- Domain root redirects to all; three existing sample sidebar/tab links select view. Keyed sample page remounts when changing role views; Team has independent keyed state.
+- Legacy `/frontend_owner/staff/{all,managers,cooks}` redirects in next.config.ts. Legacy `/frontend_owner/owner_team` forces view=team and keeps other query values. Legacy `/frontend_owner/owner_team/[id]` and `/frontend_owner/owner_team/owner_create` redirect to canonical details/create with query values preserved. ID builder encodes reserved characters; create is a reserved static segment (service creates usr_ IDs).
+- Existing Team card and create controls still target unresolved `/owner/team/:id` and `/owner/team/create`. Centralized exact destinations without alias activation or new sidebar exposure. Canonical detail/create routes already existed from S07C/D. Back/cancel links return to Team. Login handoffs /manager/login and /staff/login are retained strings, not verified routes.
+- Flow A: choose view -> search -> open sample modal -> save adds fixed local row; visible input text is not submitted. Flow B: Team loads session owner's profiles -> search/filter/page -> legacy card links remain unresolved. Flow C: visit existing detail route -> lookup and render or not found -> back. Flow D: existing create route -> complete five sections -> select at least one property -> local service call -> show success or inline error. No multi-step navigation state.
+- Logical boundaries: payroll/accounting are sibling domains, no code imports; staff/manager login is URL handoff only.
+
+## 4. API Contract & UI Data Requirements
+No verified HTTP method, endpoint, envelope or request ID. OWNER_STAFF_DIRECTORY_API is deliberately empty, not a promise of a future API. Actual synchronous contracts:
+| Call | Input | Return |
+|---|---|---|
+| listByOwner | ownerId string | TeamMember[] |
+| getTeamMemberById | userId string | TeamMember or null |
+| createTeamMember | CreateStaffDto, actorId string | TeamMember or thrown Error |
+| getSession | none | SessionUser or null |
+| useOwnerPropertyContext | none | properties, selectedPropertyId, setter |
+
+| UI | Fields | Source / missing behavior |
+|---|---|---|
+| Sample table | id/name/role/phone/property/salary/status | local fixed rows; no rows message |
+| Team cards | user.id/name/phone/assignedPropertyIds, profile.staffType/shift/joinDate | listByOwner; assignment count fallback 0; empty state |
+| Profile | user.name/phone/email, profile.staffType | detail lookup; phone N/A, absent record message |
+| Employment | profile.salary/shift/joinDate | detail lookup; salary locale en-IN; malformed value handling unverified |
+| Branches | user.assignedPropertyIds, properties[].id/name | filtered context; none message |
+| Permissions | profile.permissions.canEditRent/canAddExpense/canOnboardStudent/canBroadcast/canCollectCash | five boolean indicators; not an authorization boundary |
+| Create | name/email/phone/password/roleType/assignedPropertyIds/salary/joinDate/shift/permissions | native form state; required/minimum checks; assignment error |
+| Success | entered email/password, role login URL | ephemeral state; plaintext exposure P0 |
+
+## 5. Query Key Registry & Server State
+No TanStack Query or tenant-scoped query key registry. Team reads list on session user ID effect; details reads user ID; local sample collection is independent. Browser store is not authoritative server state. Do not invent query keys without a verified API contract.
+
+## 6. Mutation Inventory & Lifecycle Operations
+Sample Save appends a fixed row with random EMP ID and role-dependent salary; no persistence. Create calls local service once per valid submit path, inserts user/profile/audit records and returns success or exception; no verified idempotency, transaction, backend authorization or server response envelope. No edit/delete or payroll operations implemented here.
+
+## 7. Permissions and Role Rules
+OwnerRequireOwner is the inherited client guard. Manager/cook role selection is exposed, but service type also supports guard/cleaner. Manager permission fields are UI data, not authorization. Owner-scoped list filters profile.ownerId; detail lookup is unscoped; property assignment and create actor are client supplied. Do not activate unresolved links or treat client role checks as server enforcement.
+
+## 8. State Ownership & Architecture Flow
+Sample Main owns sample rows/search/modal and supplies rows/callbacks to extracted UI. Team Main owns list/filter/pagination and reads shared property context. Detail Main derives assigned properties and supplies panels. Create Main owns form/submission/success state and supplies section props; no state persistence added. Existing service reads/writes remain behind legacy host imports, not a verified API adapter. No new shared store or parent business folder introduced.
+
+## 9. Offline, Loading, Empty, and Error States
+Team skeletons and empty cards; sample empty table; detail spinner/not-found; create inline error/submitting label and property-empty message. S07E copies existing legacy loading/error route fallbacks into canonical leaf (retry button invokes reset). Legacy boundaries remain for old redirect tree. No verified offline handling, timeout, not-found boundary, network error scenarios or CLS measurement.
+
+## 10. Security and PII Rules (Data Masking & Guards)
+P0: unscoped profile lookup may expose contact/salary/permissions; localStorage session and demo seeding are not server authorization. Plaintext temporary password, visible credential copy, hardcoded fallback in OwnerTeam and separate nontransactional writes are inherited. No live credentials accessed or accounts created for testing. Do not add access paths; require verified server-scoped read/create contract, least privilege, validation, credential provisioning and secure storage before production. Permission state persists after switching role to cook; backend enforcement unknown. Phone/email masking, secret scan and audit reliability not verified.
+
+## 11. Accessibility Requirements (A11y)
+Native inputs/buttons and existing modal layout preserved. Sample modal lacks verified dialog semantics, focus trap and label association; row action controls lack accessible labels/working handlers; profile back links are icon-only. Error retry exists but screen-reader announcements, contrast, keyboard navigation and seven breakpoints not executed. Record as open.
+
+## 12. Background Tasks & Realtime Events
+No sockets, polling, jobs or subscriptions in inspected components. Browser-store writes are synchronous. Do not invent realtime contracts.
+
+## 13. Feature Flags & Tenant Settings
+No verified feature flag or tenant setting controls. Selected property is shared owner context, not security authorization. Do not introduce flags or infer tenant ID from URL.
+
+## 14. Cache Invalidation & Consistency
+No Query cache. Team reads on mount/session user change; back navigation remount may refresh list but browser behavior unverified. No verified cache purge at logout/tenant change or authoritative mutation reconciliation. Sample state does not update Team.
+
+## 15. Migration, Rollback & Edge Cases (AI Warnings)
+S07A/B/C/D compare counts: 17/11/16/18 physical paths, counting both ends of moves. S07E baseline is recorded in frontmatter; expected 18 physical changes (four additions, fourteen modifications). S07A sample logic and sample view semantics retained; S07E extracted modal/table reconstruct exactly after reversing import, callback and numeric colSpan normalization. Team link and login substitutions reverse exactly to the baseline source; fallback route sources copied byte-for-byte. No service or redirect changes in S07E. To roll back, revert only S07E commit; retain prior commits. Legacy Team and detail adapters are known remaining exceptions: default-branch code search previously returned zero for known references, so branch-wide closure is NOT_VERIFIED; retain adapters/redirects rather than deleting unverified consumers. Legacy aliases not newly activated. Random sample IDs may collide; role changes may preserve manager permissions; duplicate email local service throws.
+
+## 16. Test Coverage Map & Quality Gates
+Existing two route specs extended: 7 URL tests and 8 redirect tests (15 authored cases). Node 22.16.0/TypeScript 5.8.3 isolated harness ran 14 equivalent grouped checks on exact Git-hash-matched config and three legacy redirect sources, with mocked redirect: 14/14 PASS. Strict isolated config typecheck PASS. Not actual Vitest/Next/browser execution. Sample source reconstruction and three route consumer source reversals PASS; 16 baseline component sources inventoried. Full dependency build, integration, all branch-wide references, runtime, backend and authorization NOT_VERIFIED. No MSW or component harness, no stress fixtures, no Playwright coverage established.
+
+## 17. Architecture Exceptions (ADRs)
+| Decision | Rationale / status |
+|---|---|
+| Same leaf for list/detail/create | Same lifecycle; no nano-module; route-only nested segments |
+| Local sample data and legacy host service retained | Preserve behavior without fabricated API; not production compliant |
+| Keep legacy adapters and redirects | Reference closure unavailable; temporary, not architectural approval |
+| Centralize unresolved paths without activation | Preserve existing link values and security boundary |
+| Restore legacy fallback UI | Same source behavior, not a new generic business feature |
+| Scope bounded to 18 paths | Remaining security, full typing, hooks, token repair, harness and legacy cleanup separate verified checkpoints |
+
+## 18. Known Contract Gaps & Bug Log
+| Severity | Finding / evidence | Status |
+|---|---|---|
+| P0 | OwnerTeam.getTeamMemberById lacks owner filter; OwnerRequireOwner uses demo session | Open |
+| P0 | CreateCredentials/Success plaintext handling; OwnerTeam fallback and nontransactional writes | Open |
+| P1 | TeamMain/Card link destinations lack confirmed route/redirect; role login handoff unverified | Centralized, not activated |
+| P1 | Host contracts inventory is not ambient; integration tests import legacy pages | Open |
+| P1 | Legacy adapters, old fallback routes and generic URL config remain | Closure unverified |
+| P1 | ts-nocheck/any, missing RHF/Zod/Query/MSW, raw theme styles | Open |
+| P1 | Sample fields ignored, View/Edit no handlers, random IDs and index keys | Preserved existing behavior |
+| P1 | Role switch permission state; native-only validation, no transactional/idempotent create | Open |
+| P2 | Navigation active state, accessibility, layout parity, fallback reduced-motion and responsive checks | Open |
+
+## 19. Rule Compliance Checklist (35+ Verification Items)
+Source-level ticks are limited to specifically verified facts; no checked item implies release.
+- [x] Rule 0A.2: single canonical leaf at depth 1.
+- [x] Rule 1: 18 React business components, each below 300 lines; sample sections extracted.
+- [x] Rule 2: no cross-role imports in inspected business components.
+- [x] Rule 3: canonical component names and primary exports; route/contract exceptions.
+- [ ] Rule 4: theme independence — raw colors and opacity remain.
+- [ ] Rule 5: Query/Zustand state — absent.
+- [ ] Rule 6: logic hooks — direct effects/mutation in Main.
+- [ ] Rule 7: type isolation — inline types and ts-nocheck.
+- [x] Rule 8: route entries server by source, Main client.
+- [ ] Rule 9: fallback sources restored; non-generic and not-found/runtime not verified.
+- [ ] Rule 11: URL config centralized; unresolved external/legacy links remain.
+- [ ] Rule 13: 22 sections authored; missing verified API and harness.
+- [ ] Rule 14: hardcoded messages.
+- [ ] Rule 15A: route specs present; full hook/component coverage absent.
+- [ ] Rule 15B: RHF/Zod missing.
+- [ ] Rule 15C: state placement not fully compliant.
+- [ ] Rule 15D: host env validation not verified.
+- [ ] Rule 15E: monitoring absent/unverified.
+- [ ] Rule 19: clickable rows not implemented.
+- [ ] Rule 26: spinner/async loading patterns incomplete.
+- [ ] Rule 30: sample lacks pagination/sort, Team no sort controls.
+- [ ] Rule 32: legacy adapters remain.
+- [x] Rule 40: specific forbidden document present.
+- [ ] Rule 43: PII masking not implemented.
+- [x] Rule 44: no console.log in inspected business components.
+- [ ] Rule 48: dedicated empty-state components absent.
+- [ ] Rule 55: sample index keys.
+- [ ] Rule 64: seven viewport checks not run.
+- [x] Rule 68: sample header/body five columns, empty row colSpan 5.
+- [ ] Rule 71: destructive flow not implemented; no verification claim.
+- [ ] Rule 72: HTTP API contract missing.
+- [ ] Rule 73: full import type audit incomplete.
+- [ ] Rule 74: security scan not run.
+- [ ] Rule 75: module MSW absent.
+- [ ] Module-owned fixtures: only local sample data, no MSW.
+- [ ] Global MSW bootstrap isolation not verified.
+- [ ] Rule 75D: no MSW UI parity fixtures.
+- [ ] Mock scenario registry absent.
+- [ ] Standalone harness absent.
+- [ ] Self-containment: host business deps.
+- [ ] Dependency firewall: legacy role-level business imports/test legacy imports.
+- [x] Maximum nesting: one leaf, create/[id] route-only.
+- [ ] Five-gate autonomy not fully verified.
+- [ ] ZIP portability unverified.
+- [ ] Rule 76: CODEOWNERS coverage not verified.
+- [ ] Rule 78: nullable fallback incomplete.
+- [ ] Rule 79: unsaved-changes guard absent.
+- [ ] Rule 80: currency formatter not standardized.
+- [ ] Rule 81: button width stabilization unverified.
+- [ ] Rule 82: toast deduplication not implemented.
+- [ ] Idempotency: no verified mutation protocol.
+- [ ] Debounced search: sample immediate, host Team hook unverified.
+- [ ] Horizontal overflow: browser tests not run.
+
+## 20. Standalone Run, Mock & Test Harness
+Host commands (from repository root with locked dependencies installed): `npm run test -- src/app/frontend_owner/owner_staff/staff_directory`, `npx tsc --noEmit`, `npm run lint`, `npm run build`. Host dev route: `npm run dev`, visit /frontend_owner/owner_staff/staff_directory and existing direct routes in an isolated demo environment. No real account creation/credential sharing. Actual test credentials not established; no invented demo credential. No module harness or mirrored E2E spec verified. All five required MSW scenarios ACTIVE_RECORDS, EMPTY_DATA, SERVER_500_ERROR, NETWORK_TIMEOUT, UNAUTHORIZED_401 remain unavailable. Git checkout failed DNS resolution in this audit; installed Next.js guides required by AGENTS.md unavailable. Only isolated route checks executed.
+
+## 21. Module Portability & Host Integration Guide
+1. Transfer leaf plus docs and parent route shell if using same host; this is not a self-sufficient ZIP yet.
+2. Register canonical root, details and create, preserve actual legacy redirects; do not activate unresolved aliases.
+3. Align the host contracts listed in section 1 and semantic tokens; replace legacy role business deps with verified infrastructure adapters; ensure server authorization before exposing data.
+4. Supply genuine HTTP contract, fixture scenarios, standalone harness and mirrored E2E tests, execute host commands and test all viewport states. Do not certify portability until gates pass.
+
+## 22. Deliverables & Version History (8/8 Portability Score)
+0/8 fully verified release gates (not a claim that no source checks passed).
+- [ ] ZIP self-sufficiency
+- [ ] Zero cross-module/role-level business dependencies
+- [ ] Five-scenario mock parity
+- [ ] Standalone harness
+- [ ] Token integrity
+- [ ] Verified loading/empty/error triad
+- [ ] Mutation safety/idempotency
+- [ ] Seven responsive viewports
+
+| Checkpoint | Date | Physical paths | Evidence |
+|---|---|---|---|
+| S07A | 2026-12-09 | 17 | Sample directory consolidation |
+| S07B | 2026-12-09 | 11 | Service-backed Team migration |
+| S07C | 2026-12-09 | 16 | Detail migration + route specs |
+| S07D | 2026-12-09 | 18 | Create workflow migration |
+| S07E | 2026-12-09 | 18 candidate | Source audit, sample extraction, canonical boundary restoration, route contract consolidation, docs and tests |
+
+### Consolidated RBG Closure Ledger
+| Finding | Resolution |
+|---|---|
+| Missing canonical fallback route entries | Loading/error copied from legacy source |
+| Sample modal/table mixed in Main | Extracted with source reconstruction |
+| Raw Team card/create and login path literals | Centralized exact legacy values; no new route exposure |
+| Incomplete/stale docs | Six source-backed docs refreshed, 22-section leaf map; no false release claim |
+| Route coverage gaps | Extended two persisted specs; executed isolated hash-matched route checks |
+| Host dependency inventory | Removed unused OWNER_URLS import contract; remaining dependencies recorded |
+| Legacy reference closure, auth and portability | Open; no deletion or claim of production readiness |
+
+Physical ledger: 3 sample component paths, 3 route-consuming component edits, config, host inventory, 2 canonical route boundaries, 2 test specs, 6 documents = 18 paths. 4 additions and 14 modifications. Candidate tree and branch HEAD must be checked at commit. Prior checkpoint evidence follows, retained as historical record; earlier planned counts and pending flags describe their own baseline, not this consolidated state.
+
+<details>
+<summary>Historical RBG-S07A–S07D source records</summary>
+
 # Staff directory — Feature migration record
 
 Status: PARTIAL / NOT_VERIFIED — RBG-S07A, RBG-S07B, RBG-S07C and RBG-S07D.
@@ -120,3 +379,6 @@ Seven source additions + seven source removals (count both sides of every move),
 - Full branch-wide content reference closure is NOT_VERIFIED: existing intra-wizard references and old route entry are resolved; code search returned zero hits even for known existing names and cannot establish absence of other consumers. No compatibility facades added. Full repository checkout blocked by GitHub DNS resolution; installed Next.js AGENTS.md guides, full build, ESLint, full typecheck, Vitest and browser execution not available. No new persisted tests due path ceiling. Full docs, token compliance, standalone harness, role login handoff, route loading/error parity and server authorization remain NOT_VERIFIED.
 - Existing real source route `/frontend_owner/owner_team/owner_create` is preserved by redirect. Canonical `/frontend_owner/owner_staff/staff_directory/create` uses the same parent OwnerRequireOwner client guard; no new sidebar, no activation of currently unresolved `/owner/team/create` or detail aliases. The static segment create is reserved; existing service-generated user IDs use usr_ prefix.
 - P0 inherited security: localStorage/demo session, plaintext credential field/display/clipboard, browser-store persistence, fallback temporary password, lack of verified server authorization/tenant isolation, and nontransactional account/profile/audit writes. Manager permission state persists when switching to cook; backend enforcement and first-login behavior not verified. Structural migration only; not an access-control or credential-security repair, and not production approval.
+
+
+</details>

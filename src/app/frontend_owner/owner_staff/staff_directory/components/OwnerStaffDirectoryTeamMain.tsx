@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { teamApi as api } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
 import { getSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
-import { OWNER_URLS } from '@/app/frontend_owner/owner_url_config';
+import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 import { Pagination } from '@/components/ui/Pagination';
 import { useTableSync } from '@/lib/hooks/useTableSync';
 
@@ -68,7 +68,7 @@ export function OwnerStaffDirectoryTeamMain() {
           <p className="text-sm text-secondary">Manage your PG managers and cooks.</p>
         </div>
         <Link 
-          href={OWNER_URLS.TEAM_CREATE}
+          href={OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamCreate}
           className="bg-primary text-white px-4 py-2 rounded-md font-medium hover:bg-primary-hover motion-safe:transition-colors flex items-center gap-2 text-sm shadow-md justify-center"
         >
           <UserPlus className="w-4 h-4" />
@@ -89,7 +89,7 @@ export function OwnerStaffDirectoryTeamMain() {
           <p className="text-secondary text-sm max-w-sm mb-6">
             You don't have any staff matching these filters. Add a manager or staff member to get started.
           </p>
-          <Link href={OWNER_URLS.TEAM_CREATE} className="text-primary text-sm font-medium hover:underline">
+          <Link href={OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamCreate} className="text-primary text-sm font-medium hover:underline">
             + Create Profile
           </Link>
         </div>
