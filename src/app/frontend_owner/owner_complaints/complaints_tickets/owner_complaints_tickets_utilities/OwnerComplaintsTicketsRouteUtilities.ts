@@ -1,12 +1,4 @@
-const page = '/frontend_owner/owner_complaints/complaints_tickets';
-
-export const OWNER_COMPLAINTS_TICKETS_ROUTES = {
-  page,
-  complaints: page + '?view=complaints',
-  assignments: page + '?view=assignments',
-  history: page + '?view=history',
-  oversight: page + '?view=oversight',
-} as const;
+import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
 
 export type OwnerComplaintsTicketsRouteView = 'complaints' | 'assignments' | 'history' | 'oversight';
 export type OwnerComplaintsTicketsRouteQuery = Record<string, string | string[] | undefined>;
@@ -25,8 +17,5 @@ export function ownerComplaintsTicketsRedirect(view: OwnerComplaintsTicketsRoute
     else params.set(key, value);
   }
   params.set('view', view);
-  return `${page}?${params.toString()}`;
+  return `${OWNER_COMPLAINTS_TICKETS_ROUTES.page}?${params.toString()}`;
 }
-
-/** No verified HTTP complaint contract in this structural checkpoint. */
-export const OWNER_COMPLAINTS_TICKETS_API = {} as const;

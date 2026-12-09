@@ -50,7 +50,8 @@ import { OWNER_ACCOUNTING_TAX_ROUTES } from '@/app/frontend_owner/owner_accounti
 
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 
-import { OWNER_COMPLAINTS_TICKETS_ROUTES, resolveOwnerComplaintsTicketsView } from '@/app/frontend_owner/owner_complaints/complaints_tickets/config/owner_complaints_tickets.url_config';
+import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
+import { resolveOwnerComplaintsTicketsView } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_utilities/OwnerComplaintsTicketsRouteUtilities';
 
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },

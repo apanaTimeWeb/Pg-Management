@@ -29,3 +29,6 @@ Legacy redirects force the original view and retain unrelated query parameters, 
 
 ## Closure
 14 business source files (9 components, 2 hooks, 1 constants, 1 types, 1 fixture; excluding config and route/contract/docs), within 5–20 target. No nested business submodules. Root layout and page are pure shell/redirect. A two-line compatibility export remains in owner_complaints_components/OwnerComplaintsMain.tsx: default-branch search returned no matches but cannot establish migration-branch reference closure. Therefore literal root quarantine and zero-facade gate remain partial, not fully compliant. Known sidebar/dashboard URL references updated; other legacy callers remain supported by redirects. See leaf contracts/INTEGRATION_GUIDE.md. Existing host and local browser-store dependencies, styling exceptions, demo semantics and runtime qualification are outside this structural-only scope. No backend, security audit, CI or runtime verification.
+
+### S08C follow-up
+Leaf URL configuration now uses the exact rulebook root filename; routing helpers are separate in a prefixed utilities folder. Existing route mappings and leaf business implementation unchanged. Legacy export and remaining folder naming still require structural closure.

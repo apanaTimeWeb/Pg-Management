@@ -1,4 +1,4 @@
-import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/config/owner_complaints_tickets.url_config';
+import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
 
 // Existing Owner navigation destinations; no new protected route or HTTP endpoint.
 export const OWNER_DASHBOARD_OVERVIEW_ROUTES = {

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { OWNER_COMPLAINTS_TICKETS_ROUTES as routes } from '@/app/frontend_owner/owner_complaints/complaints_tickets/config/owner_complaints_tickets.url_config';
+import { OWNER_COMPLAINTS_TICKETS_ROUTES as routes } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
 
 const views = [
   [routes.oversight, 'Complaint Oversight'],
