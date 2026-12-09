@@ -11,11 +11,11 @@ const MOCK_FEES = [
   { id: 'INV-204', student: 'Neha Gupta', room: '105', type: 'Security Refund', amount: 12000, date: '15 Oct 2026', status: 'Processed', method: 'Bank Transfer' },
 ];
 
-export default function RentPage() {
+export default function OwnerBillingRentMain({ view }: { view: 'rent' | 'dues' }) {
   const [fees, setFees] = useState(MOCK_FEES);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [statusFilter, setStatusFilter] = useState('All');
+  const [statusFilter, setStatusFilter] = useState(view === 'dues' ? 'Pending' : 'All');
 
   const filteredFees = fees.filter(fee => {
     if (searchTerm && !fee.student.toLowerCase().includes(searchTerm.toLowerCase()) && !fee.id.toLowerCase().includes(searchTerm.toLowerCase())) return false;
@@ -36,8 +36,8 @@ export default function RentPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><Wallet className="w-6 h-6 text-green-600"/> Finance: Rent</h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1">Manage financial records for rent.</p>
+          <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><Wallet className="w-6 h-6 text-green-600"/> Finance: {view === 'dues' ? 'Dues' : 'Rent'}</h1>
+          <p className="text-[var(--text-disabled)] text-sm mt-1">Manage financial records for {view}.</p>
         </div>
         
         <div className="flex items-center gap-3">

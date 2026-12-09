@@ -40,6 +40,8 @@ import { OWNER_CHECKIN_CHECKOUT_RECORDS_ROUTES } from '@/app/frontend_owner/owne
 
 import { OWNER_ATTENDANCE_RECORDS_ROUTES } from '@/app/frontend_owner/owner_attendance/attendance_records/config/owner_attendance_records.url_config';
 
+import { OWNER_BILLING_RENT_ROUTES } from '@/app/frontend_owner/owner_billing/billing_rent/config/owner_billing_rent.url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
@@ -72,8 +74,8 @@ const NAV_ITEMS = [
   ]},
   { key: 'checkin_checkout', label: 'Check-in / Check-out', href: OWNER_CHECKIN_CHECKOUT_RECORDS_ROUTES.page, icon: DoorOpen },
   { key: 'fees_payments', label: 'Fees & Payments', icon: Wallet, subItems: [
-      { label: 'Rent', href: '/frontend_owner/fees_payments/rent' },
-      { label: 'Dues', href: '/frontend_owner/fees_payments/dues' },
+      { label: 'Rent', href: OWNER_BILLING_RENT_ROUTES.rent },
+      { label: 'Dues', href: OWNER_BILLING_RENT_ROUTES.dues },
       { label: 'Payments', href: '/frontend_owner/fees_payments/payments' },
       { label: 'Receipts', href: '/frontend_owner/fees_payments/receipts' },
       { label: 'Fines', href: '/frontend_owner/fees_payments/fines' },

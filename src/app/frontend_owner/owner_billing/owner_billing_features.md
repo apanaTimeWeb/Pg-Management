@@ -1,28 +1,13 @@
-# Owner Rent & Payments — Domain Map
+# Owner Billing — Domain Map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
+Status: PARTIAL — bounded structural migration RBG-S06A.
 
-## Ownership
+## Scope and ownership
+Student-facing financial records. Keep customer billing distinct from internal accounting. Actual invoice/payment/expense/deposit aggregate boundaries require source and supplied-contract verification. No new service or persistence introduced.
 
-Rent & Payments. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
+## Candidate capabilities
+- `billing_rent/`: rent and dues views relocated from legacy pages. Same mock record list and actions; Dues retains its original Pending default.
+- Payments, Receipts, Fines, Refunds: legacy routes remain intact pending separate RBGs and duplicate comparison; separate autonomous qualification not yet verified.
+- `owner_finance`: mixed service-backed income, expenses, invoices, deposits and related components remain intact. Do not move or duplicate mixed-domain service code until consumer and aggregate ownership closure.
 
-## Existing sources
-
-- `fees_payments`
-- `owner_finance (student billing operations only)`
-
-## Candidate autonomous capabilities
-
-- `billing_rent`
-- `billing_payments`
-- `billing_receipts`
-- `billing_fines`
-- `billing_refunds`
-
-## Evidence and scope
-
-- Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
-- Existing behavior and unique features must be preserved; no feature eviction.
-- Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+Baseline: `a536fff877e755b8fc396bc50e85262732cb5591`. Full documentation, schema/API, business isolation, runtime and delivery verification pending.

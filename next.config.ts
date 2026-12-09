@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      { source: '/frontend_owner/fees_payments/rent', destination: '/frontend_owner/owner_billing/billing_rent', permanent: false },
+      { source: '/frontend_owner/fees_payments/dues', destination: '/frontend_owner/owner_billing/billing_rent?view=dues', permanent: false },
       { source: '/frontend_owner/attendance', destination: '/frontend_owner/owner_attendance/attendance_records', permanent: false },
       { source: '/owner/attendance', destination: '/frontend_owner/owner_attendance/attendance_records?view=staff', permanent: false },
       { source: '/frontend_owner/check_in_out', destination: '/frontend_owner/owner_checkin_checkout/checkin_checkout_records', permanent: false },
