@@ -36,6 +36,8 @@ import { OWNER_STUDENTS_DIRECTORY_URLS } from '@/app/frontend_owner/owner_studen
 import { OWNER_CRM_ENQUIRIES_URLS } from '@/app/frontend_owner/owner_crm/crm_enquiries/config/owner_crm_enquiries.url_config';
 import { OWNER_ADMISSIONS_APPLICATIONS_URLS } from '@/app/frontend_owner/owner_admissions/admissions_applications/config/owner_admissions_applications.url_config';
 
+import { OWNER_CHECKIN_CHECKOUT_RECORDS_ROUTES } from '@/app/frontend_owner/owner_checkin_checkout/checkin_checkout_records/config/owner_checkin_checkout_records.url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
@@ -66,7 +68,7 @@ const NAV_ITEMS = [
       { label: 'Approved', href: OWNER_ADMISSIONS_APPLICATIONS_URLS.approved },
       { label: 'Rejected', href: OWNER_ADMISSIONS_APPLICATIONS_URLS.rejected },
   ]},
-  { key: 'checkin_checkout', label: 'Check-in / Check-out', href: '/frontend_owner/check_in_out', icon: DoorOpen },
+  { key: 'checkin_checkout', label: 'Check-in / Check-out', href: OWNER_CHECKIN_CHECKOUT_RECORDS_ROUTES.page, icon: DoorOpen },
   { key: 'fees_payments', label: 'Fees & Payments', icon: Wallet, subItems: [
       { label: 'Rent', href: '/frontend_owner/fees_payments/rent' },
       { label: 'Dues', href: '/frontend_owner/fees_payments/dues' },

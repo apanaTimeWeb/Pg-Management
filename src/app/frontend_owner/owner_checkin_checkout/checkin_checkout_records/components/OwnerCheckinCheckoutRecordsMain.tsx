@@ -9,7 +9,7 @@ const MOCK_RECORDS = [
   { id: 'REC-003', studentName: 'Rahul Sharma', type: 'Check-in', date: '15 Oct 2026', room: '304', bed: 'Bed B', status: 'Scheduled', remarks: 'Pending Deposit' },
 ];
 
-export default function CheckinCheckoutPage() {
+export default function OwnerCheckinCheckoutRecordsMain() {
   const [records, setRecords] = useState(MOCK_RECORDS);
   const [activeTab, setActiveTab] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');

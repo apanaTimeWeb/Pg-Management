@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      { source: '/frontend_owner/check_in_out', destination: '/frontend_owner/owner_checkin_checkout/checkin_checkout_records', permanent: false },
+      { source: '/frontend_owner/checkin_checkout/checkin', destination: '/frontend_owner/owner_checkin_checkout/checkin_checkout_records?view=checkin', permanent: false },
+      { source: '/frontend_owner/checkin_checkout/checkout', destination: '/frontend_owner/owner_checkin_checkout/checkin_checkout_records?view=checkout', permanent: false },
+      { source: '/frontend_owner/checkin_checkout/history', destination: '/frontend_owner/owner_checkin_checkout/checkin_checkout_records?view=history', permanent: false },
+      { source: '/frontend_owner/checkin_checkout/transfers', destination: '/frontend_owner/owner_checkin_checkout/checkin_checkout_records?view=transfers', permanent: false },
       { source: '/frontend_owner/students/all', destination: '/frontend_owner/owner_students/students_directory?view=overview', permanent: false },
       { source: '/frontend_owner/students/active', destination: '/frontend_owner/owner_students/students_directory?view=Active', permanent: false },
       { source: '/frontend_owner/students/pending', destination: '/frontend_owner/owner_students/students_directory?view=Pending', permanent: false },

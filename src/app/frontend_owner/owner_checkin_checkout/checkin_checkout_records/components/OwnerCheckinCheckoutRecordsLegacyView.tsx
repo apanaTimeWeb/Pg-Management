@@ -4,8 +4,9 @@
 import React, { useState } from 'react';
 import { Search, Filter, Plus, MoreVertical, FileText, Download, Eye, Edit3, Trash2 } from 'lucide-react';
 
-export default function CheckinPage() {
+export default function OwnerCheckinCheckoutRecordsLegacyView({ view }: { view: 'checkin' | 'checkout' | 'history' | 'transfers' }) {
   const [searchTerm, setSearchTerm] = useState('');
+  const title = { checkin: 'Checkin', checkout: 'Checkout', history: 'History', transfers: 'Transfers' }[view];
 
   return (
     <div className="w-full space-y-6">
@@ -13,8 +14,8 @@ export default function CheckinPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-primary">Checkin</h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1">Manage and view all records for checkin.</p>
+          <h1 className="text-2xl font-bold text-primary">{title}</h1>
+          <p className="text-[var(--text-disabled)] text-sm mt-1">Manage and view all records for {view}.</p>
         </div>
         
         <div className="flex items-center gap-3">
@@ -26,6 +27,8 @@ export default function CheckinPage() {
           </button>
         </div>
       </div>
+
+      <p role="status" className="text-sm text-secondary">Sample records only. This legacy view is not connected to a verified operational data source.</p>
 
       {/* Main Content Card */}
       <div className="bg-card border border-border/50 rounded-2xl shadow-sm overflow-hidden">
