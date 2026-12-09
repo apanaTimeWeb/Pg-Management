@@ -6,3 +6,6 @@
 
 ### S09B
 Do not reintroduce AMC data reads, calculations or table markup at domain root. Keep mixed refresh order and shared KPI values until final composition reconciliation. Do not change unrelated tab behavior.
+
+### S09C
+Do not reintroduce preventive schedule reads, overdue calculations or table markup at domain root. Preserve the exact mixed load sequence and original complaint log until S09D ownership reconciliation.

@@ -8,16 +8,8 @@ import { Wrench, Shield, Calendar, AlertTriangle, CheckCircle2, Clock, Plus, Ref
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 import { useOwnerMaintenanceContracts } from '@/app/frontend_owner/owner_maintenance/maintenance_contracts/owner_maintenance_contracts_hooks/useOwnerMaintenanceContracts';
 import { OwnerMaintenanceContractsTable } from '@/app/frontend_owner/owner_maintenance/maintenance_contracts/owner_maintenance_contracts_components/OwnerMaintenanceContractsTable';
-
-const STATUS_CONFIG: Record<string, { color: string; bg: string; label: string }> = {
-  Active:      { color: 'text-success', bg: 'bg-success-bg',  label: 'Active' },
-  Expiring:    { color: 'text-warning', bg: 'bg-warning-bg',  label: 'Expiring Soon' },
-  Expired:     { color: 'text-danger',  bg: 'bg-danger-bg',   label: 'Expired' },
-  Scheduled:   { color: 'text-[#2D7D9A]', bg: 'bg-[rgba(45,125,154,0.1)]', label: 'Scheduled' },
-  Completed:   { color: 'text-success', bg: 'bg-success-bg',  label: 'Completed' },
-  'Due Soon':  { color: 'text-warning', bg: 'bg-warning-bg',  label: 'Due Soon' },
-  Overdue:     { color: 'text-danger',  bg: 'bg-danger-bg',   label: 'Overdue' },
-};
+import { useOwnerMaintenancePreventiveSchedule } from '@/app/frontend_owner/owner_maintenance/maintenance_preventive/owner_maintenance_preventive_hooks/useOwnerMaintenancePreventiveSchedule';
+import { OwnerMaintenancePreventiveScheduleTable } from '@/app/frontend_owner/owner_maintenance/maintenance_preventive/owner_maintenance_preventive_components/OwnerMaintenancePreventiveScheduleTable';
 
 type MainTab = 'amc' | 'preventive' | 'log';
 
@@ -25,7 +17,7 @@ export function OwnerMaintenanceMain() {
   const { properties, selectedPropertyId } = useOwnerPropertyContext();
   const [activeTab, setActiveTab] = useState<MainTab>('amc');
   const { amcContracts, loadAmcContracts, totalAmcValue, activeAmc, expiringAmc } = useOwnerMaintenanceContracts(selectedPropertyId);
-  const [schedule, setSchedule] = useState<any[]>([]);
+  const { schedule, loadSchedule, overdueSchedule } = useOwnerMaintenancePreventiveSchedule(selectedPropertyId);
   const [complaints, setComplaints] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -33,19 +25,12 @@ export function OwnerMaintenanceMain() {
     setLoading(true);
     const propFilter = (arr: any[]) => selectedPropertyId === 'all' ? arr : arr.filter(x => x.propertyId === selectedPropertyId);
     loadAmcContracts();
-    setSchedule(propFilter(JSON.parse(localStorage.getItem('spg_preventive_schedule') || '[]')));
+    loadSchedule();
     setComplaints(propFilter(JSON.parse(localStorage.getItem('spg_complaints') || '[]')).filter(c => !c.isDeleted));
     setLoading(false);
   };
 
   useEffect(() => { load(); }, [selectedPropertyId]);
-
-  const overdueSchedule = schedule.filter(s => s.status === 'Overdue').length;
-
-  const statusBadge = (status: string) => {
-    const cfg = STATUS_CONFIG[status] || { color: 'text-secondary', bg: 'bg-page', label: status };
-    return <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${cfg.color} ${cfg.bg}`}>{cfg.label}</span>;
-  };
 
   if (loading) return <div className="flex items-center justify-center min-h-[400px]"><div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" /></div>;
 
@@ -101,52 +86,7 @@ export function OwnerMaintenanceMain() {
       {activeTab === 'amc' && <OwnerMaintenanceContractsTable amcContracts={amcContracts} totalAmcValue={totalAmcValue} />}
 
       {/* Preventive Schedule Tab */}
-      {activeTab === 'preventive' && (
-        <div className="bg-card border border-border rounded-2xl overflow-hidden">
-          <div className="p-4 border-b border-border">
-            <h2 className="text-base font-bold text-primary">Preventive Maintenance Schedule</h2>
-            <p className="text-xs text-secondary mt-0.5">Recurring asset maintenance tasks</p>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="bg-page border-b border-border">
-                  {['Asset', 'Task', 'Frequency', 'Last Done', 'Next Due', 'Status'].map(h => (
-                    <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold text-secondary uppercase tracking-wider whitespace-nowrap">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {schedule.length === 0 ? (
-                  <tr><td colSpan={6} className="text-center py-16 text-secondary">No preventive schedule found.</td></tr>
-                ) : schedule.map(item => (
-                  <tr key={item.id} className="border-b border-border hover:bg-page/50 transition-colors">
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-md bg-[rgba(45,125,154,0.1)] flex items-center justify-center shrink-0">
-                          <Wrench className="w-3.5 h-3.5 text-[#2D7D9A]" />
-                        </div>
-                        <span className="font-semibold text-primary">{item.asset}</span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-secondary">{item.task}</td>
-                    <td className="px-4 py-3">
-                      <span className="text-xs bg-[rgba(45,125,154,0.1)] text-[#2D7D9A] font-medium px-2 py-0.5 rounded-full">{item.frequency}</span>
-                    </td>
-                    <td className="px-4 py-3 text-secondary text-xs">
-                      {item.lastDone ? new Date(item.lastDone).toLocaleDateString('en-IN') : '—'}
-                    </td>
-                    <td className="px-4 py-3 text-xs font-medium">
-                      {item.nextDue ? new Date(item.nextDue).toLocaleDateString('en-IN') : '—'}
-                    </td>
-                    <td className="px-4 py-3">{statusBadge(item.status)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      {activeTab === 'preventive' && <OwnerMaintenancePreventiveScheduleTable schedule={schedule} />}
 
       {/* Complaint Log Tab */}
       {activeTab === 'log' && (
