@@ -3,7 +3,7 @@ feature: owner_complaints_tickets
 owner_role: owner
 module_version: 1
 baseline_commit: 4056a1629e336f573384bc1c1b9536ff139b9f42
-documentation_status: bounded_structural_closure_legacy_export_pending
+documentation_status: bounded_structural_closure_folder_normalization_pending
 ---
 # Owner Complaints Tickets — S08C Feature Map
 
@@ -74,7 +74,7 @@ Source-only extraction: compared all three original fixture literals and table m
 Not implemented in this structural checkpoint. No fake MSW endpoints. Runtime and standalone qualification outside current scope.
 
 ## 21. Host integration
-Keep owner parent layout, theme and existing route entries. Mount canonical page or legacy redirect. No shared business dependencies for sample views. Oversight requires existing host property context, session helper, browser-store data, chart dependencies and theme. Keep legacy redirects. Old compatibility export remains until complete branch-wide reference closure.
+Keep owner parent layout, theme and existing route entries. Mount canonical page or legacy redirect. No shared business dependencies for sample views. Oversight requires existing host property context, session helper, browser-store data, chart dependencies and theme. Keep legacy redirects. Old compatibility export was removed after pinned owner-role source reference inspection; other roles not exhaustively scanned.
 
 ## 22. Deliverables and version history
 S08A: 18 physical paths (14 added, 4 modified); includes canonical source, 3 compatibility wrappers, domain/leaf doc trio and explicit sample host contract. S08B relocates Oversight; S08C adds pure shell/redirect and known navigation reference migration. Legacy component export remains; complete reference closure is unverified. No claim of full rulebook compliance, runtime or release approval.
@@ -86,4 +86,7 @@ Baseline 9ce0b7664f73a88c1d5b689d761c1be048ef5f2f. Eight new business source fil
 Baseline 26c62ced87351f859aebcb60f151fdb95aea6d13. New domain layout with four links; root redirect preserves original Oversight default; canonical page still defaults to sample complaints (invalid/repeated view fallback). Three legacy sample pages are now redirect-only with fixed view and non-view query preservation. OwnerLayout complaint group consumes URL constants; query-aware matching is confined to that group in a Suspense boundary; no new sidebar item or change to Maintenance link. Dashboard URL config and quick action use canonical destination. Existing 14 business source files unchanged at exact baseline hashes. Both domain and leaf documentation trios reconciled. 18 physical paths (2 additions, 16 modifications). Temporary old component export retained because default-branch search cannot prove migration-branch reference closure. Pure business ownership complete; literal root quarantine/no-facade and full rulebook qualification remain partial. Source-only inspection, import/route/config and Git tree comparisons; no runtime verification, backend, security audit or CI changes. Integration guide contains structural checklist and explicit remaining exceptions.
 
 ### S08C follow-up — URL configuration normalization
-Exact root-level `owner_complaints_tickets_url_config.ts` contains only route definitions and the empty API map. Route-only helpers and query types moved to `owner_complaints_tickets_utilities/OwnerComplaintsTicketsRouteUtilities.ts`; existing route behavior retained. Legacy export and other folder naming remain open until reference checks and bounded migrations complete. No runtime verification.
+Exact root-level `owner_complaints_tickets_url_config.ts` contains only route definitions and the empty API map. Route-only helpers and query types moved to `owner_complaints_tickets_utilities/OwnerComplaintsTicketsRouteUtilities.ts`; existing route behavior retained. Legacy export removed in subsequent owner-role source closure; folder naming in progress. No runtime verification.
+
+### S08C follow-up — Oversight folder and legacy export
+All six Oversight component files now reside in `owner_complaints_tickets_components/`. Only import paths changed. Owner-role scan: 400 external domain source files read at pinned tree f4c1cf095c696de501f52342925cca1b209a21bd, plus domain sources inspected; no legacy facade consumer found. Removed the facade; preserved legacy route-only redirects. Cross-role references not exhaustively scanned. Sample and other folders will be normalized separately.

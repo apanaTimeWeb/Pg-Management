@@ -2,11 +2,11 @@
 
 import { MessageSquare, RefreshCw } from 'lucide-react';
 import { useOwnerComplaintsTicketsOversight } from '@/app/frontend_owner/owner_complaints/complaints_tickets/hooks/useOwnerComplaintsTicketsOversight';
-import { OwnerComplaintsTicketsOversightStatistics } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsOversightStatistics';
-import { OwnerComplaintsTicketsOversightCharts } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsOversightCharts';
-import { OwnerComplaintsTicketsOversightFilters } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsOversightFilters';
-import { OwnerComplaintsTicketsOversightTable } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsOversightTable';
-import { OwnerComplaintsTicketsOversightDetailModal } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsOversightDetailModal';
+import { OwnerComplaintsTicketsOversightStatistics } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsOversightStatistics';
+import { OwnerComplaintsTicketsOversightCharts } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsOversightCharts';
+import { OwnerComplaintsTicketsOversightFilters } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsOversightFilters';
+import { OwnerComplaintsTicketsOversightTable } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsOversightTable';
+import { OwnerComplaintsTicketsOversightDetailModal } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsOversightDetailModal';
 
 export function OwnerComplaintsTicketsOversightMain() {
   const { filtered, filterStatus, setFilterStatus, filterPriority, setFilterPriority, loading,

@@ -1,6 +1,6 @@
 # Owner Complaints — Domain Map
 
-**Migration status:** S08C — bounded structural closure; legacy export removal not verified.
+**Migration status:** S08C follow-up — owner-role legacy export removed; remaining folder normalization in progress.
 Baseline: 26c62ced87351f859aebcb60f151fdb95aea6d13.
 
 ## Ownership
@@ -28,7 +28,10 @@ Legacy redirects force the original view and retain unrelated query parameters, 
 - S08C: domain shell, redirect-only entries, navigation URL consumers, both documentation trios, integration/structural checklist. 18 paths, 2 additions/16 modifications; no business component/hook/fixture changes in leaf.
 
 ## Closure
-14 business source files (9 components, 2 hooks, 1 constants, 1 types, 1 fixture; excluding config and route/contract/docs), within 5–20 target. No nested business submodules. Root layout and page are pure shell/redirect. A two-line compatibility export remains in owner_complaints_components/OwnerComplaintsMain.tsx: default-branch search returned no matches but cannot establish migration-branch reference closure. Therefore literal root quarantine and zero-facade gate remain partial, not fully compliant. Known sidebar/dashboard URL references updated; other legacy callers remain supported by redirects. See leaf contracts/INTEGRATION_GUIDE.md. Existing host and local browser-store dependencies, styling exceptions, demo semantics and runtime qualification are outside this structural-only scope. No backend, security audit, CI or runtime verification.
+14 business source files (9 components, 2 hooks, 1 constants, 1 types, 1 fixture; excluding config and route/contract/docs), within 5–20 target. No nested business submodules. Root layout and page are pure shell/redirect. The two-line compatibility export was removed after reading all 400 owner source files outside the domain at pinned tree f4c1cf095c696de501f52342925cca1b209a21bd and inspecting the domain imports; no owner source consumer found. Other roles were not exhaustively scanned; cross-role business imports are forbidden. Known sidebar/dashboard URL references updated; other legacy callers remain supported by redirects. See leaf contracts/INTEGRATION_GUIDE.md. Existing host and local browser-store dependencies, styling exceptions, demo semantics and runtime qualification are outside this structural-only scope. No backend, security audit, CI or runtime verification.
 
 ### S08C follow-up
 Leaf URL configuration now uses the exact rulebook root filename; routing helpers are separate in a prefixed utilities folder. Existing route mappings and leaf business implementation unchanged. Legacy export and remaining folder naming still require structural closure.
+
+### S08C naming/legacy follow-up
+Six Oversight components relocated into `complaints_tickets/owner_complaints_tickets_components/` with import-only rewrites. Old domain-level facade removed; three legacy URL redirects retained. Sample folder normalization follows in another independently bounded commit.
