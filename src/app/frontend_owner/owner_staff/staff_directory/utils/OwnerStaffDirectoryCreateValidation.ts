@@ -1,4 +1,4 @@
-import type { StaffPermissions } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import type { StaffPermissions } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 import type { OwnerStaffDirectoryCreateForm, OwnerStaffDirectoryCreateRole, OwnerStaffDirectoryCreateValidation, OwnerStaffDirectoryPropertyOption } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory_create.types';
 
 export function emptyOwnerStaffDirectoryPermissions(): StaffPermissions {

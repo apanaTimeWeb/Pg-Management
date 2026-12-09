@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import type { CreateStaffDto, StaffPermissions } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import type { CreateStaffDto, StaffPermissions } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 
 export type OwnerStaffDirectoryCreateRole = 'manager' | 'cook';
 export type OwnerStaffDirectoryPermissionKey = keyof StaffPermissions;

@@ -12,11 +12,11 @@ import { OwnerStaffDirectoryDetailsEmployment } from '@/app/frontend_owner/owner
 import { OwnerStaffDirectoryDetailsBranches } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryDetailsBranches';
 import { OwnerStaffDirectoryDetailsPermissions } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryDetailsPermissions';
 
-import { teamApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import { ownerStaffDirectoryHost as teamApi } from '@/app/frontend_owner/owner_staff/staff_directory/api/owner_staff_directory.host';
 import { useOwnerStaffDirectoryActiveOwner } from '@/app/frontend_owner/owner_staff/staff_directory/hooks/useOwnerStaffDirectoryActiveOwner';
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 
-import type { TeamMember } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import type { TeamMember } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 
 export function OwnerStaffDirectoryDetailsMain() {
   const params = useParams();

@@ -1,9 +1,24 @@
-/** Existing Team Directory, Details and Create host import inventory (S07F active demo owner check); not standalone ambient declarations. */
-export type OwnerStaffDirectoryHostContracts = {
-  team: typeof import('@/app/frontend_owner/owner_lib/owner_api/OwnerTeam').teamApi;
-  activeTeamOwner: typeof import('@/app/frontend_owner/owner_lib/owner_api/OwnerTeam').getActiveTeamOwnerId;
-  session: typeof import('@/app/frontend_owner/owner_lib/owner_auth/OwnerSession').getSession;
-  propertyContext: typeof import('@/app/frontend_owner/owner_components/OwnerPropertyContext').useOwnerPropertyContext;
-  pagination: typeof import('@/components/ui/Pagination').Pagination;
-  tableSync: typeof import('@/lib/hooks/useTableSync').useTableSync;
-};
+/** Explicit expected host shapes; type-only, no ambient module shadowing or fake runtime. */
+import type { ComponentType, Dispatch, SetStateAction } from 'react';
+import type { OwnerStaffDirectoryTeamPort } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
+import type { OwnerStaffDirectoryPropertyOption } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory_create.types';
+
+export interface OwnerStaffDirectoryHostContracts {
+  team: OwnerStaffDirectoryTeamPort;
+  propertyContext: () => {
+    properties: OwnerStaffDirectoryPropertyOption[];
+    selectedPropertyId: string;
+    setSelectedPropertyId: (id: string) => void;
+  };
+  pagination: ComponentType<{ currentPage: number; totalPages: number; onPageChange: (page: number) => void }>;
+  tableSync: () => {
+    page: number;
+    setPage: Dispatch<SetStateAction<number>>;
+    search: string;
+    setSearch: Dispatch<SetStateAction<string>>;
+    debouncedSearch: string;
+  };
+}
+// The actual production bridge must import the real host implementation. This contract cannot
+// supply runtime authorization or qualify a copied ZIP as independently executable.
+// No ambient declarations for existing host paths: they could mask host drift application-wide.

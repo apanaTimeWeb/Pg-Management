@@ -1,5 +1,5 @@
 import { Phone, Mail } from 'lucide-react';
-import type { TeamMember } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import type { TeamMember } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 import { displayValue } from '@/app/frontend_owner/owner_staff/staff_directory/utils/OwnerStaffDirectoryDisplay';
 
 /** Existing staff details profile presentation; no mutations. */

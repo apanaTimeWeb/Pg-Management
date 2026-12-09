@@ -1,6 +1,6 @@
 import { ShieldCheck, IndianRupee, Clock, Calendar } from 'lucide-react';
 import { displayValue, displayStaffDate } from '@/app/frontend_owner/owner_staff/staff_directory/utils/OwnerStaffDirectoryDisplay';
-import type { TeamMember } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import type { TeamMember } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 
 /** Existing staff details employment presentation; no mutations. */
 export function OwnerStaffDirectoryDetailsEmployment({ member }: { member: TeamMember }) {

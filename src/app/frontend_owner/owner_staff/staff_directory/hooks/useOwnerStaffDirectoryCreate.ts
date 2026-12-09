@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { teamApi, getActiveTeamOwnerId } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import { ownerStaffDirectoryHost } from '@/app/frontend_owner/owner_staff/staff_directory/api/owner_staff_directory.host';
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 import { initialOwnerStaffDirectoryForm, validateOwnerStaffDirectoryCreate } from '@/app/frontend_owner/owner_staff/staff_directory/utils/OwnerStaffDirectoryCreateValidation';
 import type { OwnerStaffDirectoryCreateSuccessData, OwnerStaffDirectoryPermissionKey, OwnerStaffDirectoryPropertyOption } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory_create.types';
@@ -43,8 +43,8 @@ export function useOwnerStaffDirectoryCreate(ownerId: string | null, properties:
     submittingRef.current = true;
     setSubmitting(true);
     try {
-      if (getActiveTeamOwnerId() !== ownerId) throw new Error('Owner access required.');
-      const member = teamApi.createTeamMember(validation.data, ownerId);
+      if (ownerStaffDirectoryHost.activeOwnerId() !== ownerId) throw new Error('Owner access required.');
+      const member = ownerStaffDirectoryHost.createTeamMember(validation.data, ownerId);
       const loginUrl = validation.data.roleType === 'manager' ? OWNER_STAFF_DIRECTORY_ROUTES.managerLogin : OWNER_STAFF_DIRECTORY_ROUTES.staffLogin;
       setSuccessData({ ownerId, email: member.user.email, password: formData.password, loginUrl });
       setFormData(prev => ({ ...prev, password: '' }));

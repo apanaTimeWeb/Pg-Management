@@ -4,17 +4,11 @@ import { useState } from 'react';
 import { Search, Plus, UserCog } from 'lucide-react';
 import { OwnerStaffDirectorySampleModal } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectorySampleModal';
 import { OwnerStaffDirectorySampleTable } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectorySampleTable';
-import { nextSampleStaffId } from '@/app/frontend_owner/owner_staff/staff_directory/utils/OwnerStaffDirectoryDisplay';
+import { createOwnerStaffDirectorySampleRows, createOwnerStaffDirectorySampleRow } from '@/app/frontend_owner/owner_staff/staff_directory/mocks/fixtures/owner_staff_directory.fixtures';
+import type { OwnerStaffDirectorySampleView } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 
-const MOCK_STAFF = [
-  { id: 'EMP-101', name: 'Ramesh Singh', role: 'Property Manager', phone: '+91 9876543210', property: 'PG Varanasi Main', salary: 25000, status: 'Active' },
-  { id: 'EMP-102', name: 'Sneha Pandey', role: 'Property Manager', phone: '+91 9123456789', property: 'PG Lanka Branch', salary: 22000, status: 'Active' },
-  { id: 'EMP-201', name: 'Raju Chacha', role: 'Head Cook', phone: '+91 9988776655', property: 'PG Varanasi Main', salary: 18000, status: 'Active' },
-  { id: 'EMP-202', name: 'Bheem Kumar', role: 'Cook', phone: '+91 8877665544', property: 'PG Lanka Branch', salary: 15000, status: 'On Leave' },
-];
-
-export default function OwnerStaffDirectoryMain({ view }: { view: 'all' | 'managers' | 'cooks' }) {
-  const [staffList, setStaffList] = useState(MOCK_STAFF);
+export default function OwnerStaffDirectoryMain({ view }: { view: OwnerStaffDirectorySampleView }) {
+  const [staffList, setStaffList] = useState(createOwnerStaffDirectorySampleRows);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -40,9 +34,7 @@ export default function OwnerStaffDirectoryMain({ view }: { view: 'all' | 'manag
       </div>
 
       {isModalOpen && <OwnerStaffDirectorySampleModal view={view} onClose={() => setIsModalOpen(false)} onSave={() => { 
-                setStaffList(previous => [{
-                  id: nextSampleStaffId(previous), name: view === 'all' ? 'New Employee' : view === 'managers' ? 'New Manager' : 'New Cook', role: view === 'cooks' ? 'Cook' : 'Property Manager', phone: '+91 0000000000', property: 'PG Branch', salary: view === 'cooks' ? 15000 : 20000, status: 'Active'
-                }, ...previous]);
+                setStaffList(previous => [createOwnerStaffDirectorySampleRow(previous, view), ...previous]);
                 setIsModalOpen(false); 
               }} />}
 

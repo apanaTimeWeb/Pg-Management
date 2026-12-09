@@ -1,5 +1,5 @@
 import { ShieldCheck, CheckCircle2, XCircle } from 'lucide-react';
-import type { TeamMember } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import type { TeamMember } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 
 /** Existing staff details permissions presentation; no mutations. */
 export function OwnerStaffDirectoryDetailsPermissions({ member }: { member: TeamMember }) {

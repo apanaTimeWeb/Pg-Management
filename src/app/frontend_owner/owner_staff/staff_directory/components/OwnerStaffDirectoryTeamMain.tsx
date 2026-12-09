@@ -6,14 +6,14 @@ import { useState, useEffect } from 'react';
 import { UserPlus } from 'lucide-react';
 import Link from 'next/link';
 
-import { teamApi as api } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import { ownerStaffDirectoryHost as api } from '@/app/frontend_owner/owner_staff/staff_directory/api/owner_staff_directory.host';
 import { useOwnerStaffDirectoryActiveOwner } from '@/app/frontend_owner/owner_staff/staff_directory/hooks/useOwnerStaffDirectoryActiveOwner';
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 import { Pagination } from '@/components/ui/Pagination';
 import { useTableSync } from '@/lib/hooks/useTableSync';
 
-import type { TeamMember, StaffRoleType } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import type { TeamMember, StaffRoleType } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 
 import { OwnerStaffDirectoryTeamCard } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryTeamCard';
 import { OwnerStaffDirectoryTeamFilters } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryTeamFilters';
