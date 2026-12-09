@@ -1,0 +1,110 @@
+// @ts-nocheck
+'use client';
+
+// RESPONSIBILITY: Renders the OwnerStaffDirectoryTeamMain component. Receives data via props/hooks.
+
+import { useState, useEffect } from 'react';
+import { UserPlus } from 'lucide-react';
+import Link from 'next/link';
+
+import { teamApi as api } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import { getSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
+import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
+import { OWNER_URLS } from '@/app/frontend_owner/owner_url_config';
+import { Pagination } from '@/components/ui/Pagination';
+import { useTableSync } from '@/lib/hooks/useTableSync';
+
+import type { TeamMember, StaffRoleType } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+
+import { OwnerStaffDirectoryTeamCard } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryTeamCard';
+import { OwnerStaffDirectoryTeamFilters } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryTeamFilters';
+
+export function OwnerStaffDirectoryTeamMain() {
+  const user = typeof window !== 'undefined' ? getSession() : null;
+  const { properties, selectedPropertyId, setSelectedPropertyId } = useOwnerPropertyContext();
+
+  const [team, setTeam] = useState<TeamMember[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { page: currentPage, setPage: setCurrentPage, search: searchQuery, setSearch: setSearchQuery, debouncedSearch } = useTableSync();
+  const [roleFilter, setRoleFilter] = useState<StaffRoleType | 'all'>('all');
+
+  useEffect(() => {
+    if (!user) return;
+    setLoading(true);
+    const members = api.listByOwner(user.id);
+    setTeam(members);
+    setLoading(false);
+  }, [user?.id]);
+
+  const filteredTeam = team.filter(member => {
+    // Search match
+    const matchSearch = member.user.name.toLowerCase().includes(debouncedSearch.toLowerCase()) || 
+                        member.user.phone?.includes(debouncedSearch);
+    
+    // Role match
+    const matchRole = roleFilter === 'all' || member.profile.staffType === roleFilter;
+    
+    // Property match (if 'all', ignore. Else check if assignedPropertyIds includes selectedPropertyId)
+    const matchProperty = selectedPropertyId === 'all' || member.user.assignedPropertyIds?.includes(selectedPropertyId);
+
+    return matchSearch && matchRole && matchProperty;
+  });
+
+  // Pagination
+  const itemsPerPage = 9;
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, roleFilter, selectedPropertyId]);
+
+  const totalPages = Math.ceil(filteredTeam.length / itemsPerPage);
+  const paginatedData = filteredTeam.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  return (
+    <div className="space-y-6 pb-20">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-[22px] font-bold text-primary">Team Directory</h1>
+          <p className="text-sm text-secondary">Manage your PG managers and cooks.</p>
+        </div>
+        <Link 
+          href={OWNER_URLS.TEAM_CREATE}
+          className="bg-primary text-white px-4 py-2 rounded-md font-medium hover:bg-primary-hover motion-safe:transition-colors flex items-center gap-2 text-sm shadow-md justify-center"
+        >
+          <UserPlus className="w-4 h-4" />
+          <span>Add Team Member</span>
+        </Link>
+      </div>
+
+      <OwnerStaffDirectoryTeamFilters searchQuery={searchQuery} setSearchQuery={setSearchQuery} selectedPropertyId={selectedPropertyId} setSelectedPropertyId={setSelectedPropertyId} properties={properties} roleFilter={roleFilter} setRoleFilter={setRoleFilter} />
+
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[1,2,3].map(i => <div key={`fallback-${i}`} className="h-48 bg-card border border-border rounded-lg motion-safe:animate-pulse"></div>)}
+        </div>
+      ) : filteredTeam.length === 0 ? (
+        <div className="flex flex-col items-center justify-center py-16 bg-card border border-border rounded-lg text-center">
+          <UserPlus className="w-12 h-12 text-secondary opacity-50 mb-4" />
+          <h3 className="text-lg font-semibold text-primary mb-1">No Team Members Found</h3>
+          <p className="text-secondary text-sm max-w-sm mb-6">
+            You don't have any staff matching these filters. Add a manager or staff member to get started.
+          </p>
+          <Link href={OWNER_URLS.TEAM_CREATE} className="text-primary text-sm font-medium hover:underline">
+            + Create Profile
+          </Link>
+        </div>
+      ) : (
+        <>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {paginatedData.map(member => <OwnerStaffDirectoryTeamCard key={member.user.id} member={member} />)}
+        </div>
+        {totalPages > 1 && (
+          <div className="mt-4">
+            <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
+          </div>
+        )}
+        </>
+      )}
+    </div>
+  );
+}
