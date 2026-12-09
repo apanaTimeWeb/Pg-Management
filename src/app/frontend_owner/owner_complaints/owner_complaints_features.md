@@ -1,26 +1,18 @@
 # Owner Complaints — Domain Map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
+**Migration status:** S08A — sample ticket views structurally consolidated; existing Complaint Oversight relocation pending (S08B).
+Baseline: 4056a1629e336f573384bc1c1b9536ff139b9f42.
 
 ## Ownership
+One candidate autonomous capability: `complaints_tickets/`. Complaint listing, assignments and history currently share the identical sample ticket rows/table and are views of the same entity, not separate submodules. The existing data-backed Complaint Oversight also belongs to this lifecycle; retain its distinct charts, filtering, detail and status updates until S08B relocation. Maintenance contracts/preventive tasks belong to the separate planned `owner_maintenance/` domain; no change here.
 
-Complaints. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
+## Route map
+| Existing route | Canonical ownership |
+|---|---|
+| /frontend_owner/complaints_maintenance/complaints | complaints_tickets sample complaints |
+| /frontend_owner/complaints_maintenance/assignments | complaints_tickets sample assignments |
+| /frontend_owner/complaints_maintenance/history | complaints_tickets sample history |
+| /frontend_owner/owner_complaints | Existing Complaint Oversight, unchanged pending relocation |
+| /frontend_owner/owner_complaints/complaints_tickets | Canonical sample entry with view query |
 
-## Existing sources
-
-- `complaints_maintenance/complaints`
-- `complaints_maintenance/assignments`
-- `complaints_maintenance/history`
-- `owner_complaints`
-
-## Candidate autonomous capabilities
-
-- `complaints_tickets`
-
-## Evidence and scope
-
-- Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
-- Existing behavior and unique features must be preserved; no feature eviction.
-- Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+Three old URLs now use route-only compatibility entries, so sidebar links and selected states are unchanged. No redirects or sidebar change in S08A. All sample business implementation is leaf-local; original Oversight remains temporarily in owner_complaints_components (root quarantine not yet satisfied). No new backend contract, state persistence, CI or runtime verification. See leaf documentation trio. Source-only structure comparison and Git path ledger; 18 physical paths, no source behavior certification. Subsequent S08B: relocate Oversight and reconcile root shell, canonical ownership and legacy route strategy.

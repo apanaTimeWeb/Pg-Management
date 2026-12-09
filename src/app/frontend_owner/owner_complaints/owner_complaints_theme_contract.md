@@ -1,0 +1,2 @@
+# Owner Complaints — Domain Theme Contract
+S08A is a source relocation and component separation. Existing sample markup and palette are preserved; no new global CSS or tokens. Host theme is inherited from the existing frontend_owner layout. See complaints_tickets/owner_complaints_tickets_theme_contract.md for observed usage and existing exceptions. Oversight styles are unchanged pending S08B. No visual or contrast certification.
