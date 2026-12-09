@@ -76,8 +76,8 @@ const NAV_ITEMS = [
   { key: 'fees_payments', label: 'Fees & Payments', icon: Wallet, subItems: [
       { label: 'Rent', href: OWNER_BILLING_RENT_ROUTES.rent },
       { label: 'Dues', href: OWNER_BILLING_RENT_ROUTES.dues },
-      { label: 'Payments', href: '/frontend_owner/fees_payments/payments' },
-      { label: 'Receipts', href: '/frontend_owner/fees_payments/receipts' },
+      { label: 'Payments', href: OWNER_BILLING_RENT_ROUTES.payments },
+      { label: 'Receipts', href: OWNER_BILLING_RENT_ROUTES.receipts },
       { label: 'Fines', href: '/frontend_owner/fees_payments/fines' },
       { label: 'Refunds', href: '/frontend_owner/fees_payments/refunds' },
   ]},
