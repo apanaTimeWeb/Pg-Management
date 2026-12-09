@@ -44,6 +44,8 @@ import { OWNER_BILLING_RENT_ROUTES } from '@/app/frontend_owner/owner_billing/bi
 
 import { OWNER_ACCOUNTING_TRANSACTIONS_ROUTES } from '@/app/frontend_owner/owner_accounting/accounting_transactions/config/owner_accounting_transactions.url_config';
 
+import { OWNER_VENDORS_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_vendors/vendors_directory/config/owner_vendors_directory.url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
@@ -87,9 +89,9 @@ const NAV_ITEMS = [
   { key: 'accounts', label: 'Accounts', icon: Calculator, subItems: [
       { label: 'Income', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.income },
       { label: 'Expenses', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.expenses },
-      { label: 'Vendors', href: '/frontend_owner/accounts/vendors' },
       { label: 'Financial Reports', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.reports },
   ]},
+  { key: 'vendors', label: 'Vendors', href: OWNER_VENDORS_DIRECTORY_ROUTES.page, icon: Calculator },
   { key: 'staff', label: 'Staff', icon: UserCog, subItems: [
       { label: 'All Staff', href: '/frontend_owner/staff/all' },
       { label: 'Managers', href: '/frontend_owner/staff/managers' },

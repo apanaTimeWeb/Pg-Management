@@ -4,6 +4,9 @@
 import React, { useState } from 'react';
 import { Search, Filter, Plus, FileText, Download, Eye, IndianRupee, Calculator, TrendingUp, ArrowDownRight, ArrowUpRight, TrendingDown } from 'lucide-react';
 
+import { OwnerVendorsDirectoryAddModal } from '@/app/frontend_owner/owner_vendors/vendors_directory/components/OwnerVendorsDirectoryAddModal';
+import { OwnerVendorsDirectoryMetrics } from '@/app/frontend_owner/owner_vendors/vendors_directory/components/OwnerVendorsDirectoryMetrics';
+
 const MOCK_VENDORS = [
   { id: 'VND-001', name: 'Fresh Foods Groceries', service: 'Food & Groceries', pendingDue: 12500, contact: '9876543210', status: 'Active' },
   { id: 'VND-002', name: 'Rapid Plumbers', service: 'Maintenance', pendingDue: 2500, contact: '9876543211', status: 'Active' },
@@ -11,7 +14,7 @@ const MOCK_VENDORS = [
   { id: 'VND-004', name: 'Clean Sweep Agency', service: 'Housekeeping', pendingDue: 5000, contact: '9876543212', status: 'Inactive' },
 ];
 
-export default function VendorsPage() {
+export default function OwnerVendorsDirectoryMain() {
   const [vendors, setVendors] = useState(MOCK_VENDORS);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -42,58 +45,16 @@ export default function VendorsPage() {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-card rounded-2xl shadow-xl w-full max-w-sm overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="p-5 border-b border-border/50 flex items-center justify-between bg-[#1A3A5C] text-white">
-              <h2 className="text-xl font-bold flex items-center gap-2">
-                <Plus className="w-5 h-5 text-green-500" /> New Vendor
-              </h2>
-              <button onClick={() => setIsModalOpen(false)} className="p-1.5 hover:bg-white/10 rounded-lg transition-colors">X</button>
-            </div>
-            <div className="p-6 space-y-4 bg-page/50">
-              <div>
-                <label className="block text-xs font-bold text-secondary uppercase mb-2">Vendor Name</label>
-                <input type="text" placeholder="e.g. ABC Internet" className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-secondary uppercase mb-2">Service Category</label>
-                <input type="text" placeholder="e.g. Broadband" className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
-              </div>
-            </div>
-            <div className="p-5 border-t border-border/50 bg-card flex justify-end gap-3">
-              <button onClick={() => setIsModalOpen(false)} className="px-5 py-2 bg-[var(--bg-overlay)] text-secondary rounded-xl font-bold hover:bg-gray-200 transition-colors">Cancel</button>
-              <button onClick={() => { 
+        <OwnerVendorsDirectoryAddModal onClose={() => setIsModalOpen(false)} onSave={() => { 
                 setVendors([{
                   id: `VND-00${vendors.length + 1}`, name: 'New Vendor', service: 'Broadband', pendingDue: 0, contact: '-', status: 'Active'
                 }, ...vendors]);
                 setIsModalOpen(false); 
-              }} className="px-5 py-2 bg-[#1A3A5C] text-white rounded-xl font-bold">Save</button>
-            </div>
-          </div>
-        </div>
+              }} />
       )}
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-card p-4 rounded-xl border border-border shadow-sm flex items-center gap-4">
-          <div className="p-3 rounded-lg bg-blue-100 text-blue-600">
-            <Calculator className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-secondary uppercase">Active Vendors</p>
-            <h3 className="text-xl font-black text-primary">{filteredData.filter(v => v.status === 'Active').length}</h3>
-          </div>
-        </div>
-        <div className="bg-card p-4 rounded-xl border border-border shadow-sm flex items-center gap-4">
-          <div className="p-3 rounded-lg bg-red-100 text-red-600">
-            <IndianRupee className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-secondary uppercase">Total Pending Dues</p>
-            <h3 className="text-xl font-black text-red-600">₹ {filteredData.reduce((acc, cur) => acc + cur.pendingDue, 0).toLocaleString('en-IN')}</h3>
-          </div>
-        </div>
-      </div>
+      <OwnerVendorsDirectoryMetrics activeCount={filteredData.filter(v => v.status === 'Active').length} pendingDues={filteredData.reduce((acc, cur) => acc + cur.pendingDue, 0)} />
 
       {/* Main Content Card */}
       <div className="bg-card border border-border/50 rounded-2xl shadow-sm overflow-hidden">
