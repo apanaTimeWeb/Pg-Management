@@ -6,7 +6,7 @@ import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/s
 import type { TeamMember, StaffRoleType } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 import { maskSensitiveData, displayValue, displayStaffDate } from '@/app/frontend_owner/owner_staff/staff_directory/utils/OwnerStaffDirectoryDisplay';
 
-/** Existing staff profile summary card and legacy detail link. */
+/** Existing staff profile summary card and canonical detail link. */
 const ROLE_ICONS: Record<StaffRoleType, typeof ShieldCheck> = {
   manager: ShieldCheck,
   cook: Utensils,
@@ -64,7 +64,7 @@ export function OwnerStaffDirectoryTeamCard({ member }: { member: TeamMember }) 
 
                 <div className="pt-4 border-t border-border mt-auto">
                   <Link 
-                    href={OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamDetails(member.user.id)} 
+                    href={OWNER_STAFF_DIRECTORY_ROUTES.details(member.user.id)} 
                     className="text-sm font-medium text-text-primary hover:underline flex items-center gap-1 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform w-fit"
                   >
                     View Profile &rarr;

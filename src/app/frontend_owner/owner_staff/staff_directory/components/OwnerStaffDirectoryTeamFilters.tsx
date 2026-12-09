@@ -1,7 +1,7 @@
 'use client';
 
 import { Search } from 'lucide-react';
-import type { StaffRoleType } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import type { StaffRoleType } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 
 type Props = {
   searchQuery: string;

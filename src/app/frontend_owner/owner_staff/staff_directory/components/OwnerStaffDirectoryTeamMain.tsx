@@ -11,7 +11,7 @@ import { useOwnerStaffDirectoryActiveOwner } from '@/app/frontend_owner/owner_st
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 import { Pagination } from '@/components/ui/Pagination';
-import { useTableSync } from '@/lib/hooks/useTableSync';
+import { useOwnerStaffDirectoryTeamQuery } from '@/app/frontend_owner/owner_staff/staff_directory/hooks/useOwnerStaffDirectoryTeamQuery';
 
 import type { TeamMember, StaffRoleType } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory.types';
 
@@ -20,13 +20,19 @@ import { OwnerStaffDirectoryTeamFilters } from '@/app/frontend_owner/owner_staff
 
 export function OwnerStaffDirectoryTeamMain() {
   const ownerId = useOwnerStaffDirectoryActiveOwner();
+  if (!ownerId) return <p className="p-6 text-secondary">Owner access required.</p>;
+  return <OwnerStaffDirectoryTeamContent key={ownerId} ownerId={ownerId} />;
+}
+
+/** Owner-keyed transient state: never reuse another owner's search or page. */
+function OwnerStaffDirectoryTeamContent({ ownerId }: { ownerId: string }) {
   const { properties, selectedPropertyId, setSelectedPropertyId } = useOwnerPropertyContext();
 
   const [result, setResult] = useState<{ ownerId: string; members: TeamMember[] } | null>(null);
   const current = ownerId && result?.ownerId === ownerId ? result : null;
   const team = current?.members ?? [];
   const loading = !!ownerId && !current;
-  const { page: currentPage, setPage: setCurrentPage, search: searchQuery, setSearch: setSearchQuery, debouncedSearch } = useTableSync();
+  const { page: currentPage, setPage: setCurrentPage, search: searchQuery, setSearch: setSearchQuery, debouncedSearch } = useOwnerStaffDirectoryTeamQuery();
   const [roleFilter, setRoleFilter] = useState<StaffRoleType | 'all'>('all');
 
   // Read only for the observed owner; mismatched snapshots never render.
@@ -39,7 +45,7 @@ export function OwnerStaffDirectoryTeamMain() {
   const propertyFilter = ownedProperties.some(p => p.id === selectedPropertyId) ? selectedPropertyId : 'all';
   const filteredTeam = team.filter(member => {
     // Search match
-    const matchSearch = member.user.name.toLowerCase().includes(debouncedSearch.toLowerCase()) || 
+    const matchSearch = (member.user.name ?? '').toLowerCase().includes(debouncedSearch.toLowerCase()) || 
                         (member.user.phone?.includes(debouncedSearch) ?? false);
     
     // Role match
@@ -54,15 +60,12 @@ export function OwnerStaffDirectoryTeamMain() {
   // Pagination
   const itemsPerPage = 9;
 
-  // Reset role filter when the observed owner changes and page when filters change.
-  useEffect(() => { setRoleFilter('all'); }, [ownerId]);
-  useEffect(() => { setCurrentPage(1); }, [searchQuery, roleFilter, propertyFilter, ownerId, setCurrentPage]);
+  // Property/role changes reset pagination; owner-keyed remount resets all private query state.
+  useEffect(() => { setCurrentPage(1); }, [roleFilter, propertyFilter, setCurrentPage]);
 
   const totalPages = Math.ceil(filteredTeam.length / itemsPerPage);
   const safePage = Number.isSafeInteger(currentPage) ? Math.max(1, Math.min(currentPage, totalPages || 1)) : 1;
   const paginatedData = filteredTeam.slice((safePage - 1) * itemsPerPage, safePage * itemsPerPage);
-
-  if (!ownerId) return <p className="p-6 text-secondary">Owner access required.</p>;
 
   return (
     <div className="space-y-6 pb-20">
@@ -72,7 +75,7 @@ export function OwnerStaffDirectoryTeamMain() {
           <p className="text-sm text-secondary">Manage your PG managers and cooks.</p>
         </div>
         <Link 
-          href={OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamCreate}
+          href={OWNER_STAFF_DIRECTORY_ROUTES.create}
           className="bg-primary-subtle border border-primary text-text-primary px-4 py-2 rounded-md font-medium hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 text-sm shadow-md justify-center"
         >
           <UserPlus className="w-4 h-4" />
@@ -93,7 +96,7 @@ export function OwnerStaffDirectoryTeamMain() {
           <p className="text-secondary text-sm max-w-sm mb-6">
             You don't have any staff matching these filters. Add a manager or staff member to get started.
           </p>
-          <Link href={OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamCreate} className="text-text-primary text-sm font-medium hover:underline">
+          <Link href={OWNER_STAFF_DIRECTORY_ROUTES.create} className="text-text-primary text-sm font-medium hover:underline">
             + Create Profile
           </Link>
         </div>

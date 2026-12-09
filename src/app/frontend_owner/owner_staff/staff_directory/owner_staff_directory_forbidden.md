@@ -18,3 +18,6 @@
 - Do not bypass native constraints, field validation, service owner/property checks or owner-keyed reset. Never echo credentials in errors, persist form drafts or restore clipboard actions.
 - Dirty navigation protection covers ordinary same-origin links and browser unload only; do not claim programmatic navigation/history coverage or full Rule 79 compliance without browser evidence.
 - RHF/Zod/resolver are mandatory under Rule 15B; the interim typed validator is not compliance. Do not declare locked packages installed or fabricate runtime/test results. No fake schema/HTTP contract, fake backend errors or real staff credentials in the demo.
+
+### S07L
+Do not write or rehydrate private Staff name/phone search from query strings or browser storage; keep transient owner-keyed state. Use existing canonical create/detail routes rather than unresolved aliases; do not delete compatibility redirects/facades without complete reference and host proof. Never conflate source-check passes or checkpoint count with release qualification. See contracts/RE_AUDIT_CHECKLIST_RESULT.md.

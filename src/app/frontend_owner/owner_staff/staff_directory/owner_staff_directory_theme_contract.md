@@ -32,3 +32,6 @@ Verified host bridges in `src/app/globals.css` (both light/dark definitions) and
 | Create | Four form panels: semantic headers/foreground, radio grouping, labels, responsive role grid; no credential workflow changes |
 
 No CSS visual render, computed contrast, WCAG certification, actual keyboard/focus test, breakpoint screenshots or CLS measurement performed. Host secondary/status contrast, global focus, arbitrary sizing, touch targets, shared Pagination styling, native dialog browser behavior and full responsive audit remain open. S07I is source-level repair, not a complete theme pass.
+
+### S07L
+DetailsBranches, loading/error and remaining credential UI use existing semantic foreground, primary-subtle, border, skeleton-base tokens. Branch fallback is en dash; retry is labelled and loading uses motion-safe skeleton. Scan of 18 leaf UI components found no raw palette matches; arbitrary sizing, actual contrast, shared Pagination, modal and seven viewport checks remain open. No new token added; no visual certification.
