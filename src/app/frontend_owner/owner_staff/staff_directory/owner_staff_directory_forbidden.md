@@ -7,4 +7,6 @@
 - Keep sample rows separate from service-backed Team data. No payroll, payment, credential persistence or account mutation beyond existing behavior in this structural checkpoint.
 - No new raw color/opacity, arbitrary token, insecure client persistence, untyped API or hardcoded URL; existing findings remain in feature map. No claims that isolated redirect tests verify browser or server security.
 - Maintain 18-path bounded RBG, explicit source/runtime evidence, no fake 8/8 score. Retain documentation trio and local test ownership.
-- S07F local owner/account checks, property membership and role permission normalization are defense in depth only. Do not bypass them, reinstate a default temporary password, return persisted passwords from staff reads, or treat browser storage as a trusted session. Do not copy credentials without explicit action or enable the unresolved Team aliases. Server auth, secure provisioning and storage remain mandatory.
+- S07F local owner/account checks, property membership and role permission normalization are defense in depth only. Do not bypass them, reinstate a default temporary password, return persisted passwords from staff reads, or treat browser storage as a trusted session. Do not provide any credential-copy affordance or clipboard handler (Rule 47) or enable the unresolved Team aliases. Server auth, secure provisioning and storage remain mandatory.
+
+- S07F follow-up: credential visibility must default to masked, with accessible non-submit reveal/hide (Rule 23). Do not restore credential copy even on deliberate click.

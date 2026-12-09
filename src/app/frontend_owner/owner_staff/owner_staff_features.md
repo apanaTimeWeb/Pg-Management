@@ -18,3 +18,5 @@ Prior physical scope: A 17, B 11, C 16 (two commits), D 18. S07E candidate 18 pa
 
 ## RBG-S07F — Security and tenant isolation
 Browser-store staff lookup/list/create now check current active local owner, matching user/profile ownership and property membership; fallback credential removed, returned passwords stripped and new non-manager permissions cleared. Owner/route-keyed UI state and password masking added. 26 isolated service checks passed against exact Git blob; 11 authored Vitest cases not executed. Existing payroll shared service signatures preserved, no new aliases. Real server session/authorization, plaintext storage, transaction/idempotency and browser/build validation remain open. See leaf map for exact evidence and limitations. No production qualification.
+
+S07F follow-up: Rule 23 input visibility toggle and Rule 47 credential clipboard removal; private explicit reveal and back navigation retained. 26/26 service checks re-run and 9/9 isolated JSX render/handler checks passed on hash-matched source; three new component tests authored, not run in the full project. Cumulative S07F 15/18 paths. Full runtime and backend gates remain open.

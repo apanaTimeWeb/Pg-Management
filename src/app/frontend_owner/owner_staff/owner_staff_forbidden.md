@@ -5,3 +5,5 @@
 - Do not activate unresolved Team links or expand sidebar exposure before server authorization and secure provisioning; preserve existing actual routes during reference-closure audit.
 - Local session, client role and browser-store scope are not authorization. Do not report security, portability, deployment or runtime PASS without evidence. Use leaf forbidden rules and bounded RBG records.
 - S07F must not be represented as real tenant isolation: client owner/record checks are bypassable by browser-store mutation. Do not reintroduce a fallback password or broaden access before verified server authorization and secure provisioning.
+
+- Rule 47 forbids credential-copy affordances even with explicit action; Rule 23 requires masked default and an accessible visibility toggle.
