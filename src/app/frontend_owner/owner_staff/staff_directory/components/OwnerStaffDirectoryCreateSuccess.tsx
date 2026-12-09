@@ -18,15 +18,15 @@ export function OwnerStaffDirectoryCreateSuccess({ successData }: OwnerStaffDire
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-primary mb-2">Team Member Created!</h2>
+          <h2 className="text-2xl font-bold text-primary mb-2">Demo Team Member Created!</h2>
           <p className="text-secondary text-sm">
-            The demo account is marked for a password change on first login. Share its temporary password privately; do not copy credentials to a shared clipboard.
+            This account exists only in this browser's demo store. Server sign-in, invitations and first-login enforcement are not verified. Use synthetic credentials only.
           </p>
         </div>
 
         <div className="bg-page border border-border rounded-md p-6 text-left space-y-4 max-w-md mx-auto">
           <div>
-            <div className="text-xs text-secondary mb-1">Login URL</div>
+            <div className="text-xs text-secondary mb-1">Legacy login path (unverified)</div>
             <div className="font-mono text-sm text-primary">{window.location.origin}{successData.loginUrl}</div>
           </div>
           <div>

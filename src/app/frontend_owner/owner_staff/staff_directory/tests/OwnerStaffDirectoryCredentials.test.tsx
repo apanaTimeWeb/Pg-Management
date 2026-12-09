@@ -38,6 +38,8 @@ describe('Owner Staff credential visibility and handoff', () => {
 
   it('offers no credential-copy action and retains return navigation', () => {
     render(<OwnerStaffDirectoryCreateSuccess successData={{ email: 'fixture@example.test', password: 'fixture-only-password', loginUrl: '/test/login' }} />);
+    expect(screen.getByRole('heading', { name: 'Demo Team Member Created!' })).toBeTruthy();
+    expect(screen.getByText('Legacy login path (unverified)')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /copy/i })).toBeNull();
     expect(screen.getAllByRole('button')).toHaveLength(1);
     expect(screen.getByRole('link', { name: 'Back to Team Directory' }).getAttribute('href')).toBe('/frontend_owner/owner_staff/staff_directory?view=team');

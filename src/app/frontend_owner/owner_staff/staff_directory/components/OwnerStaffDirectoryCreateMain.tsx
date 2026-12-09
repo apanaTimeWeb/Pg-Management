@@ -138,6 +138,10 @@ export function OwnerStaffDirectoryCreateMain() {
         </div>
       )}
 
+      <p role="note" className="p-4 bg-card border border-border rounded-md text-sm text-secondary">
+        Demo only: accounts and passwords are stored in this browser. A verified server provisioning service is unavailable. Use synthetic data and never enter real staff credentials.
+      </p>
+
       <form onSubmit={handleSubmit} className="space-y-6">
         <OwnerStaffDirectoryCreatePersonalDetails formData={formData} setFormData={setFormData} />
         <OwnerStaffDirectoryCreatePropertyAssignment properties={properties.filter(p => p.ownerId === ownerId)} formData={formData} handlePropertyToggle={handlePropertyToggle} />

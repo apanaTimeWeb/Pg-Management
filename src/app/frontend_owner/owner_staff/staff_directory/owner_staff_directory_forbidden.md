@@ -10,3 +10,5 @@
 - S07F local owner/account checks, property membership and role permission normalization are defense in depth only. Do not bypass them, reinstate a default temporary password, return persisted passwords from staff reads, or treat browser storage as a trusted session. Do not provide any credential-copy affordance or clipboard handler (Rule 47) or enable the unresolved Team aliases. Server auth, secure provisioning and storage remain mandatory.
 
 - S07F follow-up: credential visibility must default to masked, with accessible non-submit reveal/hide (Rule 23). Do not restore credential copy even on deliberate click.
+
+- S07G: never consume the existing 501 auth stubs as working authentication, invent staff HTTP endpoints, enter real credentials in the demo or claim server sign-in, invitations, verified first-login enforcement, atomic provisioning or idempotency. Do not restore false 2xx or echo auth payloads. Production remains blocked pending verified backend contracts.

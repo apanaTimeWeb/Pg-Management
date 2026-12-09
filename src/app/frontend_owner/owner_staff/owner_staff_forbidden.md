@@ -7,3 +7,5 @@
 - S07F must not be represented as real tenant isolation: client owner/record checks are bypassable by browser-store mutation. Do not reintroduce a fallback password or broaden access before verified server authorization and secure provisioning.
 
 - Rule 47 forbids credential-copy affordances even with explicit action; Rule 23 requires masked default and an accessible visibility toggle.
+
+- S07G: no production staff data or real credential entry while only demo persistence exists. Never activate staff aliases or treat auth 501 placeholders, mock tenant headers or client flags as server authorization. Require verified backend contracts before integration.
