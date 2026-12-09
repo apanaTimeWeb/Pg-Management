@@ -32,6 +32,10 @@ import { OWNER_PROPERTIES_INFORMATION_URLS } from '@/app/frontend_owner/owner_pr
 import { OWNER_ROOMS_DIRECTORY_URLS } from '@/app/frontend_owner/owner_rooms/rooms_directory/config/owner_rooms_directory.url_config';
 import { OWNER_BEDS_DIRECTORY_URLS } from '@/app/frontend_owner/owner_beds/beds_directory/config/owner_beds_directory.url_config';
 
+import { OWNER_STUDENTS_DIRECTORY_URLS } from '@/app/frontend_owner/owner_students/students_directory/config/owner_students_directory.url_config';
+import { OWNER_CRM_ENQUIRIES_URLS } from '@/app/frontend_owner/owner_crm/crm_enquiries/config/owner_crm_enquiries.url_config';
+import { OWNER_ADMISSIONS_APPLICATIONS_URLS } from '@/app/frontend_owner/owner_admissions/admissions_applications/config/owner_admissions_applications.url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
@@ -48,18 +52,19 @@ const NAV_ITEMS = [
       { label: 'Maintenance Beds', href: OWNER_BEDS_DIRECTORY_URLS.maintenance },
   ]},
   { key: 'students', label: 'Students', icon: Users, subItems: [
-      { label: 'All Students', href: '/frontend_owner/students/all' },
-      { label: 'Active', href: '/frontend_owner/students/active' },
-      { label: 'Pending', href: '/frontend_owner/students/pending' },
-      { label: 'Notice Period', href: '/frontend_owner/students/notice_period' },
-      { label: 'Checked Out', href: '/frontend_owner/students/checked_out' },
+      { label: 'All Students', href: OWNER_STUDENTS_DIRECTORY_URLS.overview },
+      { label: 'Directory', href: OWNER_STUDENTS_DIRECTORY_URLS.page },
+      { label: 'Active', href: OWNER_STUDENTS_DIRECTORY_URLS.active },
+      { label: 'Pending', href: OWNER_STUDENTS_DIRECTORY_URLS.pending },
+      { label: 'Notice Period', href: OWNER_STUDENTS_DIRECTORY_URLS.noticePeriod },
+      { label: 'Checked Out', href: OWNER_STUDENTS_DIRECTORY_URLS.checkedOut },
   ]},
+  { key: 'crm', label: 'Enquiries', href: OWNER_CRM_ENQUIRIES_URLS.page, icon: ClipboardCheck },
   { key: 'admissions', label: 'Admissions', icon: ClipboardCheck, subItems: [
-      { label: 'Enquiries', href: '/frontend_owner/admissions/enquiries' },
-      { label: 'Applications', href: '/frontend_owner/admissions/applications' },
-      { label: 'Verification', href: '/frontend_owner/admissions/verification' },
-      { label: 'Approved', href: '/frontend_owner/admissions/approved' },
-      { label: 'Rejected', href: '/frontend_owner/admissions/rejected' },
+      { label: 'Applications', href: OWNER_ADMISSIONS_APPLICATIONS_URLS.page },
+      { label: 'Verification', href: OWNER_ADMISSIONS_APPLICATIONS_URLS.verification },
+      { label: 'Approved', href: OWNER_ADMISSIONS_APPLICATIONS_URLS.approved },
+      { label: 'Rejected', href: OWNER_ADMISSIONS_APPLICATIONS_URLS.rejected },
   ]},
   { key: 'checkin_checkout', label: 'Check-in / Check-out', href: '/frontend_owner/check_in_out', icon: DoorOpen },
   { key: 'fees_payments', label: 'Fees & Payments', icon: Wallet, subItems: [
@@ -112,7 +117,7 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   
-  const hasActiveChild = item.subItems?.some((sub: any) => pathname === sub.href || pathname.startsWith(sub.href + '/'));
+  const hasActiveChild = item.subItems?.some((sub: any) => { const path = sub.href.split('?')[0]; return pathname === path || pathname.startsWith(path + '/'); });
   const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || hasActiveChild;
 
   // Auto-expand if a child is active

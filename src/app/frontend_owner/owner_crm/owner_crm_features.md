@@ -1,24 +1,8 @@
-# Owner Enquiries — Domain Map
+# Enquiries — Domain map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
+Status: PARTIAL / NOT_VERIFIED
 
-## Ownership
-
-Enquiries. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
-
-## Existing sources
-
-- `admissions/enquiries`
-- `owner_lib/owner_api/OwnerEnquiries.ts`
-
-## Candidate autonomous capabilities
-
-- `crm_enquiries`
-
-## Evidence and scope
-
-- Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
-- Existing behavior and unique features must be preserved; no feature eviction.
-- Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+- Canonical candidate: `owner_crm/crm_enquiries/`.
+- Separate CRM candidate retained per approved domain map. Actual OwnerEnquiries.ts stores Enquiry with new/contacted/closed status; original screen instead displays application mocks with Pending default. CONTRACT_MISSING for conversion and query integration; no fabricated API or status translation.
+- Baseline: `f1b50197c4b7d9752e61a5f05d33b0f774a0ca1c`.
+- Full five-gate, contract and runtime closure pending.

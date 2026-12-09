@@ -6,6 +6,18 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      { source: '/frontend_owner/students/all', destination: '/frontend_owner/owner_students/students_directory?view=overview', permanent: false },
+      { source: '/frontend_owner/students/active', destination: '/frontend_owner/owner_students/students_directory?view=Active', permanent: false },
+      { source: '/frontend_owner/students/pending', destination: '/frontend_owner/owner_students/students_directory?view=Pending', permanent: false },
+      { source: '/frontend_owner/students/notice_period', destination: '/frontend_owner/owner_students/students_directory?view=Notice%20Period', permanent: false },
+      { source: '/frontend_owner/students/checked_out', destination: '/frontend_owner/owner_students/students_directory?view=Checked%20Out', permanent: false },
+      { source: '/frontend_owner/admissions/enquiries', destination: '/frontend_owner/owner_crm/crm_enquiries', permanent: false },
+      { source: '/frontend_owner/admissions/applications', destination: '/frontend_owner/owner_admissions/admissions_applications', permanent: false },
+      { source: '/frontend_owner/admissions/verification', destination: '/frontend_owner/owner_admissions/admissions_applications?view=Verification', permanent: false },
+      { source: '/frontend_owner/admissions/approved', destination: '/frontend_owner/owner_admissions/admissions_applications?view=Approved', permanent: false },
+      { source: '/frontend_owner/admissions/rejected', destination: '/frontend_owner/owner_admissions/admissions_applications?view=Rejected', permanent: false },
+      { source: '/owner/students', destination: '/frontend_owner/owner_students/students_directory', permanent: false },
+      { source: '/owner/students/:id', destination: '/frontend_owner/owner_students/students_directory/:id', permanent: false },
       { source: '/frontend_owner/pg_management/properties', destination: '/frontend_owner/owner_properties/properties_directory?view=overview', permanent: false },
       { source: '/frontend_owner/pg_management/buildings', destination: '/frontend_owner/owner_properties/properties_buildings', permanent: false },
       { source: '/frontend_owner/pg_management/floors', destination: '/frontend_owner/owner_properties/properties_floors', permanent: false },
