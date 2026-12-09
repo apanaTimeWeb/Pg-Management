@@ -1,6 +1,7 @@
 // @ts-nocheck
 // RESPONSIBILITY: Renders the OwnerStaffDirectoryCreateSuccess component. Receives data via props/hooks.
 
+import { useState } from 'react';
 import { CheckCircle2, Copy } from 'lucide-react';
 import Link from 'next/link';
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
@@ -10,10 +11,15 @@ export interface OwnerStaffDirectoryCreateSuccessProps {
 }
 
 export function OwnerStaffDirectoryCreateSuccess({ successData }: OwnerStaffDirectoryCreateSuccessProps) {
-  const copyToClipboard = () => {
+  const [showPassword, setShowPassword] = useState(false);
+  const copyToClipboard = async () => {
     const text = `Login URL: ${window.location.origin}${successData.loginUrl}\nEmail: ${successData.email}\nPassword: ${successData.password}`;
-    navigator.clipboard.writeText(text);
-    alert('Copied credentials to clipboard!');
+    try {
+      await navigator.clipboard.writeText(text);
+      alert('Copied credentials to clipboard!');
+    } catch {
+      alert('Could not copy credentials.');
+    }
   };
 
   return (
@@ -43,7 +49,8 @@ export function OwnerStaffDirectoryCreateSuccess({ successData }: OwnerStaffDire
           </div>
           <div>
             <div className="text-xs text-secondary mb-1">Temporary Password</div>
-            <div className="font-mono text-sm text-primary">{successData.password}</div>
+            <div className="font-mono text-sm text-primary">{showPassword ? successData.password : '••••••••'}</div>
+            <button type="button" onClick={() => setShowPassword(value => !value)} className="text-xs text-primary underline mt-2">{showPassword ? 'Hide' : 'Show'} temporary password</button>
           </div>
         </div>
 

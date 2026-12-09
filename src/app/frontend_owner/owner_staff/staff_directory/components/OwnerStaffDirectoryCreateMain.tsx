@@ -3,13 +3,12 @@
 
 // RESPONSIBILITY: Renders the OwnerStaffDirectoryCreateMain component. Receives data via props/hooks.
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 import { teamApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
 
 ;
-import { getSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
+import { useOwnerStaffDirectoryActiveOwner } from '@/app/frontend_owner/owner_staff/staff_directory/hooks/useOwnerStaffDirectoryActiveOwner';
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 
 import { ArrowLeft, AlertCircle } from 'lucide-react';
@@ -26,15 +25,15 @@ import { OwnerStaffDirectoryCreateManagerPermissions } from '@/app/frontend_owne
 import type { StaffRoleType } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
 
 export function OwnerStaffDirectoryCreateMain() {
-  const router = useRouter();
-  const user = typeof window !== 'undefined' ? getSession() : null;
+  const ownerId = useOwnerStaffDirectoryActiveOwner();
   const { properties } = useOwnerPropertyContext();
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const [successData, setSuccessData] = useState<{ email: string, password: string, loginUrl: string } | null>(null);
+  const [successData, setSuccessData] = useState<{ ownerId: string, email: string, password: string, loginUrl: string } | null>(null);
+  const [formOwnerId, setFormOwnerId] = useState(ownerId);
 
-  const [formData, setFormData] = useState({
+  const initialForm = () => ({
     name: '',
     email: '',
     phone: '',
@@ -52,6 +51,14 @@ export function OwnerStaffDirectoryCreateMain() {
       canCollectCash: false
     }
   });
+
+  const [formData, setFormData] = useState(initialForm);
+  useEffect(() => {
+    setFormData(initialForm());
+    setSuccessData(null);
+    setError('');
+    setFormOwnerId(ownerId);
+  }, [ownerId]);
 
   const handlePropertyToggle = (propId: string) => {
     setFormData(prev => {
@@ -77,7 +84,7 @@ export function OwnerStaffDirectoryCreateMain() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
+    if (!ownerId || formOwnerId !== ownerId) { setError('Owner access required.'); return; }
     setError('');
 
     if ((formData as any).assignedPropertyIds.length === 0) {
@@ -87,14 +94,16 @@ export function OwnerStaffDirectoryCreateMain() {
 
     setSubmitting(true);
     try {
-      teamApi.createTeamMember({...formData, joinDate: formData.joinDate || ''}, user.id);
+      teamApi.createTeamMember({...formData, joinDate: formData.joinDate || ''}, ownerId);
       
       const loginUrl = (formData as any).roleType === 'manager' ? OWNER_STAFF_DIRECTORY_ROUTES.managerLogin : OWNER_STAFF_DIRECTORY_ROUTES.staffLogin;
       setSuccessData({
+        ownerId,
         email: (formData as any).email,
         password: (formData as any).password,
         loginUrl
       });
+      setFormData(prev => ({ ...prev, password: '' }));
 
     } catch (err: any) {
       setError((err as any).message || 'Failed to create team member.');
@@ -103,7 +112,10 @@ export function OwnerStaffDirectoryCreateMain() {
     }
   };
 
-  if (successData) {
+  if (!ownerId || formOwnerId !== ownerId) {
+    return <p className="p-6 text-secondary">Owner access required.</p>;
+  }
+  if (successData?.ownerId === ownerId) {
     return <OwnerStaffDirectoryCreateSuccess successData={successData} />;
   }
 
@@ -128,7 +140,7 @@ export function OwnerStaffDirectoryCreateMain() {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <OwnerStaffDirectoryCreatePersonalDetails formData={formData} setFormData={setFormData} />
-        <OwnerStaffDirectoryCreatePropertyAssignment properties={properties} formData={formData} handlePropertyToggle={handlePropertyToggle} />
+        <OwnerStaffDirectoryCreatePropertyAssignment properties={properties.filter(p => p.ownerId === ownerId)} formData={formData} handlePropertyToggle={handlePropertyToggle} />
         <OwnerStaffDirectoryCreateCredentials formData={formData} setFormData={setFormData} />
         <OwnerStaffDirectoryCreateEmploymentTerms formData={formData} setFormData={setFormData} />
         <OwnerStaffDirectoryCreateManagerPermissions formData={formData} handlePermissionToggle={handlePermissionToggle} />

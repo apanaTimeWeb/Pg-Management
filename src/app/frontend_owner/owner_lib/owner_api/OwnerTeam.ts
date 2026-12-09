@@ -1,14 +1,11 @@
-// @ts-nocheck
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
-
-import type { BaseEntity } from '@/lib/types';
-import type { Role } from '@/lib/types';;
-import type { User } from '@/lib/types/models';;
+import { getSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
+import type { BaseEntity, Role, User } from '@/lib/types/models';
+import type { Property } from '@/app/frontend_owner/owner_lib/owner_api/owner_properties/OwnerTypes';
 
 export type StaffRoleType = 'manager' | 'cook' | 'guard' | 'cleaner';
-
 export interface StaffPermissions {
   canEditRent: boolean;
   canAddExpense: boolean;
@@ -16,7 +13,6 @@ export interface StaffPermissions {
   canBroadcast: boolean;
   canCollectCash: boolean;
 }
-
 export interface StaffProfile extends BaseEntity {
   userId: string;
   ownerId: string;
@@ -26,127 +22,127 @@ export interface StaffProfile extends BaseEntity {
   shift: 'Morning' | 'Evening' | 'Night' | 'Flexible';
   permissions: StaffPermissions;
 }
-
 export interface CreateStaffDto {
   name: string;
   email: string;
   phone: string;
   password?: string;
-  roleType: StaffRoleType; // 'manager' maps to Role 'manager', others to Role 'staff'
+  roleType: StaffRoleType;
   assignedPropertyIds: string[];
   salary: number;
   joinDate: string;
   shift: StaffProfile['shift'];
   permissions?: StaffPermissions;
 }
-
 export interface TeamMember {
   user: User;
   profile: StaffProfile;
 }
 
+/** Demo-store defense in depth only. A browser session is not server authorization. */
+export function getActiveTeamOwnerId(): string | null {
+  const session = getSession();
+  if (!session || session.role !== 'owner' || !session.id || session.mustChangePassword) return null;
+  const owner = db.getById<User>(STORAGE_KEYS.USERS, session.id);
+  return owner && owner.role === 'owner' && owner.status === 'Active' &&
+    !owner.isDeleted && !owner.mustChangePassword ? owner.id : null;
+}
+
+function belongsToOwner(user: User, profile: StaffProfile, ownerId: string): boolean {
+  return !user.isDeleted && !profile.isDeleted && user.ownerId === ownerId &&
+    profile.ownerId === ownerId && profile.userId === user.id &&
+    (user.role === 'manager' || user.role === 'staff');
+}
+
+function withoutPassword(user: User): User {
+  const copy = { ...user };
+  delete copy.password;
+  return copy;
+}
+
+function scopedMember(userId: string, ownerId: string): TeamMember | null {
+  const user = db.getById<User>(STORAGE_KEYS.USERS, userId);
+  if (!user) return null;
+  const profile = db.getAll<StaffProfile>(STORAGE_KEYS.STAFF)
+    .find(p => belongsToOwner(user, p, ownerId));
+  return profile ? { user: withoutPassword(user), profile } : null;
+}
+
+function normalizePermissions(role: StaffRoleType, permissions?: StaffPermissions): StaffPermissions {
+  const allowed = role === 'manager';
+  return {
+    canEditRent: allowed && permissions?.canEditRent === true,
+    canAddExpense: allowed && permissions?.canAddExpense === true,
+    canOnboardStudent: allowed && permissions?.canOnboardStudent === true,
+    canBroadcast: allowed && permissions?.canBroadcast === true,
+    canCollectCash: allowed && permissions?.canCollectCash === true,
+  };
+}
+
 export const teamApi = {
   createTeamMember: (data: CreateStaffDto, actorId: string): TeamMember => {
-    // Check email uniqueness
+    if (getActiveTeamOwnerId() !== actorId || !actorId) throw new Error('Owner access required.');
+    if (!['manager', 'cook', 'guard', 'cleaner'].includes(data.roleType)) throw new Error('Invalid staff role.');
+    if (typeof data.password !== 'string' || data.password.trim().length < 6) {
+      throw new Error('Enter a temporary password of at least 6 characters.');
+    }
+    const email = data.email.trim();
+    if (!email || !data.name.trim() || !data.phone.trim()) throw new Error('Name, email and phone are required.');
+    if (!Array.isArray(data.assignedPropertyIds) || data.assignedPropertyIds.length === 0) {
+      throw new Error('Please assign at least one property to this staff member.');
+    }
+    const owned = new Set(db.getAll<Property>(STORAGE_KEYS.PROPERTIES)
+      .filter(p => p.ownerId === actorId && !p.isDeleted).map(p => p.id));
+    const assignedPropertyIds = [...new Set(data.assignedPropertyIds)];
+    if (assignedPropertyIds.some(id => !owned.has(id))) throw new Error('Invalid property assignment.');
     const existingUsers = db.getAll<User>(STORAGE_KEYS.USERS);
-    if (existingUsers.some(u => u.email && u.email.toLowerCase() === data.email.toLowerCase() && !u.isDeleted)) {
+    if (existingUsers.some(u => u.email && u.email.trim().toLowerCase() === email.toLowerCase() && !u.isDeleted)) {
       throw new Error('A user with this email already exists.');
     }
-
     const actualRole: Role = data.roleType === 'manager' ? 'manager' : 'staff';
-
+    const now = new Date().toISOString();
     const newUser: User = {
-      id: createId('usr'),
-      name: data.name,
-      email: data.email,
-      phone: data.phone,
-      password: data.password || 'Temp@123', // Owner provided temporary password
-      role: actualRole,
-      status: 'Active',
-      mustChangePassword: true, // Core rule: must change on first login
-      ownerId: actorId, // They belong to this owner
-      assignedPropertyIds: data.assignedPropertyIds,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      createdBy: actorId,
-      updatedBy: actorId,
-      isDeleted: false
+      id: createId('usr'), name: data.name, email, phone: data.phone,
+      // Legacy mock login compares plaintext; replace via a verified server contract, not client hashing.
+      password: data.password, role: actualRole, status: 'Active', mustChangePassword: true,
+      ownerId: actorId, assignedPropertyIds, createdAt: now, updatedAt: now,
+      createdBy: actorId, updatedBy: actorId, isDeleted: false,
     };
-
     const newProfile: StaffProfile = {
-      id: createId('stf'),
-      userId: newUser.id,
-      ownerId: actorId,
-      staffType: data.roleType,
-      salary: data.salary,
-      joinDate: data.joinDate,
-      shift: data.shift,
-      permissions: data.permissions || {
-        canEditRent: false,
-        canAddExpense: false,
-        canOnboardStudent: false,
-        canBroadcast: false,
-        canCollectCash: false
-      },
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      createdBy: actorId,
-      updatedBy: actorId,
-      isDeleted: false
+      id: createId('stf'), userId: newUser.id, ownerId: actorId, staffType: data.roleType,
+      salary: data.salary, joinDate: data.joinDate, shift: data.shift,
+      permissions: normalizePermissions(data.roleType, data.permissions),
+      createdAt: now, updatedAt: now, createdBy: actorId, updatedBy: actorId, isDeleted: false,
     };
-
-    // Save to DB
+    // The existing storage wrapper has no transaction primitive. Do not claim atomicity.
     db.insert(STORAGE_KEYS.USERS, newUser);
     db.insert(STORAGE_KEYS.STAFF, newProfile);
-
-    // Audit Log
-// @ts-expect-error
     db.insert(STORAGE_KEYS.AUDIT_LOGS, {
-      id: createId('aud'),
-      action: 'STAFF_CREATED',
-      actorId,
-      targetId: newUser.id,
+      id: createId('aud'), action: 'STAFF_CREATED', actorId, targetId: newUser.id,
       details: `Created ${actualRole} (${data.roleType}) ${data.name}`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      createdBy: actorId,
-      updatedBy: actorId,
-      isDeleted: false
-    } as unknown);
-
-    return { user: newUser, profile: newProfile };
-  },
-
-  listByOwner: (ownerId: string): TeamMember[] => {
-    const allProfiles = db.getAll<StaffProfile>(STORAGE_KEYS.STAFF).filter(p => p.ownerId === ownerId && !p.isDeleted);
-    const allUsers = db.getAll<User>(STORAGE_KEYS.USERS).filter(u => !u.isDeleted);
-
-    const OwnerTeam: TeamMember[] = [];
-    allProfiles.forEach(profile => {
-      const user = allUsers.find(u => u.id === profile.userId);
-      if (user) {
-        OwnerTeam.push({ user, profile });
-      }
+      createdAt: now, updatedAt: now, createdBy: actorId, updatedBy: actorId, isDeleted: false,
     });
-
-    // Sort by role (managers first) then name
-    return OwnerTeam.sort((a, b) => {
+    return { user: withoutPassword(newUser), profile: newProfile };
+  },
+  listByOwner: (ownerId: string): TeamMember[] => {
+    if (!ownerId || getActiveTeamOwnerId() !== ownerId) return [];
+    const users = db.getAll<User>(STORAGE_KEYS.USERS);
+    const members: TeamMember[] = [];
+    for (const profile of db.getAll<StaffProfile>(STORAGE_KEYS.STAFF)) {
+      const user = users.find(u => belongsToOwner(u, profile, ownerId));
+      if (user) members.push({ user: withoutPassword(user), profile });
+    }
+    return members.sort((a, b) => {
       if (a.user.role !== b.user.role) return a.user.role === 'manager' ? -1 : 1;
       return a.user.name.localeCompare(b.user.name);
     });
   },
-
   getStaffProfileByUserId: (userId: string): StaffProfile | null => {
-    return db.getAll<StaffProfile>(STORAGE_KEYS.STAFF).find(p => p.userId === userId && !p.isDeleted) || null;
+    const ownerId = getActiveTeamOwnerId();
+    return ownerId ? scopedMember(userId, ownerId)?.profile ?? null : null;
   },
-
   getTeamMemberById: (userId: string): TeamMember | null => {
-    const user = db.getById<User>(STORAGE_KEYS.USERS, userId);
-    if (!user || user.isDeleted) return null;
-    
-    const profile = db.getAll<StaffProfile>(STORAGE_KEYS.STAFF).find(p => p.userId === userId && !p.isDeleted);
-    if (!profile) return null;
-
-    return { user, profile };
-  }
+    const ownerId = getActiveTeamOwnerId();
+    return ownerId ? scopedMember(userId, ownerId) : null;
+  },
 };

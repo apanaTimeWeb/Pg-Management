@@ -8,7 +8,7 @@ import { UserPlus } from 'lucide-react';
 import Link from 'next/link';
 
 import { teamApi as api } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
-import { getSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
+import { useOwnerStaffDirectoryActiveOwner } from '@/app/frontend_owner/owner_staff/staff_directory/hooks/useOwnerStaffDirectoryActiveOwner';
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 import { Pagination } from '@/components/ui/Pagination';
@@ -20,21 +20,20 @@ import { OwnerStaffDirectoryTeamCard } from '@/app/frontend_owner/owner_staff/st
 import { OwnerStaffDirectoryTeamFilters } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryTeamFilters';
 
 export function OwnerStaffDirectoryTeamMain() {
-  const user = typeof window !== 'undefined' ? getSession() : null;
+  const ownerId = useOwnerStaffDirectoryActiveOwner();
   const { properties, selectedPropertyId, setSelectedPropertyId } = useOwnerPropertyContext();
 
-  const [team, setTeam] = useState<TeamMember[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [result, setResult] = useState<{ ownerId: string; members: TeamMember[] } | null>(null);
+  const current = ownerId && result?.ownerId === ownerId ? result : null;
+  const team = current?.members ?? [];
+  const loading = !!ownerId && !current;
   const { page: currentPage, setPage: setCurrentPage, search: searchQuery, setSearch: setSearchQuery, debouncedSearch } = useTableSync();
   const [roleFilter, setRoleFilter] = useState<StaffRoleType | 'all'>('all');
 
   useEffect(() => {
-    if (!user) return;
-    setLoading(true);
-    const members = api.listByOwner(user.id);
-    setTeam(members);
-    setLoading(false);
-  }, [user?.id]);
+    if (!ownerId) { setResult(null); return; }
+    setResult({ ownerId, members: api.listByOwner(ownerId) });
+  }, [ownerId]);
 
   const filteredTeam = team.filter(member => {
     // Search match
@@ -76,7 +75,7 @@ export function OwnerStaffDirectoryTeamMain() {
         </Link>
       </div>
 
-      <OwnerStaffDirectoryTeamFilters searchQuery={searchQuery} setSearchQuery={setSearchQuery} selectedPropertyId={selectedPropertyId} setSelectedPropertyId={setSelectedPropertyId} properties={properties} roleFilter={roleFilter} setRoleFilter={setRoleFilter} />
+      <OwnerStaffDirectoryTeamFilters searchQuery={searchQuery} setSearchQuery={setSearchQuery} selectedPropertyId={selectedPropertyId} setSelectedPropertyId={setSelectedPropertyId} properties={properties.filter(p => p.ownerId === ownerId)} roleFilter={roleFilter} setRoleFilter={setRoleFilter} />
 
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -4,7 +4,7 @@ owner_role: "owner"
 module_version: 1
 api_contract_source: "normative-rules; no verified HTTP staff contract"
 last_verified_date: "2026-12-09"
-last_verified_commit: "b5695c82eab94a9a16bee092ec07137ded17eb34"
+last_verified_commit: "df8f207c28e19c4c650260630e3cb28e535bd367"
 documentation_status: "partial-source-audit; runtime-not-verified"
 portability_score: "0/8 fully verified"
 ---
@@ -35,7 +35,7 @@ React local state, Next navigation, Lucide icons, native inputs and legacy servi
 | documentation trio | Feature map, restrictions and observed token inventory |
 
 ### Approved External Dependencies & Expected Host Contract
-Legacy exceptions (not approval as canonical core): `owner_lib/owner_api/OwnerTeam` exposes `listByOwner(ownerId): TeamMember[]`, `getTeamMemberById(userId): TeamMember|null`, `createTeamMember(dto, actorId): TeamMember` synchronously; exported StaffRoleType, StaffPermissions, StaffProfile, CreateStaffDto, TeamMember. `owner_lib/owner_auth/OwnerSession.getSession(): SessionUser|null` supplies id and role from localStorage. `owner_components/OwnerPropertyContext.useOwnerPropertyContext()` supplies properties (id/name/address), selectedPropertyId and setter. `@/components/ui/Pagination` takes currentPage, totalPages, onPageChange; `@/lib/hooks/useTableSync` returns page/setPage/search/setSearch/debouncedSearch. Host OwnerRequireOwner wraps all owner routes with a client guard. Next router, React and Lucide are package dependencies. No server session/tenant contract can be inferred from these mocks.
+Legacy exceptions (not approval as canonical core): `owner_lib/owner_api/OwnerTeam` exposes `listByOwner(ownerId): TeamMember[]`, `getTeamMemberById(userId): TeamMember|null`, `createTeamMember(dto, actorId): TeamMember` synchronously; exported StaffRoleType, StaffPermissions, StaffProfile, CreateStaffDto, TeamMember. `owner_lib/owner_auth/OwnerSession.getSession(): SessionUser|null` supplies id and role from localStorage. `owner_components/OwnerPropertyContext.useOwnerPropertyContext()` supplies properties (id/name/address), selectedPropertyId and setter. `@/components/ui/Pagination` takes currentPage, totalPages, onPageChange; `@/lib/hooks/useTableSync` returns page/setPage/search/setSearch/debouncedSearch. Host OwnerRequireOwner wraps all owner routes with a client guard. Next router, React and Lucide are package dependencies. S07F adds getActiveTeamOwnerId(): string|null to the existing OwnerTeam host contract and a leaf-local useOwnerStaffDirectoryActiveOwner hook. No server session/tenant contract can be inferred from these mocks.
 
 ## 2. Screen Inventory & Component Responsibility Map
 | Screen | Route suffix (base: /frontend_owner/owner_staff/staff_directory) | Behavior / data source | Status |
@@ -44,8 +44,8 @@ Legacy exceptions (not approval as canonical core): `owner_lib/owner_api/OwnerTe
 | Managers | ?view=managers | Exact Property Manager filter | Demo |
 | Cooks | ?view=cooks | Role substring Cook, including Head Cook | Demo |
 | Team | ?view=team | listByOwner; search, role/property filter, nine-card pages | Legacy browser store |
-| Profile | /[id] | getTeamMemberById; read-only profile, employment, branches, permissions | Unscoped lookup; P0 |
-| Create | /create | Single form -> createTeamMember -> credential success | Insecure demo provisioning; P0 |
+| Profile | /[id] | getTeamMemberById; read-only profile, employment, branches, permissions | Demo-owner scoped; server P0 |
+| Create | /create | Single form -> createTeamMember -> credential success | Hardened demo provisioning; server P0 |
 
 ### Component Responsibility Map
 All files begin OwnerStaffDirectory and end .tsx.
@@ -105,16 +105,16 @@ No TanStack Query or tenant-scoped query key registry. Team reads list on sessio
 Sample Save appends a fixed row with random EMP ID and role-dependent salary; no persistence. Create calls local service once per valid submit path, inserts user/profile/audit records and returns success or exception; no verified idempotency, transaction, backend authorization or server response envelope. No edit/delete or payroll operations implemented here.
 
 ## 7. Permissions and Role Rules
-OwnerRequireOwner is the inherited client guard. Manager/cook role selection is exposed, but service type also supports guard/cleaner. Manager permission fields are UI data, not authorization. Owner-scoped list filters profile.ownerId; detail lookup is unscoped; property assignment and create actor are client supplied. Do not activate unresolved links or treat client role checks as server enforcement.
+OwnerRequireOwner is the inherited client guard. Manager/cook role selection is exposed, but service type also supports guard/cleaner. Manager permission fields are UI data, not authorization. Owner-scoped list filters profile.ownerId; detail lookup now checks both user/profile owner against active demo owner; property and actor inputs are checked against local records; server enforcement remains absent. Do not activate unresolved links or treat client role checks as server enforcement.
 
 ## 8. State Ownership & Architecture Flow
-Sample Main owns sample rows/search/modal and supplies rows/callbacks to extracted UI. Team Main owns list/filter/pagination and reads shared property context. Detail Main derives assigned properties and supplies panels. Create Main owns form/submission/success state and supplies section props; no state persistence added. Existing service reads/writes remain behind legacy host imports, not a verified API adapter. No new shared store or parent business folder introduced.
+Sample Main owns sample rows/search/modal and supplies rows/callbacks to extracted UI. Team Main owns list/filter/pagination and reads shared property context. Detail Main derives assigned properties and supplies panels. Create Main owns form/submission/success state and supplies section props; no state persistence added. Existing service reads/writes remain behind legacy host imports, not a verified API adapter. S07F adds one leaf-local active-owner hook and owner-keyed snapshots; no new shared store or parent business folder introduced.
 
 ## 9. Offline, Loading, Empty, and Error States
 Team skeletons and empty cards; sample empty table; detail spinner/not-found; create inline error/submitting label and property-empty message. S07E copies existing legacy loading/error route fallbacks into canonical leaf (retry button invokes reset). Legacy boundaries remain for old redirect tree. No verified offline handling, timeout, not-found boundary, network error scenarios or CLS measurement.
 
 ## 10. Security and PII Rules (Data Masking & Guards)
-P0: unscoped profile lookup may expose contact/salary/permissions; localStorage session and demo seeding are not server authorization. Plaintext temporary password, visible credential copy, hardcoded fallback in OwnerTeam and separate nontransactional writes are inherited. No live credentials accessed or accounts created for testing. Do not add access paths; require verified server-scoped read/create contract, least privilege, validation, credential provisioning and secure storage before production. Permission state persists after switching role to cook; backend enforcement unknown. Phone/email masking, secret scan and audit reliability not verified.
+P0: localStorage session and demo seeding are not server authorization. S07F scopes profile/list reads and creation to an active local owner, removes fallback password and masks the input/success display by default. Plaintext browser persistence, explicit reveal/copy and separate nontransactional writes remain. No live credentials accessed or accounts created for testing. Do not add access paths; require verified server-scoped read/create contract, least privilege, validation, credential provisioning and secure storage before production. Permission form state may persist when switching role, but S07F strips manager permissions from newly created non-manager profiles at the service boundary; backend enforcement unknown. Phone/email masking, secret scan and audit reliability not verified.
 
 ## 11. Accessibility Requirements (A11y)
 Native inputs/buttons and existing modal layout preserved. Sample modal lacks verified dialog semantics, focus trap and label association; row action controls lack accessible labels/working handlers; profile back links are icon-only. Error retry exists but screen-reader announcements, contrast, keyboard navigation and seven breakpoints not executed. Record as open.
@@ -147,8 +147,8 @@ Existing two route specs extended: 7 URL tests and 8 redirect tests (15 authored
 ## 18. Known Contract Gaps & Bug Log
 | Severity | Finding / evidence | Status |
 |---|---|---|
-| P0 | OwnerTeam.getTeamMemberById lacks owner filter; OwnerRequireOwner uses demo session | Open |
-| P0 | CreateCredentials/Success plaintext handling; OwnerTeam fallback and nontransactional writes | Open |
+| P0 | OwnerRequireOwner uses demo session; S07F scoped lookup is client-only | Server enforcement open |
+| P0 | Plaintext storage/explicit handoff and nontransactional writes; fallback removed, display masked | Open server-side |
 | P1 | TeamMain/Card link destinations lack confirmed route/redirect; role login handoff unverified | Centralized, not activated |
 | P1 | Host contracts inventory is not ambient; integration tests import legacy pages | Open |
 | P1 | Legacy adapters, old fallback routes and generic URL config remain | Closure unverified |
@@ -240,6 +240,26 @@ Host commands (from repository root with locked dependencies installed): `npm ru
 | S07C | 2026-12-09 | 16 | Detail migration + route specs |
 | S07D | 2026-12-09 | 18 | Create workflow migration |
 | S07E | 2026-12-09 | 18 candidate | Source audit, sample extraction, canonical boundary restoration, route contract consolidation, docs and tests |
+
+
+### RBG-S07F — Browser-store security hardening (2026-12-09)
+Baseline: `df8f207c28e19c4c650260630e3cb28e535bd367`. Status: **REPAIR_REQUIRED / PARTIAL / NOT_VERIFIED** for production. This checkpoint changes the existing demo implementation only; it does not establish a trusted authorization boundary.
+
+| Finding | Bounded repair |
+|---|---|
+| User-ID-only lookup / mismatched profile ownership | Require current active owner session plus matching active stored owner account; both user and profile must belong to that owner. Missing/foreign/deleted/mismatched reads return null/empty. |
+| Caller-selected owner/actor | Reject list for a different owner; reject create for mismatched actor; deny password-change-required owner. |
+| Foreign, deleted, unknown or empty property assignment | Verify all IDs in existing property store before any insert, deduplicate IDs; filter UI property context by active owner. |
+| Hidden manager controls retained after role change | Persist only five known boolean permissions; all false for cook/guard/cleaner. Existing non-manager records are not rewritten. |
+| Temporary password fallback / exposed service results | Reject missing/blank/short passwords, remove fallback; strip password from list/detail/create returned user object; trim email for duplicate matching. |
+| Stale owner/route UI state | Local active-owner hook checks browser store on render/storage/focus/visibility; list/detail render only matching owner/route snapshot; create resets form and success on observed owner change, clears form password after success. No guarantee of immediate same-tab revocation. |
+| Visible credential field and misleading clipboard alert | Mask input and success password by default, allow deliberate reveal/copy; await clipboard result. The entered credential still exists transiently for handoff and is persisted by legacy login implementation. |
+
+Actual service method signatures remain unchanged; `getActiveTeamOwnerId()` is added to the legacy owner service and consumed by the leaf hook. Existing payroll caller uses listByOwner and demo creation with explicit password, owned properties and supported staff roles; signatures remain compatible, but non-manager permissions are now deliberately stripped. No unrelated payroll/auth files changed. All rejected tested create operations left synthetic store unchanged. No live data, credentials or accounts used.
+
+Verification: exact 148-line OwnerTeam.ts candidate transpiled with TypeScript 5.8.3 and executed in Node 22.16.0 with synthetic in-memory storage/session/id adapters. **26/26 isolated cases passed**: active/anonymous/non-owner/missing/suspended/deleted/password-change-required/role-mismatch owner; forged actor; cross-owner lists/details/profile reads; inconsistent/deleted records; redaction; owner switch; empty/foreign/deleted/unknown properties; missing/blank/short passwords; unsupported roles; normalized duplicate emails; blank identity fields; successful manager create/first-login/audit and manager-first list sort; supported non-manager role creation/permission stripping; strict boolean whitelist and deduplication. Git blob `404946bb4e4e53707c3f6ea457953bbc2ac08c65` matches executed source. Added 11 Vitest cases (authored, not run in installed project). UI source reviewed, not browser-tested. Full Git checkout blocked by DNS; installed Next.js guides, ESLint, repository typecheck, Vitest, browser, branch-wide references and integration remain NOT_VERIFIED.
+
+**Unresolved P0:** server login/verify routes are placeholders; no verified staff HTTP endpoint, cookie/token verification, server tenant enforcement, real password hashing/invitation or transactional/idempotent provisioning. OwnerRequireOwner and property provider still seed/accept demo client session; same-tab session changes are not universally observable. ManagerAuth/StaffAuth compare plaintext, so changing the stored password representation here would break existing login. Browser storage and explicit credential handoff remain sensitive and noncompliant. Direct localStorage mutation can bypass these client checks. No new route alias or sidebar exposure. No production security claim. Do not connect real staff data until backend contract and credential lifecycle are implemented and verified.
 
 ### Consolidated RBG Closure Ledger
 | Finding | Resolution |

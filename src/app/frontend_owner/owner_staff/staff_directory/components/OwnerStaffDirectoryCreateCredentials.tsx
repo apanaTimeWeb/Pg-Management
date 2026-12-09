@@ -25,7 +25,7 @@ export function OwnerStaffDirectoryCreateCredentials({ formData, setFormData }: 
         <div className="space-y-1">
           <label className="text-sm font-medium text-secondary">Temporary Password *</label>
           <input 
-            required type="text" placeholder="e.g. Staff@123" minLength={6}
+            required type="password" autoComplete="new-password" placeholder="At least 6 characters" minLength={6}
 // @ts-expect-error
             value={(formData as any).password} onChange={e => setFormData((p: unknown) => ({...p, password: e.target.value}))}
             className="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none"

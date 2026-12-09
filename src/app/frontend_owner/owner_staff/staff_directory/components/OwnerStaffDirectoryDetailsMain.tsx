@@ -14,6 +14,7 @@ import { OwnerStaffDirectoryDetailsBranches } from '@/app/frontend_owner/owner_s
 import { OwnerStaffDirectoryDetailsPermissions } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryDetailsPermissions';
 
 import { teamApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import { useOwnerStaffDirectoryActiveOwner } from '@/app/frontend_owner/owner_staff/staff_directory/hooks/useOwnerStaffDirectoryActiveOwner';
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 
 import type { TeamMember } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
@@ -23,16 +24,17 @@ export function OwnerStaffDirectoryDetailsMain() {
   const router = useRouter();
   const { properties } = useOwnerPropertyContext();
   
-  const [member, setMember] = useState<TeamMember | null>(null);
-  const [loading, setLoading] = useState(true);
+  const ownerId = useOwnerStaffDirectoryActiveOwner();
+  const id = typeof params.id === 'string' ? params.id : null;
+  const [result, setResult] = useState<{ ownerId: string; id: string; member: TeamMember | null } | null>(null);
+  const current = ownerId && id && result?.ownerId === ownerId && result.id === id ? result : null;
+  const member = current?.member ?? null;
+  const loading = !!ownerId && !!id && !current;
 
   useEffect(() => {
-    if (params.id) {
-      const data = teamApi.getTeamMemberById(params.id as string);
-      setMember(data);
-      setLoading(false);
-    }
-  }, [params.id]);
+    if (!ownerId || !id) { setResult(null); return; }
+    setResult({ ownerId, id, member: teamApi.getTeamMemberById(id) });
+  }, [ownerId, id]);
 
   if (loading) {
     return (
@@ -57,7 +59,7 @@ export function OwnerStaffDirectoryDetailsMain() {
     );
   }
 
-  const assignedProps = properties.filter(p => member.user.assignedPropertyIds?.includes(p.id));
+  const assignedProps = properties.filter(p => p.ownerId === ownerId && member.user.assignedPropertyIds?.includes(p.id));
 
   return (
     <div className="w-full pb-20 space-y-6 animate-in fade-in motion-safe:duration-300 motion-safe:ease-in-out">
