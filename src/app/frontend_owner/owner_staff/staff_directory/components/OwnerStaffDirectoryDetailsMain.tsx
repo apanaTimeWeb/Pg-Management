@@ -1,0 +1,100 @@
+// @ts-nocheck
+'use client';
+
+// RESPONSIBILITY: Renders the OwnerStaffDirectoryDetailsMain component. Receives data via props/hooks.
+
+import { useState, useEffect } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { ArrowLeft, User } from 'lucide-react';
+import Link from 'next/link';
+import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
+import { OwnerStaffDirectoryDetailsProfile } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryDetailsProfile';
+import { OwnerStaffDirectoryDetailsEmployment } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryDetailsEmployment';
+import { OwnerStaffDirectoryDetailsBranches } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryDetailsBranches';
+import { OwnerStaffDirectoryDetailsPermissions } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryDetailsPermissions';
+
+import { teamApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
+
+import type { TeamMember } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+
+export function OwnerStaffDirectoryDetailsMain() {
+  const params = useParams();
+  const router = useRouter();
+  const { properties } = useOwnerPropertyContext();
+  
+  const [member, setMember] = useState<TeamMember | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (params.id) {
+      const data = teamApi.getTeamMemberById(params.id as string);
+      setMember(data);
+      setLoading(false);
+    }
+  }, [params.id]);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full motion-safe:animate-spin"></div>
+      </div>
+    );
+  }
+
+  if (!member) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-center">
+        <div className="w-16 h-16 bg-danger-bg text-danger rounded-full flex items-center justify-center mb-4">
+          <User className="w-8 h-8" />
+        </div>
+        <h2 className="text-xl font-bold text-primary mb-2">Profile Not Found</h2>
+        <p className="text-secondary mb-6">This team member might have been removed.</p>
+        <button onClick={() => router.push(OWNER_STAFF_DIRECTORY_ROUTES.team)} className="bg-primary text-white px-5 py-2 rounded-md font-medium">
+          Back to Team
+        </button>
+      </div>
+    );
+  }
+
+  const assignedProps = properties.filter(p => member.user.assignedPropertyIds?.includes(p.id));
+
+  return (
+    <div className="w-full pb-20 space-y-6 animate-in fade-in motion-safe:duration-300 motion-safe:ease-in-out">
+      
+      {/* Breadcrumb & Navigation */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <Link href={OWNER_STAFF_DIRECTORY_ROUTES.team} className="p-2 border border-border rounded-full hover:bg-card motion-safe:transition-colors text-secondary hover:text-primary">
+            <ArrowLeft className="w-5 h-5" />
+          </Link>
+          <div>
+            <h1 className="text-[22px] font-bold text-primary leading-tight">Staff Profile</h1>
+            <p className="text-[12px] font-medium text-secondary uppercase tracking-wider">Dashboard / Staff & Users / Profile</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Top Banner Profile Card */}
+      <OwnerStaffDirectoryDetailsProfile member={member} />
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        {/* Left Column: Stats & Properties */}
+        <div className="space-y-6">
+          {/* Employment Details */}
+          <OwnerStaffDirectoryDetailsEmployment member={member} />
+
+          {/* Assigned Branches */}
+          <OwnerStaffDirectoryDetailsBranches assignedProps={assignedProps} />
+        </div>
+
+        {/* Right Column: Permissions & Security */}
+        <div className="space-y-6">
+          <OwnerStaffDirectoryDetailsPermissions member={member} />
+        </div>
+
+      </div>
+    </div>
+  );
+}

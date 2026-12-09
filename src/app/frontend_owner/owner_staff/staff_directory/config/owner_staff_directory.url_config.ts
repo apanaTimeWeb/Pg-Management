@@ -1,3 +1,3 @@
 /** Canonical frontend routes for existing sample and service-backed directory views; no verified staff HTTP endpoint. */
 const page = '/frontend_owner/owner_staff/staff_directory';
-export const OWNER_STAFF_DIRECTORY_ROUTES = { page, all: page, managers: page + '?view=managers', cooks: page + '?view=cooks', team: page + '?view=team' } as const;
+export const OWNER_STAFF_DIRECTORY_ROUTES = { page, all: page, managers: page + '?view=managers', cooks: page + '?view=cooks', team: page + '?view=team', details: (id: string) => `${page}/${encodeURIComponent(id)}` } as const;

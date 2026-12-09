@@ -1,6 +1,6 @@
 # Staff directory — Feature migration record
 
-Status: PARTIAL / NOT_VERIFIED — RBG-S07A and RBG-S07B.
+Status: PARTIAL / NOT_VERIFIED — RBG-S07A, RBG-S07B and RBG-S07C.
 
 ## RBG Closure Ledger
 | Finding | Bounded resolution |
@@ -62,3 +62,26 @@ Baseline: `f74c3593a2c64ea9951e3b27253b2d2394bcb42f`. Planned workload 17 change
 - P0: existing client-side mock session/tenant guard and insecure credential fallback in Team provisioning remain. Directory data uses local browser-store service and owner-context dependencies; no verified backend authorization or entity lifecycle. Existing raw styling, typing suppression and cross-domain dependencies remain. No real account creation or payment execution.
 - Build/typecheck, runtime, standalone harness, five-gate qualification and complete docs NOT_VERIFIED. AGENTS.md installed Next.js guides unavailable through connector.
 - Baseline: `01dd9364f90010bced2ae6bfa9ca8ed6f7974bfb`. Planned workload 11 changed paths. Temporary legacy adapter remains pending reference closure.
+
+## RBG-S07C — Staff Details
+
+### RBG Closure Ledger
+| Finding | Resolution |
+|---|---|
+| F01 Legacy detail business component outside owning leaf | Relocated with compatibility export |
+| F02 Embedded profile banner | Extracted as local profile component |
+| F03 Embedded employment panel | Extracted as local employment component |
+| F04 Embedded assigned branches panel | Extracted as local branches component |
+| F05 Embedded permission matrix | Extracted as local permissions component |
+| F06 Missing canonical dynamic entry | Added under staff_directory/[id], legacy dynamic route redirects |
+| F07 Literal back navigation and missing typed details route | Canonical Team back links and encoded detail route builder |
+| F08 Incomplete details documentation and host inventory | Updated partial artifacts |
+
+### Autonomous Submodule Physical File Ledger
+- Nine executable components: four existing directory components plus DetailsMain, DetailsProfile, DetailsEmployment, DetailsBranches and DetailsPermissions. Two canonical route entries (directory and [id]), existing config/host contract and documentation trio. No separate details capability or new mutation introduced.
+
+### Canonical Rules Verification Sweep
+- Original loading, missing-profile state, read-by-user-ID lookup, profile initials/contact, role, salary, shift, join date, property assignment list and five read-only permission indicators preserved. Main owns lookup and derived assigned properties; presentation panels only receive props. Back controls now open canonical Team view rather than legacy redirect. Legacy actual dynamic route preserves ID and incoming query params. Original Team card link and all creation flows unchanged.
+- P0: getTeamMemberById looks up user/profile by user ID without owner scoping. Existing owner guard is client-side and no server authorization is verified. Do not activate the unverified /owner/team/:id alias or replace card link with a newly reachable route until dedicated access-control repair. This relocation is not a security fix or production access approval. Existing direct legacy access is preserved, not tested with actual personal data. No permission or account mutation in this screen.
+- Existing nullable and unknown data handling, styling, typing suppression and accessibility gaps remain; backend contract, isolation harness, full docs, build/typecheck and runtime NOT_VERIFIED. Route-level loading/error migration still pending. Installed Next.js guides unavailable through connector (AGENTS.md).
+- Baseline: `a959426aa8e98a96e4a8df56d9b5fb7ba9d4161f`. Planned 13 changed paths. Pre-commit persisted section reconstruction and route/tree checks required; no runtime claim.

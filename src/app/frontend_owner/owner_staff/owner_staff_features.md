@@ -1,6 +1,6 @@
 # Owner Staff — Domain Map
 
-Status: PARTIAL — RBG-S07A and RBG-S07B.
+Status: PARTIAL — RBG-S07A, RBG-S07B and RBG-S07C.
 
 ## Ownership
 Staff profiles, assignments, employment terms and roles. Existing Team service uses separate staff/user entities; Payroll disbursements remain a sibling domain. The legacy demo directory has local employee rows and is not a verified staff account provisioning flow.
@@ -13,3 +13,7 @@ Staff profiles, assignments, employment terms and roles. Existing Team service u
 Baseline: `f74c3593a2c64ea9951e3b27253b2d2394bcb42f`. Planned workload 17 paths. Source-based ownership candidate, not final qualification.
 
 RBG-S07B baseline: `01dd9364f90010bced2ae6bfa9ca8ed6f7974bfb`. Planned workload: 11 changed paths. Source-level preservation only; no backend, authorization or runtime verification claim.
+
+RBG-S07C: Staff Details relocated to `staff_directory/[id]` as a detail route of the same staff entity, with four existing presentation sections extracted. Existing actual legacy dynamic route redirects with query parameters; compatibility import retained. Back-to-Team controls use canonical typed navigation. Existing Team card's unverified /owner/team/:id alias and create links intentionally untouched: existing details service lookup is not owner-scoped, and client-side session/tenant enforcement is not a verified security boundary. No new sidebar, alias or card-link activation. Creation wizard and Team service unchanged.
+
+Baseline: `a959426aa8e98a96e4a8df56d9b5fb7ba9d4161f`. Planned 13 changed paths. Partial source-level relocation; production access and authorization NOT_VERIFIED.
