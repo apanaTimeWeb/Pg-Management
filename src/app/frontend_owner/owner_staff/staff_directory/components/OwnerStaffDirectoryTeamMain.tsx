@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 // RESPONSIBILITY: Renders the OwnerStaffDirectoryTeamMain component. Receives data via props/hooks.
@@ -30,21 +29,24 @@ export function OwnerStaffDirectoryTeamMain() {
   const { page: currentPage, setPage: setCurrentPage, search: searchQuery, setSearch: setSearchQuery, debouncedSearch } = useTableSync();
   const [roleFilter, setRoleFilter] = useState<StaffRoleType | 'all'>('all');
 
+  // Read only for the observed owner; mismatched snapshots never render.
   useEffect(() => {
     if (!ownerId) { setResult(null); return; }
     setResult({ ownerId, members: api.listByOwner(ownerId) });
   }, [ownerId]);
 
+  const ownedProperties = properties.filter(p => p.ownerId === ownerId && !p.isDeleted);
+  const propertyFilter = ownedProperties.some(p => p.id === selectedPropertyId) ? selectedPropertyId : 'all';
   const filteredTeam = team.filter(member => {
     // Search match
     const matchSearch = member.user.name.toLowerCase().includes(debouncedSearch.toLowerCase()) || 
-                        member.user.phone?.includes(debouncedSearch);
+                        (member.user.phone?.includes(debouncedSearch) ?? false);
     
     // Role match
     const matchRole = roleFilter === 'all' || member.profile.staffType === roleFilter;
     
     // Property match (if 'all', ignore. Else check if assignedPropertyIds includes selectedPropertyId)
-    const matchProperty = selectedPropertyId === 'all' || member.user.assignedPropertyIds?.includes(selectedPropertyId);
+    const matchProperty = propertyFilter === 'all' || (member.user.assignedPropertyIds?.includes(propertyFilter) ?? false);
 
     return matchSearch && matchRole && matchProperty;
   });
@@ -52,12 +54,15 @@ export function OwnerStaffDirectoryTeamMain() {
   // Pagination
   const itemsPerPage = 9;
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchQuery, roleFilter, selectedPropertyId]);
+  // Reset role filter when the observed owner changes and page when filters change.
+  useEffect(() => { setRoleFilter('all'); }, [ownerId]);
+  useEffect(() => { setCurrentPage(1); }, [searchQuery, roleFilter, propertyFilter, ownerId, setCurrentPage]);
 
   const totalPages = Math.ceil(filteredTeam.length / itemsPerPage);
-  const paginatedData = filteredTeam.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+  const safePage = Number.isSafeInteger(currentPage) ? Math.max(1, Math.min(currentPage, totalPages || 1)) : 1;
+  const paginatedData = filteredTeam.slice((safePage - 1) * itemsPerPage, safePage * itemsPerPage);
+
+  if (!ownerId) return <p className="p-6 text-secondary">Owner access required.</p>;
 
   return (
     <div className="space-y-6 pb-20">
@@ -75,7 +80,7 @@ export function OwnerStaffDirectoryTeamMain() {
         </Link>
       </div>
 
-      <OwnerStaffDirectoryTeamFilters searchQuery={searchQuery} setSearchQuery={setSearchQuery} selectedPropertyId={selectedPropertyId} setSelectedPropertyId={setSelectedPropertyId} properties={properties.filter(p => p.ownerId === ownerId)} roleFilter={roleFilter} setRoleFilter={setRoleFilter} />
+      <OwnerStaffDirectoryTeamFilters searchQuery={searchQuery} setSearchQuery={setSearchQuery} selectedPropertyId={propertyFilter} setSelectedPropertyId={setSelectedPropertyId} properties={ownedProperties} roleFilter={roleFilter} setRoleFilter={setRoleFilter} />
 
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -99,7 +104,7 @@ export function OwnerStaffDirectoryTeamMain() {
         </div>
         {totalPages > 1 && (
           <div className="mt-4">
-            <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
+            <Pagination currentPage={safePage} totalPages={totalPages} onPageChange={setCurrentPage} />
           </div>
         )}
         </>

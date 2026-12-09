@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 // RESPONSIBILITY: Renders the OwnerStaffDirectoryDetailsMain component. Receives data via props/hooks.
@@ -31,6 +30,7 @@ export function OwnerStaffDirectoryDetailsMain() {
   const member = current?.member ?? null;
   const loading = !!ownerId && !!id && !current;
 
+  // Re-read on observed owner or route changes; mismatched snapshots never render.
   useEffect(() => {
     if (!ownerId || !id) { setResult(null); return; }
     setResult({ ownerId, id, member: teamApi.getTeamMemberById(id) });
@@ -59,7 +59,7 @@ export function OwnerStaffDirectoryDetailsMain() {
     );
   }
 
-  const assignedProps = properties.filter(p => p.ownerId === ownerId && member.user.assignedPropertyIds?.includes(p.id));
+  const assignedProps = properties.filter(p => p.ownerId === ownerId && !p.isDeleted && member.user.assignedPropertyIds?.includes(p.id));
 
   return (
     <div className="w-full pb-20 space-y-6 animate-in fade-in motion-safe:duration-300 motion-safe:ease-in-out">

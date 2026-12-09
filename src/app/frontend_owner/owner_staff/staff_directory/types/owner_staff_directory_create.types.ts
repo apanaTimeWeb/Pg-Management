@@ -1,0 +1,18 @@
+import type { Dispatch, SetStateAction } from 'react';
+import type { CreateStaffDto, StaffPermissions } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+
+export type OwnerStaffDirectoryCreateRole = 'manager' | 'cook';
+export type OwnerStaffDirectoryPermissionKey = keyof StaffPermissions;
+export type OwnerStaffDirectoryCreateForm = Omit<CreateStaffDto, 'password' | 'roleType' | 'permissions' | 'salary'> & {
+  password: string;
+  roleType: OwnerStaffDirectoryCreateRole;
+  permissions: StaffPermissions;
+  salary: number | '';
+};
+export type OwnerStaffDirectoryCreateFormProps = {
+  formData: OwnerStaffDirectoryCreateForm;
+  setFormData: Dispatch<SetStateAction<OwnerStaffDirectoryCreateForm>>;
+};
+export type OwnerStaffDirectoryPropertyOption = { id: string; name: string; address: string; ownerId: string; isDeleted?: boolean };
+export type OwnerStaffDirectoryCreateSuccessData = { ownerId: string; email: string; password: string; loginUrl: string };
+export type OwnerStaffDirectoryCreateValidation = { ok: true; data: CreateStaffDto } | { ok: false; message: string };

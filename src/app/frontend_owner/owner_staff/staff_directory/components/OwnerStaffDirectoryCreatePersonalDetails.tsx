@@ -1,14 +1,11 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the OwnerStaffDirectoryCreatePersonalDetails component. Receives data via props/hooks.
 
 import { UserPlus } from 'lucide-react';
 
-import type { StaffRoleType } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
+import type { OwnerStaffDirectoryCreateFormProps } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory_create.types';
+import { changeOwnerStaffDirectoryRole } from '@/app/frontend_owner/owner_staff/staff_directory/utils/OwnerStaffDirectoryCreateValidation';
 
-export interface OwnerStaffDirectoryCreatePersonalDetailsProps {
-  formData: any;
-  setFormData: React.Dispatch<React.SetStateAction<any>>;
-}
+export type OwnerStaffDirectoryCreatePersonalDetailsProps = OwnerStaffDirectoryCreateFormProps;
 
 export function OwnerStaffDirectoryCreatePersonalDetails({ formData, setFormData }: OwnerStaffDirectoryCreatePersonalDetailsProps) {
   return (
@@ -22,8 +19,7 @@ export function OwnerStaffDirectoryCreatePersonalDetails({ formData, setFormData
           <label className="text-sm font-medium text-secondary">Full Name *</label>
           <input 
             required type="text" placeholder="e.g. Rahul Kumar"
-// @ts-expect-error
-            value={(formData as any).name} onChange={e => setFormData((p: unknown) => ({...p, name: e.target.value}))}
+            value={formData.name} onChange={e => setFormData(p => ({...p, name: e.target.value}))}
             className="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none"
           />
         </div>
@@ -31,34 +27,32 @@ export function OwnerStaffDirectoryCreatePersonalDetails({ formData, setFormData
           <label className="text-sm font-medium text-secondary">Phone Number *</label>
           <input 
             required type="text" placeholder="e.g. +91 9876543210"
-// @ts-expect-error
-            value={(formData as any).phone} onChange={e => setFormData((p: unknown) => ({...p, phone: e.target.value}))}
+            value={formData.phone} onChange={e => setFormData(p => ({...p, phone: e.target.value}))}
             className="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none"
           />
         </div>
         <div className="space-y-1 md:col-span-2">
           <label className="text-sm font-medium text-secondary">Role Profile *</label>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-1">
-            {[
+            {([
               { id: 'manager', label: 'Manager' },
               { id: 'cook', label: 'Cook / Chef' }
-            ].map(role => (
+            ] as const).map(role => (
               <label 
                 key={role.id}
                 className={`flex items-center gap-3 p-3 rounded-md border cursor-pointer motion-safe:transition-colors ${
-                  (formData as any).roleType === role.id 
+                  formData.roleType === role.id 
                     ? 'border-primary bg-primary-subtle' 
                     : 'border-border bg-input hover:border-primary-subtle'
                 }`}
               >
                 <input 
                   type="radio" name="roleType" value={role.id}
-                  checked={(formData as any).roleType === role.id}
-// @ts-expect-error
-                  onChange={() => setFormData((p: unknown) => ({...p, roleType: role.id as StaffRoleType}))}
+                  checked={formData.roleType === role.id}
+                  onChange={() => setFormData(p => changeOwnerStaffDirectoryRole(p, role.id))}
                   className="accent-[var(--primary)]"
                 />
-                <span className={`text-sm font-medium ${(formData as any).roleType === role.id ? 'text-primary' : 'text-primary'}`}>
+                <span className={`text-sm font-medium ${formData.roleType === role.id ? 'text-primary' : 'text-primary'}`}>
                   {role.label}
                 </span>
               </label>

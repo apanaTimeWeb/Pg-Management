@@ -1,10 +1,8 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the OwnerStaffDirectoryCreateEmploymentTerms component. Receives data via props/hooks.
 
-export interface OwnerStaffDirectoryCreateEmploymentTermsProps {
-  formData: any;
-  setFormData: React.Dispatch<React.SetStateAction<any>>;
-}
+import type { OwnerStaffDirectoryCreateFormProps } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory_create.types';
+
+export type OwnerStaffDirectoryCreateEmploymentTermsProps = OwnerStaffDirectoryCreateFormProps;
 
 export function OwnerStaffDirectoryCreateEmploymentTerms({ formData, setFormData }: OwnerStaffDirectoryCreateEmploymentTermsProps) {
   return (
@@ -17,8 +15,7 @@ export function OwnerStaffDirectoryCreateEmploymentTerms({ formData, setFormData
           <label className="text-sm font-medium text-secondary">Monthly Salary (₹)</label>
           <input 
             required type="number" min="0"
-// @ts-expect-error
-            value={(formData as any).salary} onChange={e => setFormData((p: unknown) => ({...p, salary: parseInt(e.target.value)||0}))}
+            value={formData.salary} onChange={e => setFormData(p => ({...p, salary: e.target.value === '' ? '' : e.target.valueAsNumber}))}
             className="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none"
           />
         </div>
@@ -26,16 +23,17 @@ export function OwnerStaffDirectoryCreateEmploymentTerms({ formData, setFormData
           <label className="text-sm font-medium text-secondary">Join Date</label>
           <input 
             required type="date"
-// @ts-expect-error
-            value={(formData as any).joinDate} onChange={e => setFormData((p: unknown) => ({...p, joinDate: e.target.value}))}
+            value={formData.joinDate} onChange={e => setFormData(p => ({...p, joinDate: e.target.value}))}
             className="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none"
           />
         </div>
         <div className="space-y-1">
           <label className="text-sm font-medium text-secondary">Working Shift</label>
           <select
-// @ts-expect-error
-            value={(formData as any).shift} onChange={e => setFormData((p: unknown) => ({...p, shift: e.target.value as unknown}))}
+            value={formData.shift} onChange={e => {
+              const shift = e.target.value;
+              if (shift === 'Morning' || shift === 'Evening' || shift === 'Night' || shift === 'Flexible') setFormData(p => ({ ...p, shift }));
+            }}
             className="w-full bg-input border border-border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none"
           >
             <option value="Morning">Morning</option>

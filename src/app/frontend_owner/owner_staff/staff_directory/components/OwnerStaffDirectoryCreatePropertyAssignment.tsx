@@ -1,9 +1,10 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the OwnerStaffDirectoryCreatePropertyAssignment component. Receives data via props/hooks.
 
+import type { OwnerStaffDirectoryCreateForm, OwnerStaffDirectoryPropertyOption } from '@/app/frontend_owner/owner_staff/staff_directory/types/owner_staff_directory_create.types';
+
 export interface OwnerStaffDirectoryCreatePropertyAssignmentProps {
-  properties: unknown[];
-  formData: any;
+  properties: OwnerStaffDirectoryPropertyOption[];
+  formData: OwnerStaffDirectoryCreateForm;
   handlePropertyToggle: (propId: string) => void;
 }
 
@@ -20,22 +21,22 @@ export function OwnerStaffDirectoryCreatePropertyAssignment({ properties, formDa
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {properties.map(prop => (
-              <label key={(prop as any).id} className={`flex items-start gap-3 p-4 rounded-md border cursor-pointer motion-safe:transition-colors ${
-                (formData as any).assignedPropertyIds.includes((prop as any).id)
+              <label key={prop.id} className={`flex items-start gap-3 p-4 rounded-md border cursor-pointer motion-safe:transition-colors ${
+                formData.assignedPropertyIds.includes(prop.id)
                   ? 'border-primary bg-primary-subtle'
                   : 'border-border bg-input hover:border-primary-subtle'
               }`}>
                 <input 
                   type="checkbox"
                   className="mt-1 accent-[var(--primary)] w-4 h-4"
-                  checked={(formData as any).assignedPropertyIds.includes((prop as any).id)}
-                  onChange={() => handlePropertyToggle((prop as any).id)}
+                  checked={formData.assignedPropertyIds.includes(prop.id)}
+                  onChange={() => handlePropertyToggle(prop.id)}
                 />
                 <div>
-                  <div className={`font-semibold text-sm ${(formData as any).assignedPropertyIds.includes((prop as any).id) ? 'text-primary' : 'text-primary'}`}>
-                    {(prop as any).name}
+                  <div className={`font-semibold text-sm ${formData.assignedPropertyIds.includes(prop.id) ? 'text-primary' : 'text-primary'}`}>
+                    {prop.name}
                   </div>
-                  <div className="text-xs text-secondary mt-1">{(prop as any).address}</div>
+                  <div className="text-xs text-secondary mt-1">{prop.address}</div>
                 </div>
               </label>
             ))}

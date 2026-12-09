@@ -6,7 +6,7 @@ import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/s
 import type { TeamMember, StaffRoleType } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
 
 /** Existing staff profile summary card and legacy detail link. */
-const ROLE_ICONS: Record<StaffRoleType, any> = {
+const ROLE_ICONS: Record<StaffRoleType, typeof ShieldCheck> = {
   manager: ShieldCheck,
   cook: Utensils,
   guard: Shield,

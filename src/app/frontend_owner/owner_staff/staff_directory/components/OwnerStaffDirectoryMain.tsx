@@ -1,7 +1,6 @@
-// @ts-nocheck
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Search, Plus, UserCog } from 'lucide-react';
 import { OwnerStaffDirectorySampleModal } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectorySampleModal';
 import { OwnerStaffDirectorySampleTable } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectorySampleTable';
