@@ -1,7 +1,7 @@
 # Owner Complaints — Domain Map
 
-**Migration status:** S08C follow-up — owner-role legacy export removed; remaining folder normalization in progress.
-Baseline: 26c62ced87351f859aebcb60f151fdb95aea6d13.
+**Migration status:** S08C — STRUCTURAL_MIGRATION_COMPLETE (Owner domain scope).
+S08C baseline: 26c62ced87351f859aebcb60f151fdb95aea6d13.
 
 ## Ownership
 One canonical capability: `complaints_tickets/`. Complaint sample, assignments, history and existing browser-store Oversight are four views of the same ticket lifecycle, not four submodules. All business implementation belongs to the leaf. Maintenance remains a separate domain; its route and code are unchanged.
@@ -22,22 +22,36 @@ One canonical capability: `complaints_tickets/`. Complaint sample, assignments, 
 
 Legacy redirects force the original view and retain unrelated query parameters, including repeated values. Domain layout contains four existing view links. OwnerLayout imports the typed URL config, updates only three complaint sidebar links and scopes query-aware highlighting to the Complaints & Maint. group; Maintenance link stays unchanged. Dashboard quick action and its URL config now use the canonical complaint destination. No other navigation behavior intentionally changed.
 
+## Canonical ownership and structure
+The domain root contains only page.tsx, layout.tsx, its documentation trio and the single complaints_tickets leaf. The page redirects to Oversight; layout is navigation and children only. No business component facade remains. The leaf owns the following artifacts:
+
+| Owner-local path (relative to complaints_tickets/) | Responsibility |
+|---|---|
+| page.tsx | Canonical route-only view selection |
+| owner_complaints_tickets_url_config.ts | One root URL contract; route strings and empty verified API map |
+| owner_complaints_tickets_components/ | Nine Sample and Oversight UI files |
+| owner_complaints_tickets_hooks/ | Two existing state/orchestration hooks |
+| owner_complaints_tickets_constants/ | Oversight static configuration |
+| owner_complaints_tickets_types/ | Existing UI and local record types |
+| owner_complaints_tickets_mocks/fixtures/ | Three original sample ticket rows |
+| owner_complaints_tickets_utilities/ | Route view resolution and fixed-view redirect helper |
+| owner_complaints_tickets_contracts/ | Host contracts and integration checklist |
+| owner_complaints_tickets_features.md, _forbidden.md, _theme_contract.md | Leaf documentation trio |
+
+## Source closure evidence
+All 14 original business source files from 6a5095f55ebe0db5e20113b40bf083a6baa53521 were compared to their renamed counterparts at fd6e39b10033ba654d45f6b3eeab9329bbd85621: four identical blob hashes and ten exact text matches after substituting only the known import paths. No sample/Oversight business behavior was modified by the naming follow-ups. The maintenance route remains unchanged. At pinned tree f4c1cf095c696de501f52342925cca1b209a21bd, all 400 TS/JS-family source files outside the complaint domain under frontend_owner were read; only existing route/config consumers were found, no legacy facade or old business-folder consumer. Domain imports inspected separately. Other roles/repository-wide references were not exhaustively scanned; cross-role business imports are prohibited. Legacy component facade removed; three legacy route-only redirects deliberately retained to preserve public URLs.
+
+See `complaints_tickets/owner_complaints_tickets_contracts/owner_complaints_tickets_integration_guide.md` for the final structural checklist.
+
 ## Historical checkpoints
-- S08A: sample consolidation, 18 paths, 14 added/4 modified, commit 9ce0b7664f73a88c1d5b689d761c1be048ef5f2f.
-- S08B: Oversight extraction, 18 paths, 8 added/10 modified, commit 26c62ced87351f859aebcb60f151fdb95aea6d13.
-- S08C: domain shell, redirect-only entries, navigation URL consumers, both documentation trios, integration/structural checklist. 18 paths, 2 additions/16 modifications; no business component/hook/fixture changes in leaf.
+- S08A: sample consolidation — 18 physical paths — 9ce0b7664f73a88c1d5b689d761c1be048ef5f2f.
+- S08B: Oversight relocation — 18 physical paths — 26c62ced87351f859aebcb60f151fdb95aea6d13.
+- S08C: shell, redirects, navigation and documentation — 18 physical paths — 6a5095f55ebe0db5e20113b40bf083a6baa53521.
+- S08C follow-up 1: root URL configuration and route utilities — 15 physical paths — 8cb4cfd89fe138ac04d238a9e9f511d43d2f89bd.
+- S08C follow-up 2: Oversight folder and legacy export removal — 17 physical paths — bf9599a4efe49ac5af29a806d39d31b92e7d8e18.
+- S08C follow-up 3: sample components, hooks, fixture folders — 17 physical paths — 043dacc920499fcc38c602d3c5d5d09183986b34.
+- S08C follow-up 4: constants and types naming — 16 physical paths — 8b61ceaab6895b24f794965182ae7e27b56dd521.
+- S08C final follow-up: prefixed contract folder and domain/leaf documentation reconciliation — 10 physical paths. Every follow-up is a separate bounded commit; cumulative migration is not a single 18-path batch.
 
-## Closure
-14 business source files (9 components, 2 hooks, 1 constants, 1 types, 1 fixture; excluding config and route/contract/docs), within 5–20 target. No nested business submodules. Root layout and page are pure shell/redirect. The two-line compatibility export was removed after reading all 400 owner source files outside the domain at pinned tree f4c1cf095c696de501f52342925cca1b209a21bd and inspecting the domain imports; no owner source consumer found. Other roles were not exhaustively scanned; cross-role business imports are forbidden. Known sidebar/dashboard URL references updated; other legacy callers remain supported by redirects. See leaf contracts/INTEGRATION_GUIDE.md. Existing host and local browser-store dependencies, styling exceptions, demo semantics and runtime qualification are outside this structural-only scope. No backend, security audit, CI or runtime verification.
-
-### S08C follow-up
-Leaf URL configuration now uses the exact rulebook root filename; routing helpers are separate in a prefixed utilities folder. Existing route mappings and leaf business implementation unchanged. Legacy export and remaining folder naming still require structural closure.
-
-### S08C naming/legacy follow-up
-Six Oversight components relocated into `complaints_tickets/owner_complaints_tickets_components/` with import-only rewrites. Old domain-level facade removed; three legacy URL redirects retained. Sample folder normalization follows in another independently bounded commit.
-
-### S08C follow-up — Sample and shared support folder normalization
-Three sample components, both hooks and the sample fixture relocated to `owner_complaints_tickets_components/`, `owner_complaints_tickets_hooks/` and `owner_complaints_tickets_mocks/fixtures/`. Imports updated only; original markup, logic and data unchanged. No unprefixed components/hooks/mocks directories remain. Type, constants and contract naming are the remaining structural normalization.
-
-### S08C follow-up — Constants and types naming
-Moved the unchanged constants and types blobs to `owner_complaints_tickets_constants/OwnerComplaintsTicketsOversightConstants.ts` and `owner_complaints_tickets_types/OwnerComplaintsTicketsTypes.ts`. Updated nine direct leaf consumers with import-only changes. No business semantics changed. Contract folder/documentation final reconciliation remains.
+## Scope boundary
+Structural migration is complete for the Owner Complaints domain and canonical leaf within the requested scope. This is not full rulebook, runtime, standalone, API, security, accessibility, theme, CI or release qualification. Existing browser-store/session/property/chart dependencies, sample no-op controls, literal palette and local persistence behavior remain intentional legacy constraints; no new backend or mock contract was invented. Installed Next.js guide inspection was unavailable; existing framework patterns were preserved. Next planned domain: owner_maintenance.

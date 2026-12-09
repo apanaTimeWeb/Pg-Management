@@ -15,3 +15,6 @@ Statistics, Charts, Filters, Table, DetailModal and Main preserve original marku
 
 ### S08C
 New domain shell uses existing border-border, text-text-primary, hover:bg-page and focus-visible:outline-border-focus. No leaf business component CSS, charts, fixture or UI logic changed. Sidebar selection matching changed only for complaint query views, not sidebar palette. Legacy styling exceptions above remain documented.
+
+### Final structural naming closure
+Folder and artifact renames and import rewrites only; existing business markup and CSS are unchanged. No visual verification or theme qualification claimed.

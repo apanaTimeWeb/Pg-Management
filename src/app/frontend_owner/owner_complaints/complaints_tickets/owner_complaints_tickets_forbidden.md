@@ -7,7 +7,10 @@
 - Source-only structural scope; do not assert runtime, backend, standalone or accessibility qualification.
 
 ### S08B
-All Oversight business code belongs inside complaints_tickets. Do not create a separate chart, filter, status or detail submodule. Keep local data-backed Oversight distinct from sample fixtures. Do not modify storage keys, property selection, status transitions, chart behavior, host session helper or existing routes during relocation. Temporary compatibility export only until reference closure. No new API, backend/security audit, runtime or CI work.
+All Oversight business code belongs inside complaints_tickets. Do not create a separate chart, filter, status or detail submodule. Keep local data-backed Oversight distinct from sample fixtures. Do not modify storage keys, property selection, status transitions, chart behavior, host session helper or existing routes during relocation. Historical S08B temporary export was removed during S08C owner-role source closure. No new API, backend/security audit, runtime or CI work.
 
 ### S08C
-Do not reintroduce business components at domain root, duplicate route bodies, hardcoded old complaint destinations or per-view submodules. Legacy entry points only redirect using the typed helper and original fixed view. Preserve sample and Oversight source behavior; no removal of unverified compatibility export. Do not alter unrelated sidebar groups or Maintenance. No runtime certification.
+Do not reintroduce business components at domain root, duplicate route bodies, hardcoded old complaint destinations or per-view submodules. Legacy entry points only redirect using the typed helper and original fixed view. Preserve sample and Oversight source behavior; do not recreate the removed legacy component facade. Do not alter unrelated sidebar groups or Maintenance. No runtime certification.
+
+### Final naming contract
+Use the root `owner_complaints_tickets_url_config.ts` for URLs only. Use prefixed components, hooks, constants, types, mocks, utilities and contracts directories. Do not add facades, barrels, empty artificial folders or duplicate business implementations. Existing legacy URLs remain redirects; no runtime certification.
