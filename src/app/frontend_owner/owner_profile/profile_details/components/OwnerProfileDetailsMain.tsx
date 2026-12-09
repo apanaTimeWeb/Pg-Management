@@ -4,8 +4,8 @@
 import React, { useState } from 'react';
 import { User, ShieldCheck, Mail, Phone, Lock, Key, History, Smartphone, Bell, Building, LogOut, Save, Camera, Edit3 } from 'lucide-react';
 
-export default function MyProfilePage() {
-  const [activeTab, setActiveTab] = useState('personal');
+export default function OwnerProfileDetailsMain({ initialTab = 'personal' }: { initialTab?: string }) {
+  const [activeTab, setActiveTab] = useState(initialTab);
 
   const tabs = [
     { id: 'personal', label: 'Personal Information', icon: User, color: 'text-blue-500', bg: 'bg-blue-50' },

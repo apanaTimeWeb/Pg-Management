@@ -1,8 +1,6 @@
-// @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerPage component. Receives data via props/hooks.
+import { redirect } from 'next/navigation';
+import { OWNER_REPORTS_BUSINESS_INTELLIGENCE_URLS } from '@/app/frontend_owner/owner_reports/reports_business_intelligence/config/owner_reports_business_intelligence.url_config';
 
-import { OwnerReportsMain } from '@/app/frontend_owner/owner_reports/owner_reports_components/OwnerReportsMain';
-
-export default function OwnerReportsPage() {
-  return <OwnerReportsMain />;
+export default function Page() {
+  redirect(OWNER_REPORTS_BUSINESS_INTELLIGENCE_URLS.page);
 }

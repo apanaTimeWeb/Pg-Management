@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import { TrendingUp, Download, FileText, FileSpreadsheet, Bed, Wallet, Users, UtensilsCrossed, CalendarCheck, Wrench, Package, PieChart, BarChart3, LineChart, ArrowUpRight, ArrowDownRight, DollarSign, Activity, ChevronDown, AlertCircle } from 'lucide-react';
 
-export default function ReportsAnalyticsPage() {
+export default function OwnerReportsAnalyticsMain() {
   const [activeTab, setActiveTab] = useState('occupancy');
   const [isExportMenuOpen, setIsExportMenuOpen] = useState(false);
 

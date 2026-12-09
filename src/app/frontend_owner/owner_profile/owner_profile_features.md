@@ -1,23 +1,14 @@
 # Owner My Profile — Domain Map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
-
-## Ownership
-
-My Profile. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
+**Status:** PARTIAL — structural relocation; verification pending.
 
 ## Existing sources
+- `my_profile/page.tsx`
 
-- `my_profile`
+## Canonical sub-modules
+- `profile_details/` — `/frontend_owner/owner_profile/profile_details`
 
-## Candidate autonomous capabilities
+## Migration notes
+Retains all existing tabs; canonical page honors previously ignored ?tab= links. Separate security or notification preference ownership still requires verified contracts.
 
-- `profile_details`
-
-## Evidence and scope
-
-- Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
-- Existing behavior and unique features must be preserved; no feature eviction.
-- Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+Source baseline: `5a64b49236ec97f2a83e36fd9d1061f28cb9da13`. Full architecture and runtime closure NOT_VERIFIED.

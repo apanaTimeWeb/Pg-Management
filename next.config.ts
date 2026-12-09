@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      { source: '/frontend_owner/reports', destination: '/frontend_owner/owner_reports/reports_analytics', permanent: false },
+      { source: '/frontend_owner/my_profile', destination: '/frontend_owner/owner_profile/profile_details', permanent: false },
+      { source: '/frontend_owner/notifications', destination: '/frontend_owner/owner_notifications/notifications_inbox', permanent: false },
       { source: '/frontend_owner/security_deposit', destination: '/frontend_owner/owner_security_deposit/security_deposit_records', permanent: false },
       { source: '/frontend_owner/visitors', destination: '/frontend_owner/owner_visitors/visitors_register', permanent: false },
       { source: '/frontend_owner/leave_outing', destination: '/frontend_owner/owner_leave_outing/leave_outing_requests', permanent: false },

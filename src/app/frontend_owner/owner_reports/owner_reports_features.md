@@ -1,24 +1,17 @@
-# Owner Reports & Analytics — Domain Map
+# Owner Reports — Domain Map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
-
-## Ownership
-
-Reports & Analytics. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
+**Status:** PARTIAL — structural relocation; verification pending.
 
 ## Existing sources
+- `reports/page.tsx`
+- `owner_reports/page.tsx`
+- `owner_reports/owner_reports_components/OwnerReportsMain.tsx`
 
-- `reports`
-- `owner_reports`
+## Canonical sub-modules
+- `reports_analytics/` — `/frontend_owner/owner_reports/reports_analytics`
+- `reports_business_intelligence/` — `/frontend_owner/owner_reports/reports_business_intelligence`
 
-## Candidate autonomous capabilities
+## Migration notes
+Distinct existing routes and report presentations are retained as separate autonomous candidates; old domain root continues to target the former BI view. Sidebar targets analytics. Existing financial report ownership review remains open. Legacy url_config.ts and compatibility component kept pending branch-wide import verification.
 
-- `reports_analytics`
-
-## Evidence and scope
-
-- Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
-- Existing behavior and unique features must be preserved; no feature eviction.
-- Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+Source baseline: `5a64b49236ec97f2a83e36fd9d1061f28cb9da13`. Full architecture and runtime closure NOT_VERIFIED.
