@@ -10,7 +10,7 @@ const MOCK_DEPOSITS = [
   { id: 'DEP-104', studentName: 'Suresh', room: '401A', amount: 5500, date: '05 Sep 2026', status: 'Pending Refund', deductions: 1000 },
 ];
 
-export default function SecurityDepositPage() {
+export default function OwnerSecurityDepositRecordsMain() {
   const [deposits, setDeposits] = useState(MOCK_DEPOSITS);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);

@@ -10,7 +10,7 @@ const MOCK_REQUESTS = [
   { id: 'REQ-004', name: 'Priya Verma', room: '104C', type: 'Outing', from: '05 Oct 04:00 PM', to: '05 Oct 08:00 PM', reason: 'Dinner', status: 'Rejected' },
 ];
 
-export default function LeaveOutingPage() {
+export default function OwnerLeaveOutingRequestsMain() {
   const [requests, setRequests] = useState(MOCK_REQUESTS);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);

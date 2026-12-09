@@ -18,7 +18,7 @@ const MOCK_ACTIVITIES = [
   { id: 10, who: 'System', role: 'System', action: 'Active Session', module: 'Security', record: 'New login from iPhone 13', date: 'Sep 29, 2026 - 10:00 AM', status: 'Important', icon: History, color: 'text-blue-500', bg: 'bg-blue-50', border: 'border-blue-200' },
 ];
 
-export default function ActivityAuditPage() {
+export default function OwnerAuditLogsMain() {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterModule, setFilterModule] = useState('All');
 

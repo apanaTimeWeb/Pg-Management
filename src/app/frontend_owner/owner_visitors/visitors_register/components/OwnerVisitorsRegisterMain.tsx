@@ -9,7 +9,7 @@ const MOCK_VISITORS = [
   { id: 'VIS-003', visitorName: 'Deepak Verma', studentName: 'Priya Verma', relation: 'Father', room: '104C', entry: '-', exit: '-', status: 'Pre-approved', date: '05 Oct 2026' },
 ];
 
-export default function VisitorsLogPage() {
+export default function OwnerVisitorsRegisterMain() {
   const [visitors, setVisitors] = useState(MOCK_VISITORS);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);

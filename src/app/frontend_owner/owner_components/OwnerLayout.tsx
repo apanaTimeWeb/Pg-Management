@@ -16,6 +16,11 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { LogoutModal } from '@/components/ui/LogoutModal';
 import type { DictKey } from '@/app/frontend_owner/OwnerI18n';
 
+import { OWNER_SECURITY_DEPOSIT_RECORDS_URLS } from '@/app/frontend_owner/owner_security_deposit/security_deposit_records/config/owner_security_deposit_records.url_config';
+import { OWNER_VISITORS_REGISTER_URLS } from '@/app/frontend_owner/owner_visitors/visitors_register/config/owner_visitors_register.url_config';
+import { OWNER_LEAVE_OUTING_REQUESTS_URLS } from '@/app/frontend_owner/owner_leave_outing/leave_outing_requests/config/owner_leave_outing_requests.url_config';
+import { OWNER_AUDIT_LOGS_URLS } from '@/app/frontend_owner/owner_audit/audit_logs/config/owner_audit_logs.url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
@@ -54,7 +59,7 @@ const NAV_ITEMS = [
       { label: 'Fines', href: '/frontend_owner/fees_payments/fines' },
       { label: 'Refunds', href: '/frontend_owner/fees_payments/refunds' },
   ]},
-  { key: 'security_deposit', label: 'Security Deposit', href: '/frontend_owner/security_deposit', icon: ShieldCheck },
+  { key: 'security_deposit', label: 'Security Deposit', href: OWNER_SECURITY_DEPOSIT_RECORDS_URLS.page, icon: ShieldCheck },
   { key: 'accounts', label: 'Accounts', icon: Calculator, subItems: [
       { label: 'Income', href: '/frontend_owner/accounts/income' },
       { label: 'Expenses', href: '/frontend_owner/accounts/expenses' },
@@ -68,8 +73,8 @@ const NAV_ITEMS = [
   ]},
   { key: 'mess_food', label: 'Mess / Food', href: '/frontend_owner/mess_food', icon: UtensilsCrossed },
   { key: 'attendance', label: 'Attendance', href: '/frontend_owner/attendance', icon: CalendarCheck },
-  { key: 'leave_outing', label: 'Leave / Outing', href: '/frontend_owner/leave_outing', icon: PlaneTakeoff },
-  { key: 'visitors', label: 'Visitors', href: '/frontend_owner/visitors', icon: Users },
+  { key: 'leave_outing', label: 'Leave / Outing', href: OWNER_LEAVE_OUTING_REQUESTS_URLS.page, icon: PlaneTakeoff },
+  { key: 'visitors', label: 'Visitors', href: OWNER_VISITORS_REGISTER_URLS.page, icon: Users },
   { key: 'complaints_maintenance', label: 'Complaints & Maint.', icon: Wrench, subItems: [
       { label: 'Complaints', href: '/frontend_owner/complaints_maintenance/complaints' },
       { label: 'Maintenance', href: '/frontend_owner/complaints_maintenance/maintenance' },
@@ -88,7 +93,7 @@ const NAV_ITEMS = [
   { key: 'reports_analytics', label: 'Reports & Analytics', href: '/frontend_owner/reports', icon: TrendingUp },
   { key: 'notifications', label: 'Notifications', href: '/frontend_owner/notifications', icon: Bell },
   { key: 'pg_settings', label: 'PG Settings', href: '/frontend_owner/pg_settings', icon: Settings },
-  { key: 'activity_audit', label: 'Activity / Audit', href: '/frontend_owner/activity_audit', icon: HistoryIcon },
+  { key: 'activity_audit', label: 'Activity / Audit', href: OWNER_AUDIT_LOGS_URLS.page, icon: HistoryIcon },
   { key: 'my_profile', label: 'My Profile', href: '/frontend_owner/my_profile', icon: User },
 ];
 
