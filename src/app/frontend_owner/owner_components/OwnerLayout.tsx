@@ -42,6 +42,8 @@ import { OWNER_ATTENDANCE_RECORDS_ROUTES } from '@/app/frontend_owner/owner_atte
 
 import { OWNER_BILLING_RENT_ROUTES } from '@/app/frontend_owner/owner_billing/billing_rent/config/owner_billing_rent.url_config';
 
+import { OWNER_ACCOUNTING_TRANSACTIONS_ROUTES } from '@/app/frontend_owner/owner_accounting/accounting_transactions/config/owner_accounting_transactions.url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
@@ -83,8 +85,8 @@ const NAV_ITEMS = [
   ]},
   { key: 'security_deposit', label: 'Security Deposit', href: OWNER_SECURITY_DEPOSIT_RECORDS_URLS.page, icon: ShieldCheck },
   { key: 'accounts', label: 'Accounts', icon: Calculator, subItems: [
-      { label: 'Income', href: '/frontend_owner/accounts/income' },
-      { label: 'Expenses', href: '/frontend_owner/accounts/expenses' },
+      { label: 'Income', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.income },
+      { label: 'Expenses', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.expenses },
       { label: 'Vendors', href: '/frontend_owner/accounts/vendors' },
       { label: 'Financial Reports', href: '/frontend_owner/accounts/reports' },
   ]},
