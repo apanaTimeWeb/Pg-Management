@@ -4,8 +4,10 @@
 // RESPONSIBILITY: Renders the OwnerMaintenanceMain component with Complaints, AMC Contracts, and Preventive Schedule.
 
 import { useState, useEffect } from 'react';
-import { Wrench, Shield, Calendar, AlertTriangle, CheckCircle2, Clock, Phone, Plus, RefreshCw } from 'lucide-react';
+import { Wrench, Shield, Calendar, AlertTriangle, CheckCircle2, Clock, Plus, RefreshCw } from 'lucide-react';
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
+import { useOwnerMaintenanceContracts } from '@/app/frontend_owner/owner_maintenance/maintenance_contracts/owner_maintenance_contracts_hooks/useOwnerMaintenanceContracts';
+import { OwnerMaintenanceContractsTable } from '@/app/frontend_owner/owner_maintenance/maintenance_contracts/owner_maintenance_contracts_components/OwnerMaintenanceContractsTable';
 
 const STATUS_CONFIG: Record<string, { color: string; bg: string; label: string }> = {
   Active:      { color: 'text-success', bg: 'bg-success-bg',  label: 'Active' },
@@ -22,7 +24,7 @@ type MainTab = 'amc' | 'preventive' | 'log';
 export function OwnerMaintenanceMain() {
   const { properties, selectedPropertyId } = useOwnerPropertyContext();
   const [activeTab, setActiveTab] = useState<MainTab>('amc');
-  const [amcContracts, setAmcContracts] = useState<any[]>([]);
+  const { amcContracts, loadAmcContracts, totalAmcValue, activeAmc, expiringAmc } = useOwnerMaintenanceContracts(selectedPropertyId);
   const [schedule, setSchedule] = useState<any[]>([]);
   const [complaints, setComplaints] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -30,7 +32,7 @@ export function OwnerMaintenanceMain() {
   const load = () => {
     setLoading(true);
     const propFilter = (arr: any[]) => selectedPropertyId === 'all' ? arr : arr.filter(x => x.propertyId === selectedPropertyId);
-    setAmcContracts(propFilter(JSON.parse(localStorage.getItem('spg_amc_contracts') || '[]')).filter(a => !a.isDeleted));
+    loadAmcContracts();
     setSchedule(propFilter(JSON.parse(localStorage.getItem('spg_preventive_schedule') || '[]')));
     setComplaints(propFilter(JSON.parse(localStorage.getItem('spg_complaints') || '[]')).filter(c => !c.isDeleted));
     setLoading(false);
@@ -38,9 +40,6 @@ export function OwnerMaintenanceMain() {
 
   useEffect(() => { load(); }, [selectedPropertyId]);
 
-  const totalAmcValue = amcContracts.reduce((s, a) => s + a.amount, 0);
-  const activeAmc = amcContracts.filter(a => a.status === 'Active').length;
-  const expiringAmc = amcContracts.filter(a => a.status === 'Expiring').length;
   const overdueSchedule = schedule.filter(s => s.status === 'Overdue').length;
 
   const statusBadge = (status: string) => {
@@ -99,58 +98,7 @@ export function OwnerMaintenanceMain() {
       </div>
 
       {/* AMC Contracts Tab */}
-      {activeTab === 'amc' && (
-        <div className="bg-card border border-border rounded-2xl overflow-hidden">
-          <div className="p-4 border-b border-border flex items-center justify-between">
-            <div>
-              <h2 className="text-base font-bold text-primary">Annual Maintenance Contracts</h2>
-              <p className="text-xs text-secondary mt-0.5">Total value: ₹{(totalAmcValue / 1000).toFixed(0)}K/year</p>
-            </div>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="bg-page border-b border-border">
-                  {['Service', 'Vendor', 'Contract Value', 'Frequency', 'Next Service', 'Expiry', 'Status', 'Contact'].map(h => (
-                    <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold text-secondary uppercase tracking-wider whitespace-nowrap">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {amcContracts.length === 0 ? (
-                  <tr><td colSpan={8} className="text-center py-16 text-secondary">No AMC contracts found.</td></tr>
-                ) : amcContracts.map(contract => (
-                  <tr key={contract.id} className="border-b border-border hover:bg-page/50 transition-colors">
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-[rgba(45,125,154,0.1)] flex items-center justify-center shrink-0">
-                          <Shield className="w-4 h-4 text-[#2D7D9A]" />
-                        </div>
-                        <span className="font-semibold text-primary">{contract.service}</span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-secondary">{contract.vendor}</td>
-                    <td className="px-4 py-3 font-bold text-primary">₹{contract.amount.toLocaleString('en-IN')}</td>
-                    <td className="px-4 py-3 text-secondary text-xs">{contract.frequency}</td>
-                    <td className="px-4 py-3 text-secondary text-xs">
-                      {contract.nextServiceDate ? new Date(contract.nextServiceDate).toLocaleDateString('en-IN') : '—'}
-                    </td>
-                    <td className="px-4 py-3 text-secondary text-xs">
-                      {new Date(contract.endDate).toLocaleDateString('en-IN')}
-                    </td>
-                    <td className="px-4 py-3">{statusBadge(contract.status)}</td>
-                    <td className="px-4 py-3">
-                      <a href={`tel:${contract.contactPhone}`} className="flex items-center gap-1 text-[#2D7D9A] hover:underline text-xs font-medium">
-                        <Phone className="w-3 h-3" /> {contract.contactPhone}
-                      </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      {activeTab === 'amc' && <OwnerMaintenanceContractsTable amcContracts={amcContracts} totalAmcValue={totalAmcValue} />}
 
       {/* Preventive Schedule Tab */}
       {activeTab === 'preventive' && (
