@@ -62,7 +62,7 @@ Observed literal and semantic classes documented in theme contract. No styling r
 Existing controls and behavior retained; actual keyboard/focus, labels and contrast not certified. No claim of full compliance.
 
 ## 17. Fixtures
-mocks/fixtures/OwnerComplaintsTicketsSamples.ts contains the exact three existing rows; factory returns fresh objects. These are local demo rows, not MSW/server records.
+owner_complaints_tickets_mocks/fixtures/OwnerComplaintsTicketsSamples.ts contains the exact three existing rows; factory returns fresh objects. These are local demo rows, not MSW/server records.
 
 ## 18. Validation and constraints
 No new validation or server schema introduced. Existing sample submit behavior retained. No real complaint operations.
@@ -90,3 +90,6 @@ Exact root-level `owner_complaints_tickets_url_config.ts` contains only route de
 
 ### S08C follow-up — Oversight folder and legacy export
 All six Oversight component files now reside in `owner_complaints_tickets_components/`. Only import paths changed. Owner-role scan: 400 external domain source files read at pinned tree f4c1cf095c696de501f52342925cca1b209a21bd, plus domain sources inspected; no legacy facade consumer found. Removed the facade; preserved legacy route-only redirects. Cross-role references not exhaustively scanned. Sample and other folders will be normalized separately.
+
+### S08C follow-up — Sample and shared support folder normalization
+Three sample components, both hooks and the sample fixture relocated to `owner_complaints_tickets_components/`, `owner_complaints_tickets_hooks/` and `owner_complaints_tickets_mocks/fixtures/`. Imports updated only; original markup, logic and data unchanged. No unprefixed components/hooks/mocks directories remain. Type, constants and contract naming are the remaining structural normalization.

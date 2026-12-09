@@ -2,9 +2,9 @@
 
 import { Plus, Wrench } from 'lucide-react';
 import type { OwnerComplaintsTicketsView } from '@/app/frontend_owner/owner_complaints/complaints_tickets/types/owner_complaints_tickets.types';
-import { useOwnerComplaintsTicketsSample } from '@/app/frontend_owner/owner_complaints/complaints_tickets/hooks/useOwnerComplaintsTicketsSample';
-import { OwnerComplaintsTicketsSampleTable } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsSampleTable';
-import { OwnerComplaintsTicketsSampleModal } from '@/app/frontend_owner/owner_complaints/complaints_tickets/components/OwnerComplaintsTicketsSampleModal';
+import { useOwnerComplaintsTicketsSample } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_hooks/useOwnerComplaintsTicketsSample';
+import { OwnerComplaintsTicketsSampleTable } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsSampleTable';
+import { OwnerComplaintsTicketsSampleModal } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsSampleModal';
 
 const VIEW_LABELS = { complaints: 'Complaints', assignments: 'Assignments', history: 'History' } as const;
 

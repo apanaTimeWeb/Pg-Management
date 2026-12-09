@@ -1,7 +1,7 @@
 'use client';
 
 import { MessageSquare, RefreshCw } from 'lucide-react';
-import { useOwnerComplaintsTicketsOversight } from '@/app/frontend_owner/owner_complaints/complaints_tickets/hooks/useOwnerComplaintsTicketsOversight';
+import { useOwnerComplaintsTicketsOversight } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_hooks/useOwnerComplaintsTicketsOversight';
 import { OwnerComplaintsTicketsOversightStatistics } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsOversightStatistics';
 import { OwnerComplaintsTicketsOversightCharts } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsOversightCharts';
 import { OwnerComplaintsTicketsOversightFilters } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsOversightFilters';

@@ -27,3 +27,6 @@ Root URL config contains route constants only; route selection/redirect helpers 
 
 ### Oversight naming follow-up
 Six Oversight components moved into the role/module-prefixed components folder. Import-only rewrites and facade deletion. Remaining sample and support folder renames will follow in bounded commits.
+
+### S08C follow-up — Sample and shared support folder normalization
+Three sample components, both hooks and the sample fixture relocated to `owner_complaints_tickets_components/`, `owner_complaints_tickets_hooks/` and `owner_complaints_tickets_mocks/fixtures/`. Imports updated only; original markup, logic and data unchanged. No unprefixed components/hooks/mocks directories remain. Type, constants and contract naming are the remaining structural normalization.

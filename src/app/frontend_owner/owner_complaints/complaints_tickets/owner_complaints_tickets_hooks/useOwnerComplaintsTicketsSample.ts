@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { createOwnerComplaintsTicketsSamples } from '@/app/frontend_owner/owner_complaints/complaints_tickets/mocks/fixtures/OwnerComplaintsTicketsSamples';
+import { createOwnerComplaintsTicketsSamples } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_mocks/fixtures/OwnerComplaintsTicketsSamples';
 import type { OwnerComplaintsTicketsView } from '@/app/frontend_owner/owner_complaints/complaints_tickets/types/owner_complaints_tickets.types';
 
 /** Preserves original sample-only search, modal and predefined insertion behavior. */
