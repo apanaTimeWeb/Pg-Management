@@ -11,11 +11,11 @@ const MOCK_FEES = [
   { id: 'INV-204', student: 'Neha Gupta', room: '105', type: 'Security Refund', amount: 12000, date: '15 Oct 2026', status: 'Processed', method: 'Bank Transfer' },
 ];
 
-export default function OwnerBillingRentMain({ view }: { view: 'rent' | 'dues' | 'payments' | 'receipts' }) {
+export default function OwnerBillingRentMain({ view }: { view: 'rent' | 'dues' | 'payments' | 'receipts' | 'fines' | 'refunds' }) {
   const [fees, setFees] = useState(MOCK_FEES);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [statusFilter, setStatusFilter] = useState(view === 'dues' ? 'Pending' : view === 'rent' ? 'All' : 'Paid');
+  const [statusFilter, setStatusFilter] = useState({ rent: 'All', dues: 'Pending', payments: 'Paid', receipts: 'Paid', fines: 'Unpaid', refunds: 'Processed' }[view]);
 
   const filteredFees = fees.filter(fee => {
     if (searchTerm && !fee.student.toLowerCase().includes(searchTerm.toLowerCase()) && !fee.id.toLowerCase().includes(searchTerm.toLowerCase())) return false;
@@ -36,7 +36,7 @@ export default function OwnerBillingRentMain({ view }: { view: 'rent' | 'dues' |
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><Wallet className="w-6 h-6 text-green-600"/> Finance: {{ rent: 'Rent', dues: 'Dues', payments: 'Payments', receipts: 'Receipts' }[view]}</h1>
+          <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><Wallet className="w-6 h-6 text-green-600"/> Finance: {{ rent: 'Rent', dues: 'Dues', payments: 'Payments', receipts: 'Receipts', fines: 'Fines', refunds: 'Refunds' }[view]}</h1>
           <p className="text-[var(--text-disabled)] text-sm mt-1">Manage financial records for {view}.</p>
         </div>
         
@@ -73,7 +73,7 @@ export default function OwnerBillingRentMain({ view }: { view: 'rent' | 'dues' |
               <button onClick={() => setIsModalOpen(false)} className="px-5 py-2 bg-[var(--bg-overlay)] text-secondary rounded-xl font-bold hover:bg-gray-200 transition-colors">Cancel</button>
               <button onClick={() => { 
                 setFees([{
-                  id: `INV-20${fees.length + 1}`, student: 'New Student', room: '100', type: 'Monthly Rent', amount: 5000, date: new Date().toLocaleDateString(), status: 'Paid', method: 'UPI'
+                  id: `INV-20${fees.length + 1}`, student: 'New Student', room: '100', type: view === 'fines' ? 'Late Fine' : view === 'refunds' ? 'Security Refund' : 'Monthly Rent', amount: view === 'fines' ? 500 : 5000, date: new Date().toLocaleDateString(), status: view === 'fines' ? 'Unpaid' : view === 'refunds' ? 'Processed' : 'Paid', method: view === 'fines' ? '-' : view === 'refunds' ? 'Bank Transfer' : 'UPI'
                 }, ...fees]);
                 setIsModalOpen(false); 
               }} className="px-5 py-2 bg-[#1A3A5C] text-white rounded-xl font-bold">Save</button>

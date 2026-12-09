@@ -78,8 +78,8 @@ const NAV_ITEMS = [
       { label: 'Dues', href: OWNER_BILLING_RENT_ROUTES.dues },
       { label: 'Payments', href: OWNER_BILLING_RENT_ROUTES.payments },
       { label: 'Receipts', href: OWNER_BILLING_RENT_ROUTES.receipts },
-      { label: 'Fines', href: '/frontend_owner/fees_payments/fines' },
-      { label: 'Refunds', href: '/frontend_owner/fees_payments/refunds' },
+      { label: 'Fines', href: OWNER_BILLING_RENT_ROUTES.fines },
+      { label: 'Refunds', href: OWNER_BILLING_RENT_ROUTES.refunds },
   ]},
   { key: 'security_deposit', label: 'Security Deposit', href: OWNER_SECURITY_DEPOSIT_RECORDS_URLS.page, icon: ShieldCheck },
   { key: 'accounts', label: 'Accounts', icon: Calculator, subItems: [

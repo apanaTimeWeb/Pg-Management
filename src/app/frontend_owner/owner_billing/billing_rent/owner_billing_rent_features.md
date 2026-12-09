@@ -1,6 +1,6 @@
 # Billing rent — Feature migration record
 
-Status: PARTIAL / NOT_VERIFIED — RBG-S06A and RBG-S06B.
+Status: PARTIAL / NOT_VERIFIED — RBG-S06A, RBG-S06B and RBG-S06C.
 
 ## Structural findings and bounded closure
 1. Rent business implementation was directly in legacy `fees_payments/rent/page.tsx`; relocated.
@@ -41,3 +41,20 @@ Baseline: `a536fff877e755b8fc396bc50e85262732cb5591`. Planned file workload: 16 
 - Canonical `billing_rent/` naming is a compatibility decision for this checkpoint, not proof of correct final aggregate boundaries. Five-gate executable-file count, standalone harness, schema/API and full documentation remain open. Query-specific active sidebar styling is a known existing navigation gap, not repaired in this scope.
 - Fines, Refunds and the mixed finance implementation remain unchanged; no financial API contract fabricated.
 - RBG-S06B baseline: `c54889474b3b84c2f493b2fc5e21c70ef87817ca`. Planned workload: 10 changed paths. Source and tree diff verification before commit; build and runtime NOT_VERIFIED.
+
+## RBG-S06C — Fines and Refunds structural findings
+
+1. Fines business implementation remained at legacy `fees_payments/fines/page.tsx`; consolidated into the canonical view.
+2. Refunds business implementation remained at legacy `fees_payments/refunds/page.tsx`; consolidated into the canonical view.
+3. Both 169-line pages share the existing UI, sample data and handlers except export identity, heading, description, default status and inserted mock-record fields; these differences are parameterized without additional duplicated implementations.
+4. Canonical view dispatch lacked fines/refunds; validated query dispatch and keyed remount extended.
+5. Typed route map lacked fines/refunds; both destinations added.
+6. Domain layout lacked fines/refunds links; navigation completed for six legacy fee views.
+7. Sidebar used legacy literal paths; typed navigation and temporary host redirects established.
+8. Domain and leaf documentation lacked fines/refunds relocation and per-view insertion semantics; source-derived record updated.
+
+## Source preservation and remaining limitations
+- Fines opens Unpaid; mock Save inserts Late Fine, 500, Unpaid, method '-'. Refunds opens Processed; mock Save inserts Security Refund, 5000, Processed, method Bank Transfer. Existing Rent, Dues, Payments and Receipts retain Monthly Rent, 5000, Paid, UPI on mock Save. No inference of actual currency transactions, refunds or payment settlement. Existing Add Record inputs remain unbound; statement and invoice/PDF actions remain unwired.
+- All six view labels, descriptions, sample data, controls, status filtering and independent local state preserved. Keyed remount resets state when view changes. Existing query-specific sidebar highlight gap remains documented.
+- The legacy fee folder is removed only when tree verification confirms both remaining pages are gone. The separate Security Deposit domain and mixed Finance module/services are untouched. Production aggregate boundaries, proper capability naming, file-count qualification, 22-section docs, API/authorization/idempotency, local harness, typecheck/build and runtime remain NOT_VERIFIED.
+- Baseline: `9e4d24e20e05064403080505e6bb78779506739b`. Planned workload: 10 changed paths. Pre-commit source/tree verification required.
