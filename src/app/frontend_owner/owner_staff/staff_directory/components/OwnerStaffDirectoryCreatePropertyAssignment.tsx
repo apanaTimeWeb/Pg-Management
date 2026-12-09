@@ -1,13 +1,13 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerTeamCreatePropertyAssignment component. Receives data via props/hooks.
+// RESPONSIBILITY: Renders the OwnerStaffDirectoryCreatePropertyAssignment component. Receives data via props/hooks.
 
-export interface OwnerTeamCreatePropertyAssignmentProps {
+export interface OwnerStaffDirectoryCreatePropertyAssignmentProps {
   properties: unknown[];
   formData: any;
   handlePropertyToggle: (propId: string) => void;
 }
 
-export function OwnerTeamCreatePropertyAssignment({ properties, formData, handlePropertyToggle }: OwnerTeamCreatePropertyAssignmentProps) {
+export function OwnerStaffDirectoryCreatePropertyAssignment({ properties, formData, handlePropertyToggle }: OwnerStaffDirectoryCreatePropertyAssignmentProps) {
   return (
     <div className="bg-card border border-border rounded-lg overflow-hidden">
       <div className="p-4 border-b border-border bg-[rgba(99,102,241,0.02)]">

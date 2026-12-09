@@ -1,14 +1,15 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerTeamCreateSuccess component. Receives data via props/hooks.
+// RESPONSIBILITY: Renders the OwnerStaffDirectoryCreateSuccess component. Receives data via props/hooks.
 
 import { CheckCircle2, Copy } from 'lucide-react';
 import Link from 'next/link';
+import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 
-export interface OwnerTeamCreateSuccessProps {
+export interface OwnerStaffDirectoryCreateSuccessProps {
   successData: { email: string, password: string, loginUrl: string };
 }
 
-export function OwnerTeamCreateSuccess({ successData }: OwnerTeamCreateSuccessProps) {
+export function OwnerStaffDirectoryCreateSuccess({ successData }: OwnerStaffDirectoryCreateSuccessProps) {
   const copyToClipboard = () => {
     const text = `Login URL: ${window.location.origin}${successData.loginUrl}\nEmail: ${successData.email}\nPassword: ${successData.password}`;
     navigator.clipboard.writeText(text);
@@ -46,7 +47,7 @@ export function OwnerTeamCreateSuccess({ successData }: OwnerTeamCreateSuccessPr
           </div>
         </div>
 
-        <Link href="/frontend_owner/owner_team" className="inline-block mt-4 bg-primary text-white px-6 py-2.5 rounded-md font-medium hover:bg-primary-hover motion-safe:transition-colors text-sm">
+        <Link href={OWNER_STAFF_DIRECTORY_ROUTES.team} className="inline-block mt-4 bg-primary text-white px-6 py-2.5 rounded-md font-medium hover:bg-primary-hover motion-safe:transition-colors text-sm">
           Back to Team Directory
         </Link>
       </div>

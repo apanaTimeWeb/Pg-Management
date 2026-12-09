@@ -1,12 +1,12 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerTeamCreateCredentials component. Receives data via props/hooks.
+// RESPONSIBILITY: Renders the OwnerStaffDirectoryCreateCredentials component. Receives data via props/hooks.
 
-export interface OwnerTeamCreateCredentialsProps {
+export interface OwnerStaffDirectoryCreateCredentialsProps {
   formData: any;
   setFormData: React.Dispatch<React.SetStateAction<any>>;
 }
 
-export function OwnerTeamCreateCredentials({ formData, setFormData }: OwnerTeamCreateCredentialsProps) {
+export function OwnerStaffDirectoryCreateCredentials({ formData, setFormData }: OwnerStaffDirectoryCreateCredentialsProps) {
   return (
     <div className="bg-card border border-border rounded-lg overflow-hidden">
       <div className="p-4 border-b border-border bg-[rgba(99,102,241,0.02)]">

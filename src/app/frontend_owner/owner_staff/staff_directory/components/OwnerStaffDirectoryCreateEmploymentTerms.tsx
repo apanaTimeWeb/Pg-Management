@@ -1,12 +1,12 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerTeamCreateEmploymentTerms component. Receives data via props/hooks.
+// RESPONSIBILITY: Renders the OwnerStaffDirectoryCreateEmploymentTerms component. Receives data via props/hooks.
 
-export interface OwnerTeamCreateEmploymentTermsProps {
+export interface OwnerStaffDirectoryCreateEmploymentTermsProps {
   formData: any;
   setFormData: React.Dispatch<React.SetStateAction<any>>;
 }
 
-export function OwnerTeamCreateEmploymentTerms({ formData, setFormData }: OwnerTeamCreateEmploymentTermsProps) {
+export function OwnerStaffDirectoryCreateEmploymentTerms({ formData, setFormData }: OwnerStaffDirectoryCreateEmploymentTermsProps) {
   return (
     <div className="bg-card border border-border rounded-lg overflow-hidden">
       <div className="p-4 border-b border-border bg-[rgba(99,102,241,0.02)]">

@@ -1,7 +1,7 @@
 // @ts-nocheck
 'use client';
 
-// RESPONSIBILITY: Renders the OwnerTeamCreateMain component. Receives data via props/hooks.
+// RESPONSIBILITY: Renders the OwnerStaffDirectoryCreateMain component. Receives data via props/hooks.
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -14,17 +14,18 @@ import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/O
 
 import { ArrowLeft, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
+import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 
-import { OwnerTeamCreateSuccess } from '@/app/frontend_owner/owner_team/owner_create/OwnerTeamCreate_components/OwnerTeamCreateSuccess';
-import { OwnerTeamCreatePersonalDetails } from '@/app/frontend_owner/owner_team/owner_create/OwnerTeamCreate_components/OwnerTeamCreatePersonalDetails';
-import { OwnerTeamCreatePropertyAssignment } from '@/app/frontend_owner/owner_team/owner_create/OwnerTeamCreate_components/OwnerTeamCreatePropertyAssignment';
-import { OwnerTeamCreateCredentials } from '@/app/frontend_owner/owner_team/owner_create/OwnerTeamCreate_components/OwnerTeamCreateCredentials';
-import { OwnerTeamCreateEmploymentTerms } from '@/app/frontend_owner/owner_team/owner_create/OwnerTeamCreate_components/OwnerTeamCreateEmploymentTerms';
-import { OwnerTeamCreateManagerPermissions } from '@/app/frontend_owner/owner_team/owner_create/OwnerTeamCreate_components/OwnerTeamCreateManagerPermissions';
+import { OwnerStaffDirectoryCreateSuccess } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryCreateSuccess';
+import { OwnerStaffDirectoryCreatePersonalDetails } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryCreatePersonalDetails';
+import { OwnerStaffDirectoryCreatePropertyAssignment } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryCreatePropertyAssignment';
+import { OwnerStaffDirectoryCreateCredentials } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryCreateCredentials';
+import { OwnerStaffDirectoryCreateEmploymentTerms } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryCreateEmploymentTerms';
+import { OwnerStaffDirectoryCreateManagerPermissions } from '@/app/frontend_owner/owner_staff/staff_directory/components/OwnerStaffDirectoryCreateManagerPermissions';
 
 import type { StaffRoleType } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
 
-export function OwnerTeamCreateMain() {
+export function OwnerStaffDirectoryCreateMain() {
   const router = useRouter();
   const user = typeof window !== 'undefined' ? getSession() : null;
   const { properties } = useOwnerPropertyContext();
@@ -103,13 +104,13 @@ export function OwnerTeamCreateMain() {
   };
 
   if (successData) {
-    return <OwnerTeamCreateSuccess successData={successData} />;
+    return <OwnerStaffDirectoryCreateSuccess successData={successData} />;
   }
 
   return (
     <div className="w-full space-y-6 pb-20">
       <div className="flex items-center gap-4 mb-2">
-        <Link href="/frontend_owner/owner_team" className="p-2 hover:bg-card rounded-full motion-safe:transition-colors text-secondary hover:text-primary">
+        <Link href={OWNER_STAFF_DIRECTORY_ROUTES.team} className="p-2 hover:bg-card rounded-full motion-safe:transition-colors text-secondary hover:text-primary">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
@@ -126,15 +127,15 @@ export function OwnerTeamCreateMain() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <OwnerTeamCreatePersonalDetails formData={formData} setFormData={setFormData} />
-        <OwnerTeamCreatePropertyAssignment properties={properties} formData={formData} handlePropertyToggle={handlePropertyToggle} />
-        <OwnerTeamCreateCredentials formData={formData} setFormData={setFormData} />
-        <OwnerTeamCreateEmploymentTerms formData={formData} setFormData={setFormData} />
-        <OwnerTeamCreateManagerPermissions formData={formData} handlePermissionToggle={handlePermissionToggle} />
+        <OwnerStaffDirectoryCreatePersonalDetails formData={formData} setFormData={setFormData} />
+        <OwnerStaffDirectoryCreatePropertyAssignment properties={properties} formData={formData} handlePropertyToggle={handlePropertyToggle} />
+        <OwnerStaffDirectoryCreateCredentials formData={formData} setFormData={setFormData} />
+        <OwnerStaffDirectoryCreateEmploymentTerms formData={formData} setFormData={setFormData} />
+        <OwnerStaffDirectoryCreateManagerPermissions formData={formData} handlePermissionToggle={handlePermissionToggle} />
 
         <div className="pt-4 flex justify-end gap-4">
           <Link 
-            href="/frontend_owner/owner_team"
+            href={OWNER_STAFF_DIRECTORY_ROUTES.team}
             className="px-6 py-2.5 text-sm font-medium text-secondary hover:text-primary motion-safe:transition-colors"
           >
             Cancel

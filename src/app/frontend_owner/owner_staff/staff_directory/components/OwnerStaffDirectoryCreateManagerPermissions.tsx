@@ -1,12 +1,12 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerTeamCreateManagerPermissions component. Receives data via props/hooks.
+// RESPONSIBILITY: Renders the OwnerStaffDirectoryCreateManagerPermissions component. Receives data via props/hooks.
 
-export interface OwnerTeamCreateManagerPermissionsProps {
+export interface OwnerStaffDirectoryCreateManagerPermissionsProps {
   formData: any;
   handlePermissionToggle: (key: unknown) => void;
 }
 
-export function OwnerTeamCreateManagerPermissions({ formData, handlePermissionToggle }: OwnerTeamCreateManagerPermissionsProps) {
+export function OwnerStaffDirectoryCreateManagerPermissions({ formData, handlePermissionToggle }: OwnerStaffDirectoryCreateManagerPermissionsProps) {
   if ((formData as any).roleType !== 'manager') return null;
 
   return (

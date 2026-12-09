@@ -1,16 +1,16 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerTeamCreatePersonalDetails component. Receives data via props/hooks.
+// RESPONSIBILITY: Renders the OwnerStaffDirectoryCreatePersonalDetails component. Receives data via props/hooks.
 
 import { UserPlus } from 'lucide-react';
 
 import type { StaffRoleType } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
 
-export interface OwnerTeamCreatePersonalDetailsProps {
+export interface OwnerStaffDirectoryCreatePersonalDetailsProps {
   formData: any;
   setFormData: React.Dispatch<React.SetStateAction<any>>;
 }
 
-export function OwnerTeamCreatePersonalDetails({ formData, setFormData }: OwnerTeamCreatePersonalDetailsProps) {
+export function OwnerStaffDirectoryCreatePersonalDetails({ formData, setFormData }: OwnerStaffDirectoryCreatePersonalDetailsProps) {
   return (
     <div className="bg-card border border-border rounded-lg overflow-hidden">
       <div className="p-4 border-b border-border bg-[rgba(99,102,241,0.02)] flex items-center gap-2">

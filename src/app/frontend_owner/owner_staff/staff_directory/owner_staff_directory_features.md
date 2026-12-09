@@ -1,6 +1,6 @@
 # Staff directory — Feature migration record
 
-Status: PARTIAL / NOT_VERIFIED — RBG-S07A, RBG-S07B and RBG-S07C.
+Status: PARTIAL / NOT_VERIFIED — RBG-S07A, RBG-S07B, RBG-S07C and RBG-S07D.
 
 ## RBG Closure Ledger
 | Finding | Bounded resolution |
@@ -95,3 +95,28 @@ Baseline: `f74c3593a2c64ea9951e3b27253b2d2394bcb42f`. Planned workload 17 change
 - Canonical `[id]/` remains route-entry-only. No new submodule, empty scaffold, sidebar entry or profile-link activation. Domain layout introduces the staff navigation wrapper; visual parity is not browser-verified.
 - GitHub combined status at the original baseline and partial checkpoint reported Vercel failure; no push workflow run was returned. Full install/build/lint/typecheck, Vitest, runtime, standalone portability, backend authorization and 22-section document completion remain NOT_VERIFIED. The repository checkout is unavailable (GitHub DNS/network restriction), as are the installed Next.js guides required by AGENTS.md. No Next.js route or React code rewritten in this follow-up.
 - Existing unscoped lookup and client session trust remain P0 risks; do not treat the route contract or mocks as authorization. No production access approval; retain PARTIAL / NOT_VERIFIED.
+
+## RBG-S07D — Staff Creation Wizard (structural checkpoint)
+
+Baseline: `5898849312744c5ab18851b71efbb60fe299a766`. Status: PARTIAL / NOT_VERIFIED.
+
+### RBG Closure Ledger
+| Finding | Bounded resolution |
+|---|---|
+| F01 Create workflow outside owning Staff Directory | Move all seven existing React components into local `components/`, rename filenames, primary exports and prop interfaces with OwnerStaffDirectoryCreate prefix |
+| F02 Legacy PascalCase component folder | Delete seven original source paths; no new component facade or duplicate business implementation |
+| F03 Create route not owned by canonical leaf | Add route-only `create/page.tsx`; existing `owner_team/owner_create/page.tsx` redirects with query values preserved |
+| F04 Literal back/cancel links | Three existing links now use typed Team view; role login handoff strings intentionally unchanged |
+| F05 Missing create URL contract | Extend existing ROUTES with `create`; empty API contract remains because no staff HTTP API is verified |
+| F06 Incomplete architecture evidence | Append bounded source-backed migration ledger; domain/host/forbidden/theme records and new persisted test specs deferred by the 18-path ceiling |
+
+### Physical file ledger
+Seven source additions + seven source removals (count both sides of every move), one new canonical route, one updated old route, one updated URL config, one updated leaf feature record = **18 distinct physical paths**, no separate create submodule. Sixteen business components in Staff Directory after migration (within the 5–20 target, not full autonomy certification). Existing [id] and create folders are route-entry-only. Existing legacy directory loading/error files remain; equivalent route boundary behavior and parent staff navigation wrapper are not browser-verified.
+
+### Source-preservation and verification sweep
+- This existing screen is a single form, not a multi-step state machine: personal details/role, property assignment, credentials, employment terms, manager permission checkboxes, then success display. Original initial values, native required/minimum constraints, property toggle and selection requirement, manager/cook role choices, permission toggles, submit/error/loading behavior, success credential display/copy and local service call are unchanged. No new account created or credential submitted during verification.
+- All seven candidate component sources reverse exactly to baseline text after undoing identifier/path changes and three intentional canonical Team back/cancel links. Existing import targets checked against full untruncated baseline tree plus the seven candidate paths. Component lines remain below 300. Original Team service, role guard, shared host context, Team card/link sources and S07A–S07C tests are unchanged.
+- Local Node 22.16.0 / TypeScript 5.8.3 checks: 11/11 isolated URL/redirect/syntax checks passed (canonical create, team, list, managers, cooks, encoded detail ID, empty HTTP contract, legacy empty/repeated/encoded/undefined query cases, canonical route transpile). Strict isolated config typecheck passed. Redirect function was exercised with a mock, not Next.js. The three verified candidate file blobs must match local Git hashes before commit.
+- Full branch-wide content reference closure is NOT_VERIFIED: existing intra-wizard references and old route entry are resolved; code search returned zero hits even for known existing names and cannot establish absence of other consumers. No compatibility facades added. Full repository checkout blocked by GitHub DNS resolution; installed Next.js AGENTS.md guides, full build, ESLint, full typecheck, Vitest and browser execution not available. No new persisted tests due path ceiling. Full docs, token compliance, standalone harness, role login handoff, route loading/error parity and server authorization remain NOT_VERIFIED.
+- Existing real source route `/frontend_owner/owner_team/owner_create` is preserved by redirect. Canonical `/frontend_owner/owner_staff/staff_directory/create` uses the same parent OwnerRequireOwner client guard; no new sidebar, no activation of currently unresolved `/owner/team/create` or detail aliases. The static segment create is reserved; existing service-generated user IDs use usr_ prefix.
+- P0 inherited security: localStorage/demo session, plaintext credential field/display/clipboard, browser-store persistence, fallback temporary password, lack of verified server authorization/tenant isolation, and nontransactional account/profile/audit writes. Manager permission state persists when switching to cook; backend enforcement and first-login behavior not verified. Structural migration only; not an access-control or credential-security repair, and not production approval.
