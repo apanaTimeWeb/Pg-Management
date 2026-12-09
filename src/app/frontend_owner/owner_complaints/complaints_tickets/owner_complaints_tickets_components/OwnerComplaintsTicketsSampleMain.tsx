@@ -1,7 +1,7 @@
 'use client';
 
 import { Plus, Wrench } from 'lucide-react';
-import type { OwnerComplaintsTicketsView } from '@/app/frontend_owner/owner_complaints/complaints_tickets/types/owner_complaints_tickets.types';
+import type { OwnerComplaintsTicketsView } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_types/OwnerComplaintsTicketsTypes';
 import { useOwnerComplaintsTicketsSample } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_hooks/useOwnerComplaintsTicketsSample';
 import { OwnerComplaintsTicketsSampleTable } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsSampleTable';
 import { OwnerComplaintsTicketsSampleModal } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsSampleModal';

@@ -3,8 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 import { getSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
-import { CATEGORY_LABELS } from '@/app/frontend_owner/owner_complaints/complaints_tickets/constants/owner_complaints_tickets_oversight.constants';
-import type { OwnerComplaintsTicketsOversightRecord, OwnerComplaintsTicketsOversightStudent, OwnerComplaintsTicketsOversightNextStatus } from '@/app/frontend_owner/owner_complaints/complaints_tickets/types/owner_complaints_tickets.types';
+import { CATEGORY_LABELS } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_constants/OwnerComplaintsTicketsOversightConstants';
+import type { OwnerComplaintsTicketsOversightRecord, OwnerComplaintsTicketsOversightStudent, OwnerComplaintsTicketsOversightNextStatus } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_types/OwnerComplaintsTicketsTypes';
 
 /** Existing local Oversight orchestration; storage and status semantics unchanged. */
 export function useOwnerComplaintsTicketsOversight() {

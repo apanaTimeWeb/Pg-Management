@@ -1,8 +1,8 @@
 'use client';
 
 import { Eye } from 'lucide-react';
-import { PRIORITY_CONFIG, STATUS_CONFIG, CATEGORY_LABELS } from '@/app/frontend_owner/owner_complaints/complaints_tickets/constants/owner_complaints_tickets_oversight.constants';
-import type { OwnerComplaintsTicketsOversightRecord, OwnerComplaintsTicketsOversightNextStatus } from '@/app/frontend_owner/owner_complaints/complaints_tickets/types/owner_complaints_tickets.types';
+import { PRIORITY_CONFIG, STATUS_CONFIG, CATEGORY_LABELS } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_constants/OwnerComplaintsTicketsOversightConstants';
+import type { OwnerComplaintsTicketsOversightRecord, OwnerComplaintsTicketsOversightNextStatus } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_types/OwnerComplaintsTicketsTypes';
 
 export function OwnerComplaintsTicketsOversightTable({ filtered, getStudentName, setSelectedComplaint, updateStatus }: {
   filtered: OwnerComplaintsTicketsOversightRecord[];

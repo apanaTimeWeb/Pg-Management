@@ -1,4 +1,4 @@
-import type { OwnerComplaintsTicketsSampleRow } from '@/app/frontend_owner/owner_complaints/complaints_tickets/types/owner_complaints_tickets.types';
+import type { OwnerComplaintsTicketsSampleRow } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_types/OwnerComplaintsTicketsTypes';
 
 /** Relocated existing demonstration rows, not a server response. */
 export function createOwnerComplaintsTicketsSamples(): OwnerComplaintsTicketsSampleRow[] {

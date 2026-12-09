@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { BarChart3, Zap } from 'lucide-react';
 import type { ApexOptions } from 'apexcharts';
-import type { OwnerComplaintsTicketsOversightMetrics, OwnerComplaintsTicketsOversightCategory } from '@/app/frontend_owner/owner_complaints/complaints_tickets/types/owner_complaints_tickets.types';
+import type { OwnerComplaintsTicketsOversightMetrics, OwnerComplaintsTicketsOversightCategory } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_types/OwnerComplaintsTicketsTypes';
 
 const ReactApexChart = dynamic(() => import('react-apexcharts'), { ssr: false });
 

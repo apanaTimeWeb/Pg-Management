@@ -1,7 +1,7 @@
 'use client';
 
 import { Search, Eye, Edit3, User, MapPin } from 'lucide-react';
-import type { OwnerComplaintsTicketsSampleRow } from '@/app/frontend_owner/owner_complaints/complaints_tickets/types/owner_complaints_tickets.types';
+import type { OwnerComplaintsTicketsSampleRow } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_types/OwnerComplaintsTicketsTypes';
 
 export function OwnerComplaintsTicketsSampleTable({ filteredTickets, searchTerm, setSearchTerm }: {
   filteredTickets: OwnerComplaintsTicketsSampleRow[];

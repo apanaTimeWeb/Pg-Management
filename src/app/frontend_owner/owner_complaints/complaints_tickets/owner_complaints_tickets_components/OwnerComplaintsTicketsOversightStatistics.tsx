@@ -1,5 +1,5 @@
 import { MessageSquare, CheckCircle2, Clock, AlertTriangle, TrendingUp } from 'lucide-react';
-import type { OwnerComplaintsTicketsOversightMetrics } from '@/app/frontend_owner/owner_complaints/complaints_tickets/types/owner_complaints_tickets.types';
+import type { OwnerComplaintsTicketsOversightMetrics } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_types/OwnerComplaintsTicketsTypes';
 
 export function OwnerComplaintsTicketsOversightStatistics({ total, resolved, pending, inProgress, resolutionRate }: OwnerComplaintsTicketsOversightMetrics) {
   return (
