@@ -68,12 +68,12 @@ export function OwnerStaffDirectoryTeamMain() {
     <div className="space-y-6 pb-20">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-[22px] font-bold text-primary">Team Directory</h1>
+          <h1 className="text-[22px] font-bold text-text-primary">Team Directory</h1>
           <p className="text-sm text-secondary">Manage your PG managers and cooks.</p>
         </div>
         <Link 
           href={OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamCreate}
-          className="bg-primary text-white px-4 py-2 rounded-md font-medium hover:bg-primary-hover motion-safe:transition-colors flex items-center gap-2 text-sm shadow-md justify-center"
+          className="bg-primary-subtle border border-primary text-text-primary px-4 py-2 rounded-md font-medium hover:bg-overlay motion-safe:transition-colors flex items-center gap-2 text-sm shadow-md justify-center"
         >
           <UserPlus className="w-4 h-4" />
           <span>Add Team Member</span>
@@ -83,17 +83,17 @@ export function OwnerStaffDirectoryTeamMain() {
       <OwnerStaffDirectoryTeamFilters searchQuery={searchQuery} setSearchQuery={setSearchQuery} selectedPropertyId={propertyFilter} setSelectedPropertyId={setSelectedPropertyId} properties={ownedProperties} roleFilter={roleFilter} setRoleFilter={setRoleFilter} />
 
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1,2,3].map(i => <div key={`fallback-${i}`} className="h-48 bg-card border border-border rounded-lg motion-safe:animate-pulse"></div>)}
+        <div role="status" aria-label="Loading team members" aria-busy="true" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[1,2,3].map(i => <div key={`fallback-${i}`} aria-hidden="true" className="h-48 bg-skeleton-base border border-border rounded-lg motion-safe:animate-pulse"></div>)}
         </div>
       ) : filteredTeam.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 bg-card border border-border rounded-lg text-center">
-          <UserPlus className="w-12 h-12 text-secondary opacity-50 mb-4" />
-          <h3 className="text-lg font-semibold text-primary mb-1">No Team Members Found</h3>
+          <UserPlus className="w-12 h-12 text-secondary mb-4" />
+          <h3 role="status" className="text-lg font-semibold text-text-primary mb-1">No Team Members Found</h3>
           <p className="text-secondary text-sm max-w-sm mb-6">
             You don't have any staff matching these filters. Add a manager or staff member to get started.
           </p>
-          <Link href={OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamCreate} className="text-primary text-sm font-medium hover:underline">
+          <Link href={OWNER_STAFF_DIRECTORY_ROUTES.legacyTeamCreate} className="text-text-primary text-sm font-medium hover:underline">
             + Create Profile
           </Link>
         </div>

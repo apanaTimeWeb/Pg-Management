@@ -17,22 +17,22 @@ type Props = {
 export function OwnerStaffDirectoryTeamFilters({ searchQuery, setSearchQuery, selectedPropertyId, setSelectedPropertyId, properties, roleFilter, setRoleFilter }: Props) {
   return (
       <div className="flex flex-col md:flex-row gap-4 bg-card p-4 border border-border rounded-md">
-        <div className="flex-1 relative">
+        <div className="flex-1 min-w-0 relative">
           <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
           <input 
             type="text" 
-            placeholder="Search by name or phone..." 
+            aria-label="Search team by name or phone" placeholder="Search by name or phone..." 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-input border border-border rounded-md text-sm focus:outline-none focus:border-primary text-primary motion-safe:transition-colors"
+            className="w-full pl-9 pr-4 py-2 bg-input border border-border rounded-md text-sm focus-visible:outline-2 focus-visible:outline-border-focus focus:border-border-focus text-text-primary motion-safe:transition-colors"
           />
         </div>
         
-        <div className="flex gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
           <select
-            value={selectedPropertyId}
+            aria-label="Filter by property" value={selectedPropertyId}
             onChange={(e) => setSelectedPropertyId(e.target.value)}
-            className="bg-input border border-border rounded-md px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
+            className="w-full min-w-0 bg-input border border-border rounded-md px-3 py-2 text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-border-focus focus:border-border-focus"
           >
             <option value="all">All Properties</option>
             {properties.map(p => (
@@ -41,9 +41,9 @@ export function OwnerStaffDirectoryTeamFilters({ searchQuery, setSearchQuery, se
           </select>
           
           <select 
-            value={roleFilter}
+            aria-label="Filter by staff role" value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value as StaffRoleType | 'all')}
-            className="bg-input border border-border rounded-md px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
+            className="w-full min-w-0 bg-input border border-border rounded-md px-3 py-2 text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-border-focus focus:border-border-focus"
           >
             <option value="all">All Roles</option>
             <option value="manager">Managers</option>

@@ -38,8 +38,8 @@ export function OwnerStaffDirectoryDetailsMain() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full motion-safe:animate-spin"></div>
+      <div role="status" aria-label="Loading staff profile" aria-busy="true" className="flex items-center justify-center min-h-[400px]">
+        <div aria-hidden="true" className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full motion-safe:animate-spin"></div>
       </div>
     );
   }
@@ -50,9 +50,9 @@ export function OwnerStaffDirectoryDetailsMain() {
         <div className="w-16 h-16 bg-danger-bg text-danger rounded-full flex items-center justify-center mb-4">
           <User className="w-8 h-8" />
         </div>
-        <h2 className="text-xl font-bold text-primary mb-2">Profile Not Found</h2>
+        <h2 role="status" className="text-xl font-bold text-text-primary mb-2">Profile Not Found</h2>
         <p className="text-secondary mb-6">This team member might have been removed.</p>
-        <button onClick={() => router.push(OWNER_STAFF_DIRECTORY_ROUTES.team)} className="bg-primary text-white px-5 py-2 rounded-md font-medium">
+        <button onClick={() => router.push(OWNER_STAFF_DIRECTORY_ROUTES.team)} className="bg-primary-subtle border border-primary text-text-primary px-5 py-2 rounded-md font-medium">
           Back to Team
         </button>
       </div>
@@ -62,16 +62,16 @@ export function OwnerStaffDirectoryDetailsMain() {
   const assignedProps = properties.filter(p => p.ownerId === ownerId && !p.isDeleted && member.user.assignedPropertyIds?.includes(p.id));
 
   return (
-    <div className="w-full pb-20 space-y-6 animate-in fade-in motion-safe:duration-300 motion-safe:ease-in-out">
+    <div className="w-full pb-20 space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300 motion-safe:ease-in-out">
       
       {/* Breadcrumb & Navigation */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap gap-2 items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link href={OWNER_STAFF_DIRECTORY_ROUTES.team} className="p-2 border border-border rounded-full hover:bg-card motion-safe:transition-colors text-secondary hover:text-primary">
+          <Link aria-label="Back to Team Directory" href={OWNER_STAFF_DIRECTORY_ROUTES.team} className="p-2 border border-border rounded-full hover:bg-card motion-safe:transition-colors text-secondary hover:text-text-primary">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-[22px] font-bold text-primary leading-tight">Staff Profile</h1>
+            <h1 className="text-[22px] font-bold text-text-primary leading-tight">Staff Profile</h1>
             <p className="text-[12px] font-medium text-secondary uppercase tracking-wider">Dashboard / Staff & Users / Profile</p>
           </div>
         </div>
