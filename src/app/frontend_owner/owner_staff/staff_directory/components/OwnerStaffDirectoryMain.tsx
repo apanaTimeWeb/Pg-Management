@@ -11,12 +11,14 @@ const MOCK_STAFF = [
   { id: 'EMP-202', name: 'Bheem Kumar', role: 'Cook', phone: '+91 8877665544', property: 'PG Lanka Branch', salary: 15000, status: 'On Leave' },
 ];
 
-export default function AllStaffPage() {
+export default function OwnerStaffDirectoryMain({ view }: { view: 'all' | 'managers' | 'cooks' }) {
   const [staffList, setStaffList] = useState(MOCK_STAFF);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const filteredStaff = staffList.filter(staff => {
+    if (view === 'managers' && staff.role !== 'Property Manager') return false;
+    if (view === 'cooks' && !staff.role.includes('Cook')) return false;
     if (searchTerm && !staff.name.toLowerCase().includes(searchTerm.toLowerCase()) && !staff.id.toLowerCase().includes(searchTerm.toLowerCase())) return false;
     return true;
   });
@@ -25,12 +27,12 @@ export default function AllStaffPage() {
     <div className="w-full space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><UserCog className="w-6 h-6 text-[#F5A623]"/> Staff: All Staff</h1>
+          <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><UserCog className="w-6 h-6 text-[#F5A623]"/> Staff: {{ all: 'All Staff', managers: 'Managers', cooks: 'Cooks' }[view]}</h1>
           <p className="text-[var(--text-disabled)] text-sm mt-1">Manage employee records and roles.</p>
         </div>
         <div className="flex items-center gap-3">
           <button onClick={() => setIsModalOpen(true)} className="flex items-center gap-2 bg-[#1A3A5C] hover:bg-[#122a42] text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors">
-            <Plus className="w-4 h-4" /> Add Employee
+            <Plus className="w-4 h-4" /> Add {view === 'all' ? 'Employee' : view === 'managers' ? 'Manager' : 'Cook'}
           </button>
         </div>
       </div>
@@ -40,25 +42,27 @@ export default function AllStaffPage() {
           <div className="bg-card rounded-2xl shadow-xl w-full max-w-sm overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="p-5 border-b border-border/50 flex items-center justify-between bg-[#1A3A5C] text-white">
               <h2 className="text-xl font-bold flex items-center gap-2">
-                <Plus className="w-5 h-5 text-green-500" /> New Employee
+                <Plus className="w-5 h-5 text-green-500" /> New {view === 'all' ? 'Employee' : view === 'managers' ? 'Manager' : 'Cook'}
               </h2>
               <button onClick={() => setIsModalOpen(false)} className="p-1.5 hover:bg-white/10 rounded-lg transition-colors">X</button>
             </div>
             <div className="p-6 space-y-4 bg-page/50">
               <div>
                 <label className="block text-xs font-bold text-secondary uppercase mb-2">Name</label>
-                <input type="text" placeholder="e.g. Shyam Lal" className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
+                <input type="text" placeholder={view === 'cooks' ? 'e.g. Chhotu' : 'e.g. Shyam Lal'} className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
               </div>
+              {view === 'all' && (
               <div>
                 <label className="block text-xs font-bold text-secondary uppercase mb-2">Role</label>
                 <input type="text" placeholder="e.g. Property Manager" className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
               </div>
+              )}
             </div>
             <div className="p-5 border-t border-border/50 bg-card flex justify-end gap-3">
               <button onClick={() => setIsModalOpen(false)} className="px-5 py-2 bg-[var(--bg-overlay)] text-secondary rounded-xl font-bold hover:bg-gray-200 transition-colors">Cancel</button>
               <button onClick={() => { 
                 setStaffList([{
-                  id: `EMP-${Math.floor(Math.random() * 1000)}`, name: 'New Employee', role: 'Property Manager', phone: '+91 0000000000', property: 'PG Branch', salary: 20000, status: 'Active'
+                  id: `EMP-${Math.floor(Math.random() * 1000)}`, name: view === 'all' ? 'New Employee' : view === 'managers' ? 'New Manager' : 'New Cook', role: view === 'cooks' ? 'Cook' : 'Property Manager', phone: '+91 0000000000', property: 'PG Branch', salary: view === 'cooks' ? 15000 : 20000, status: 'Active'
                 }, ...staffList]);
                 setIsModalOpen(false); 
               }} className="px-5 py-2 bg-[#1A3A5C] text-white rounded-xl font-bold">Save</button>

@@ -48,6 +48,8 @@ import { OWNER_VENDORS_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_vendo
 
 import { OWNER_ACCOUNTING_TAX_ROUTES } from '@/app/frontend_owner/owner_accounting/accounting_tax/config/owner_accounting_tax.url_config';
 
+import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
@@ -96,9 +98,9 @@ const NAV_ITEMS = [
   ]},
   { key: 'vendors', label: 'Vendors', href: OWNER_VENDORS_DIRECTORY_ROUTES.page, icon: Calculator },
   { key: 'staff', label: 'Staff', icon: UserCog, subItems: [
-      { label: 'All Staff', href: '/frontend_owner/staff/all' },
-      { label: 'Managers', href: '/frontend_owner/staff/managers' },
-      { label: 'Cooks', href: '/frontend_owner/staff/cooks' },
+      { label: 'All Staff', href: OWNER_STAFF_DIRECTORY_ROUTES.all },
+      { label: 'Managers', href: OWNER_STAFF_DIRECTORY_ROUTES.managers },
+      { label: 'Cooks', href: OWNER_STAFF_DIRECTORY_ROUTES.cooks },
   ]},
   { key: 'mess_food', label: 'Mess / Food', href: '/frontend_owner/mess_food', icon: UtensilsCrossed },
   { key: 'attendance', label: 'Attendance', href: OWNER_ATTENDANCE_RECORDS_ROUTES.students, icon: CalendarCheck },
