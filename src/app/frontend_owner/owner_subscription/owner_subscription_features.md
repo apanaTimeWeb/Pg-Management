@@ -1,23 +1,13 @@
 # Owner Subscription — Domain Map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
+Status: PARTIAL — RBG-S06I structural checkpoint.
 
 ## Ownership
+Owner subscription plans and entitlement lifecycle, distinct from student billing and ledger accounting. Existing plan and subscription collections and upgrade operation establish source-level ownership; backend contract and verified payment confirmation are missing.
 
-Subscription. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
+## Candidate capability
+- `subscription_plans/`: original main relocated, read-only overview/quota meters and plan catalogue extracted into local components; original checkout blob preserved without any new payment behavior. Existing plan data, selection callback and service dependencies retained.
+- Existing /frontend_owner/owner_subscription route redirects to canonical leaf. Old component import adapters and root loading/error/config retained pending consumer closure. /owner/subscription is declared in legacy configuration but no matching route or redirect was found; activation deferred along with new sidebar exposure because checkout is not production safe.
+- P0: raw payment-card inputs and timer-based success allow local entitlement changes without verified settlement. No new collection, payment execution, service or expanded sidebar exposure. Production checkout must remain blocked until authoritative backend/provider contracts, authorization and security remediation are verified. Do not enter real payment details.
 
-## Existing sources
-
-- `owner_subscription`
-
-## Candidate autonomous capabilities
-
-- `subscription_plans`
-
-## Evidence and scope
-
-- Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
-- Existing behavior and unique features must be preserved; no feature eviction.
-- Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+Baseline: `2a9adbeebc0f7dfe776b7a41754ae36bf4d0541e`. Planned workload 17 changed paths. Full autonomous qualification, documentation, runtime and security closure pending.
