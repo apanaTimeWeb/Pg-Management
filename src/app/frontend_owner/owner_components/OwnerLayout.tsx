@@ -46,6 +46,8 @@ import { OWNER_ACCOUNTING_TRANSACTIONS_ROUTES } from '@/app/frontend_owner/owner
 
 import { OWNER_VENDORS_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_vendors/vendors_directory/config/owner_vendors_directory.url_config';
 
+import { OWNER_ACCOUNTING_TAX_ROUTES } from '@/app/frontend_owner/owner_accounting/accounting_tax/config/owner_accounting_tax.url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
@@ -90,6 +92,7 @@ const NAV_ITEMS = [
       { label: 'Income', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.income },
       { label: 'Expenses', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.expenses },
       { label: 'Financial Reports', href: OWNER_ACCOUNTING_TRANSACTIONS_ROUTES.reports },
+      { label: 'Tax & Compliance', href: OWNER_ACCOUNTING_TAX_ROUTES.page },
   ]},
   { key: 'vendors', label: 'Vendors', href: OWNER_VENDORS_DIRECTORY_ROUTES.page, icon: Calculator },
   { key: 'staff', label: 'Staff', icon: UserCog, subItems: [
