@@ -1,6 +1,6 @@
 # Owner Mess / Food — Domain Map
 
-**Migration status:** IN_PROGRESS — S11A Menu and S11B Meals structural migrations complete
+**Migration status:** IN_PROGRESS — S11A Menu, S11B Meals and S11C Meal Attendance structural migrations complete
 
 ## Ownership
 
@@ -48,3 +48,10 @@ Original planner route boundaries moved to food_menu; old unprefixed URL config 
 - Legacy `mess_food/meals` remains a query-preserving compatibility redirect. Existing mixed Mess/Food host has no independent prepared-meal tab/workflow; static Meals Planned KPI retained in the host pending final composition closure. All other mixed content, stored/sample Menu leaves, attendance, wastage, feedback and canonical kitchen inventory ownership unchanged.
 - Owner navigation remains the original mixed Mess/Food sidebar destination; canonical Meals view is not added to sidebar ahead of domain closure. No additional Meals Tracking implementation found in inspected Owner routing/service/dashboard/seed source scope; backend aggregate boundaries not verified.
 - S11B ledger: 10 physical paths (7 added, 3 modified). Source structure only; no runtime, build, backend, security or CI work. Meal Attendance migration follows in S11C.
+
+
+## S11C — Meal Attendance and opt-outs
+- Canonical leaf: `food_attendance`; original standalone empty view, mixed four-record meal attendance table/search/legend, static attendance/opt-out KPIs and opt-out panel relocated. Original mixed page mounts leaf exports at exact existing boundaries, including opt-out panel beside complaints in Feedback. No changes to Menu, Meals Planned/Food Complaints KPI, feedback complaint content, Wastage or canonical kitchen inventory composition.
+- Legacy `mess_food/attendance` remains query-preserving redirect to canonical standalone view. Populated tab remains distinct; no new route/tab or behavior invented. Original New Record/Edit Counts no-ops and uncontrolled non-filtering search retained. Static 82%, 12 and opt-out examples are not recomputed from table data.
+- General Owner Attendance source and STAFF_ATTENDANCE service untouched; meal attendance has no consumed API or persistence. Local typed sample records and meal keys; no hooks/sibling business imports. Source evidence only, not verified backend aggregate.
+- S11C ledger: 18 physical paths (14 added, 4 modified). No runtime, build, backend, security or CI work. Food Wastage migration follows in S11D.

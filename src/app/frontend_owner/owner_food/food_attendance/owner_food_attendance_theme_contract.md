@@ -1,0 +1,2 @@
+# Owner Food Attendance — Theme Contract
+Original standalone JSX, mixed search/legend, table, status colors, opted-out highlight, opt-out warning/examples and overview card classes retained. KPI fragment preserves direct grid children. Existing raw colors (#F5A623, #1A3A5C, #122a42), palette/opacity classes and var(--text-disabled) are documented legacy styling exceptions. No redesign, global token changes, visual or accessibility qualification.

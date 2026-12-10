@@ -57,3 +57,7 @@ Existing Mess/Food sidebar continues to point to /frontend_owner/mess_food (orig
 
 ## S11B — Meals route contract
 Standalone `/frontend_owner/mess_food/meals` is a query-preserving redirect to OWNER_FOOD_MEALS_ROUTES.page (`/frontend_owner/owner_food/food_meals`). Existing Mess/Food sidebar destination and mixed default Menu remain unchanged; no sidebar item or tab invented. Canonical domain navigation reconciliation deferred to Food final closure.
+
+
+## S11C — Meal Attendance route and composition
+Standalone `/frontend_owner/mess_food/attendance` is a query-preserving redirect to OWNER_FOOD_ATTENDANCE_ROUTES.page (`/frontend_owner/owner_food/food_attendance`). Mixed Mess/Food sidebar, default Menu and original Meal Attendance/Feedback tab selectors unchanged; populated attendance panel, opt-out panel and two overview cards now mount canonical food_attendance exports. General Owner Attendance routes/sidebar unaffected. Final domain navigation reconciliation deferred to Food closure.
