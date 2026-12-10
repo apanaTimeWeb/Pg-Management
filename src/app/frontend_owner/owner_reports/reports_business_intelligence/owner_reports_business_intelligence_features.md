@@ -11,3 +11,6 @@ Status: STRUCTURAL_MIGRATION_COMPLETE — RBG-S14B1–S14B2 (BI leaf source scop
 
 ## S14B2 — Leaf closure
 Tab configuration is feature-local; the BI dashboard, forecasts and growth panel are separately owned. Existing chart and data/metric utilities unchanged. JSON export utility retains original property order, date reads, MIME type, filename and click; no CSV option or actual predictive model added. Canonical BI URL config holds the unchanged route and empty API map; domain root/layout imports updated. Legacy adapter remains until consumer closure. Existing error retry behavior unchanged; added nonvisual test IDs. Targeted source inspection only, no runtime/build/backend/security/CI or full rulebook qualification.
+
+## S14C — Domain navigation and ownership reconciliation
+Domain root and registered role alias target the existing BI route; root forwards query values without adding tab/filter behavior. Domain layout retains both links; sidebar/Dashboard still target Analytics and sidebar now highlights BI as part of Reports. Legacy OwnerReportsMain remains a compatibility-only adapter; OwnerReports.ts remains unchanged because its consumer absence is not established and its storage semantics differ from BI. Targeted source inspection only. No BI executable files changed; no new export format, metrics, storage keys, chart series, API or business contract.

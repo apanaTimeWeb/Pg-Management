@@ -1,6 +1,6 @@
 # Owner Reports — Domain Map
 
-**Status:** PARTIAL — structural relocation; verification pending.
+**Status:** STRUCTURAL_MIGRATION_COMPLETE_WITH_COMPATIBILITY_RETAINED — S14A–S14C (Owner source scope).
 
 ## Existing sources
 - `reports/page.tsx`
@@ -12,7 +12,7 @@
 - `reports_business_intelligence/` — `/frontend_owner/owner_reports/reports_business_intelligence`
 
 ## Migration notes
-Distinct existing routes and report presentations are retained as separate autonomous candidates; old domain root continues to target the former BI view. Sidebar targets analytics. Existing financial report ownership review remains open. Legacy url_config.ts and compatibility component kept pending branch-wide import verification.
+Distinct existing report leaves retain independent ownership. Pure domain root/layout/config compose navigation only; root defaults to BI and sidebar/Dashboard target Analytics. Accounting and Finance remain independent. Legacy URL export and component adapter are compatibility-only; independent shared storage service remains in place because exhaustive consumer absence is not verified.
 
 Source baseline: `5a64b49236ec97f2a83e36fd9d1061f28cb9da13`. Full architecture and runtime closure NOT_VERIFIED.
 
@@ -27,3 +27,10 @@ Existing storage-backed BI separated into Main, header, KPIs, tabs, five view pa
 
 ## RBG-S14B2 — BI leaf closure
 Local JSON export utility, tab constants, forecast/growth components, prefixed contracts and canonical URL config. Domain layout and root continue to target original Analytics/BI destinations. Existing reportsApi.getOwnerReport is not imported by BI; inspected target-branch Dashboard/Finance/Accounting sources use separate data sources. Default-branch search yielded no results, so no branch-wide consumer closure is claimed and service stays unchanged. Legacy adapter remains for final domain closure. 18 physical paths (6 added, 10 modified, 2 deleted). No runtime/build/backend/security/CI or full qualification.
+
+## RBG-S14C — Domain structural closure
+Baseline: fad86764a412e9280e074c8d8825e589a58951a2. Pure domain route config/navigation constants, two original links and query-preserving BI default. Sidebar and Dashboard consume domain config; sidebar active for both leaves. Existing /frontend_owner/reports redirect unchanged in meaning; /owner/reports was registered in two URL exports but had no route/redirect in inspected tree/config, now explicitly redirects to BI based on existing domain default. Legacy URL export retains the original string through the new authoritative config. No changes to business leaf executable files, Accounting or Finance.
+
+Consumer evidence: pinned tree path inventory plus target-branch inspection of 12 Dashboard, Finance, Accounting and report sources found no imports/usages of reportsApi/getOwnerReport, OwnerReportsMain, OWNER_REPORTS_URL or OWNER_URLS.REPORTS in those files. Dashboard uses dashboardApi; Finance uses financeApi; BI reads its own storage. Default-branch code search returned no matches for these symbols but main is not the target branch. Direct git clone/ls-remote unavailable due to DNS; exhaustive target-branch content scan not performed. OwnerReports.ts remains byte-identical under owner_lib/owner_api: its owner/property scope and lowercase occupied/paid predicates differ from BI. Retain compatibility component (wrapper only) and URL export until actual branch-wide consumer absence verified; no duplicate business code. Do not infer unused service or change its contract.
+
+Ledger: 16 physical paths (2 added, 14 modified, 0 deleted). Domain and leaf structural documentation reconciled. Structural phase closed with explicitly retained compatibility boundaries, not a claim of complete legacy removal, five-gate qualification, theme qualification, API/MSW, runtime/build/backend/security/CI or delivery freeze.

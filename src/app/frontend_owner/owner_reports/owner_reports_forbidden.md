@@ -1,6 +1,3 @@
-# owner_reports — Domain boundaries
+# Owner Reports — Domain boundaries
 
-- Preserve every existing action, field, filter, tab and report; no feature eviction.
-- No sibling business imports or invented backend contracts.
-- Legacy browser mocks, alerts and nonsemantic classes remain open findings, not approved implementation patterns.
-- Do not declare final compliance until the five-gate, contract, test and delivery checks are verified.
+Domain root, layout, route config and navigation constants own routing only. Keep sample Analytics and storage-backed BI independent. Preserve original tab behavior, metric formulas, chart options, placeholders, heuristic forecasts and JSON download. Do not merge Accounting transaction reports or Finance workflows with general Reports. Do not normalize status cases or change storage scope. The existing reportsApi service and compatibility component/URL export remain until verified consumer absence; do not delete or relocate speculatively. Preserve existing routes, query values and sidebar destination; no new metrics, API, export format or backend contract. Source-only structural closure; no runtime/backend/security/CI or full delivery qualification.

@@ -85,3 +85,7 @@ Documents sidebar retains its label, icon and order and now consumes OWNER_DOCUM
 
 ## S14A2 — Reports Analytics route contract
 Existing Reports & Analytics sidebar still points to the sample leaf. Dashboard Reports action now uses its identical canonical destination rather than the existing redirect. Next config keeps /frontend_owner/reports redirect and permanent:false via the leaf route constants. Domain layout keeps both existing links; BI root default and Accounting Financial Reports remain unchanged. Canonical Analytics config file renamed, no backend endpoints. Source-only, targeted consumer inspection.
+
+
+## S14C — Reports domain navigation closure
+Reports & Analytics sidebar and Dashboard Reports action retain the Analytics destination through OWNER_REPORTS_ROUTES.analytics. Sidebar now highlights both canonical leaf routes and the domain root. Domain layout preserves both link labels/order/classes; root defaults to BI and forwards repeated/unrelated queries. Existing /frontend_owner/reports redirect preserved; previously registered /owner/reports string now has explicit BI redirect, matching the domain default. OWNER_URLS.REPORTS targets canonical BI; historical OWNER_REPORTS_URL retains the legacy string via compatibility export. Accounting Financial Reports route unchanged. Targeted source inspection only; no runtime qualification.
