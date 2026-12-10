@@ -66,3 +66,7 @@ Canonical page delegates to exact OwnerComplaintsTicketsMain, retaining selected
 
 ### S11E1 — Food feedback source ownership
 Oversight already recognizes category `food`; original static Recent Food Complaints panel and Food Complaints KPI (2) now belong to complaints_tickets as distinct read-only sample presentation. Exact two original complaint texts, names, room labels and date labels remain; no IDs, status, filtering, merge with spg_complaints, CRUD or backend contract inferred. Existing ticket samples, Oversight and Maintenance Log unchanged. The mixed Food route composition host mounts these two exports at original positions, beside the independently owned attendance opt-out panel. No sibling leaf dependency within complaints_tickets.
+
+
+### S11E3 — Canonical Food overview integration
+The static Food Feedback panel and KPI are mounted by the canonical /frontend_owner/owner_food/overview route-only composition host; legacy mixed path redirects there. Feedback and opt-out panels remain side by side. Existing ticket/Oversight/Log views and complaint storage unchanged. No new business dependencies inside complaints_tickets.

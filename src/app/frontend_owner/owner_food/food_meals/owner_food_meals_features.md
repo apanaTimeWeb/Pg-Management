@@ -18,3 +18,7 @@ React JSX, Next routing, Lucide icons and inherited Owner shell/theme only. No c
 
 ## Verification scope
 Source structure and actual Git path count only. No runtime/build, backend integration, security, CI, standalone or visual qualification. Installed Next package guide unavailable through repository connector; existing project routing conventions followed. See _forbidden.md and _theme_contract.md.
+
+
+## S11E3 — Final domain integration
+Canonical standalone Meals Tracking and original redirect unchanged. Meals Planned KPI now belongs to food_menu (planning display), not prepared-meal tracking. Canonical overview has no separate Meals tab; domain layout links to standalone view. Source-only closure; runtime/backend qualification not performed.

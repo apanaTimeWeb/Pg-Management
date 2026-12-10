@@ -70,3 +70,7 @@ Inventory. Pure frontend domain container with four planned independent leaf rep
 - Four independent leaf source boundaries remain; no shared business state or endpoint contract inferred from identical samples. All five original inventory views and both kitchen presentations preserved at source level. Food menu/meals/attendance/wastage/feedback migration remains separate.
 - Source scope: actual Git tree path comparison; 18 selected Owner routing/host source files inspected for legacy references (not a repository-wide exhaustive scan). Old URLs remain intentionally only in compatibility route maps within this inspected scope. Installed Next.js package guide unavailable through repository connector; existing project Next route conventions followed. No runtime, build, backend integration, security, CI, theme or standalone verification.
 - S10E2 ledger: 15 physical paths (7 added, 8 modified); S10E1 and S10E2 each independently within 18. See _forbidden.md, _theme_contract.md and leaf feature maps. Structural phase closed in requested source scope.
+
+
+## S11E3 — Food overview host reconciliation
+The former mixed /frontend_owner/mess_food page is now a query-preserving redirect to /frontend_owner/owner_food/overview. The canonical Food overview route-only host mounts OwnerInventoryItemsKitchenInventoryPanel at the same original tab boundary. Standalone Kitchen Stock alias and canonical Inventory route unchanged. No Inventory business source or storage contract changes.

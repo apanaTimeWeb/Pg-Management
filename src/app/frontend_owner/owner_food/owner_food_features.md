@@ -1,17 +1,17 @@
 # Owner Mess / Food — Domain Map
 
-**Migration status:** IN_PROGRESS — S11A–S11D planned Food leaf migrations complete; domain closure pending
+**Migration status:** STRUCTURAL_MIGRATION_COMPLETE — S11A–S11E (Owner frontend source scope)
 
 ## Ownership
 
-Mess / Food. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
+Mess / Food. Pure frontend domain with four independent planned leaf repair boundaries; backend aggregate contracts remain unverified.
 
 ## Existing sources
 
 - `mess_food`
 - `owner_food`
 
-## Candidate autonomous capabilities
+## Canonical frontend leaf capabilities
 
 - `food_menu`
 - `food_meals`
@@ -23,8 +23,8 @@ Mess / Food. Independent Tier 3 candidate; verify aggregate boundaries against s
 - Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
 - Existing behavior and unique features must be preserved; no feature eviction.
 - Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+- Canonical routes are authoritative; original public URLs retained as compatibility redirects.
+- Source documentation reconciled; five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
 
 
 ## S10E1 — Kitchen stock ownership boundary
@@ -70,3 +70,11 @@ Food category exists in complaints_tickets Oversight. Original static food compl
 
 ## S11E2 — Canonical route composition and domain shell
 Pure domain layout/config/navigation/redirect utility added. Root preserves stored planner default; overview route group owns composition only and retains default Menu, original tab state, modal lifetime and grid/header/tab placement. Legacy mixed /frontend_owner/mess_food redirects to overview preserving query values. Sidebar retains original label/icon/order, targets overview and highlights all Food domain routes; role FOOD URL still targets stored planner via domain map. Domain navigation exposes overview, planner, sample Menu, Meals, Attendance, Wastage and cross-domain kitchen stock link. Existing /owner/food alias and legacy standalone redirects untouched. No leaf business code changed. S11E2 ledger: 18 physical paths (12 added, 6 modified). Final documentation reconciliation follows in S11E3.
+
+
+## S11E3 — Final source ownership and documentation
+- Pure root defaults to stored Menu Planner; overview is a separate routing/composition host at /frontend_owner/owner_food/overview. Original mixed default Menu, modal lifetime, five tabs, KPI order and feedback/opt-out arrangement preserved. Domain layout and navigation map expose overview, planner, sample, Meals, Attendance, Wastage and Inventory Kitchen Stock.
+- Four autonomous Food leaves: food_menu (stored/sample menu, modal, planning KPI), food_meals (original standalone empty view), food_attendance (standalone and mixed attendance, opt-outs and two KPI cards), food_wastage (same standalone and tab presentation). Food Feedback sample/KPI remain complaints_tickets; kitchen item stock UI remains inventory_items. Overview is not a fifth business leaf. General Owner Attendance unchanged.
+- All five original mess_food route files inspected and verified routing-only with query forwarding. Old owner_food root keeps planner default; /owner/food Next redirect unchanged. Domain owns legacy overview URL; remove redundant mixedHost property from Wastage map after targeted consumer inspection. No new route for feedback or invented data/API. Sidebar points to overview; role FOOD continues to point to planner.
+- Final selected routing/host reference inspection: 19 files, including the five redirects, canonical overview, root, domain/leaf configs, sidebar, dashboard, Next config and proxy. Not exhaustive repository-wide. Installed Next package guide unavailable via repository connector; existing framework patterns followed. Original sample no-ops, static values, browser-store fallback and styling exceptions remain. No runtime/build, backend, security, CI, accessibility, standalone or release qualification.
+- S11E3 ledger: 12 modified physical paths (documentation and URL ownership). S11E1 10 paths; S11E2 18; S11E3 12. Each independently bounded. Food structural phase complete in requested source scope.

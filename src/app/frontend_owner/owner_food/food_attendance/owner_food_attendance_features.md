@@ -20,3 +20,7 @@ No consumed HTTP/storage service; empty API map. No real attendance/opt-out writ
 
 ## Source verification scope
 Targeted inspection of Owner general attendance, dashboard, seed, routing and service files found no additional Owner meal-attendance implementation in those sources. Not a repository-wide exhaustive scan. No runtime/build, backend integration, security, CI, standalone or visual qualification. Installed Next package guide not accessible through repository connector; existing route conventions followed. See _forbidden.md and _theme_contract.md.
+
+
+## S11E3 — Final domain integration
+Original standalone attendance route and populated sample preserved. Canonical overview mounts panel, Kpis and OptOutPanel at original boundaries; Feedback complaint panel is owned by complaints_tickets. General Owner Attendance unchanged. Source-only closure; runtime/backend qualification not performed.

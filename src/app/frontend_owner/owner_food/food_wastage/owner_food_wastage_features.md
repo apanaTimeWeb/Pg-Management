@@ -15,3 +15,7 @@ React JSX, Next route entry, Lucide and inherited Owner shell/theme only. Empty 
 
 ## Verification scope
 Source-only structure, extraction and actual Git path count; not an exhaustive repository-wide reference scan. Installed Next package guide unavailable via repository connector; existing project route conventions followed. No runtime/build, backend integration, security, CI, standalone, theme or visual qualification. See _forbidden.md and _theme_contract.md.
+
+
+## S11E3 — Final domain integration
+Canonical standalone Wastage and overview tab consume the same Main. The legacy mixed path is now owned by domain URL config and redirects to canonical overview. No independent legacy Wastage route or new logging behavior. Source-only closure; runtime/backend qualification not performed.

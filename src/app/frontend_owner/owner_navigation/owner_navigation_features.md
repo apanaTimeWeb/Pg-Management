@@ -69,3 +69,7 @@ Existing /frontend_owner/mess_food sidebar destination, default Menu and Food Wa
 
 ## S11E2 — Canonical Food navigation
 Mess / Food sidebar label/icon/order retained, canonical overview href, active for domain descendants. Legacy mixed route redirects to overview; domain root and role FOOD still select stored planner. Domain layout consumes centralized route links; original mixed tab selectors and local Menu default unchanged. Kitchen Stock link points to Inventory leaf; Feedback and opt-outs remain composed in overview. Existing standalone aliases retained.
+
+
+## S11E3 — Food final closure
+Canonical domain links, sidebar overview target, planner default and all five original mess_food redirects verified in source; /owner/food alias unchanged. Legacy overview URL belongs to domain config rather than Wastage. General Attendance, Complaints and Inventory navigation unchanged. Source-only; no exhaustive repository-wide reference scan or runtime qualification.

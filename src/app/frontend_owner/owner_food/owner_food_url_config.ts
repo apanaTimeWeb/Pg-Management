@@ -8,7 +8,7 @@ import { OWNER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_owner/owner_invento
 export const OWNER_FOOD_ROUTES = {
   page: '/frontend_owner/owner_food',
   overview: '/frontend_owner/owner_food/overview',
-  legacyOverview: OWNER_FOOD_WASTAGE_ROUTES.mixedHost,
+  legacyOverview: '/frontend_owner/mess_food',
   planner: OWNER_FOOD_MENU_ROUTES.page,
   sampleMenu: OWNER_FOOD_MENU_ROUTES.sample,
   meals: OWNER_FOOD_MEALS_ROUTES.page,

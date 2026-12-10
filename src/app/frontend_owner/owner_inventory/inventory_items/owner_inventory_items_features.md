@@ -28,3 +28,7 @@ Legacy pages were identical except component name/heading; their undeclared `tit
 
 ## S10E2 — Final domain routing contract
 The pure owner_inventory root redirects to Items. Domain layout and sidebar consume centralized domain navigation and leaf URL maps; leaf business implementation remains independent. Items and Low Stock retain distinct active matching; standalone Kitchen Stock highlights Items and has a separate domain layout link. The Food mixed route continues to mount the canonical kitchen panel. No new business dependency, API or state; source-only closure, not runtime or delivery qualification.
+
+
+## S11E3 — Food overview host reconciliation
+The former mixed /frontend_owner/mess_food page is now a query-preserving redirect to /frontend_owner/owner_food/overview. The canonical Food overview route-only host mounts OwnerInventoryItemsKitchenInventoryPanel at the same original tab boundary. Standalone Kitchen Stock alias and canonical Inventory route unchanged. No Inventory business source or storage contract changes.

@@ -32,3 +32,7 @@ React, Next, Lucide, inherited Owner shell/theme. No HTTP endpoint, permission c
 
 ### S11E1 — Meals Planned overview
 OwnerFoodMenuPlannedKpi owns the original static Meals Planned card (4). It is planning presentation, not prepared-meal tracking or calculated data. The mixed host mounts it at the original grid position; stored planner and sample behavior unchanged.
+
+
+## S11E3 — Final domain integration
+Original sample and stored planner routes and implementation unchanged. Canonical overview /frontend_owner/owner_food/overview mounts sample panel, modal, hook and planning KPI; legacy mixed entry redirects there. Domain root and role FOOD still point to stored planner. No new state or business dependency. Source-only closure; runtime/backend qualification not performed.
