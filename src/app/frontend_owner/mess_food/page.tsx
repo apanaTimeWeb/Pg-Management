@@ -2,25 +2,11 @@
 'use client';
 
 import React, { useState } from 'react';
+import { OwnerFoodMenuSampleModal } from '@/app/frontend_owner/owner_food/food_menu/owner_food_menu_components/OwnerFoodMenuSampleModal';
+import { OwnerFoodMenuSamplePanel } from '@/app/frontend_owner/owner_food/food_menu/owner_food_menu_components/OwnerFoodMenuSamplePanel';
+import { useOwnerFoodMenuSample } from '@/app/frontend_owner/owner_food/food_menu/owner_food_menu_hooks/useOwnerFoodMenuSample';
 import { OwnerInventoryItemsKitchenInventoryPanel } from '@/app/frontend_owner/owner_inventory/inventory_items/owner_inventory_items_components/OwnerInventoryItemsKitchenInventoryPanel';
 import { Package, UtensilsCrossed, CalendarDays, CheckCircle2, XCircle, Plus, ChevronRight, User, Search, Filter, AlertTriangle, MessageSquare, Flame, Coffee, X, Edit3 } from 'lucide-react';
-
-const MOCK_MENU = [
-  { day: 'Monday (Today)', meals: {
-      breakfast: 'Poha, Jalebi, Tea/Coffee',
-      lunch: 'Dal Fry, Rice, Roti, Aloo Gobi, Salad',
-      snacks: 'Samosa, Tea',
-      dinner: 'Paneer Butter Masala, Roti, Rice, Gulab Jamun (Special Meal)'
-    }
-  },
-  { day: 'Tuesday', meals: {
-      breakfast: 'Aloo Paratha, Curd, Pickle',
-      lunch: 'Rajma, Rice, Roti, Mix Veg',
-      snacks: 'Biscuits, Tea',
-      dinner: 'Egg Curry / Dal Makhani, Roti, Rice'
-    }
-  }
-];
 
 const MOCK_ATTENDANCE = [
   { id: '101A', room: '101', student: 'Aman Singh', breakfast: 'Eaten', lunch: 'Eaten', dinner: 'Pending', optOut: false },
@@ -31,63 +17,13 @@ const MOCK_ATTENDANCE = [
 
 export default function MessFoodPage() {
   const [activeTab, setActiveTab] = useState<'menu' | 'attendance' | 'complaints' | 'inventory' | 'wastage'>('menu');
-  const [isMenuModalOpen, setIsMenuModalOpen] = useState(false);
-  const [menuForm, setMenuForm] = useState({ date: '', type: 'Breakfast', items: '' });
+  const { isMenuModalOpen, menuForm, openMenu, closeMenu, changeMealType, publishMenu } = useOwnerFoodMenuSample();
 
   return (
     <div className="w-full space-y-6">
       
       {/* Create Menu Modal Overlay */}
-      {isMenuModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-card rounded-2xl shadow-xl w-full max-w-xl overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="p-5 border-b border-border/50 flex items-center justify-between bg-[#1A3A5C] text-white">
-              <h2 className="text-xl font-bold flex items-center gap-2">
-                <Flame className="w-5 h-5 text-[#F5A623]" /> Create / Edit Menu
-              </h2>
-              <button onClick={() => setIsMenuModalOpen(false)} className="p-1.5 hover:bg-card/10 rounded-lg transition-colors"><X className="w-5 h-5" /></button>
-            </div>
-            
-            <div className="p-6 space-y-5">
-              {/* Step 1: Date */}
-              <div>
-                <label className="block text-xs font-bold text-secondary uppercase tracking-wider mb-2">1. Select Date / Day</label>
-                <input type="date" className="w-full px-4 py-2.5 bg-page border border-border rounded-xl focus:outline-none focus:border-[#F5A623] focus:ring-1 focus:ring-[#F5A623] text-sm font-bold text-secondary" />
-              </div>
-              
-              {/* Step 2: Meal Type */}
-              <div>
-                <label className="block text-xs font-bold text-secondary uppercase tracking-wider mb-2">2. Meal Type</label>
-                <div className="flex flex-wrap gap-3">
-                  {['Breakfast', 'Lunch', 'Snacks', 'Dinner', 'Special Meal'].map(type => (
-                    <label key={type} className={`flex items-center gap-2 px-4 py-2 rounded-xl border cursor-pointer transition-colors ${menuForm.type === type ? 'bg-orange-50 border-orange-200 text-orange-700' : 'bg-card border-border hover:bg-page'}`}>
-                      <input type="radio" name="mealType" className="hidden" checked={menuForm.type === type} onChange={() => setMenuForm({...menuForm, type})} />
-                      <span className="text-sm font-bold">{type}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-              
-              {/* Step 3: Items */}
-              <div>
-                <label className="block text-xs font-bold text-secondary uppercase tracking-wider mb-2">3. Menu Items</label>
-                <textarea 
-                  rows={3} 
-                  placeholder="e.g. Dal Makhani, Paneer Butter Masala, Rice, Roti, Sweet"
-                  className="w-full px-4 py-3 bg-page border border-border rounded-xl focus:outline-none focus:border-[#F5A623] focus:ring-1 focus:ring-[#F5A623] text-sm resize-none"
-                ></textarea>
-              </div>
-            </div>
-            
-            <div className="p-5 border-t border-border/50 bg-page flex justify-end gap-3">
-              <button onClick={() => setIsMenuModalOpen(false)} className="px-6 py-2.5 bg-card border border-border text-secondary rounded-xl font-bold hover:bg-[var(--bg-overlay)] transition-colors">Cancel</button>
-              <button onClick={() => { alert('Menu Published to Student App!'); setIsMenuModalOpen(false); }} className="px-6 py-2.5 bg-green-600 text-white rounded-xl font-bold flex items-center gap-2 hover:bg-green-700 transition-colors shadow-sm">
-                <CheckCircle2 className="w-4 h-4" /> Publish Menu
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {isMenuModalOpen && <OwnerFoodMenuSampleModal menuForm={menuForm} onClose={closeMenu} onPublish={publishMenu} onTypeChange={changeMealType} />}
 
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -101,7 +37,7 @@ export default function MessFoodPage() {
         
         <div className="flex items-center gap-3">
           <button 
-            onClick={() => setIsMenuModalOpen(true)}
+            onClick={openMenu}
             className="flex items-center gap-2 bg-[#F5A623] hover:bg-[#e09612] text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors"
           >
             <Plus className="w-4 h-4" /> Create Menu
@@ -177,56 +113,7 @@ export default function MessFoodPage() {
           </button>
         </div>
 
-        {activeTab === 'menu' && (
-          <div className="p-5 animate-in fade-in">
-            <div className="flex gap-2 mb-6 border-b border-border/50 pb-4 overflow-x-auto">
-              <button className="px-5 py-2 rounded-xl bg-orange-50 text-orange-700 font-bold text-sm shrink-0 border border-orange-200">Daily Menu</button>
-              <button className="px-5 py-2 rounded-xl bg-card hover:bg-page text-secondary font-bold text-sm shrink-0 border border-border">Weekly Menu</button>
-              <button className="px-5 py-2 rounded-xl bg-card hover:bg-page text-secondary font-bold text-sm shrink-0 border border-border">Monthly Menu</button>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {MOCK_MENU.map((dayPlan, idx) => (
-                <div key={idx} className="border border-border rounded-2xl overflow-hidden shadow-sm">
-                  <div className="bg-[#1A3A5C] text-white p-4 flex justify-between items-center">
-                    <h3 className="font-bold">{dayPlan.day}</h3>
-                    <button className="p-1 hover:bg-card/20 rounded-md transition-colors"><Edit3 className="w-4 h-4" /></button>
-                  </div>
-                  <div className="p-0 divide-y divide-gray-100">
-                    <div className="p-4 flex gap-4 hover:bg-page transition-colors">
-                      <div className="w-10 h-10 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center shrink-0"><Coffee className="w-5 h-5" /></div>
-                      <div>
-                        <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Breakfast</h4>
-                        <p className="text-sm font-semibold text-primary">{dayPlan.meals.breakfast}</p>
-                      </div>
-                    </div>
-                    <div className="p-4 flex gap-4 hover:bg-page transition-colors">
-                      <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0"><UtensilsCrossed className="w-5 h-5" /></div>
-                      <div>
-                        <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Lunch</h4>
-                        <p className="text-sm font-semibold text-primary">{dayPlan.meals.lunch}</p>
-                      </div>
-                    </div>
-                    <div className="p-4 flex gap-4 hover:bg-page transition-colors">
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><Coffee className="w-5 h-5" /></div>
-                      <div>
-                        <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Snacks</h4>
-                        <p className="text-sm font-semibold text-primary">{dayPlan.meals.snacks}</p>
-                      </div>
-                    </div>
-                    <div className="p-4 flex gap-4 hover:bg-page transition-colors">
-                      <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0"><UtensilsCrossed className="w-5 h-5" /></div>
-                      <div>
-                        <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Dinner</h4>
-                        <p className="text-sm font-semibold text-primary">{dayPlan.meals.dinner}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        {activeTab === 'menu' && <OwnerFoodMenuSamplePanel />}
 
         {activeTab === 'attendance' && (
           <div className="p-5 animate-in fade-in">

@@ -1,0 +1,7 @@
+export const OWNER_FOOD_MENU_ROUTES = {
+  sample: '/frontend_owner/owner_food/food_menu/sample',
+  legacySample: '/frontend_owner/mess_food/menu',
+} as const;
+
+/** Sample and existing stored planner have no consumed HTTP contract. */
+export const OWNER_FOOD_MENU_API = {} as const;
