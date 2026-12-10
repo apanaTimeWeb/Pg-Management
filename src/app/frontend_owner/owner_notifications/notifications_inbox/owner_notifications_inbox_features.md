@@ -10,3 +10,6 @@ Status: STRUCTURAL_MIGRATION_COMPLETE — S17A1–S17A2 (Inbox leaf source scope
 
 ## S17A2 — Leaf closure
 Canonical owner_notifications_inbox_url_config.ts holds unchanged page and legacy redirect constants plus empty API map. Prefixed contracts retains original no-host-import stub. Sidebar, domain default/layout and Next redirect use canonical config. No new alias, events, read-state persistence, category handling or mark-all functionality. Existing Preferences route remains independent; domain composition/query forwarding deferred to S17C. Targeted consumer inspection only.
+
+## S17C — Domain reconciliation
+The domain owns the shared header, links, canonical route aggregation and query-preserving default Inbox redirect. Sidebar recognizes both leaves; role header bell remains static/inert in owner_navigation. Inbox sources, route, fixtures and filtering unchanged. No new read-state or delivery contract; source-only closure.

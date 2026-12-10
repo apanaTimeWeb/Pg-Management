@@ -109,3 +109,6 @@ My Profile sidebar and both mobile/desktop profile menus retain all eight existi
 
 ## S17A2 — Notification Inbox route contract
 Existing Notifications sidebar, domain default redirect and Inbox domain navigation link retain the canonical Inbox route via renamed leaf configuration. Next legacy /frontend_owner/notifications redirect keeps permanent:false and the same destination. Channels Setup route/layout and unwired role header bell remain unchanged. Domain composition, query-forwarding and active-state closure deferred to S17C. No new public route or notification business behavior. Targeted source-only inspection.
+
+## S17C — Notification navigation closure
+Owner sidebar imports OWNER_NOTIFICATIONS_ROUTES, keeps Inbox as destination, and recognizes domain root and both leaf routes as active. Extracted OwnerNavigationNotificationBell owns original desktop header button and static red dot with unchanged styling; remains inert, no link, click handler, unread count or service. Legacy Next redirect uses domain URL composition. Existing role layout size/theme debt outside notification scope remains open. Source-only.
