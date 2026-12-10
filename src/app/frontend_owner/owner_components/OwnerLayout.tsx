@@ -23,6 +23,7 @@ import { OWNER_AUDIT_ROUTES } from '@/app/frontend_owner/owner_audit/owner_audit
 
 import { OWNER_REPORTS_ROUTES } from '@/app/frontend_owner/owner_reports/owner_reports_url_config';
 import { OWNER_PROFILE_ROUTES } from '@/app/frontend_owner/owner_profile/owner_profile_url_config';
+import { OWNER_SETTINGS_CONFIGURATION_ROUTES } from '@/app/frontend_owner/owner_settings/settings_configuration/owner_settings_configuration_url_config';
 import { OWNER_NOTIFICATIONS_ROUTES } from '@/app/frontend_owner/owner_notifications/owner_notifications_url_config';
 import { OwnerNavigationNotificationBell } from '@/app/frontend_owner/owner_navigation/owner_navigation_components/OwnerNavigationNotificationBell';
 
@@ -130,7 +131,7 @@ const NAV_ITEMS = [
   { key: 'documents', label: 'Documents', href: OWNER_DOCUMENTS_ROUTES.directory, icon: FileText },
   { key: 'reports_analytics', label: 'Reports & Analytics', href: OWNER_REPORTS_ROUTES.analytics, icon: TrendingUp },
   { key: 'notifications', label: 'Notifications', href: OWNER_NOTIFICATIONS_ROUTES.inbox, icon: Bell },
-  { key: 'pg_settings', label: 'PG Settings', href: '/frontend_owner/pg_settings', icon: Settings },
+  { key: 'pg_settings', label: 'PG Settings', href: OWNER_SETTINGS_CONFIGURATION_ROUTES.sample, icon: Settings },
   { key: 'activity_audit', label: 'Activity / Audit', href: OWNER_AUDIT_ROUTES.logs, icon: HistoryIcon },
   { key: 'my_profile', label: 'My Profile', href: OWNER_PROFILE_ROUTES.details, icon: User },
 ];
