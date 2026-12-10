@@ -4,6 +4,8 @@ import { createId } from '@/lib/utils/id';
 import { getSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
 import type { BaseEntity, Role, User } from '@/lib/types/models';
 import type { Property } from '@/app/frontend_owner/owner_lib/owner_api/owner_properties/OwnerTypes';
+import { OwnerStaffDirectoryProfileOwnership } from '@/app/frontend_owner/owner_staff/staff_directory/owner_staff_directory_utilities/OwnerStaffDirectoryProfileOwnership';
+import { OwnerStaffDirectoryCreateProfile } from '@/app/frontend_owner/owner_staff/staff_directory/owner_staff_directory_utilities/OwnerStaffDirectoryCreateProfile';
 
 export type StaffRoleType = 'manager' | 'cook' | 'guard' | 'cleaner';
 export interface StaffPermissions {
@@ -48,12 +50,6 @@ export function getActiveTeamOwnerId(): string | null {
     !owner.isDeleted && !owner.mustChangePassword ? owner.id : null;
 }
 
-function belongsToOwner(user: User, profile: StaffProfile, ownerId: string): boolean {
-  return !user.isDeleted && !profile.isDeleted && user.ownerId === ownerId &&
-    profile.ownerId === ownerId && profile.userId === user.id &&
-    (user.role === 'manager' || user.role === 'staff');
-}
-
 function withoutPassword(user: User): User {
   const copy = { ...user };
   delete copy.password;
@@ -64,19 +60,8 @@ function scopedMember(userId: string, ownerId: string): TeamMember | null {
   const user = db.getById<User>(STORAGE_KEYS.USERS, userId);
   if (!user) return null;
   const profile = db.getAll<StaffProfile>(STORAGE_KEYS.STAFF)
-    .find(p => belongsToOwner(user, p, ownerId));
+    .find(p => OwnerStaffDirectoryProfileOwnership(user, p, ownerId));
   return profile ? { user: withoutPassword(user), profile } : null;
-}
-
-function normalizePermissions(role: StaffRoleType, permissions?: StaffPermissions): StaffPermissions {
-  const allowed = role === 'manager';
-  return {
-    canEditRent: allowed && permissions?.canEditRent === true,
-    canAddExpense: allowed && permissions?.canAddExpense === true,
-    canOnboardStudent: allowed && permissions?.canOnboardStudent === true,
-    canBroadcast: allowed && permissions?.canBroadcast === true,
-    canCollectCash: allowed && permissions?.canCollectCash === true,
-  };
 }
 
 export const teamApi = {
@@ -108,12 +93,7 @@ export const teamApi = {
       ownerId: actorId, assignedPropertyIds, createdAt: now, updatedAt: now,
       createdBy: actorId, updatedBy: actorId, isDeleted: false,
     };
-    const newProfile: StaffProfile = {
-      id: createId('stf'), userId: newUser.id, ownerId: actorId, staffType: data.roleType,
-      salary: data.salary, joinDate: data.joinDate, shift: data.shift,
-      permissions: normalizePermissions(data.roleType, data.permissions),
-      createdAt: now, updatedAt: now, createdBy: actorId, updatedBy: actorId, isDeleted: false,
-    };
+    const newProfile: StaffProfile = OwnerStaffDirectoryCreateProfile(data, newUser, actorId, now);
     // The existing storage wrapper has no transaction primitive. Do not claim atomicity.
     db.insert(STORAGE_KEYS.USERS, newUser);
     db.insert(STORAGE_KEYS.STAFF, newProfile);
@@ -129,7 +109,7 @@ export const teamApi = {
     const users = db.getAll<User>(STORAGE_KEYS.USERS);
     const members: TeamMember[] = [];
     for (const profile of db.getAll<StaffProfile>(STORAGE_KEYS.STAFF)) {
-      const user = users.find(u => belongsToOwner(u, profile, ownerId));
+      const user = users.find(u => OwnerStaffDirectoryProfileOwnership(u, profile, ownerId));
       if (user) members.push({ user: withoutPassword(user), profile });
     }
     return members.sort((a, b) => {

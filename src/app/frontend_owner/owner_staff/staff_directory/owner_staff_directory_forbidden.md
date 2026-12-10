@@ -21,3 +21,6 @@
 
 ### S07L
 Do not write or rehydrate private Staff name/phone search from query strings or browser storage; keep transient owner-keyed state. Use existing canonical create/detail routes rather than unresolved aliases; do not delete compatibility redirects/facades without complete reference and host proof. Never conflate source-check passes or checkpoint count with release qualification. See contracts/RE_AUDIT_CHECKLIST_RESULT.md.
+
+### RBG-S22F structural boundary
+Keep the canonical staff-profile ownership predicate and profile construction/permission normalization as the only implementations of those extracted service internals. Do not bypass the original active-owner checks, property validation, password redaction, role/permission conditions or change record expressions, ID/timestamp creation order and USERS → STAFF → AUDIT_LOGS write order. Keep public OwnerTeam imports and host contracts until exhaustive consumer closure; no new facade, alias, persistence or backend contract. Historical S07 safeguards remain in force.
