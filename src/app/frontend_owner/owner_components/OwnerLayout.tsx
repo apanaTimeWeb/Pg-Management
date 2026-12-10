@@ -50,6 +50,7 @@ import { OWNER_ACCOUNTING_TAX_ROUTES } from '@/app/frontend_owner/owner_accounti
 
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 
+import { OWNER_INVENTORY_DAMAGE_LOSS_ROUTES } from '@/app/frontend_owner/owner_inventory/inventory_damage_loss/owner_inventory_damage_loss_url_config';
 import { OWNER_INVENTORY_STOCK_OUT_ROUTES } from '@/app/frontend_owner/owner_inventory/inventory_stock_out/owner_inventory_stock_out_url_config';
 import { OWNER_INVENTORY_STOCK_IN_ROUTES } from '@/app/frontend_owner/owner_inventory/inventory_stock_in/owner_inventory_stock_in_url_config';
 import { OWNER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_owner/owner_inventory/inventory_items/owner_inventory_items_url_config';
@@ -125,7 +126,7 @@ const NAV_ITEMS = [
       { label: 'Stock In', href: OWNER_INVENTORY_STOCK_IN_ROUTES.page },
       { label: 'Stock Out', href: OWNER_INVENTORY_STOCK_OUT_ROUTES.page },
       { label: 'Low Stock', href: OWNER_INVENTORY_ITEMS_ROUTES.lowStock },
-      { label: 'Damage / Loss', href: '/frontend_owner/inventory/damage_loss' },
+      { label: 'Damage / Loss', href: OWNER_INVENTORY_DAMAGE_LOSS_ROUTES.page },
   ]},
   { key: 'notices', label: 'Notices', href: '/frontend_owner/notices', icon: Megaphone },
   { key: 'documents', label: 'Documents', href: '/frontend_owner/documents', icon: FileText },

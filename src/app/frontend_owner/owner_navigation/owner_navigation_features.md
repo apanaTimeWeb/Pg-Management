@@ -41,3 +41,7 @@ Items and Low Stock consume OWNER_INVENTORY_ITEMS_ROUTES.page and .lowStock; Ite
 
 ## S10C — Stock Out navigation
 Stock Out consumes OWNER_INVENTORY_STOCK_OUT_ROUTES.page and retains ordinary pathname matching. Its legacy link is a query-preserving redirect. Items, Low Stock, Stock In and Damage/Loss navigation and inventory group expansion remain unchanged. No role-wide infrastructure relocation or runtime qualification.
+
+
+## S10D — Damage / Loss navigation
+Damage / Loss consumes OWNER_INVENTORY_DAMAGE_LOSS_ROUTES.page and retains ordinary pathname matching. Its legacy link is a query-preserving redirect. All five existing Inventory sidebar links now target canonical leaves; prior routes, labels, Items exact matching and group expansion remain unchanged. Domain-level navigation configuration and final closure remain pending. No role-wide infrastructure relocation or runtime qualification.

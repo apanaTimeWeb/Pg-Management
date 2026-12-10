@@ -1,6 +1,6 @@
 # Owner Inventory — Domain Map
 
-**Migration status:** IN_PROGRESS — S10A Items/Low Stock, S10B Stock In and S10C Stock Out source migration complete
+**Migration status:** IN_PROGRESS — S10A–S10D planned leaf source migrations complete; domain closure pending
 
 ## Ownership
 
@@ -47,3 +47,10 @@ Inventory. Independent Tier 3 candidate; verify aggregate boundaries against sup
 - Old Stock Out route remains a query-preserving redirect. OwnerLayout sidebar consumes OWNER_INVENTORY_STOCK_OUT_ROUTES.page; S10A/S10B routes, view matching and leaf blobs unchanged. Local fixture/component duplication is intentional under the approved independent leaf plan; backend aggregate boundaries are not verified.
 - Damage/Loss, mess-food stock ownership and pure domain shell/layout/navigation closure remain pending.
 - S10C ledger: 17 physical paths (13 new leaf files, one legacy route replacement, OwnerLayout, domain map and role navigation map). Source structure only; no runtime, backend, security or CI work.
+
+
+## S10D — Damage / Loss
+- Canonical leaf: `inventory_damage_loss`; independent existing sample list migrated into Main, Header, Filters, Table, hook, types, constants, URL map, route utility and documentation. The legacy screen has no damage report, loss ledger, stock adjustment or persistence; none is invented. The undefined copied Low Stock title guard is removed for the fixed Damage / Loss view.
+- Old Damage / Loss route remains a query-preserving redirect. OwnerLayout sidebar consumes OWNER_INVENTORY_DAMAGE_LOSS_ROUTES.page; S10A–S10C routes, view matching and leaf blobs unchanged. Local fixture/component duplication is intentional under the approved independent leaf plan; backend aggregate boundaries are not verified.
+- All four planned Inventory leaves now own the five original Inventory views. Mess-food stock ownership, pure domain shell, layout, default redirect, canonical navigation configuration, legacy reference and final documentation reconciliation remain pending in S10E.
+- S10D ledger: 17 physical paths (13 new leaf files, one legacy route replacement, OwnerLayout, domain map and role navigation map). Source structure only; no runtime, backend, security or CI work.
