@@ -1,0 +1,2 @@
+# Owner Inventory — Theme Contract
+Domain layout adds only the navigation shell using the existing Owner domain layout pattern (border-border, text-text-primary, hover:bg-page, focus-visible:outline-border-focus). No business markup or leaf styles changed by S10E2. Existing sample raw colors, palette/opacity classes and no-op/hover controls remain documented legacy exceptions in the leaves. No theme or visual verification, accessibility qualification or global token changes.

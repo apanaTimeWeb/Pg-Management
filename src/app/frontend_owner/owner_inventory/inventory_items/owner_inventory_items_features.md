@@ -1,6 +1,6 @@
 # Owner Inventory Items — Feature Map
 
-**Status:** STRUCTURAL_MIGRATION_COMPLETE (S10A, Owner source scope).
+**Status:** STRUCTURAL_MIGRATION_COMPLETE (S10A, S10E1–S10E2, Owner source scope).
 
 ## Purpose and routes
 Inventory item catalogue and low-stock subset of the same existing four fixture records. Canonical `/frontend_owner/owner_inventory/inventory_items` opens Items; `/frontend_owner/owner_inventory/inventory_items/low_stock` opens Low Stock. Each mounts OwnerInventoryItemsMain with a fixed view. Legacy `/frontend_owner/inventory/items` and `/frontend_owner/inventory/low_stock` redirect to respective canonical paths, retaining query values. Sidebar links use the canonical route map; Items uses exact active matching to avoid double highlighting Low Stock.
@@ -24,3 +24,7 @@ Legacy pages were identical except component name/heading; their undeclared `tit
 - Kitchen Stock standalone empty view is now `/frontend_owner/owner_inventory/inventory_items/kitchen_stock` -> OwnerInventoryItemsKitchenStockMain. Legacy `/frontend_owner/mess_food/stock` redirects there preserving query values. Original heading, New Record control and No Records Found message retained.
 - The separate Kitchen Inventory tab in `/frontend_owner/mess_food` mounts OwnerInventoryItemsKitchenInventoryPanel at the existing local tab boundary. The original three rows (Aashirvaad Atta, Toor Dal and Amul Butter), quantities, reorder levels, status badges, Add Stock control and surrounding layout are retained verbatim. The two views are intentionally distinct; do not combine the empty standalone view and populated static tab.
 - No stock actions were wired, no state or backend contract is inferred; kitchen UI belongs to inventory_items as an existing item-stock presentation rather than a new autonomous backend aggregate. No sibling business dependencies are introduced into Inventory. The pre-existing mixed Food route is a documented temporary routing/composition host consumer of the panel; its other tabs and state remain untouched until Food migration. All original Items/Low Stock business files unchanged.
+
+
+## S10E2 — Final domain routing contract
+The pure owner_inventory root redirects to Items. Domain layout and sidebar consume centralized domain navigation and leaf URL maps; leaf business implementation remains independent. Items and Low Stock retain distinct active matching; standalone Kitchen Stock highlights Items and has a separate domain layout link. The Food mixed route continues to mount the canonical kitchen panel. No new business dependency, API or state; source-only closure, not runtime or delivery qualification.

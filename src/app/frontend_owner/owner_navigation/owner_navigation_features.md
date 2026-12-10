@@ -45,3 +45,7 @@ Stock Out consumes OWNER_INVENTORY_STOCK_OUT_ROUTES.page and retains ordinary pa
 
 ## S10D — Damage / Loss navigation
 Damage / Loss consumes OWNER_INVENTORY_DAMAGE_LOSS_ROUTES.page and retains ordinary pathname matching. Its legacy link is a query-preserving redirect. All five existing Inventory sidebar links now target canonical leaves; prior routes, labels, Items exact matching and group expansion remain unchanged. Domain-level navigation configuration and final closure remain pending. No role-wide infrastructure relocation or runtime qualification.
+
+
+## S10E — Final Inventory navigation contract
+OwnerLayout now consumes OWNER_INVENTORY_SIDEBAR_LINKS from the domain's prefixed navigation constants and OWNER_INVENTORY_ROUTES for active matching. The five original sidebar destinations, order, labels and expansion behavior are retained. Low Stock remains distinct from Items; the canonical standalone Kitchen Stock route highlights Items and is exposed as a sixth link in the domain layout only. OWNER_URLS.INVENTORY points to the new domain root, which redirects to Items. Six old Inventory/Kitchen Stock paths are routing-only compatibility entries. The Mess/Food sidebar continues to point to its original mixed host and keeps the Kitchen Inventory tab composition. No other role-wide infrastructure relocation or runtime qualification.

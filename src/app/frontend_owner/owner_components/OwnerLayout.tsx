@@ -50,10 +50,8 @@ import { OWNER_ACCOUNTING_TAX_ROUTES } from '@/app/frontend_owner/owner_accounti
 
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 
-import { OWNER_INVENTORY_DAMAGE_LOSS_ROUTES } from '@/app/frontend_owner/owner_inventory/inventory_damage_loss/owner_inventory_damage_loss_url_config';
-import { OWNER_INVENTORY_STOCK_OUT_ROUTES } from '@/app/frontend_owner/owner_inventory/inventory_stock_out/owner_inventory_stock_out_url_config';
-import { OWNER_INVENTORY_STOCK_IN_ROUTES } from '@/app/frontend_owner/owner_inventory/inventory_stock_in/owner_inventory_stock_in_url_config';
-import { OWNER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_owner/owner_inventory/inventory_items/owner_inventory_items_url_config';
+import { OWNER_INVENTORY_ROUTES } from '@/app/frontend_owner/owner_inventory/owner_inventory_url_config';
+import { OWNER_INVENTORY_SIDEBAR_LINKS } from '@/app/frontend_owner/owner_inventory/owner_inventory_constants/OwnerInventoryNavigation';
 import { OWNER_MAINTENANCE_ROUTES } from '@/app/frontend_owner/owner_maintenance/owner_maintenance_url_config';
 import { OWNER_MAINTENANCE_PREVENTIVE_ROUTES } from '@/app/frontend_owner/owner_maintenance/maintenance_preventive/owner_maintenance_preventive_url_config';
 import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
@@ -121,13 +119,7 @@ const NAV_ITEMS = [
       { label: 'Assignments', href: OWNER_COMPLAINTS_TICKETS_ROUTES.assignments },
       { label: 'History', href: OWNER_COMPLAINTS_TICKETS_ROUTES.history },
   ]},
-  { key: 'inventory', label: 'Inventory', icon: Package, subItems: [
-      { label: 'Items', href: OWNER_INVENTORY_ITEMS_ROUTES.page },
-      { label: 'Stock In', href: OWNER_INVENTORY_STOCK_IN_ROUTES.page },
-      { label: 'Stock Out', href: OWNER_INVENTORY_STOCK_OUT_ROUTES.page },
-      { label: 'Low Stock', href: OWNER_INVENTORY_ITEMS_ROUTES.lowStock },
-      { label: 'Damage / Loss', href: OWNER_INVENTORY_DAMAGE_LOSS_ROUTES.page },
-  ]},
+  { key: 'inventory', label: 'Inventory', icon: Package, subItems: OWNER_INVENTORY_SIDEBAR_LINKS },
   { key: 'notices', label: 'Notices', href: '/frontend_owner/notices', icon: Megaphone },
   { key: 'documents', label: 'Documents', href: '/frontend_owner/documents', icon: FileText },
   { key: 'reports_analytics', label: 'Reports & Analytics', href: OWNER_REPORTS_ANALYTICS_URLS.page, icon: TrendingUp },
@@ -184,9 +176,9 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
             {item.subItems.map((sub: any) => {
               const isComplaintView = item.key === 'complaints_maintenance' && sub.href.startsWith(OWNER_COMPLAINTS_TICKETS_ROUTES.page + '?');
               const isMaintenanceView = item.key === 'complaints_maintenance' && sub.href === OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sample;
-              const isInventoryItemsView = item.key === 'inventory' && sub.href === OWNER_INVENTORY_ITEMS_ROUTES.page;
+              const isInventoryItemsView = item.key === 'inventory' && sub.href === OWNER_INVENTORY_ROUTES.items;
               const isSubActive = isInventoryItemsView
-                ? pathname === OWNER_INVENTORY_ITEMS_ROUTES.page
+                ? pathname === OWNER_INVENTORY_ROUTES.items || pathname === OWNER_INVENTORY_ROUTES.kitchenStock
                 : isMaintenanceView
                 ? pathname === OWNER_MAINTENANCE_ROUTES.page || pathname.startsWith(OWNER_MAINTENANCE_ROUTES.page + '/')
                 : isComplaintView

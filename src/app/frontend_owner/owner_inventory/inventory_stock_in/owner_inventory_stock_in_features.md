@@ -21,3 +21,7 @@ No consumed HTTP endpoints; empty API map. No backend contract is inferred from 
 - Empty input keeps every item; no trimming, threshold recalculation or sorting introduced. Status values are the original fixtures.
 - Add/View/Edit remain no-op; no invented Stock In workflow. Stable item IDs and numeric colSpan replace index keys/string span. Existing JSX/classes otherwise retained.
 - See _forbidden.md and _theme_contract.md. Inventory Items and Low Stock leaf unchanged; Stock Out, Damage/Loss and mess-food stock ownership remain outside this batch. Source structure only; no runtime, backend, standalone, security, theme or CI qualification.
+
+
+## S10E2 — Final domain routing contract
+The pure owner_inventory root redirects to Items. Domain layout and sidebar consume centralized domain navigation and leaf URL maps; leaf business implementation remains independent. Existing canonical page and legacy query-preserving redirect are unchanged. No new business dependency, API or state; source-only closure, not runtime or delivery qualification.

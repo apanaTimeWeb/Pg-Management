@@ -1,17 +1,17 @@
 # Owner Inventory — Domain Map
 
-**Migration status:** IN_PROGRESS — S10A–S10D planned leaf source migrations complete; domain closure pending
+**Migration status:** STRUCTURAL_MIGRATION_COMPLETE — S10A–S10E (Owner frontend source scope)
 
 ## Ownership
 
-Inventory. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
+Inventory. Pure frontend domain container with four planned independent leaf repair boundaries; backend aggregate contracts are not verified.
 
 ## Existing sources
 
 - `inventory`
-- `mess_food stock (ownership requires contract verification)`
+- `mess_food stock (frontend source ownership reconciled in S10E1; backend contract unverified)`
 
-## Candidate autonomous capabilities
+## Canonical frontend leaf capabilities
 
 - `inventory_items`
 - `inventory_stock_in`
@@ -23,8 +23,8 @@ Inventory. Independent Tier 3 candidate; verify aggregate boundaries against sup
 - Source baseline: `b5c8858275f55fe165d8ed24a4534b308efd47f5` on `gpt_superadmin_review`.
 - Existing behavior and unique features must be preserved; no feature eviction.
 - Candidate names are the approved migration baseline, not a verified backend contract.
-- Existing routes remain authoritative until their atomic migration batch is completed.
-- Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+- Canonical leaf routes are authoritative; six original public entries remain routing-only compatibility redirects.
+- Final source documentation reconciled. Five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
 
 
 ## S10A — Items and Low Stock
@@ -60,3 +60,13 @@ Inventory. Independent Tier 3 candidate; verify aggregate boundaries against sup
 - Standalone Kitchen Stock empty view and the separate populated Kitchen Inventory tab are distinct original presentations of kitchen items. Both now belong to inventory_items; no new autonomous backend aggregate or shared stock dataset asserted. The standalone route redirects to the canonical kitchen_stock page; the pre-existing mixed Mess/Food route mounts the canonical panel at its existing tab boundary, without changing any other content/state.
 - Food domain map records the boundary. Existing five Inventory views and leaf business files unchanged. Original no-op controls and styling retained. Backend contract verification remains explicitly outside scope.
 - S10E1 ledger: 11 physical paths (3 new, 8 modified); final domain routing shell and documentation closure follow in S10E2.
+
+
+## S10E2 — Final routing and source closure
+- Pure domain root: page.tsx redirects to Items by default, preserving unrelated and repeated query parameters. layout.tsx renders only navigation and children. owner_inventory_url_config.ts aggregates leaf URL maps; owner_inventory_constants/OwnerInventoryNavigation.ts owns ordered labels and hrefs. owner_inventory_utilities/OwnerInventoryRouteUtilities.ts owns default redirect query forwarding. No domain business data, state or rendering.
+- OwnerLayout consumes the domain sidebar configuration, keeping the original five labels/order and expansion behavior. Items and Low Stock retain disjoint active matching; the newly canonical Kitchen Stock route highlights Items. Domain layout additionally exposes Kitchen Stock. OWNER_URLS.INVENTORY points to the domain root. Other Owner groups unchanged.
+- Canonical routes: /frontend_owner/owner_inventory/inventory_items (Items), /inventory_items/low_stock (Low Stock), /inventory_stock_in (Stock In), /inventory_stock_out (Stock Out), /inventory_damage_loss (Damage / Loss), /inventory_items/kitchen_stock (Kitchen Stock), with all relative paths under /frontend_owner/owner_inventory.
+- Compatibility entries: /frontend_owner/inventory/items, /low_stock, /stock_in, /stock_out, /damage_loss (under /frontend_owner/inventory) and /frontend_owner/mess_food/stock. All are thin redirects to corresponding canonical views; query forwarding retained. The original mixed /frontend_owner/mess_food route retains the Kitchen Inventory tab, mounted from inventory_items.
+- Four independent leaf source boundaries remain; no shared business state or endpoint contract inferred from identical samples. All five original inventory views and both kitchen presentations preserved at source level. Food menu/meals/attendance/wastage/feedback migration remains separate.
+- Source scope: actual Git tree path comparison; 18 selected Owner routing/host source files inspected for legacy references (not a repository-wide exhaustive scan). Old URLs remain intentionally only in compatibility route maps within this inspected scope. Installed Next.js package guide unavailable through repository connector; existing project Next route conventions followed. No runtime, build, backend integration, security, CI, theme or standalone verification.
+- S10E2 ledger: 15 physical paths (7 added, 8 modified); S10E1 and S10E2 each independently within 18. See _forbidden.md, _theme_contract.md and leaf feature maps. Structural phase closed in requested source scope.
