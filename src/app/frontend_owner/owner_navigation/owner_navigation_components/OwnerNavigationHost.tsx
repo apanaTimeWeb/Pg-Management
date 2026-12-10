@@ -9,7 +9,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { getSession, clearSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
 import { useOwnerPropertyContext } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 import { useOwnerI18n } from '@/app/frontend_owner/OwnerI18n';
-import { OwnerForcePasswordChangeModal } from '@/app/frontend_owner/owner_components/OwnerForcePasswordChangeModal';
+import { OwnerAuthForcePasswordChangeModal as OwnerForcePasswordChangeModal } from '@/app/frontend_owner/owner_auth/owner_auth_components/OwnerAuthForcePasswordChangeModal';
 import { LogoutModal } from '@/components/ui/LogoutModal';
 
 import { OwnerNavigationMobileHeader } from '@/app/frontend_owner/owner_navigation/owner_navigation_components/OwnerNavigationMobileHeader';

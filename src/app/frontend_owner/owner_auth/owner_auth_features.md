@@ -1,6 +1,6 @@
 # Owner Owner authentication (infrastructure) — Domain Map
 
-**Migration status:** PARTIAL — S20A Owner Login and S20B Owner First Login structurally migrated; shared auth infrastructure closure pending.
+**Migration status:** PARTIAL — S20A Owner Login, S20B Owner First Login and S20C forced-password modal structurally migrated; shared auth infrastructure closure pending.
 
 ## Ownership
 
@@ -12,7 +12,7 @@ Owner authentication (infrastructure). Role infrastructure, not counted as a bus
 - `owner_first_login`
 - `owner_lib/owner_auth`
 - `owner_components/OwnerRequireOwner.tsx`
-- `OwnerForcePasswordChangeModal.tsx`
+- `owner_auth_components/OwnerAuthForcePasswordChangeModal.tsx` (canonical shared modal; former owner_components/OwnerForcePasswordChangeModal.tsx removed)
 
 ## Candidate autonomous capabilities
 
@@ -40,3 +40,9 @@ Owner authentication (infrastructure). Role infrastructure, not counted as a bus
 - OwnerAuth.changePassword and OwnerSession remain shared. Forced-password modal uses separate shared frontend_login LoginAuth/LoginSession with its existing minimum-length and confirmation checks and finally reset; not merged with first-login page. Unified login, S20A auth_login and S19 navigation unchanged. No service relocation or backend wiring.
 - Existing guard checks /owner/first-login, while physical legacy route is /frontend_owner/owner_first_login. No matching physical /owner/first-login or Next alias found; original legacy URL remains unresolved. Existing operational dashboard page confirmed in tree. Canonical first-login route is structural composition only; guard behavior not remediated. Targeted reference inspection; default-branch search not exhaustive.
 - 16 physical paths; source-only. Installed Next docs unavailable through connector. Forced-password modal, shared auth infrastructure and domain closure follow separately. Runtime/build/backend/security/CI and full qualification NOT_VERIFIED.
+
+## S20C — Forced Password Change modal
+- Baseline 5b59b0ec3163b2d77b005c815c2dc499acda7ddf. Shared role auth infrastructure owns OwnerAuthForcePasswordChangeModal, Header, Form, local hook, presentation types and original modal-only minimum-length constant. No standalone page, URL, alias, new API or auth leaf. Legacy component removed; OwnerNavigationHost imports canonical modal directly using local alias to retain exact host function body. State initialization precedes original user/mustChangePassword visibility condition, preserving hidden-state retention; visible form passes the same user to the handler. No new reset, effect or conditional hook.
+- Original two controlled password fields, native required validation, minimum six-character check before confirmation match, error strings, loading transition, synchronous shared LoginAuth.changePassword(user.id, password), LoginSession.getSession(), existing currentSession mutation and localStorage write to spg_current_session, unconditional onSuccess after optional session write, catch fallback and finally loading reset preserved. No additional role or password check. Form uses original classes, labels, icons and button state; test IDs added to interactive elements/error. Header and modal wrappers preserved.
+- External infrastructure dependencies retained: frontend_login/login_lib/login_api/LoginAuth.ts and frontend_login/login_lib/login_auth/LoginSession.ts (shared unified login service/session; existing browser-storage behavior), @/lib/types SessionUser, React and lucide-react. OwnerNavigationHost is the inspected direct consumer. OwnerAuth, OwnerSession, role guard/provider order, unified login, S20A/S20B leaves and S19 navigation behavior unchanged. No service consolidation or backend binding. Existing role URL mismatch and auth debt remain for separate scope; no alias activation.
+- Targeted consumer inspection; default-branch code search returned no matches, not exhaustive. Installed Next docs unavailable via connector. Source-only; runtime/build/backend/security/CI and full qualification NOT_VERIFIED.
