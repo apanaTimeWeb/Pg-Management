@@ -37,3 +37,7 @@ OwnerLayout Maintenance item now consumes OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sa
 
 ## S10A–S10B — Inventory item and Stock In navigation
 Items and Low Stock consume OWNER_INVENTORY_ITEMS_ROUTES.page and .lowStock; Items uses exact matching to avoid simultaneous highlighting of its nested Low Stock route. Stock In consumes OWNER_INVENTORY_STOCK_IN_ROUTES.page and retains ordinary pathname matching. Inventory group expansion and remaining Stock Out / Damage-Loss links unchanged. All three migrated legacy links remain query-preserving redirects. This reconciles the S10A deferred navigation documentation without relocating role-wide infrastructure. No runtime qualification.
+
+
+## S10C — Stock Out navigation
+Stock Out consumes OWNER_INVENTORY_STOCK_OUT_ROUTES.page and retains ordinary pathname matching. Its legacy link is a query-preserving redirect. Items, Low Stock, Stock In and Damage/Loss navigation and inventory group expansion remain unchanged. No role-wide infrastructure relocation or runtime qualification.

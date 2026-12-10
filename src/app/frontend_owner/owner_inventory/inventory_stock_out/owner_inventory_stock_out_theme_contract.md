@@ -1,0 +1,2 @@
+# Owner Inventory Stock Out — Theme Contract
+Original header, input, table, statuses, hover-only actions and empty-state markup/classes are retained. Inherited bg-card/page/input, border-border, text-primary/secondary and var(--text-disabled), existing palette/opacity variants and legacy #1A3A5C, #122a42, #F5A623 remain pre-existing styling exceptions. No theme redesign, visual verification or accessibility certification in S10C.

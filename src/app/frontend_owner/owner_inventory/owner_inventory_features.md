@@ -1,6 +1,6 @@
 # Owner Inventory — Domain Map
 
-**Migration status:** IN_PROGRESS — S10A Items/Low Stock and S10B Stock In source migration complete
+**Migration status:** IN_PROGRESS — S10A Items/Low Stock, S10B Stock In and S10C Stock Out source migration complete
 
 ## Ownership
 
@@ -40,3 +40,10 @@ Inventory. Independent Tier 3 candidate; verify aggregate boundaries against sup
 - Old Stock In route remains a query-preserving redirect. OwnerLayout sidebar consumes OWNER_INVENTORY_STOCK_IN_ROUTES.page; S10A routes, view matching and leaf blobs unchanged. Local fixture/component duplication is intentional under the approved independent leaf plan; backend aggregate boundaries are not verified.
 - S10A deferred navigation documentation reconciled alongside S10B. Stock Out, Damage/Loss, mess-food stock ownership and pure domain shell/layout/navigation closure remain pending.
 - S10B ledger: 17 physical paths (13 new leaf files, one legacy route replacement, OwnerLayout, domain map and role navigation map). Source structure only; no runtime, backend, security or CI work.
+
+
+## S10C — Stock Out
+- Canonical leaf: `inventory_stock_out`; independent existing sample list migrated into Main, Header, Filters, Table, hook, types, constants, URL map, route utility and documentation. The legacy Stock Out screen has no outbound transaction, stock deduction or persistence; none is invented. The undefined copied Low Stock title guard is removed for the fixed Stock Out view.
+- Old Stock Out route remains a query-preserving redirect. OwnerLayout sidebar consumes OWNER_INVENTORY_STOCK_OUT_ROUTES.page; S10A/S10B routes, view matching and leaf blobs unchanged. Local fixture/component duplication is intentional under the approved independent leaf plan; backend aggregate boundaries are not verified.
+- Damage/Loss, mess-food stock ownership and pure domain shell/layout/navigation closure remain pending.
+- S10C ledger: 17 physical paths (13 new leaf files, one legacy route replacement, OwnerLayout, domain map and role navigation map). Source structure only; no runtime, backend, security or CI work.
