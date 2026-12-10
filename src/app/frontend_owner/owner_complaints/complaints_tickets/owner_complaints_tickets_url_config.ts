@@ -6,6 +6,7 @@ export const OWNER_COMPLAINTS_TICKETS_ROUTES = {
   assignments: page + '?view=assignments',
   history: page + '?view=history',
   oversight: page + '?view=oversight',
+  log: page + '?view=log',
 } as const;
 
 /** No verified HTTP complaint contract in this structural checkpoint. */

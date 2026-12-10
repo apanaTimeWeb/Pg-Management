@@ -3,3 +3,6 @@ All sample and Oversight business markup and chart styling were relocated during
 
 ### Final structural naming closure
 Folder and artifact renames and import rewrites only; existing business markup and CSS are unchanged. No visual verification or theme qualification claimed.
+
+### S09D1
+Complaint Log markup and palette relocated unchanged. No visual qualification.

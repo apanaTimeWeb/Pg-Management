@@ -10,3 +10,6 @@ Do not put business logic in the domain shell or redirect entries. Consume the t
 
 ### Final naming contract
 Use the single canonical leaf, exact root `_url_config.ts`, role/module-prefixed child folders and direct imports. Route helpers remain separate from URL definitions. Do not introduce new business behavior during later migrations.
+
+### S09D1
+Complaint Log belongs to complaints_tickets; no duplicate Maintenance log implementation. Existing Maintenance compatibility composition may mount leaf exports at routing boundary only.

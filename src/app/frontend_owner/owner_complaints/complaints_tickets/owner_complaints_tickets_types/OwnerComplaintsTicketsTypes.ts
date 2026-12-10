@@ -34,3 +34,16 @@ export interface OwnerComplaintsTicketsOversightMetrics {
 }
 export interface OwnerComplaintsTicketsOversightCategory { name: string; count: number }
 export type OwnerComplaintsTicketsOversightNextStatus = 'in_progress' | 'resolved';
+
+/** Fields consumed by the existing read-only maintenance complaint log. */
+export interface OwnerComplaintsTicketsLogRecord {
+  id: string;
+  propertyId: string;
+  category: string;
+  title: string;
+  description?: string;
+  priority?: string;
+  status?: string;
+  createdAt: string;
+  isDeleted?: boolean;
+}

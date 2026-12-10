@@ -18,3 +18,6 @@ New domain shell uses existing border-border, text-text-primary, hover:bg-page a
 
 ### Final structural naming closure
 Folder and artifact renames and import rewrites only; existing business markup and CSS are unchanged. No visual verification or theme qualification claimed.
+
+### S09D1
+Original Maintenance Complaint Log table styling, status classes and date presentation relocated unchanged; LogMain reuses existing spinner/refresh styles.

@@ -10,6 +10,8 @@ import { useOwnerMaintenanceContracts } from '@/app/frontend_owner/owner_mainten
 import { OwnerMaintenanceContractsTable } from '@/app/frontend_owner/owner_maintenance/maintenance_contracts/owner_maintenance_contracts_components/OwnerMaintenanceContractsTable';
 import { useOwnerMaintenancePreventiveSchedule } from '@/app/frontend_owner/owner_maintenance/maintenance_preventive/owner_maintenance_preventive_hooks/useOwnerMaintenancePreventiveSchedule';
 import { OwnerMaintenancePreventiveScheduleTable } from '@/app/frontend_owner/owner_maintenance/maintenance_preventive/owner_maintenance_preventive_components/OwnerMaintenancePreventiveScheduleTable';
+import { useOwnerComplaintsTicketsLog } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_hooks/useOwnerComplaintsTicketsLog';
+import { OwnerComplaintsTicketsLogTable } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsLogTable';
 
 type MainTab = 'amc' | 'preventive' | 'log';
 
@@ -18,15 +20,14 @@ export function OwnerMaintenanceMain() {
   const [activeTab, setActiveTab] = useState<MainTab>('amc');
   const { amcContracts, loadAmcContracts, totalAmcValue, activeAmc, expiringAmc } = useOwnerMaintenanceContracts(selectedPropertyId);
   const { schedule, loadSchedule, overdueSchedule } = useOwnerMaintenancePreventiveSchedule(selectedPropertyId);
-  const [complaints, setComplaints] = useState<any[]>([]);
+  const { complaints, loadComplaints, totalComplaints } = useOwnerComplaintsTicketsLog(selectedPropertyId);
   const [loading, setLoading] = useState(true);
 
   const load = () => {
     setLoading(true);
-    const propFilter = (arr: any[]) => selectedPropertyId === 'all' ? arr : arr.filter(x => x.propertyId === selectedPropertyId);
     loadAmcContracts();
     loadSchedule();
-    setComplaints(propFilter(JSON.parse(localStorage.getItem('spg_complaints') || '[]')).filter(c => !c.isDeleted));
+    loadComplaints();
     setLoading(false);
   };
 
@@ -56,7 +57,7 @@ export function OwnerMaintenanceMain() {
           { icon: Shield,       label: 'Active AMC',       value: activeAmc,                     color: 'text-success',   bg: 'bg-success-bg' },
           { icon: AlertTriangle,label: 'Expiring Soon',    value: expiringAmc,                   color: 'text-warning',   bg: 'bg-warning-bg' },
           { icon: Clock,        label: 'Overdue Tasks',    value: overdueSchedule,               color: 'text-danger',    bg: 'bg-danger-bg' },
-          { icon: Wrench,       label: 'Total Complaints', value: complaints.length,             color: 'text-[#2D7D9A]', bg: 'bg-[rgba(45,125,154,0.1)]' },
+          { icon: Wrench,       label: 'Total Complaints', value: totalComplaints,             color: 'text-[#2D7D9A]', bg: 'bg-[rgba(45,125,154,0.1)]' },
         ].map(({ icon: Icon, label, value, color, bg }) => (
           <div key={label} className="bg-card border border-border rounded-xl p-4 hover:border-primary/30 transition-colors">
             <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${bg} mb-3`}>
@@ -89,50 +90,7 @@ export function OwnerMaintenanceMain() {
       {activeTab === 'preventive' && <OwnerMaintenancePreventiveScheduleTable schedule={schedule} />}
 
       {/* Complaint Log Tab */}
-      {activeTab === 'log' && (
-        <div className="bg-card border border-border rounded-2xl overflow-hidden">
-          <div className="p-4 border-b border-border">
-            <h2 className="text-base font-bold text-primary">Complaint Log ({complaints.length})</h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="bg-page border-b border-border">
-                  {['Category', 'Title', 'Priority', 'Status', 'Date'].map(h => (
-                    <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold text-secondary uppercase tracking-wider whitespace-nowrap">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {complaints.length === 0 ? (
-                  <tr><td colSpan={5} className="text-center py-16 text-secondary">No complaints found.</td></tr>
-                ) : complaints.map(c => (
-                  <tr key={c.id} className="border-b border-border hover:bg-page/50 transition-colors">
-                    <td className="px-4 py-3">
-                      <span className="text-xs font-medium bg-[rgba(45,125,154,0.1)] text-[#2D7D9A] px-2 py-0.5 rounded-full capitalize">{c.category}</span>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="font-medium text-primary">{c.title}</div>
-                      <div className="text-xs text-secondary line-clamp-1">{c.description}</div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${c.priority === 'high' ? 'text-danger bg-danger-bg' : c.priority === 'medium' ? 'text-warning bg-warning-bg' : 'text-success bg-success-bg'}`}>
-                        {c.priority?.toUpperCase()}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${c.status === 'resolved' ? 'text-success bg-success-bg' : c.status === 'in_progress' ? 'text-warning bg-warning-bg' : 'text-danger bg-danger-bg'}`}>
-                        {c.status?.replace('_', ' ')}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-xs text-secondary">{new Date(c.createdAt).toLocaleDateString('en-IN')}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      {activeTab === 'log' && <OwnerComplaintsTicketsLogTable complaints={complaints} />}
     </div>
   );
 }

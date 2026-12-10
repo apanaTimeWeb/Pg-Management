@@ -1,11 +1,11 @@
 import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
 
-export type OwnerComplaintsTicketsRouteView = 'complaints' | 'assignments' | 'history' | 'oversight';
+export type OwnerComplaintsTicketsRouteView = 'complaints' | 'assignments' | 'history' | 'oversight' | 'log';
 export type OwnerComplaintsTicketsRouteQuery = Record<string, string | string[] | undefined>;
 
 /** Canonical leaf defaults to the original sample complaints view. */
 export function resolveOwnerComplaintsTicketsView(view: string | string[] | undefined): OwnerComplaintsTicketsRouteView {
-  return view === 'assignments' || view === 'history' || view === 'oversight' ? view : 'complaints';
+  return view === 'assignments' || view === 'history' || view === 'oversight' || view === 'log' ? view : 'complaints';
 }
 
 /** Old entry points always select their original view and retain unrelated query parameters. */

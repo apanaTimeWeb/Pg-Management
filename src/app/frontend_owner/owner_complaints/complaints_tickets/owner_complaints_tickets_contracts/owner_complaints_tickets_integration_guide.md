@@ -3,16 +3,16 @@
 **Status:** STRUCTURAL_MIGRATION_COMPLETE (Owner domain scope).
 
 ## Integration
-Retain the existing frontend_owner parent shell, property context, session helper, theme, and chart packages. The canonical leaf page selects complaints (default), assignments, history, or oversight. Invalid/repeated view falls back to complaints. Domain root redirects to oversight. Three legacy sample URLs redirect to their fixed views and preserve unrelated/repeated query values. Maintenance is unchanged. Sidebar query matching and Dashboard complaint links use the canonical route contract. No verified complaint HTTP endpoint; API map is empty. Existing sample behavior and browser-store Oversight are distinct and unchanged.
+Retain the existing frontend_owner parent shell, property context, session helper, theme, and chart packages. The canonical leaf page selects complaints (default), assignments, history, oversight, or log. Invalid/repeated view falls back to complaints. Domain root redirects to oversight. Three legacy sample URLs redirect to their fixed views and preserve unrelated/repeated query values. Maintenance is unchanged. Sidebar query matching and Dashboard complaint links use the canonical route contract. No verified complaint HTTP endpoint; API map is empty. Existing sample behavior and browser-store Oversight are distinct and unchanged.
 
 ## Artifact inventory
 | Owner-local path (relative to complaints_tickets/) | Responsibility |
 |---|---|
 | page.tsx | Canonical route-only view selection |
 | owner_complaints_tickets_url_config.ts | One root URL contract; route strings and empty verified API map |
-| owner_complaints_tickets_components/ | Nine Sample and Oversight UI files |
-| owner_complaints_tickets_hooks/ | Two existing state/orchestration hooks |
-| owner_complaints_tickets_constants/ | Oversight static configuration |
+| owner_complaints_tickets_components/ | Eleven Sample, Oversight and Log UI files |
+| owner_complaints_tickets_hooks/ | Three state/orchestration hooks |
+| owner_complaints_tickets_constants/ | Oversight and Log static configuration |
 | owner_complaints_tickets_types/ | Existing UI and local record types |
 | owner_complaints_tickets_mocks/fixtures/ | Three original sample ticket rows |
 | owner_complaints_tickets_utilities/ | Route view resolution and fixed-view redirect helper |
@@ -48,3 +48,6 @@ All 14 original business source files from 6a5095f55ebe0db5e20113b40bf083a6baa53
 
 ## Remaining scope boundaries
 Structural migration is complete for the Owner Complaints domain and canonical leaf within the requested scope. This is not full rulebook, runtime, standalone, API, security, accessibility, theme, CI or release qualification. Existing browser-store/session/property/chart dependencies, sample no-op controls, literal palette and local persistence behavior remain intentional legacy constraints; no new backend or mock contract was invented. Installed Next.js guide inspection was unavailable; existing framework patterns were preserved. Next planned domain: owner_maintenance.
+
+### S09D1 — Existing Maintenance Complaint Log ownership
+The read-only Complaint Log formerly embedded in OwnerMaintenanceMain is now owned by complaints_tickets. Canonical ?view=log mounts LogMain -> LogTable; the mixed Maintenance composition consumes the same hook/table and total count. Existing spg_complaints read, exact property match, deleted exclusion, row rendering, priority/status formatting, date and empty state remain distinct from Oversight. Log is read-only, no new API or mutation. Existing sample and Oversight behavior unchanged. Mixed Maintenance route composition is a temporary host consumer; no leaf imports a sibling feature. S09D follow-up will close route composition and navigation. No runtime or qualification claim.

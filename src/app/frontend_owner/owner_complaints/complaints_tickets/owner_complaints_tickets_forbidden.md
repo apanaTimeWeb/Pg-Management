@@ -14,3 +14,6 @@ Do not reintroduce business components at domain root, duplicate route bodies, h
 
 ### Final naming contract
 Use the root `owner_complaints_tickets_url_config.ts` for URLs only. Use prefixed components, hooks, constants, types, mocks, utilities and contracts directories. Do not add facades, barrels, empty artificial folders or duplicate business implementations. Existing legacy URLs remain redirects; no runtime certification.
+
+### S09D1
+Keep read-only Log behavior distinct from Oversight; no duplicate log table or storage read in maintenance. Route-level host composition may consume the existing leaf, never introduce a sibling import within leaf business code.

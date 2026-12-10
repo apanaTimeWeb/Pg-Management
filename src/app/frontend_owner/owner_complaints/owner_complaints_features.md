@@ -4,7 +4,7 @@
 S08C baseline: 26c62ced87351f859aebcb60f151fdb95aea6d13.
 
 ## Ownership
-One canonical capability: `complaints_tickets/`. Complaint sample, assignments, history and existing browser-store Oversight are four views of the same ticket lifecycle, not four submodules. All business implementation belongs to the leaf. Maintenance remains a separate domain; its route and code are unchanged.
+One canonical capability: `complaints_tickets/`. Complaint sample, assignments, history, existing browser-store Oversight and read-only Complaint Log are five views of the same ticket lifecycle, not four submodules. All business implementation belongs to the leaf. Maintenance remains a separate domain; its route and code are unchanged.
 
 ## Route map
 | Entry | Destination/view |
@@ -15,12 +15,13 @@ One canonical capability: `complaints_tickets/`. Complaint sample, assignments, 
 | canonical ?view=assignments | sample assignments |
 | canonical ?view=history | sample history |
 | canonical ?view=oversight | existing Oversight |
+| canonical ?view=log | read-only Complaint Log |
 | /frontend_owner/complaints_maintenance/complaints | redirect to canonical ?view=complaints |
 | /frontend_owner/complaints_maintenance/assignments | redirect to canonical ?view=assignments |
 | /frontend_owner/complaints_maintenance/history | redirect to canonical ?view=history |
 | /frontend_owner/complaints_maintenance/maintenance | unchanged |
 
-Legacy redirects force the original view and retain unrelated query parameters, including repeated values. Domain layout contains four existing view links. OwnerLayout imports the typed URL config, updates only three complaint sidebar links and scopes query-aware highlighting to the Complaints & Maint. group; Maintenance link stays unchanged. Dashboard quick action and its URL config now use the canonical complaint destination. No other navigation behavior intentionally changed.
+Legacy redirects force the original view and retain unrelated query parameters, including repeated values. Domain layout contains five view links. OwnerLayout imports the typed URL config, updates only three complaint sidebar links and scopes query-aware highlighting to the Complaints & Maint. group; Maintenance link stays unchanged. Dashboard quick action and its URL config now use the canonical complaint destination. No other navigation behavior intentionally changed.
 
 ## Canonical ownership and structure
 The domain root contains only page.tsx, layout.tsx, its documentation trio and the single complaints_tickets leaf. The page redirects to Oversight; layout is navigation and children only. No business component facade remains. The leaf owns the following artifacts:
@@ -29,9 +30,9 @@ The domain root contains only page.tsx, layout.tsx, its documentation trio and t
 |---|---|
 | page.tsx | Canonical route-only view selection |
 | owner_complaints_tickets_url_config.ts | One root URL contract; route strings and empty verified API map |
-| owner_complaints_tickets_components/ | Nine Sample and Oversight UI files |
-| owner_complaints_tickets_hooks/ | Two existing state/orchestration hooks |
-| owner_complaints_tickets_constants/ | Oversight static configuration |
+| owner_complaints_tickets_components/ | Eleven Sample, Oversight and Log UI files |
+| owner_complaints_tickets_hooks/ | Three state/orchestration hooks |
+| owner_complaints_tickets_constants/ | Oversight and Log static configuration |
 | owner_complaints_tickets_types/ | Existing UI and local record types |
 | owner_complaints_tickets_mocks/fixtures/ | Three original sample ticket rows |
 | owner_complaints_tickets_utilities/ | Route view resolution and fixed-view redirect helper |
@@ -55,3 +56,6 @@ See `complaints_tickets/owner_complaints_tickets_contracts/owner_complaints_tick
 
 ## Scope boundary
 Structural migration is complete for the Owner Complaints domain and canonical leaf within the requested scope. This is not full rulebook, runtime, standalone, API, security, accessibility, theme, CI or release qualification. Existing browser-store/session/property/chart dependencies, sample no-op controls, literal palette and local persistence behavior remain intentional legacy constraints; no new backend or mock contract was invented. Installed Next.js guide inspection was unavailable; existing framework patterns were preserved. Next planned domain: owner_maintenance.
+
+### S09D1 — Existing Maintenance Complaint Log ownership
+The read-only Complaint Log formerly embedded in OwnerMaintenanceMain is now owned by complaints_tickets. Canonical ?view=log mounts LogMain -> LogTable; the mixed Maintenance composition consumes the same hook/table and total count. Existing spg_complaints read, exact property match, deleted exclusion, row rendering, priority/status formatting, date and empty state remain distinct from Oversight. Log is read-only, no new API or mutation. Existing sample and Oversight behavior unchanged. Mixed Maintenance route composition is a temporary host consumer; no leaf imports a sibling feature. S09D follow-up will close route composition and navigation. No runtime or qualification claim.

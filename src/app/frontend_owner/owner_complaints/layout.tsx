@@ -7,6 +7,7 @@ const views = [
   [routes.complaints, 'Complaints'],
   [routes.assignments, 'Assignments'],
   [routes.history, 'History'],
+  [routes.log, 'Complaint Log'],
 ] as const;
 
 /** Pure domain shell; all business views belong to complaints_tickets. */

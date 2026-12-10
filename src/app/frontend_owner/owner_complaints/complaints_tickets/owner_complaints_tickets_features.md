@@ -11,7 +11,7 @@ documentation_status: structural_migration_complete_owner_scope
 One leaf for complaint ticket lifecycle. S08A migrated three sample views. S08B relocates the distinct existing Complaint Oversight implementation into the same lifecycle. Its original root route now redirects to the canonical Oversight view.
 
 ## 2. Routes
-Canonical /frontend_owner/owner_complaints/complaints_tickets, view=complaints (default), assignments, history, oversight. Invalid/array view falls back to complaints. Existing complaints_maintenance/complaints, assignments and history redirect to the leaf with their fixed view and retain unrelated query values. Domain root redirects to oversight; domain layout exposes all four views. Sidebar three complaint links and Dashboard complaint action consume canonical URL contracts. Maintenance remains unchanged.
+Canonical /frontend_owner/owner_complaints/complaints_tickets, view=complaints (default), assignments, history, oversight, log. Invalid/array view falls back to complaints. Existing complaints_maintenance/complaints, assignments and history redirect to the leaf with their fixed view and retain unrelated query values. Domain root redirects to oversight; domain layout exposes all five views. Sidebar three complaint links and Dashboard complaint action consume canonical URL contracts. Maintenance remains unchanged.
 
 ## 3. Functional map
 | View | Original behavior retained |
@@ -20,6 +20,7 @@ Canonical /frontend_owner/owner_complaints/complaints_tickets, view=complaints (
 | Assignments | Same initial records and search, original Raise Ticket/View/Edit controls have no handler |
 | History | Same initial records and search, original Raise Ticket/View/Edit controls have no handler |
 | Oversight | Existing browser-stored complaints, property/status/priority filters, refresh, KPI cards, bar/donut charts, details and Start/Resolve actions |
+| Log | Existing read-only maintenance complaint log, property filter, total count and five columns |
 Modal fields were previously unbound; do not claim actual user-input persistence or assignment/history filtering.
 
 ## 4. Component tree
@@ -81,9 +82,9 @@ Keep owner parent layout, theme and existing route entries. Mount canonical page
 |---|---|
 | page.tsx | Canonical route-only view selection |
 | owner_complaints_tickets_url_config.ts | One root URL contract; route strings and empty verified API map |
-| owner_complaints_tickets_components/ | Nine Sample and Oversight UI files |
-| owner_complaints_tickets_hooks/ | Two existing state/orchestration hooks |
-| owner_complaints_tickets_constants/ | Oversight static configuration |
+| owner_complaints_tickets_components/ | Eleven Sample, Oversight and Log UI files |
+| owner_complaints_tickets_hooks/ | Three state/orchestration hooks |
+| owner_complaints_tickets_constants/ | Oversight and Log static configuration |
 | owner_complaints_tickets_types/ | Existing UI and local record types |
 | owner_complaints_tickets_mocks/fixtures/ | Three original sample ticket rows |
 | owner_complaints_tickets_utilities/ | Route view resolution and fixed-view redirect helper |
@@ -110,3 +111,6 @@ Structural migration is complete for the Owner Complaints domain and canonical l
 - S08C follow-up 3: sample components, hooks, fixture folders — 17 physical paths — 043dacc920499fcc38c602d3c5d5d09183986b34.
 - S08C follow-up 4: constants and types naming — 16 physical paths — 8b61ceaab6895b24f794965182ae7e27b56dd521.
 - S08C final follow-up: prefixed contract folder and domain/leaf documentation reconciliation — 10 physical paths. Every follow-up is a separate bounded commit; cumulative migration is not a single 18-path batch.
+
+### S09D1 — Existing Maintenance Complaint Log ownership
+The read-only Complaint Log formerly embedded in OwnerMaintenanceMain is now owned by complaints_tickets. Canonical ?view=log mounts LogMain -> LogTable; the mixed Maintenance composition consumes the same hook/table and total count. Existing spg_complaints read, exact property match, deleted exclusion, row rendering, priority/status formatting, date and empty state remain distinct from Oversight. Log is read-only, no new API or mutation. Existing sample and Oversight behavior unchanged. Mixed Maintenance route composition is a temporary host consumer; no leaf imports a sibling feature. S09D follow-up will close route composition and navigation. No runtime or qualification claim.
