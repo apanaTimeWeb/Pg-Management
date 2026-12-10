@@ -1,6 +1,6 @@
 # Owner Owner authentication (infrastructure) — Domain Map
 
-**Migration status:** PARTIAL — S20A Owner Login structurally migrated; first login and auth infrastructure closure pending.
+**Migration status:** PARTIAL — S20A Owner Login and S20B Owner First Login structurally migrated; shared auth infrastructure closure pending.
 
 ## Ownership
 
@@ -33,3 +33,10 @@ Owner authentication (infrastructure). Role infrastructure, not counted as a bus
 - OwnerAuth and OwnerSession also consumed by first login/role guard/host; shared frontend_login has separate LoginAuth/LoginSession and forced-password modal uses them. Unified login has distinct role selection/timers/redirect and is untouched. HTTP auth/login route is existing 501 placeholder, not wired. No service relocation. Existing demo-only/browser storage behavior and existing live password display retained as legacy debt, not production qualification.
 - Source evidence: guard matches /owner/login while old physical path is /frontend_owner/owner_login; no physical /owner/login route or alias found in tree/Next config. Existing /owner/first-login and /owner/dashboard destinations also remain unchanged. Canonical route is structural only, not proof of usable login. Do not activate unresolved aliases or rewrite auth conditions in this batch. Targeted reference inspection; default-branch search not exhaustive for target branch.
 - 18 physical paths, source-only; installed Next docs unavailable through connector. First login and shared auth infrastructure closure follow independently. Runtime/build/backend/security/CI and full qualification NOT_VERIFIED.
+
+## S20B — Owner First Login
+- Baseline 61eea0f2316b235ddc8cda48108440efd51d9e79. Canonical auth_first_login owns Main, Brand, Form, Hero, local hook, presentation types, URL config, page and original loading/error presentation. Legacy physical owner_first_login page composes same canonical Main; original boundaries and generic URL config retained for later closure. Legacy business component removed. No new alias or auth condition. Both entries inherit same role layout.
+- Original single New Password field, empty initial value, native required validation, visibility toggle, error/loading, labels, icons, homepage stylesheet and both ThemeToggle instances preserved. No constant file necessary for primitive initial states. Original handler prevents default, clears error, sets loading, reads session, returns immediately if absent (loading remains true), calls OwnerAuth.changePassword, mutates mustChangePassword false, writes session and pushes /frontend_owner/owner_dashboard. Original catch fallback and loading reset preserved. No new validation or confirmation field.
+- OwnerAuth.changePassword and OwnerSession remain shared. Forced-password modal uses separate shared frontend_login LoginAuth/LoginSession with its existing minimum-length and confirmation checks and finally reset; not merged with first-login page. Unified login, S20A auth_login and S19 navigation unchanged. No service relocation or backend wiring.
+- Existing guard checks /owner/first-login, while physical legacy route is /frontend_owner/owner_first_login. No matching physical /owner/first-login or Next alias found; original legacy URL remains unresolved. Existing operational dashboard page confirmed in tree. Canonical first-login route is structural composition only; guard behavior not remediated. Targeted reference inspection; default-branch search not exhaustive.
+- 16 physical paths; source-only. Installed Next docs unavailable through connector. Forced-password modal, shared auth infrastructure and domain closure follow separately. Runtime/build/backend/security/CI and full qualification NOT_VERIFIED.

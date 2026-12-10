@@ -1,0 +1,3 @@
+# Owner Auth First Login — Boundaries
+
+Preserve single New Password field, native required validation, visibility toggle, local state, synchronous existing session read/changePassword/session write, missing-session early return and loading behavior, error fallback and exact redirect. Do not introduce confirmation field, password complexity/length rule, additional auth condition, session semantics, persistence, API, alias, permission or security mechanism. Do not merge forced-password modal, Owner Login or unified login. Existing browser-store behavior is not approved production authentication. Keep existing guard/providers and route boundaries. Source-only.

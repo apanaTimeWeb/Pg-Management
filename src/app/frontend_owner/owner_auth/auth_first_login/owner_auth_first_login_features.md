@@ -1,0 +1,7 @@
+# Owner Auth First Login — Features
+
+Status: STRUCTURAL_MIGRATION_COMPLETE (leaf source scope); domain and legacy entry closure pending.
+
+Main composes Brand, Form and Hero. Hook retains original empty newPassword, showPassword false, error empty, loading false. On submit prevent default, clear error, set loading, get existing session; if absent return without loading reset. Call existing OwnerAuth.changePassword(session.id, newPassword), mutate session.mustChangePassword to false, call setSession(session), and push /frontend_owner/owner_dashboard. On failure retain err.message or Action failed and loading false. On success loading remains true until navigation. Native required validation only; original single controlled password input, visibility toggle and labels preserved. Both shared ThemeToggle instances and homepage stylesheet remain. No API binding or new constants for primitive defaults.
+
+Canonical and legacy pages compose the same Main and inherit original role guard/provider tree. Original error/loading copied exactly; original legacy boundaries and role URL declaration retained. Historical /owner/first-login URL and guard condition mismatch unresolved; no alias or authentication logic change. Forced-password modal and unified login remain independent. Existing browser-storage password change is legacy demo behavior, not production qualification. Source-only; runtime/build/backend/security/CI excluded.
