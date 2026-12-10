@@ -3,7 +3,8 @@ import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
 import { bedsApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerBeds';
-import { compareOwnerRoomsDirectoryRooms } from '@/app/frontend_owner/owner_rooms/rooms_directory/owner_rooms_directory_utilities/OwnerRoomsDirectorySort';
+import { OwnerRoomsDirectoryListByProperty } from '@/app/frontend_owner/owner_rooms/rooms_directory/owner_rooms_directory_utilities/OwnerRoomsDirectoryListByProperty';
+import { OwnerRoomsDirectoryCreateRecord } from '@/app/frontend_owner/owner_rooms/rooms_directory/owner_rooms_directory_utilities/OwnerRoomsDirectoryCreateRecord';
 import { generateOwnerRoomsDirectoryBeds } from '@/app/frontend_owner/owner_rooms/rooms_directory/owner_rooms_directory_api/OwnerRoomsDirectoryGenerateBeds';
 
 import type { BaseEntity } from '@/lib/types';
@@ -25,8 +26,7 @@ export interface Room extends BaseEntity {
 export const roomsApi = {
   listByProperty: (propertyId: string): Room[] => {
     const OwnerRooms = db.getAll<Room>(STORAGE_KEYS.ROOMS);
-    return OwnerRooms.filter(r => r.propertyId === propertyId && !r.isDeleted)
-                .sort(compareOwnerRoomsDirectoryRooms);
+    return OwnerRoomsDirectoryListByProperty(OwnerRooms, propertyId);
   },
 
   getById: (id: string): Room | null => {
@@ -35,15 +35,7 @@ export const roomsApi = {
 
   create: (data: Omit<Room, 'id' | 'createdAt' | 'updatedAt' | 'createdBy' | 'updatedBy' | 'isDeleted'> & { actorId: string }): Room => {
 // @ts-expect-error
-    const newRoom: Room = {
-      ...data,
-      id: createId('room'),
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      createdBy: data.actorId,
-      updatedBy: data.actorId,
-      isDeleted: false
-    };
+    const newRoom: Room = OwnerRoomsDirectoryCreateRecord(data);
     db.insert(STORAGE_KEYS.ROOMS, newRoom);
 
     generateOwnerRoomsDirectoryBeds(data, newRoom, bedsApi);
