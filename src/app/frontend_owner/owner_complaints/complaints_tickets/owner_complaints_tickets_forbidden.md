@@ -20,3 +20,7 @@ Keep read-only Log behavior distinct from Oversight; no duplicate log table or s
 
 ### S09D final closure
 Use the exact OwnerComplaintsTicketsMain dispatcher. The separate management route group is the sole documented mixed-view host consumer of Log hook/table and count. Never introduce a sibling business dependency into this leaf.
+
+
+### S11E1
+Keep static Food Feedback examples and KPI distinct from stored complaints and ticket samples. Do not infer ticket IDs, statuses, live counts, new operations or cross-leaf business dependencies. Only the documented mixed Food composition host consumes the panel/KPI.

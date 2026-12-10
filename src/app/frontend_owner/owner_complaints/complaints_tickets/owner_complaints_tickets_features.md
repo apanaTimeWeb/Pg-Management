@@ -117,3 +117,7 @@ The read-only Complaint Log formerly embedded in OwnerMaintenanceMain is now own
 
 ### S09D3 — Maintenance integration reconciliation
 Canonical page delegates to exact OwnerComplaintsTicketsMain, retaining selected view, sample key and previous Log/Oversight dispatch. The separate owner_maintenance/management route-only host consumes existing Log hook/table and total count; old maintenance root redirects there. The old maintenance sample URL redirects to canonical preventive sample. All original complaint view implementations remain unchanged. The management host is documented route composition, not a sibling business dependency within this leaf.
+
+
+### S11E1 — Food feedback source ownership
+Oversight already recognizes category `food`; original static Recent Food Complaints panel and Food Complaints KPI (2) now belong to complaints_tickets as distinct read-only sample presentation. Exact two original complaint texts, names, room labels and date labels remain; no IDs, status, filtering, merge with spg_complaints, CRUD or backend contract inferred. Existing ticket samples, Oversight and Maintenance Log unchanged. The mixed Food route composition host mounts these two exports at original positions, beside the independently owned attendance opt-out panel. No sibling leaf dependency within complaints_tickets.

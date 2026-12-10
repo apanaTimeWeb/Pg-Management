@@ -21,3 +21,7 @@ Folder and artifact renames and import rewrites only; existing business markup a
 
 ### S09D1
 Original Maintenance Complaint Log table styling, status classes and date presentation relocated unchanged; LogMain reuses existing spinner/refresh styles.
+
+
+### S11E1
+Original Food Feedback card and Food Complaints KPI markup/classes retained, including palette utilities and existing opacity/variable exceptions. No visual qualification.

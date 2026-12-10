@@ -28,3 +28,7 @@ React, Next, Lucide, inherited Owner shell/theme. No HTTP endpoint, permission c
 - Original mixed /frontend_owner/mess_food remains default Menu, with the original sidebar link and header/modal/tab behavior. The host consumes only leaf exports at its existing composition boundaries and keeps meal attendance, wastage, feedback and the Inventory kitchen panel unchanged.
 - No HTTP endpoint; role-local browser-storage service and global db/keys infrastructure retained. Staff and other roles unchanged; no cross-role business type imports. Shared storage behavior is not verified live.
 - Source-only verification: S11A1 12 inspected local imports resolved; S11A2 22 and 8 source preservation checks. Installed Next package guide unavailable via repository connector; existing project conventions followed. Reference inspection targeted, not exhaustive across all repository files. No runtime, build, backend, security, CI, visual or standalone qualification.
+
+
+### S11E1 — Meals Planned overview
+OwnerFoodMenuPlannedKpi owns the original static Meals Planned card (4). It is planning presentation, not prepared-meal tracking or calculated data. The mixed host mounts it at the original grid position; stored planner and sample behavior unchanged.

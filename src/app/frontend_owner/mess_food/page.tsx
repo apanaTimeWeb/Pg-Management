@@ -2,6 +2,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import { OwnerComplaintsTicketsFoodFeedbackPanel } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsFoodFeedbackPanel';
+import { OwnerComplaintsTicketsFoodFeedbackKpi } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_components/OwnerComplaintsTicketsFoodFeedbackKpi';
+import { OwnerFoodMenuPlannedKpi } from '@/app/frontend_owner/owner_food/food_menu/owner_food_menu_components/OwnerFoodMenuPlannedKpi';
 import { OwnerFoodWastageMain } from '@/app/frontend_owner/owner_food/food_wastage/owner_food_wastage_components/OwnerFoodWastageMain';
 import { OwnerFoodAttendancePanel } from '@/app/frontend_owner/owner_food/food_attendance/owner_food_attendance_components/OwnerFoodAttendancePanel';
 import { OwnerFoodAttendanceOptOutPanel } from '@/app/frontend_owner/owner_food/food_attendance/owner_food_attendance_components/OwnerFoodAttendanceOptOutPanel';
@@ -44,21 +47,9 @@ export default function MessFoodPage() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-card p-4 border border-border/50 rounded-2xl shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-orange-50 text-orange-600 rounded-xl"><Flame className="w-6 h-6" /></div>
-          <div>
-            <p className="text-xs font-bold text-gray-400 uppercase">Meals Planned</p>
-            <h3 className="text-2xl font-black text-primary">4</h3>
-          </div>
-        </div>
+        <OwnerFoodMenuPlannedKpi />
         <OwnerFoodAttendanceKpis />
-        <div className="bg-card p-4 border border-border/50 rounded-2xl shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-blue-50 text-blue-600 rounded-xl"><MessageSquare className="w-6 h-6" /></div>
-          <div>
-            <p className="text-xs font-bold text-gray-400 uppercase">Food Complaints</p>
-            <h3 className="text-2xl font-black text-primary">2</h3>
-          </div>
-        </div>
+        <OwnerComplaintsTicketsFoodFeedbackKpi />
       </div>
 
       {/* Main Content Area */}
@@ -106,27 +97,7 @@ export default function MessFoodPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
               {/* Complaints Panel */}
-              <div className="border border-border rounded-2xl p-5 shadow-sm">
-                <h3 className="font-bold text-primary mb-4 flex items-center gap-2">
-                  <MessageSquare className="w-5 h-5 text-blue-500" /> Recent Food Complaints
-                </h3>
-                <div className="space-y-4">
-                  <div className="p-4 bg-page border border-border/50 rounded-xl">
-                    <div className="flex justify-between items-start mb-2">
-                      <span className="text-sm font-bold text-primary">Suresh Das (401)</span>
-                      <span className="text-xs font-bold text-[var(--text-disabled)]">Yesterday</span>
-                    </div>
-                    <p className="text-sm text-secondary">"The Dal served at lunch had too much salt."</p>
-                  </div>
-                  <div className="p-4 bg-page border border-border/50 rounded-xl">
-                    <div className="flex justify-between items-start mb-2">
-                      <span className="text-sm font-bold text-primary">Aman Singh (101)</span>
-                      <span className="text-xs font-bold text-[var(--text-disabled)]">2 Days Ago</span>
-                    </div>
-                    <p className="text-sm text-secondary">"Breakfast tea was completely cold."</p>
-                  </div>
-                </div>
-              </div>
+              <OwnerComplaintsTicketsFoodFeedbackPanel />
 
               {/* Opt-out Panel */}
               <OwnerFoodAttendanceOptOutPanel />

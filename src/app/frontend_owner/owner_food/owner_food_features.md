@@ -62,3 +62,7 @@ Original planner route boundaries moved to food_menu; old unprefixed URL config 
 - Original static 4.5 Kg total, ₹ 350 loss, 2.0 Kg savings and log-status message retained; Log Wastage remains no-op. No new data, calculations, persistence or API. No dependency on food_attendance opt-out records, no Cook-role source migration.
 - Mixed host default Menu, existing selectors, other food views, Feedback, general attendance and kitchen inventory unchanged except replacing inline Wastage presentation with its leaf component. Targeted Owner reference inspection only; no verified backend aggregate.
 - S11D ledger: 12 physical paths (9 added, 3 modified). Source structure only; no runtime/build, backend, security or CI work. Final domain layout, navigation, mixed host/remaining Feedback ownership and documentation closure follow in S11E.
+
+
+## S11E1 — Remaining feedback and overview business ownership
+Food category exists in complaints_tickets Oversight. Original static food complaint panel (two examples) and Food Complaints KPI (2) now owned by that leaf, separate from existing stored tickets; no contract or data merge inferred. Meals Planned card (4) now owned by food_menu as planning display, not prepared-meal data. Mixed host mounts these exports at original positions, preserving attendance KPIs and opt-out panel, Menu modal and tabs, kitchen stock and Wastage. All prior business source files unchanged. S11E1 ledger: 10 physical paths (3 added, 7 modified). Final composition and routing closure follow.
