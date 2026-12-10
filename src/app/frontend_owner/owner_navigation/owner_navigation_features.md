@@ -73,3 +73,7 @@ Mess / Food sidebar label/icon/order retained, canonical overview href, active f
 
 ## S11E3 — Food final closure
 Canonical domain links, sidebar overview target, planner default and all five original mess_food redirects verified in source; /owner/food alias unchanged. Legacy overview URL belongs to domain config rather than Wastage. General Attendance, Complaints and Inventory navigation unchanged. Source-only; no exhaustive repository-wide reference scan or runtime qualification.
+
+
+## S12A — Notices route contract
+Notices sidebar and Dashboard action consume OWNER_NOTICES_ROUTES.sample, preserving the original sample wizard destination. Canonical stored view remains domain root default and role NOTICES destination. Existing registered /owner/notices string now has explicit stored-view redirect. Original frontend_owner sample/stored entries remain redirects. Domain layout links both; Notification Inbox and Preferences navigation unchanged.

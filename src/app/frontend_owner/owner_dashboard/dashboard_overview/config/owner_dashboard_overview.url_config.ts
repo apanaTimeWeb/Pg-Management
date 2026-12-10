@@ -1,3 +1,4 @@
+import { OWNER_NOTICES_ROUTES } from '@/app/frontend_owner/owner_notices/owner_notices_url_config';
 import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
 
 // Existing Owner navigation destinations; no new protected route or HTTP endpoint.
@@ -10,7 +11,7 @@ export const OWNER_DASHBOARD_OVERVIEW_ROUTES = {
   availableBeds: '/frontend_owner/rooms_beds/available',
   students: '/frontend_owner/students/all',
   rent: '/frontend_owner/fees_payments/rent',
-  notices: '/frontend_owner/notices',
+  notices: OWNER_NOTICES_ROUTES.sample,
   reports: '/frontend_owner/reports',
   accountsReports: '/frontend_owner/accounts/reports',
 } as const;
