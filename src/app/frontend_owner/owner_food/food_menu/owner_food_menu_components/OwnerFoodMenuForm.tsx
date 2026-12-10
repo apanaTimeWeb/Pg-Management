@@ -1,23 +1,24 @@
-// @ts-nocheck
 // RESPONSIBILITY: Edit form for the Food Menu planner (Owner).
 'use client';
 
 import { Calendar, Save, UtensilsCrossed } from 'lucide-react';
 
-import type { FoodMenu } from '@/app/frontend_staff/staff_lib/staff_api/StaffFood';
+import { OWNER_FOOD_MENU_WEEKDAYS } from '../owner_food_menu_constants/OwnerFoodMenuConstants';
+import type { OwnerFoodMenu, OwnerFoodMenuDay, OwnerFoodMenuWeekday, OwnerFoodMenuMeal } from '../owner_food_menu_types/OwnerFoodMenuTypes';
 
 interface OwnerFoodMenuFormProps {
-  menu: Partial<FoodMenu>;
+  menu: Partial<OwnerFoodMenu>;
   hasMenu: boolean;
   saving: boolean;
-  parseDay: (val?: string) => { breakfast: string; lunch: string; dinner: string };
-  onMealChange: (day: keyof FoodMenu, meal: 'breakfast' | 'lunch' | 'dinner', value: string) => void;
+  parseDay: (val?: string) => OwnerFoodMenuDay;
+  onMealChange: (day: OwnerFoodMenuWeekday, meal: OwnerFoodMenuMeal, value: string) => void;
   onMonthEndChange: (val: string) => void;
   onFillDummy: () => void;
   onSave: () => void;
   onCancel: () => void;
 }
 
+/** Original weekly editor and month-end special controls. */
 export function OwnerFoodMenuForm({
   menu, hasMenu, saving, parseDay, onMealChange, onMonthEndChange, onFillDummy, onSave, onCancel
 }: OwnerFoodMenuFormProps) {
@@ -61,9 +62,8 @@ export function OwnerFoodMenuForm({
 
       <div className="p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-8">
-          {['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].map((day) => {
-            // @ts-expect-error
-            const dayData = parseDay((menu as unknown)[day]);
+          {OWNER_FOOD_MENU_WEEKDAYS.map((day) => {
+            const dayData = parseDay(menu[day]);
             return (
               <div key={day} className="space-y-3 bg-page border border-border rounded-lg p-4 shadow-sm">
                 <label className="text-sm font-bold text-primary capitalize flex items-center gap-2 mb-2 pb-2 border-b border-border">
@@ -75,7 +75,7 @@ export function OwnerFoodMenuForm({
                     <label className="text-[10px] uppercase tracking-wider font-bold text-secondary mb-1 block">Breakfast</label>
                     <input 
                       value={dayData.breakfast}
-                      onChange={(e) => onMealChange(day as keyof FoodMenu, 'breakfast', e.target.value)}
+                      onChange={(e) => onMealChange(day, 'breakfast', e.target.value)}
                       placeholder="e.g. Poha, Tea"
                       className="w-full bg-input border border-border rounded-sm px-3 py-2 text-sm text-primary focus:border-primary outline-none motion-safe:transition-colors"
                     />
@@ -84,7 +84,7 @@ export function OwnerFoodMenuForm({
                     <label className="text-[10px] uppercase tracking-wider font-bold text-secondary mb-1 block">Lunch</label>
                     <input 
                       value={dayData.lunch}
-                      onChange={(e) => onMealChange(day as keyof FoodMenu, 'lunch', e.target.value)}
+                      onChange={(e) => onMealChange(day, 'lunch', e.target.value)}
                       placeholder="e.g. Dal, Rice, Roti"
                       className="w-full bg-input border border-border rounded-sm px-3 py-2 text-sm text-primary focus:border-primary outline-none motion-safe:transition-colors"
                     />
@@ -93,7 +93,7 @@ export function OwnerFoodMenuForm({
                     <label className="text-[10px] uppercase tracking-wider font-bold text-secondary mb-1 block">Dinner</label>
                     <input 
                       value={dayData.dinner}
-                      onChange={(e) => onMealChange(day as keyof FoodMenu, 'dinner', e.target.value)}
+                      onChange={(e) => onMealChange(day, 'dinner', e.target.value)}
                       placeholder={day === 'sunday' ? 'e.g. Paneer, Roti' : 'e.g. Chicken, Roti'}
                       className="w-full bg-input border border-border rounded-sm px-3 py-2 text-sm text-primary focus:border-primary outline-none motion-safe:transition-colors"
                     />

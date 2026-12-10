@@ -1,6 +1,6 @@
 # Owner Mess / Food — Domain Map
 
-**Migration status:** IN_PROGRESS — S11A1 sample Menu source migrated; stored planner pending
+**Migration status:** IN_PROGRESS — S11A1–S11A2 Menu sample and stored planner source migrations complete
 
 ## Ownership
 
@@ -33,3 +33,7 @@ Kitchen item-stock UI is owned by `owner_inventory/inventory_items` in the curre
 
 ## S11A1 — Sample Menu
 Standalone sample empty page and mixed Menu cards/modal/state now owned by food_menu. Legacy mess_food/menu redirects to canonical sample route. Mixed route remains default Menu and mounts leaf hook/components at original boundaries; other tabs including canonical kitchen inventory unchanged. Original sample alert/no-op behavior preserved, no persistence invented. Stored Owner Food planner migration follows in S11A2. S11A1 ledger: 15 physical paths (12 added, 3 modified).
+
+
+## S11A2 — Stored Menu Planner
+Existing property-based Owner Food planner and browser-storage service relocated into canonical food_menu. The original /frontend_owner/owner_food route redirects to canonical planner; sample route and mixed default Menu composition unchanged. Owner-local type replaces Staff import; original storage key, fallback and write behavior retained. Old component files and role-wide OwnerFood service removed after targeted source reference inspection. No invented HTTP endpoint, backend contract, live synchronization or sample persistence. Domain-level route boundaries and role URL registration remain for subsequent closure. S11A2 ledger: 18 physical paths (10 added, 4 modified, 4 deleted). No runtime, build, backend, security or CI verification.

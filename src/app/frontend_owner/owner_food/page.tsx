@@ -1,8 +1,7 @@
-// @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerPage component. Receives data via props/hooks.
+import { redirect } from 'next/navigation';
+import { OWNER_FOOD_MENU_ROUTES } from '@/app/frontend_owner/owner_food/food_menu/owner_food_menu_url_config';
+import { ownerFoodMenuRedirect, type OwnerFoodMenuRouteQuery } from '@/app/frontend_owner/owner_food/food_menu/owner_food_menu_utilities/OwnerFoodMenuRouteUtilities';
 
-import { OwnerFoodMain } from '@/app/frontend_owner/owner_food/owner_food_components/OwnerFoodMain';
-
-export default function FoodMenuPage() {
-  return <OwnerFoodMain />;
+export default async function Page({ searchParams }: { searchParams: Promise<OwnerFoodMenuRouteQuery> }) {
+  redirect(ownerFoodMenuRedirect(OWNER_FOOD_MENU_ROUTES.page, await searchParams));
 }

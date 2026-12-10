@@ -1,17 +1,18 @@
-// @ts-nocheck
 // RESPONSIBILITY: Read-only view of the Food Menu for the Owner page.
 'use client';
 
 import { Calendar, Edit3, UtensilsCrossed } from 'lucide-react';
 
-import type { FoodMenu } from '@/app/frontend_staff/staff_lib/staff_api/StaffFood';
+import { OWNER_FOOD_MENU_WEEKDAYS } from '../owner_food_menu_constants/OwnerFoodMenuConstants';
+import type { OwnerFoodMenu, OwnerFoodMenuDay } from '../owner_food_menu_types/OwnerFoodMenuTypes';
 
 interface OwnerFoodMenuReadViewProps {
-  menu: Partial<FoodMenu>;
-  parseDay: (val?: string) => { breakfast: string; lunch: string; dinner: string };
+  menu: Partial<OwnerFoodMenu>;
+  parseDay: (val?: string) => OwnerFoodMenuDay;
   onEdit: () => void;
 }
 
+/** Original read-only weekly menu and optional month-end special. */
 export function OwnerFoodMenuReadView({ menu, parseDay, onEdit }: OwnerFoodMenuReadViewProps) {
   return (
     <div className="bg-card border border-border rounded-lg overflow-hidden shadow-sm animate-fade-in">
@@ -36,9 +37,8 @@ export function OwnerFoodMenuReadView({ menu, parseDay, onEdit }: OwnerFoodMenuR
 
       <div className="p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-8">
-          {['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].map((day) => {
-            // @ts-expect-error
-            const dayData = parseDay((menu as unknown)[day]);
+          {OWNER_FOOD_MENU_WEEKDAYS.map((day) => {
+            const dayData = parseDay(menu[day]);
             return (
               <div key={day} className="bg-card border border-border rounded-lg p-5 shadow-sm hover:shadow-md hover:border-primary/50 motion-safe:transition-all relative overflow-hidden group">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[var(--primary)] to-transparent opacity-[0.03] group-hover:opacity-[0.06] rounded-bl-full pointer-events-none transition-opacity"></div>

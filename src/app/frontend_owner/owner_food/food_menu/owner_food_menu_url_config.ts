@@ -1,4 +1,6 @@
 export const OWNER_FOOD_MENU_ROUTES = {
+  page: '/frontend_owner/owner_food/food_menu',
+  legacyPlanner: '/frontend_owner/owner_food',
   sample: '/frontend_owner/owner_food/food_menu/sample',
   legacySample: '/frontend_owner/mess_food/menu',
 } as const;
