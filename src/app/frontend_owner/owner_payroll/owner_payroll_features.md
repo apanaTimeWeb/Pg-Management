@@ -11,3 +11,6 @@ Independent payroll capability, distinct from staff profile management and inter
 - Existing root error/loading and legacy URL config retained pending consumer closure. Domain forbidden/theme master docs and full leaf docs remain incomplete.
 
 Baseline: `53b526f9b055346c61e5b281269d3714dff8a6fb`. Planned workload: 18 changed paths. Source identity and route/scope checks required before commit. Runtime and final architecture verification pending.
+
+## RBG-S22G — Shared service structural separation
+At baseline `3921dbdcf688610e82c3e530380de7ee4da92118`, the `payroll_disbursements/` leaf owns salary-payment record construction and monthly staff/payment projection (including the original owner/period/deletion filter). `owner_lib/owner_api/OwnerPayroll.ts` retains its public SalaryPayment and payrollApi contracts, shared Team lookup, storage reads/writes, existing dynamic finance/property dependencies and expense posting order. No new public path, adapter, business validation, external transfer or runtime verification. Existing S06H blockers, S07 safeguards and historical compatibility adapters remain unchanged; this is not production or portability approval.

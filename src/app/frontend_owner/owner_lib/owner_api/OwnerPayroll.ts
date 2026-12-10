@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { db } from '@/lib/storage/db';
-import { createId } from '@/lib/utils/id';
+import { OwnerPayrollDisbursementsCreatePayment } from '@/app/frontend_owner/owner_payroll/payroll_disbursements/owner_payroll_disbursements_utilities/OwnerPayrollDisbursementsCreatePayment';
+import { OwnerPayrollDisbursementsMonthlyProjection } from '@/app/frontend_owner/owner_payroll/payroll_disbursements/owner_payroll_disbursements_utilities/OwnerPayrollDisbursementsMonthlyProjection';
 import { teamApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerTeam';
 
 import type { BaseEntity } from '@/lib/types';
@@ -21,19 +22,7 @@ export interface SalaryPayment extends BaseEntity {
 
 export const payrollApi = {
   processPayment: (data: Omit<SalaryPayment, 'id' | 'createdAt' | 'updatedAt' | 'createdBy' | 'updatedBy' | 'isDeleted' | 'status' | 'paymentDate'>) => {
-    const payment: SalaryPayment = {
-      ...data,
-      id: createId('pay'),
-      status: 'Paid',
-      paymentDate: new Date().toISOString(),
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-// @ts-expect-error
-      createdBy: data.ownerId,
-// @ts-expect-error
-      updatedBy: data.ownerId,
-      isDeleted: false
-    };
+    const payment: SalaryPayment = OwnerPayrollDisbursementsCreatePayment(data);
 // @ts-expect-error
     db.insert('spg_salary_payments' as unknown, payment as unknown);
 
@@ -60,23 +49,8 @@ export const payrollApi = {
     
     // Get all payments for this month/year
 // @ts-expect-error
-    const payments = db.getAll<SalaryPayment>('spg_salary_payments' as unknown)
-      .filter(p => p.ownerId === ownerId && p.month === month && p.year === year && !p.isDeleted);
+    const payments = db.getAll<SalaryPayment>('spg_salary_payments' as unknown);
 
-    // Merge staff with their payment status
-    return staffList.map(member => {
-      const payment = payments.find(p => p.staffId === member.profile.id);
-      return {
-        staff: {
-          id: member.profile.id,
-          name: member.user.name,
-          phone: member.user.phone,
-          staffType: member.profile.staffType,
-          salary: member.profile.salary
-        },
-        isPaid: !!payment,
-        paymentDetails: payment || null
-      };
-    });
+    return OwnerPayrollDisbursementsMonthlyProjection(staffList, payments, ownerId, month, year);
   }
 };
