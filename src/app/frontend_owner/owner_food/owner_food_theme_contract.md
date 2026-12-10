@@ -1,0 +1,2 @@
+# Owner Food — Theme Contract
+Domain navigation uses the existing Owner domain layout pattern (border-border, text-text-primary, hover:bg-page, focus-visible:outline-border-focus). Overview header/tabs/metrics wrapper and leaf composition preserve original markup/classes and static values. Existing raw colors, palette/opacity/variable exceptions documented by leaves; no redesign, global tokens or visual/accessibility verification.

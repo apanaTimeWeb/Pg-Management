@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
-import { OWNER_FOOD_MENU_ROUTES } from '@/app/frontend_owner/owner_food/food_menu/owner_food_menu_url_config';
-import { ownerFoodMenuRedirect, type OwnerFoodMenuRouteQuery } from '@/app/frontend_owner/owner_food/food_menu/owner_food_menu_utilities/OwnerFoodMenuRouteUtilities';
+import { OWNER_FOOD_ROUTES } from '@/app/frontend_owner/owner_food/owner_food_url_config';
+import { ownerFoodRouteRedirect, type OwnerFoodRouteQuery } from '@/app/frontend_owner/owner_food/owner_food_utilities/OwnerFoodRouteUtilities';
 
-export default async function Page({ searchParams }: { searchParams: Promise<OwnerFoodMenuRouteQuery> }) {
-  redirect(ownerFoodMenuRedirect(OWNER_FOOD_MENU_ROUTES.page, await searchParams));
+export default async function Page({ searchParams }: { searchParams: Promise<OwnerFoodRouteQuery> }) {
+  redirect(ownerFoodRouteRedirect(OWNER_FOOD_ROUTES.planner, await searchParams));
 }

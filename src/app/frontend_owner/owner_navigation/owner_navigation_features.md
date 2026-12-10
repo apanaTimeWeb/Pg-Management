@@ -65,3 +65,7 @@ Standalone `/frontend_owner/mess_food/attendance` is a query-preserving redirect
 
 ## S11D — Food Wastage route and composition
 Existing /frontend_owner/mess_food sidebar destination, default Menu and Food Wastage tab selector remain unchanged. The Wastage tab mounts OwnerFoodWastageMain from its canonical leaf; OWNER_FOOD_WASTAGE_ROUTES.page (/frontend_owner/owner_food/food_wastage) exposes that same existing presentation for future domain navigation. No separate legacy Owner wastage route or new sidebar item invented. Final domain navigation reconciliation deferred to S11E.
+
+
+## S11E2 — Canonical Food navigation
+Mess / Food sidebar label/icon/order retained, canonical overview href, active for domain descendants. Legacy mixed route redirects to overview; domain root and role FOOD still select stored planner. Domain layout consumes centralized route links; original mixed tab selectors and local Menu default unchanged. Kitchen Stock link points to Inventory leaf; Feedback and opt-outs remain composed in overview. Existing standalone aliases retained.

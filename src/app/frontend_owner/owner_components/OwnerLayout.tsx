@@ -57,6 +57,8 @@ import { OWNER_MAINTENANCE_PREVENTIVE_ROUTES } from '@/app/frontend_owner/owner_
 import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
 import { resolveOwnerComplaintsTicketsView } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_utilities/OwnerComplaintsTicketsRouteUtilities';
 
+import { OWNER_FOOD_ROUTES } from '@/app/frontend_owner/owner_food/owner_food_url_config';
+
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
   { key: 'pg_management', label: 'PG Management', icon: Building, subItems: [
@@ -109,7 +111,7 @@ const NAV_ITEMS = [
       { label: 'Managers', href: OWNER_STAFF_DIRECTORY_ROUTES.managers },
       { label: 'Cooks', href: OWNER_STAFF_DIRECTORY_ROUTES.cooks },
   ]},
-  { key: 'mess_food', label: 'Mess / Food', href: '/frontend_owner/mess_food', icon: UtensilsCrossed },
+  { key: 'mess_food', label: 'Mess / Food', href: OWNER_FOOD_ROUTES.overview, icon: UtensilsCrossed },
   { key: 'attendance', label: 'Attendance', href: OWNER_ATTENDANCE_RECORDS_ROUTES.students, icon: CalendarCheck },
   { key: 'leave_outing', label: 'Leave / Outing', href: OWNER_LEAVE_OUTING_REQUESTS_URLS.page, icon: PlaneTakeoff },
   { key: 'visitors', label: 'Visitors', href: OWNER_VISITORS_REGISTER_URLS.page, icon: Users },
@@ -134,7 +136,7 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
   const [isOpen, setIsOpen] = useState(false);
   
   const hasActiveChild = item.subItems?.some((sub: any) => { const path = sub.href.split('?')[0]; return pathname === path || pathname.startsWith(path + '/') || (item.key === 'complaints_maintenance' && sub.href === OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sample && (pathname === OWNER_MAINTENANCE_ROUTES.page || pathname.startsWith(OWNER_MAINTENANCE_ROUTES.page + '/'))); });
-  const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || hasActiveChild;
+  const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || hasActiveChild || (item.key === 'mess_food' && (pathname === OWNER_FOOD_ROUTES.page || pathname.startsWith(OWNER_FOOD_ROUTES.page + '/')));
 
   // Auto-expand if a child is active
   React.useEffect(() => {

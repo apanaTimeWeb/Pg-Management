@@ -1,7 +1,7 @@
 // @ts-nocheck
 // RESPONSIBILITY: Centralized URL configuration for the Owner module.
 
-import { OWNER_FOOD_MENU_ROUTES } from '@/app/frontend_owner/owner_food/food_menu/owner_food_menu_url_config';
+import { OWNER_FOOD_ROUTES } from '@/app/frontend_owner/owner_food/owner_food_url_config';
 import { OWNER_INVENTORY_ROUTES } from '@/app/frontend_owner/owner_inventory/owner_inventory_url_config';
 import { OWNER_MAINTENANCE_ROUTES } from '@/app/frontend_owner/owner_maintenance/owner_maintenance_url_config';
 
@@ -19,7 +19,7 @@ export const OWNER_URLS = {
   INVENTORY: OWNER_INVENTORY_ROUTES.page,
   MAINTENANCE: OWNER_MAINTENANCE_ROUTES.management,
   ATTENDANCE: '/owner/attendance',
-  FOOD: OWNER_FOOD_MENU_ROUTES.page,
+  FOOD: OWNER_FOOD_ROUTES.planner,
   REPORTS: '/owner/reports',
   COMPLAINTS: '/owner/complaints',
   NOTICES: '/owner/notices',
