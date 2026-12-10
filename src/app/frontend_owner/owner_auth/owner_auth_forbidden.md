@@ -7,3 +7,6 @@ Canonical guard hook retains original seed/session order, role and pathname chec
 
 ## S20D2 — Reference closure requirement
 Include test harness imports, vi.mock module paths and typeof import host contracts when calculating physical-file impact. Do not delete OwnerAuth, OwnerSession, OwnerGuards or legacy guard adapter on partial reference evidence. Existing mock seed imports same session helper via absolute path; no seed logic change. No duplicate or re-export facade, new routing alias or changed test behavior. Require complete target-branch reference inventory before atomic service move; session minimum exceeds 18 paths and needs compliant staging. Source-only.
+
+## S20D3 — Atomic service relocation gate
+The six confirmed service reference paths are a lower bound, not an exhaustive inventory. Keep legacy owner_lib/owner_api/OwnerAuth.ts and all consumer imports intact until complete exact-branch reference inspection and an atomic <=18-physical-path plan are verified. Preserve all four authApi methods byte-for-byte; do not move OwnerSession in the service batch. No aliases, facade, duplicate implementation, speculative contracts or partial import rewrites. S20D3 is documentation-only and blocked, not relocation completion.
