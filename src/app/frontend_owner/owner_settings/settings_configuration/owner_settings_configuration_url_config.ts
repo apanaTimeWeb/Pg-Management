@@ -1,5 +1,6 @@
-/** S18A: canonical sample route and existing legacy alias; operational view remains at its original route until S18B. */
+/** Canonical operational and sample routes; legacy sample alias retained. */
 export const OWNER_SETTINGS_CONFIGURATION_ROUTES = {
+  page: '/frontend_owner/owner_settings/settings_configuration',
   sample: '/frontend_owner/owner_settings/settings_configuration/sample',
   legacySample: '/frontend_owner/pg_settings',
 } as const;

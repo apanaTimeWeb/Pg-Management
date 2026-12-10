@@ -1,6 +1,6 @@
 # Owner PG Settings — Domain Map
 
-**Migration status:** PARTIAL — S18A sample configuration structurally migrated; operational view and domain closure pending.
+**Migration status:** PARTIAL — S18A sample and S18B operational views structurally migrated; final domain closure pending.
 
 ## Ownership
 
@@ -28,3 +28,9 @@ PG Settings. Independent Tier 3 candidate; verify aggregate boundaries against s
 - Original 10 tabs, 3 implemented panels and 7 placeholders, mobile menu, desktop navigation, uncontrolled fields and alert-only save retained. No hook beyond existing local Main state justified. No invented persistence.
 - Property context reads propertiesApi.listByOwner; OwnerProperties exposes listAll/listByOwner/getById/create, not settings update. Creation owns nightEntryTime, noticePeriodDays, rentCycleDate and other property fields; directory details displays those and owns pricing/deletion. OwnerPricing is separate; Manager settings has independent local state/alert. OwnerSettingsMain reads session/property context and simulates save, not a property update. Notifications placeholder stays here, not linked to owner_notifications. No service relocation. Inspected target-branch sources; not exhaustive repository-wide consumer audit.
 - Source-only; original theme debt retained. Installed Next docs unavailable through connector; existing redirect convention followed. S18B operational migration and domain closure follow independently under 18-path limit.
+
+## S18B — Property Rules & Settings
+- Baseline e88e0255d1100d532787c7fcef991dfdbf27a6f0. Existing OwnerSettingsMain moved to settings_configuration canonical page. Domain root forwards query values to operational route; existing sample destination remains unchanged. Original domain error/loading files retained at ancestor boundary, pending final ownership reconciliation S18C. Legacy role URL constant /owner/settings remains unchanged pending S18C.
+- Main, Header, FinancialRules, OperationalRules, Save, PropertySnapshot, AdminAccess, Empty, hook, local types and defaults/timer constants separated. Render-time session access, property context selection/fallback, four controlled fields and parseInt behavior, input constraints, 800ms simulation and 3000ms success reset preserved. No form reset on property selection, no persistence or timer cleanup introduced. Existing copy about staff/manager propagation remains copy only.
+- Property API exposes reads/create only; creation and directory own stored property fields and separate pricing workflows. Manager settings local state and alert remain independent. Targeted inspection; no verified settings-update consumer, no service relocation. No notification integration.
+- 18 physical paths (12 added, 5 modified, 1 deleted). Sample implementation unchanged. Source-only; installed Next docs unavailable through connector, established query redirect convention followed. S18C final navigation/config/docs and ancestor boundary reconciliation pending. Runtime/build/backend/security/CI excluded.
