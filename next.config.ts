@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { OWNER_REPORTS_ANALYTICS_URLS } from './src/app/frontend_owner/owner_reports/reports_analytics/owner_reports_analytics_url_config';
 import { OWNER_NOTICES_ROUTES } from './src/app/frontend_owner/owner_notices/owner_notices_url_config';
 import { OWNER_FOOD_MENU_ROUTES } from './src/app/frontend_owner/owner_food/food_menu/owner_food_menu_url_config';
 
@@ -58,7 +59,7 @@ const nextConfig: NextConfig = {
       { source: '/frontend_owner/owner_properties/create', destination: '/frontend_owner/owner_properties/properties_directory/create', permanent: false },
       { source: '/owner/properties/:id', destination: '/frontend_owner/owner_properties/properties_directory/:id', permanent: false },
       { source: '/owner/rooms/:id', destination: '/frontend_owner/owner_rooms/rooms_directory/:id', permanent: false },
-      { source: '/frontend_owner/reports', destination: '/frontend_owner/owner_reports/reports_analytics', permanent: false },
+      { source: OWNER_REPORTS_ANALYTICS_URLS.legacy, destination: OWNER_REPORTS_ANALYTICS_URLS.page, permanent: false },
       { source: '/frontend_owner/my_profile', destination: '/frontend_owner/owner_profile/profile_details', permanent: false },
       { source: '/frontend_owner/notifications', destination: '/frontend_owner/owner_notifications/notifications_inbox', permanent: false },
       { source: '/frontend_owner/security_deposit', destination: '/frontend_owner/owner_security_deposit/security_deposit_records', permanent: false },

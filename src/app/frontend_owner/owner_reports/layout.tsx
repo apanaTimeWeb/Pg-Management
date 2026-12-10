@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { OWNER_REPORTS_ANALYTICS_URLS } from '@/app/frontend_owner/owner_reports/reports_analytics/config/owner_reports_analytics.url_config';
+import { OWNER_REPORTS_ANALYTICS_URLS } from '@/app/frontend_owner/owner_reports/reports_analytics/owner_reports_analytics_url_config';
 import { OWNER_REPORTS_BUSINESS_INTELLIGENCE_URLS } from '@/app/frontend_owner/owner_reports/reports_business_intelligence/config/owner_reports_business_intelligence.url_config';
 
 export default function Layout({ children }: { children: ReactNode }) {

@@ -81,3 +81,7 @@ Notices sidebar and Dashboard action consume OWNER_NOTICES_ROUTES.sample, preser
 
 ## S13B — Documents route contract
 Documents sidebar retains its label, icon and order and now consumes OWNER_DOCUMENTS_ROUTES.directory. Active matching includes the canonical domain root and descendants. OWNER_URLS.DOCUMENTS references the same canonical leaf; no prior role-level Documents URL was registered. Domain root redirects to the directory with all query values, and /frontend_owner/documents remains the S13A query-preserving compatibility entry. Single-leaf domain layout adds no visual navigation, preserving original screen composition. Student, Admissions and Properties navigation unchanged. Source-only, targeted reference verification.
+
+
+## S14A2 — Reports Analytics route contract
+Existing Reports & Analytics sidebar still points to the sample leaf. Dashboard Reports action now uses its identical canonical destination rather than the existing redirect. Next config keeps /frontend_owner/reports redirect and permanent:false via the leaf route constants. Domain layout keeps both existing links; BI root default and Accounting Financial Reports remain unchanged. Canonical Analytics config file renamed, no backend endpoints. Source-only, targeted consumer inspection.

@@ -21,7 +21,7 @@ import { OWNER_VISITORS_REGISTER_URLS } from '@/app/frontend_owner/owner_visitor
 import { OWNER_LEAVE_OUTING_REQUESTS_URLS } from '@/app/frontend_owner/owner_leave_outing/leave_outing_requests/config/owner_leave_outing_requests.url_config';
 import { OWNER_AUDIT_LOGS_URLS } from '@/app/frontend_owner/owner_audit/audit_logs/config/owner_audit_logs.url_config';
 
-import { OWNER_REPORTS_ANALYTICS_URLS } from '@/app/frontend_owner/owner_reports/reports_analytics/config/owner_reports_analytics.url_config';
+import { OWNER_REPORTS_ANALYTICS_URLS } from '@/app/frontend_owner/owner_reports/reports_analytics/owner_reports_analytics_url_config';
 import { OWNER_PROFILE_DETAILS_URLS } from '@/app/frontend_owner/owner_profile/profile_details/config/owner_profile_details.url_config';
 import { OWNER_NOTIFICATIONS_INBOX_URLS } from '@/app/frontend_owner/owner_notifications/notifications_inbox/config/owner_notifications_inbox.url_config';
 

@@ -1,3 +1,4 @@
+import { OWNER_REPORTS_ANALYTICS_URLS } from '@/app/frontend_owner/owner_reports/reports_analytics/owner_reports_analytics_url_config';
 import { OWNER_NOTICES_ROUTES } from '@/app/frontend_owner/owner_notices/owner_notices_url_config';
 import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
 
@@ -12,6 +13,6 @@ export const OWNER_DASHBOARD_OVERVIEW_ROUTES = {
   students: '/frontend_owner/students/all',
   rent: '/frontend_owner/fees_payments/rent',
   notices: OWNER_NOTICES_ROUTES.sample,
-  reports: '/frontend_owner/reports',
+  reports: OWNER_REPORTS_ANALYTICS_URLS.page,
   accountsReports: '/frontend_owner/accounts/reports',
 } as const;
