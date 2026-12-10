@@ -1,0 +1,51 @@
+const en = {
+  dashboard: 'Dashboard',
+  properties: 'Properties',
+  rooms: 'Rooms',
+  students: 'Students',
+  finance: 'Finance',
+  mess: 'Mess',
+  reports: 'Reports',
+  team: 'Team',
+  subscription: 'Subscription',
+  settings: 'Settings',
+  logout: 'Logout',
+  welcome: 'Welcome back',
+  totalProperties: 'Total Properties',
+  totalRevenue: 'Total Revenue',
+  activeStudents: 'Active Students',
+  vacantBeds: 'Vacant Beds',
+  quickActions: 'Quick Actions',
+  addProperty: 'Add Property',
+  viewReports: 'View Reports',
+  manageTeam: 'Manage Team',
+  recentActivity: 'Recent Activity',
+  noActivity: 'No recent activity.'
+};
+
+const hi = {
+  dashboard: 'डैशबोर्ड (Dashboard)',
+  properties: 'संपत्तियां (Properties)',
+  rooms: 'कमरे (Rooms)',
+  students: 'किरायेदार (Students)',
+  finance: 'वित्तीय (Finance)',
+  mess: 'मेस (Mess)',
+  reports: 'रिपोर्ट (Reports)',
+  team: 'टीम (Team)',
+  subscription: 'सब्सक्रिप्शन (Subscription)',
+  settings: 'सेटिंग्स (Settings)',
+  logout: 'लॉग आउट (Logout)',
+  welcome: 'वापसी पर स्वागत है',
+  totalProperties: 'कुल संपत्तियां',
+  totalRevenue: 'कुल आय',
+  activeStudents: 'सक्रिय किरायेदार',
+  vacantBeds: 'खाली बिस्तर',
+  quickActions: 'त्वरित कार्रवाई',
+  addProperty: 'संपत्ति जोड़ें',
+  viewReports: 'रिपोर्ट देखें',
+  manageTeam: 'टीम प्रबंधित करें',
+  recentActivity: 'हाल की गतिविधि',
+  noActivity: 'कोई हाल की गतिविधि नहीं।'
+};
+
+export const dictionaries = { en, hi };
