@@ -1,6 +1,6 @@
 # Owner Inventory — Domain Map
 
-**Migration status:** IN_PROGRESS — S10A Items/Low Stock source migration complete
+**Migration status:** IN_PROGRESS — S10A Items/Low Stock and S10B Stock In source migration complete
 
 ## Ownership
 
@@ -33,3 +33,10 @@ Inventory. Independent Tier 3 candidate; verify aggregate boundaries against sup
 - Original four fixtures, name/ID search, status badges, empty state and existing no-op actions retained; undefined legacy title replaced by explicit view.
 - Stock In, Stock Out, Damage/Loss, mess-food stock ownership and pure domain shell/layout/navigation closure remain pending. Separate role navigation documentation reconciliation deferred to domain closure to respect the physical path ceiling. No backend or runtime qualification.
 - S10A ledger: 18 physical paths (14 new leaf files, two legacy route replacements, OwnerLayout and this domain map).
+
+
+## S10B — Stock In
+- Canonical leaf: `inventory_stock_in`; independent existing sample list migrated into Main, Header, Filters, Table, hook, types, constants, URL map, route utility and documentation. The legacy Stock In screen has no inward transaction or persistence; none is invented. The undefined copied Low Stock title guard is removed for the fixed Stock In view.
+- Old Stock In route remains a query-preserving redirect. OwnerLayout sidebar consumes OWNER_INVENTORY_STOCK_IN_ROUTES.page; S10A routes, view matching and leaf blobs unchanged. Local fixture/component duplication is intentional under the approved independent leaf plan; backend aggregate boundaries are not verified.
+- S10A deferred navigation documentation reconciled alongside S10B. Stock Out, Damage/Loss, mess-food stock ownership and pure domain shell/layout/navigation closure remain pending.
+- S10B ledger: 17 physical paths (13 new leaf files, one legacy route replacement, OwnerLayout, domain map and role navigation map). Source structure only; no runtime, backend, security or CI work.

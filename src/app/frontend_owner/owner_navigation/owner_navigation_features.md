@@ -33,3 +33,7 @@ S08C naming follow-up: canonical URL config is now `owner_complaints_tickets_url
 
 ## S09D — Maintenance navigation integration
 OwnerLayout Maintenance item now consumes OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sample; its prior sample destination semantics are unchanged. The existing complaint/maintenance sidebar group highlights canonical maintenance domain paths as Maintenance. Complaint log is an independent canonical complaints_tickets ?view=log link from the domain layouts and is not a new sidebar item. Role OWNER_URLS.MAINTENANCE uses OWNER_MAINTENANCE_ROUTES.management; old /owner/maintenance is a compatibility redirect. Old complaints_maintenance/maintenance redirects to the fixed sample view. The original mixed screen lives at owner_maintenance/management, a route-only composition host. No other sidebar group relocation; role-wide navigation migration remains planned. No runtime/CI/backend/security qualification.
+
+
+## S10A–S10B — Inventory item and Stock In navigation
+Items and Low Stock consume OWNER_INVENTORY_ITEMS_ROUTES.page and .lowStock; Items uses exact matching to avoid simultaneous highlighting of its nested Low Stock route. Stock In consumes OWNER_INVENTORY_STOCK_IN_ROUTES.page and retains ordinary pathname matching. Inventory group expansion and remaining Stock Out / Damage-Loss links unchanged. All three migrated legacy links remain query-preserving redirects. This reconciles the S10A deferred navigation documentation without relocating role-wide infrastructure. No runtime qualification.
