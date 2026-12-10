@@ -22,7 +22,7 @@ import { OWNER_LEAVE_OUTING_REQUESTS_URLS } from '@/app/frontend_owner/owner_lea
 import { OWNER_AUDIT_ROUTES } from '@/app/frontend_owner/owner_audit/owner_audit_url_config';
 
 import { OWNER_REPORTS_ROUTES } from '@/app/frontend_owner/owner_reports/owner_reports_url_config';
-import { OWNER_PROFILE_DETAILS_URLS } from '@/app/frontend_owner/owner_profile/profile_details/owner_profile_details_url_config';
+import { OWNER_PROFILE_ROUTES } from '@/app/frontend_owner/owner_profile/owner_profile_url_config';
 import { OWNER_NOTIFICATIONS_INBOX_URLS } from '@/app/frontend_owner/owner_notifications/notifications_inbox/config/owner_notifications_inbox.url_config';
 
 import { OWNER_PROPERTIES_DIRECTORY_URLS } from '@/app/frontend_owner/owner_properties/properties_directory/config/owner_properties_directory.url_config';
@@ -131,7 +131,7 @@ const NAV_ITEMS = [
   { key: 'notifications', label: 'Notifications', href: OWNER_NOTIFICATIONS_INBOX_URLS.page, icon: Bell },
   { key: 'pg_settings', label: 'PG Settings', href: '/frontend_owner/pg_settings', icon: Settings },
   { key: 'activity_audit', label: 'Activity / Audit', href: OWNER_AUDIT_ROUTES.logs, icon: HistoryIcon },
-  { key: 'my_profile', label: 'My Profile', href: OWNER_PROFILE_DETAILS_URLS.page, icon: User },
+  { key: 'my_profile', label: 'My Profile', href: OWNER_PROFILE_ROUTES.details, icon: User },
 ];
 
 function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpen, complaintView }: any) {
@@ -139,7 +139,7 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
   const [isOpen, setIsOpen] = useState(false);
   
   const hasActiveChild = item.subItems?.some((sub: any) => { const path = sub.href.split('?')[0]; return pathname === path || pathname.startsWith(path + '/') || (item.key === 'complaints_maintenance' && sub.href === OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sample && (pathname === OWNER_MAINTENANCE_ROUTES.page || pathname.startsWith(OWNER_MAINTENANCE_ROUTES.page + '/'))); });
-  const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || hasActiveChild || (item.key === 'activity_audit' && (pathname === OWNER_AUDIT_ROUTES.page || pathname.startsWith(OWNER_AUDIT_ROUTES.page + '/'))) || (item.key === 'reports_analytics' && (pathname === OWNER_REPORTS_ROUTES.page || pathname.startsWith(OWNER_REPORTS_ROUTES.page + '/'))) || (item.key === 'documents' && (pathname === OWNER_DOCUMENTS_ROUTES.page || pathname.startsWith(OWNER_DOCUMENTS_ROUTES.page + '/'))) || (item.key === 'notices' && (pathname === OWNER_NOTICES_ROUTES.page || pathname.startsWith(OWNER_NOTICES_ROUTES.page + '/'))) || (item.key === 'mess_food' && (pathname === OWNER_FOOD_ROUTES.page || pathname.startsWith(OWNER_FOOD_ROUTES.page + '/')));
+  const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || hasActiveChild || (item.key === 'my_profile' && (pathname === OWNER_PROFILE_ROUTES.page || pathname.startsWith(OWNER_PROFILE_ROUTES.page + '/'))) || (item.key === 'activity_audit' && (pathname === OWNER_AUDIT_ROUTES.page || pathname.startsWith(OWNER_AUDIT_ROUTES.page + '/'))) || (item.key === 'reports_analytics' && (pathname === OWNER_REPORTS_ROUTES.page || pathname.startsWith(OWNER_REPORTS_ROUTES.page + '/'))) || (item.key === 'documents' && (pathname === OWNER_DOCUMENTS_ROUTES.page || pathname.startsWith(OWNER_DOCUMENTS_ROUTES.page + '/'))) || (item.key === 'notices' && (pathname === OWNER_NOTICES_ROUTES.page || pathname.startsWith(OWNER_NOTICES_ROUTES.page + '/'))) || (item.key === 'mess_food' && (pathname === OWNER_FOOD_ROUTES.page || pathname.startsWith(OWNER_FOOD_ROUTES.page + '/')));
 
   // Auto-expand if a child is active
   React.useEffect(() => {
@@ -307,13 +307,13 @@ export function OwnerLayout({ children }: { children: React.ReactNode }) {
                 </div>
                 
                 <div className="py-2">
-                  <Link href={OWNER_PROFILE_DETAILS_URLS.page} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
+                  <Link href={OWNER_PROFILE_ROUTES.details} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
                     <User className="w-4 h-4 mr-3 text-gray-400 dark:text-gray-500" /> My Profile
                   </Link>
-                  <Link href={OWNER_PROFILE_DETAILS_URLS.personal} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
+                  <Link href={OWNER_PROFILE_ROUTES.personal} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
                     <FileText className="w-4 h-4 mr-3 text-gray-400 dark:text-gray-500" /> Personal Information
                   </Link>
-                  <Link href={OWNER_PROFILE_DETAILS_URLS.security} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
+                  <Link href={OWNER_PROFILE_ROUTES.security} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
                     <ShieldCheck className="w-4 h-4 mr-3 text-gray-400 dark:text-gray-500" /> Security Settings
                   </Link>
                 </div>
@@ -479,16 +479,16 @@ export function OwnerLayout({ children }: { children: React.ReactNode }) {
                     </div>
                     
                     <div className="py-2">
-                      <Link href={OWNER_PROFILE_DETAILS_URLS.page} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
+                      <Link href={OWNER_PROFILE_ROUTES.details} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
                         <User className="w-4 h-4 mr-3 text-gray-400" /> My Profile
                       </Link>
-                      <Link href={OWNER_PROFILE_DETAILS_URLS.personal} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
+                      <Link href={OWNER_PROFILE_ROUTES.personal} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
                         <FileText className="w-4 h-4 mr-3 text-gray-400" /> Personal Information
                       </Link>
-                      <Link href={OWNER_PROFILE_DETAILS_URLS.security} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
+                      <Link href={OWNER_PROFILE_ROUTES.security} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
                         <ShieldCheck className="w-4 h-4 mr-3 text-gray-400" /> Security (2FA/Password)
                       </Link>
-                      <Link href={OWNER_PROFILE_DETAILS_URLS.sessions} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
+                      <Link href={OWNER_PROFILE_ROUTES.sessions} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
                         <HistoryIcon className="w-4 h-4 mr-3 text-gray-400" /> Active Sessions
                       </Link>
                     </div>

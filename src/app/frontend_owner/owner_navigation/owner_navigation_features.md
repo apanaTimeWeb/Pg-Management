@@ -101,3 +101,7 @@ Activity / Audit sidebar, Dashboard View All Audit Logs action and role OWNER_UR
 
 ## S16A2 — Profile Details route contract
 Existing sidebar and mobile/desktop profile menu links keep identical destinations via canonical OWNER_PROFILE_DETAILS_URLS (page, personal, security, sessions). Legacy /frontend_owner/my_profile Next redirect remains permanent:false. Canonical leaf validates single-string tab query and keys Main to initialTab; existing local clicks remain local. Role logout and first-login flows unchanged. Domain root remains default profile redirect; query forwarding and domain composition deferred to S16B. No new aliases. Targeted source-only inspection.
+
+
+## S16B — Profile domain navigation closure
+My Profile sidebar and both mobile/desktop profile menus retain all eight existing destinations through OWNER_PROFILE_ROUTES: three page links including sidebar, two personal links, two security links and one sessions link. Sidebar active matching includes the domain root and descendants. OWNER_URLS.PROFILE registers the existing canonical leaf. Single-leaf layout remains pass-through, root forwards repeated/unrelated query values, and /frontend_owner/my_profile keeps the existing permanent:false redirect. Leaf tab validation/keyed remount unchanged; no new alias, query interpretation or business behavior. Role logout and forced-password modal unchanged. Targeted source-only inspection.

@@ -1,3 +1,5 @@
 # Owner Profile Details — Forbidden Patterns
 
 Preserve original six tabs, valid single-string query selection and fallback, keyed remount, local tab state, uncontrolled fields/defaults, alert-only save, sample sessions and placeholders. Do not invent profile persistence, photo upload, logout, password/2FA, revoke, contact verification or notification workflows. Do not absorb OwnerAuth/OwnerSession, first-login/forced-password workflows, owner lifecycle reset, property Settings or Notification Inbox/Channels. No new API/identity/permission contracts or sibling business imports. Keep canonical URL config and no-host-import stub; no duplicate business implementation. Source-only; runtime/backend/security/CI and full qualification excluded.
+
+S16B: root may forward query values but must not change leaf validation or turn local tab clicks into URL writes. Keep domain configuration routing-only. Do not treat sample sessions or simulated settings save as verified persistence, and do not link profile placeholders to independent Settings or Notifications without a verified contract.

@@ -1,3 +1,6 @@
 import type { ReactNode } from 'react';
 
-export default function Layout({ children }: { children: ReactNode }) { return children; }
+/** Single-leaf domain shell; retain the existing pass-through presentation. */
+export default function Layout({ children }: { children: ReactNode }) {
+  return children;
+}

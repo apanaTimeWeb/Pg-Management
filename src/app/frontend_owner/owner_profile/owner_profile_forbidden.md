@@ -1,6 +1,3 @@
-# owner_profile — Domain boundaries
+# Owner Profile — Domain boundaries
 
-- Preserve every existing action, field, filter, tab and report; no feature eviction.
-- No sibling business imports or invented backend contracts.
-- Legacy browser mocks, alerts and nonsemantic classes remain open findings, not approved implementation patterns.
-- Do not declare final compliance until the five-gate, contract, test and delivery checks are verified.
+Domain root, layout and URL configuration own navigation only. Keep all original profile fields, uncontrolled defaults, alert-only save, six tabs, placeholders, local state, sample sessions and inert controls in profile_details. Preserve single-string tab validation, invalid/repeated fallback and keyed remount. Do not absorb OwnerAuth/OwnerSession, shared LoginAuth/LoginSession, first-login or forced-password workflows, administrative resets, property settings or notification business sources. No new profile persistence, actual logout/2FA/revoke/photo upload/contact verification, permission, API or session contracts. Preserve existing links and legacy redirect; no invented public alias. Source-only closure; no runtime/backend/security/CI or full delivery qualification.
