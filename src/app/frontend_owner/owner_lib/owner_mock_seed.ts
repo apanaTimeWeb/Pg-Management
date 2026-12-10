@@ -25,6 +25,9 @@ import { createOwnerComplaintsTicketsSeedRecords } from '@/app/frontend_owner/ow
 import { createOwnerCrmEnquiriesSeedRecords } from '@/app/frontend_owner/owner_crm/crm_enquiries/owner_crm_enquiries_mocks/fixtures/OwnerCrmEnquiriesSeedFixtures';
 import { createOwnerNoticesAnnouncementsSeedRecords } from '@/app/frontend_owner/owner_notices/notices_announcements/owner_notices_announcements_mocks/fixtures/OwnerNoticesAnnouncementsSeedFixtures';
 import { createOwnerAttendanceRecordsSeedRecords } from '@/app/frontend_owner/owner_attendance/attendance_records/owner_attendance_records_mocks/fixtures/OwnerAttendanceRecordsSeedFixtures';
+import { createOwnerBillingRentInvoicesSeedRecords } from '@/app/frontend_owner/owner_billing/billing_rent/owner_billing_rent_mocks/fixtures/OwnerBillingRentInvoicesSeedFixtures';
+import { createOwnerBillingRentPaymentsSeedRecords } from '@/app/frontend_owner/owner_billing/billing_rent/owner_billing_rent_mocks/fixtures/OwnerBillingRentPaymentsSeedFixtures';
+import { createOwnerAccountingTransactionsExpensesSeedRecords } from '@/app/frontend_owner/owner_accounting/accounting_transactions/owner_accounting_transactions_mocks/fixtures/OwnerAccountingTransactionsExpensesSeedFixtures';
 
 function seedIfNeeded(): void {
   const currentSession = getSession();
@@ -198,46 +201,19 @@ function seedIfNeeded(): void {
   // ─────────────────────────────────────────────────
   // 8. INVOICES (current month rent bills)
   // ─────────────────────────────────────────────────
-  const invoices = [
-    { id: 'inv_1', propertyId: PROP_1_ID, studentId: 'student_1', month: thisMonth, amount: 8000, status: 'Paid', dueDate: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'inv_2', propertyId: PROP_1_ID, studentId: 'student_2', month: thisMonth, amount: 8000, status: 'Pending', dueDate: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'inv_3', propertyId: PROP_1_ID, studentId: 'student_3', month: thisMonth, amount: 8000, status: 'Paid', dueDate: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'inv_4', propertyId: PROP_1_ID, studentId: 'student_4', month: thisMonth, amount: 8000, status: 'Overdue', dueDate: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'inv_5', propertyId: PROP_1_ID, studentId: 'student_5', month: thisMonth, amount: 12000, status: 'Paid', dueDate: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'inv_6', propertyId: PROP_1_ID, studentId: 'student_6', month: thisMonth, amount: 6000, status: 'Overdue', dueDate: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'inv_7', propertyId: PROP_1_ID, studentId: 'student_7', month: thisMonth, amount: 6000, status: 'Paid', dueDate: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'inv_8', propertyId: PROP_2_ID, studentId: 'student_8', month: thisMonth, amount: 7500, status: 'Paid', dueDate: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'inv_9', propertyId: PROP_2_ID, studentId: 'student_9', month: thisMonth, amount: 7500, status: 'Paid', dueDate: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'inv_10', propertyId: PROP_2_ID, studentId: 'student_10', month: thisMonth, amount: 11000, status: 'Pending', dueDate: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-  ];
+  const invoices = createOwnerBillingRentInvoicesSeedRecords(PROP_1_ID, PROP_2_ID, thisMonth, now);
   localStorage.setItem('spg_invoices', JSON.stringify(invoices));
 
   // ─────────────────────────────────────────────────
   // 9. PAYMENTS
   // ─────────────────────────────────────────────────
-  const payments = [
-    { id: 'pay_1', propertyId: PROP_1_ID, studentId: 'student_1', invoiceId: 'inv_1', amount: 8000, mode: 'UPI', status: 'Success', paidAt: now, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'pay_2', propertyId: PROP_1_ID, studentId: 'student_3', invoiceId: 'inv_3', amount: 8000, mode: 'Cash', status: 'Success', paidAt: now, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'pay_3', propertyId: PROP_1_ID, studentId: 'student_5', invoiceId: 'inv_5', amount: 12000, mode: 'Bank Transfer', status: 'Success', paidAt: now, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'pay_4', propertyId: PROP_1_ID, studentId: 'student_7', invoiceId: 'inv_7', amount: 6000, mode: 'UPI', status: 'Success', paidAt: now, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'pay_5', propertyId: PROP_2_ID, studentId: 'student_8', invoiceId: 'inv_8', amount: 7500, mode: 'Cash', status: 'Success', paidAt: now, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'pay_6', propertyId: PROP_2_ID, studentId: 'student_9', invoiceId: 'inv_9', amount: 7500, mode: 'UPI', status: 'Success', paidAt: now, createdAt: now, updatedAt: now, isDeleted: false },
-  ];
+  const payments = createOwnerBillingRentPaymentsSeedRecords(PROP_1_ID, PROP_2_ID, now);
   localStorage.setItem('spg_payments', JSON.stringify(payments));
 
   // ─────────────────────────────────────────────────
   // 10. EXPENSES
   // ─────────────────────────────────────────────────
-  const expenses = [
-    { id: 'exp_1', propertyId: PROP_1_ID, category: 'staff_salary', description: 'Manager salary', amount: 25000, date: `${thisMonth}-01`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'exp_2', propertyId: PROP_1_ID, category: 'staff_salary', description: 'Cook salary', amount: 15000, date: `${thisMonth}-01`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'exp_3', propertyId: PROP_1_ID, category: 'groceries', description: 'Monthly grocery purchase', amount: 18000, date: `${thisMonth}-03`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'exp_4', propertyId: PROP_1_ID, category: 'electricity', description: 'Electricity bill', amount: 8500, date: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'exp_5', propertyId: PROP_1_ID, category: 'maintenance', description: 'Plumbing repair', amount: 3500, date: `${thisMonth}-08`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'exp_6', propertyId: PROP_2_ID, category: 'staff_salary', description: 'Warden salary', amount: 18000, date: `${thisMonth}-01`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'exp_7', propertyId: PROP_2_ID, category: 'groceries', description: 'Monthly grocery', amount: 12000, date: `${thisMonth}-03`, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'exp_8', propertyId: PROP_2_ID, category: 'electricity', description: 'Electricity bill', amount: 5500, date: `${thisMonth}-05`, createdAt: now, updatedAt: now, isDeleted: false },
-  ];
+  const expenses = createOwnerAccountingTransactionsExpensesSeedRecords(PROP_1_ID, PROP_2_ID, thisMonth, now);
   localStorage.setItem('spg_expenses', JSON.stringify(expenses));
 
   // ─────────────────────────────────────────────────
