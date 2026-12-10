@@ -3,6 +3,8 @@ import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
 import { bedsApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerBeds';
+import { compareOwnerRoomsDirectoryRooms } from '@/app/frontend_owner/owner_rooms/rooms_directory/owner_rooms_directory_utilities/OwnerRoomsDirectorySort';
+import { generateOwnerRoomsDirectoryBeds } from '@/app/frontend_owner/owner_rooms/rooms_directory/owner_rooms_directory_api/OwnerRoomsDirectoryGenerateBeds';
 
 import type { BaseEntity } from '@/lib/types';
 
@@ -24,10 +26,7 @@ export const roomsApi = {
   listByProperty: (propertyId: string): Room[] => {
     const OwnerRooms = db.getAll<Room>(STORAGE_KEYS.ROOMS);
     return OwnerRooms.filter(r => r.propertyId === propertyId && !r.isDeleted)
-                .sort((a, b) => {
-                  if (a.floor !== b.floor) return (a.floor || 0) - (b.floor || 0);
-                  return String(a.number || '').localeCompare(String(b.number || ''));
-                });
+                .sort(compareOwnerRoomsDirectoryRooms);
   },
 
   getById: (id: string): Room | null => {
@@ -47,20 +46,7 @@ export const roomsApi = {
     };
     db.insert(STORAGE_KEYS.ROOMS, newRoom);
 
-    // Generate Beds automatically based on sharing count
-    // A=65, B=66, C=67, etc.
-// @ts-expect-error
-    for (let i = 0; i < data.sharing; i++) {
-      const code = String.fromCharCode(65 + i); // 'A', 'B', 'C', ...
-      bedsApi.create({
-// @ts-expect-error
-        roomId: newRoom.id,
-        propertyId: newRoom.propertyId,
-        code,
-        status: 'available',
-        actorId: data.actorId
-      });
-    }
+    generateOwnerRoomsDirectoryBeds(data, newRoom, bedsApi);
 
 // @ts-expect-error
     db.insert(STORAGE_KEYS.AUDIT_LOGS, {
