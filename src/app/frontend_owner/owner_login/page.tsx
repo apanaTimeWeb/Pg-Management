@@ -1,8 +1,6 @@
-// @ts-nocheck
-// RESPONSIBILITY: Renders the OwnerPage component. Receives data via props/hooks.
+import { OwnerAuthLoginMain } from '@/app/frontend_owner/owner_auth/auth_login/owner_auth_login_components/OwnerAuthLoginMain';
 
-import { OwnerLoginMain } from '@/app/frontend_owner/owner_login/owner_login_components/OwnerLoginMain';
-
+/** Preserve original physical route and its existing guard/boundaries; no duplicate business implementation. */
 export default function OwnerLogin() {
-  return <OwnerLoginMain />;
+  return <OwnerAuthLoginMain />;
 }

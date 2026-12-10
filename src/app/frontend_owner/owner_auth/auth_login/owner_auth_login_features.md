@@ -1,0 +1,7 @@
+# Owner Auth Login — Features
+
+Status: STRUCTURAL_MIGRATION_COMPLETE (login leaf, source scope); domain and legacy entry closure pending.
+
+Main composes Brand, Form, Demo and Hero. Hook owns original email/password defaults, visibility, error/loading and synchronous submit. On submit prevent default, clear error, set loading, call existing OwnerAuth.login with expectedRole owner, write session via existing OwnerSession, push original first-login or dashboard path according to mustChangePassword. On failure retain err.message fallback and reset loading; successful submit leaves loading true until navigation. Native email and required constraints remain. Demo block reflects current email/password, not fixed display defaults. ThemeToggle instances and homepage stylesheet unchanged. No API endpoint binding.
+
+Canonical page and original physical page both render same Main and inherit same role guard/provider tree. Original error/loading copied exactly to canonical leaf; existing legacy boundary files retained. Historical /owner/login declaration and redirect targets remain unresolved in inspected routes; guard condition mismatch is pre-existing and not remediated. No new alias or auth behavior. Existing mock/browser-storage login is not production authentication. First login, shared login, guard and forced-password modal independent. Source-only, runtime/build/backend/security/CI excluded.

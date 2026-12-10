@@ -1,0 +1,3 @@
+# Owner Auth Login — Boundaries
+
+Preserve original fields, native validation, demo defaults and live demo display, password visibility, synchronous auth call with owner role, session write, loading/error transitions and redirect strings. Do not add new validation, login methods, security mechanisms, permission contracts, aliases, endpoints, session semantics or backend integration. Do not relocate shared auth services or merge first-login and unified login. Existing mock credentials and browser storage are legacy demo behavior, not approved production patterns. Keep role guard/provider ordering and original boundaries. Source-only.
