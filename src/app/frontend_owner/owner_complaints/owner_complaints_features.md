@@ -70,3 +70,6 @@ Oversight already recognizes category `food`; original static Recent Food Compla
 
 ### S11E3 — Canonical Food overview integration
 The static Food Feedback panel and KPI are mounted by the canonical /frontend_owner/owner_food/overview route-only composition host; legacy mixed path redirects there. Feedback and opt-out panels remain side by side. Existing ticket/Oversight/Log views and complaint storage unchanged. No new business dependencies inside complaints_tickets.
+
+### RBG-S22J — Shared operational complaint query separation
+At baseline `c66fe77bd7d84db5d559ef525c76d50491b21c11`, the only OwnerOperations business operation is the legacy `managerOperationsApi.listComplaints(propertyId)` property filter; no underlying service files or mixed write operations exist in that source. Its filter now belongs to `complaints_tickets/owner_complaints_tickets_utilities/OwnerComplaintsTicketsFilterStoredByProperty.ts`. The public service retains its storage access, existing export name and input/return contract. Separate Manager operations, Oversight, Log, Dashboard reads, S21D complaint seed and other domains remain unchanged. Source-only, no release qualification.

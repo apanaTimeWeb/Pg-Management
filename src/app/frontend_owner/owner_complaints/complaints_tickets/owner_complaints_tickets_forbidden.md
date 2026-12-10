@@ -24,3 +24,6 @@ Use the exact OwnerComplaintsTicketsMain dispatcher. The separate management rou
 
 ### S11E1
 Keep static Food Feedback examples and KPI distinct from stored complaints and ticket samples. Do not infer ticket IDs, statuses, live counts, new operations or cross-leaf business dependencies. Only the documented mixed Food composition host consumes the panel/KPI.
+
+### RBG-S22J structural boundary
+Keep the legacy operational complaint property's exact equality filter distinct from Oversight, Log, Dashboard and Manager-role query semantics. Do not add deleted exclusion, sorting, authorization, new status predicates, write operations or business contracts to the original list operation. Retain the existing OwnerOperations service path/export until exhaustive consumer closure; no new facade, alias, cross-domain merger or seed change.
