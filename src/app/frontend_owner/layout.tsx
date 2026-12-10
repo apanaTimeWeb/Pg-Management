@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { OwnerRequireOwner } from '@/app/frontend_owner/owner_components/OwnerRequireOwner';
+import { OwnerAuthRequireOwner as OwnerRequireOwner } from '@/app/frontend_owner/owner_auth/owner_auth_components/OwnerAuthRequireOwner';
 import { OwnerPropertyProvider } from '@/app/frontend_owner/owner_components/OwnerPropertyContext';
 import { OwnerI18nProvider } from '@/app/frontend_owner/OwnerI18n';
 import { OwnerNavigationHost } from '@/app/frontend_owner/owner_navigation/owner_navigation_components/OwnerNavigationHost';

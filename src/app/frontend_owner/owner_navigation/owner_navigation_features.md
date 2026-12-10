@@ -137,3 +137,6 @@ Sidebar consumes OWNER_SETTINGS_ROUTES.sample, preserving the original sample de
 
 ## S20C — Auth modal dependency reconciliation
 OwnerNavigationHost now directly imports canonical owner_auth/owner_auth_components/OwnerAuthForcePasswordChangeModal.tsx under the existing local identifier. Original host body, state, modal mounting, user prop and success callback remain byte-for-byte unchanged; all other navigation sources unchanged. Auth modal ownership belongs to owner_auth, no new role routes or provider changes.
+
+## S20D1 — Role guard dependency
+Role layout now imports canonical OwnerAuthRequireOwner directly under its original local identifier. Provider order, role metadata, children and navigation host source unchanged. Legacy guard composition adapter retained pending complete consumer audit. Existing session path and host callbacks remain unchanged.
