@@ -20,3 +20,6 @@ RBG-S06G baseline: `8d5d1d3bfe807867a778f4cdaef695e291ae6255`. Narrowed relocati
 
 ## RBG-S22M1 — Existing Finance accounting calculations
 Canonical accounting_transactions now owns the original expense sum and expense record construction, distinct from sample transactions and S21E seed. Mixed Finance host retains owner/property filtering, reads/writes and public contracts; Payroll and Manager complaint expense calls unchanged. Seed-specific separation remains RBG-S22M2. Source-only.
+
+## RBG-S22M2 — Finance-specific demo seed ownership
+The independent legacy Finance auto-seed expense inputs and one-at-a-time expense record construction now belong to accounting_transactions mocks/fixtures. Existing global expense-empty gate, first owner property choice, insert loop and following billing seed writes remain in OwnerSeed. S21E role seed remains distinct. No new persistence or qualification.

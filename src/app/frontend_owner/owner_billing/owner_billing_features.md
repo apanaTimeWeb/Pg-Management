@@ -18,3 +18,6 @@ RBG-S06C baseline: `9e4d24e20e05064403080505e6bb78779506739b`. Ten changed paths
 
 ## RBG-S22M1 — Existing Finance billing calculations
 Canonical billing_rent now owns original payment revenue/pending invoice totals and cash payment record construction. Mixed Finance host retains owner/property filters, invoice and student mutation orchestration, electricity updates and existing public contracts. Seed-specific separation remains RBG-S22M2. No sample wiring or new payment contract.
+
+## RBG-S22M2 — Finance invoice and payment seed internals
+Billing owns original per-insert Finance auto-seed payment and pending invoice fixtures plus monthly invoice construction. OwnerSeed retains all gates, monthly date expression, active-student and existing-invoice filters, referral discount and student update branches, original insertion order and createdCount. No UI wiring or new recurring billing workflow.
