@@ -1,7 +1,8 @@
 // @ts-nocheck
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
-import { createId } from '@/lib/utils/id';
+import { OwnerAttendanceRecordsCreateStaffRecord } from '@/app/frontend_owner/owner_attendance/attendance_records/owner_attendance_records_utilities/OwnerAttendanceRecordsCreateStaffRecord';
+import { OwnerAttendanceRecordsFindStaffRecord } from '@/app/frontend_owner/owner_attendance/attendance_records/owner_attendance_records_utilities/OwnerAttendanceRecordsFindStaffRecord';
 
 import type { BaseEntity } from '@/lib/types';
 
@@ -18,25 +19,11 @@ export const attendanceApi = {
     const today = new Date().toISOString().split('T')[0];
     
     // Check if already marked
-    const existing = db.getAll<StaffAttendance>(STORAGE_KEYS.STAFF_ATTENDANCE || 'spg_staff_attendance')
-      .find(a => a.propertyId === propertyId && (a.staffUserId || a.staffId) === staffUserId && a.date === today && !a.isDeleted);
+    const existing = OwnerAttendanceRecordsFindStaffRecord(db.getAll<StaffAttendance>(STORAGE_KEYS.STAFF_ATTENDANCE || 'spg_staff_attendance'), propertyId, staffUserId, today);
       
     if (existing) return existing;
 
-    const record: StaffAttendance = {
-      id: createId('att'),
-      propertyId,
-      staffUserId,
-// @ts-expect-error
-      date: today,
-      status: 'present',
-      markedAt: new Date().toISOString(),
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      createdBy: staffUserId,
-      updatedBy: staffUserId,
-      isDeleted: false
-    };
+    const record: StaffAttendance = OwnerAttendanceRecordsCreateStaffRecord(propertyId, staffUserId, today);
 
     db.insert(STORAGE_KEYS.STAFF_ATTENDANCE || 'spg_staff_attendance', record);
     return record;
@@ -44,8 +31,7 @@ export const attendanceApi = {
 
   getTodayStatus: (propertyId: string, staffUserId: string): boolean => {
     const today = new Date().toISOString().split('T')[0];
-    const existing = db.getAll<StaffAttendance>(STORAGE_KEYS.STAFF_ATTENDANCE || 'spg_staff_attendance')
-      .find(a => a.propertyId === propertyId && (a.staffUserId || a.staffId) === staffUserId && a.date === today && !a.isDeleted);
+    const existing = OwnerAttendanceRecordsFindStaffRecord(db.getAll<StaffAttendance>(STORAGE_KEYS.STAFF_ATTENDANCE || 'spg_staff_attendance'), propertyId, staffUserId, today);
     return !!existing;
   },
 
