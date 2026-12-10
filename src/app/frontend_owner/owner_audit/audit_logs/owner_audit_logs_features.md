@@ -10,3 +10,6 @@ Status: STRUCTURAL_MIGRATION_COMPLETE — RBG-S15A1–S15A2 (Audit Logs leaf sou
 
 ## S15A2 — Leaf closure
 Canonical owner_audit_logs_url_config.ts holds unchanged domain, page and legacy routes plus empty API map. Prefixed contracts retains original no-host-import stub. Sidebar, domain root, Dashboard config/action and Next redirect use canonical route configuration. No new route alias, API, statistics, actual export, refresh, date range or pagination behavior. Domain shell/default query forwarding and ownership documentation reconciliation deferred to S15B. Targeted consumer scan only; shared audit producers and readers unchanged.
+
+## S15B — Domain and shared ownership reconciliation
+Domain root, sidebar, Dashboard, role URL map and Next legacy redirect compose the existing canonical leaf through OWNER_AUDIT_ROUTES. No business route or storage reader added; root forwards query values without adding query-driven filters. All sample executable files unchanged. Nine existing shared audit write sites and Superadmin adapter test consumer rechecked, not run; shared key/seed/producers/Superadmin sources remain unchanged. No verified owner read contract. Targeted reference scan only; broad scan stopped at connector limit. See domain map for ownership evidence and excluded qualification.

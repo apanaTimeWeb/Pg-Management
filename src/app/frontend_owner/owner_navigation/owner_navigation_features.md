@@ -93,3 +93,7 @@ Reports & Analytics sidebar and Dashboard Reports action retain the Analytics de
 
 ## S15A2 — Audit Logs route contract
 Activity / Audit sidebar and existing domain root retain the canonical Audit Logs destination via the renamed leaf config. Dashboard View All Audit Logs action now points to the same existing canonical leaf instead of its legacy redirect. Next config preserves /frontend_owner/activity_audit and permanent:false using the leaf constants. Domain-level navigation and query-preserving root closure deferred to S15B. No role alias or new business route invented. Source-only targeted consumer inspection.
+
+
+## S15B — Audit domain navigation closure
+Activity / Audit sidebar, Dashboard View All Audit Logs action and role OWNER_URLS.AUDIT resolve the existing canonical Audit Logs leaf via OWNER_AUDIT_ROUTES. Sidebar active matching includes the domain root and descendants. Single-leaf layout remains pass-through; no tabs or duplicate navigation added. Domain root forwards repeated/unrelated query values and legacy /frontend_owner/activity_audit redirect keeps permanent:false. No /owner/audit alias or additional business route introduced. Targeted source inspection only.

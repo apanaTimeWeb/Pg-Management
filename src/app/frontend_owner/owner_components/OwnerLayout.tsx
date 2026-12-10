@@ -19,7 +19,7 @@ import type { DictKey } from '@/app/frontend_owner/OwnerI18n';
 import { OWNER_SECURITY_DEPOSIT_RECORDS_URLS } from '@/app/frontend_owner/owner_security_deposit/security_deposit_records/config/owner_security_deposit_records.url_config';
 import { OWNER_VISITORS_REGISTER_URLS } from '@/app/frontend_owner/owner_visitors/visitors_register/config/owner_visitors_register.url_config';
 import { OWNER_LEAVE_OUTING_REQUESTS_URLS } from '@/app/frontend_owner/owner_leave_outing/leave_outing_requests/config/owner_leave_outing_requests.url_config';
-import { OWNER_AUDIT_LOGS_URLS } from '@/app/frontend_owner/owner_audit/audit_logs/owner_audit_logs_url_config';
+import { OWNER_AUDIT_ROUTES } from '@/app/frontend_owner/owner_audit/owner_audit_url_config';
 
 import { OWNER_REPORTS_ROUTES } from '@/app/frontend_owner/owner_reports/owner_reports_url_config';
 import { OWNER_PROFILE_DETAILS_URLS } from '@/app/frontend_owner/owner_profile/profile_details/config/owner_profile_details.url_config';
@@ -130,7 +130,7 @@ const NAV_ITEMS = [
   { key: 'reports_analytics', label: 'Reports & Analytics', href: OWNER_REPORTS_ROUTES.analytics, icon: TrendingUp },
   { key: 'notifications', label: 'Notifications', href: OWNER_NOTIFICATIONS_INBOX_URLS.page, icon: Bell },
   { key: 'pg_settings', label: 'PG Settings', href: '/frontend_owner/pg_settings', icon: Settings },
-  { key: 'activity_audit', label: 'Activity / Audit', href: OWNER_AUDIT_LOGS_URLS.page, icon: HistoryIcon },
+  { key: 'activity_audit', label: 'Activity / Audit', href: OWNER_AUDIT_ROUTES.logs, icon: HistoryIcon },
   { key: 'my_profile', label: 'My Profile', href: OWNER_PROFILE_DETAILS_URLS.page, icon: User },
 ];
 
@@ -139,7 +139,7 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
   const [isOpen, setIsOpen] = useState(false);
   
   const hasActiveChild = item.subItems?.some((sub: any) => { const path = sub.href.split('?')[0]; return pathname === path || pathname.startsWith(path + '/') || (item.key === 'complaints_maintenance' && sub.href === OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sample && (pathname === OWNER_MAINTENANCE_ROUTES.page || pathname.startsWith(OWNER_MAINTENANCE_ROUTES.page + '/'))); });
-  const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || hasActiveChild || (item.key === 'reports_analytics' && (pathname === OWNER_REPORTS_ROUTES.page || pathname.startsWith(OWNER_REPORTS_ROUTES.page + '/'))) || (item.key === 'documents' && (pathname === OWNER_DOCUMENTS_ROUTES.page || pathname.startsWith(OWNER_DOCUMENTS_ROUTES.page + '/'))) || (item.key === 'notices' && (pathname === OWNER_NOTICES_ROUTES.page || pathname.startsWith(OWNER_NOTICES_ROUTES.page + '/'))) || (item.key === 'mess_food' && (pathname === OWNER_FOOD_ROUTES.page || pathname.startsWith(OWNER_FOOD_ROUTES.page + '/')));
+  const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || hasActiveChild || (item.key === 'activity_audit' && (pathname === OWNER_AUDIT_ROUTES.page || pathname.startsWith(OWNER_AUDIT_ROUTES.page + '/'))) || (item.key === 'reports_analytics' && (pathname === OWNER_REPORTS_ROUTES.page || pathname.startsWith(OWNER_REPORTS_ROUTES.page + '/'))) || (item.key === 'documents' && (pathname === OWNER_DOCUMENTS_ROUTES.page || pathname.startsWith(OWNER_DOCUMENTS_ROUTES.page + '/'))) || (item.key === 'notices' && (pathname === OWNER_NOTICES_ROUTES.page || pathname.startsWith(OWNER_NOTICES_ROUTES.page + '/'))) || (item.key === 'mess_food' && (pathname === OWNER_FOOD_ROUTES.page || pathname.startsWith(OWNER_FOOD_ROUTES.page + '/')));
 
   // Auto-expand if a child is active
   React.useEffect(() => {

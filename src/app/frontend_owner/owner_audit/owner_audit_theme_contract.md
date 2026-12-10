@@ -1,3 +1,3 @@
-# owner_audit — Theme contract (partial)
+# Owner Audit — Theme Contract
 
-Source: relocated OwnerAuditLogsMain.tsx. Existing UI is retained for the structural checkpoint. Existing semantic class usage includes `bg-card`, `bg-page`, `border-border` and legacy `text-primary` / `text-secondary`. Hardcoded colors, arbitrary CSS-variable classes and raw opacity variants require remediation against WEB_FRONTEND_UI_UX_DESIGN.md. Final token inventory and light/dark WCAG verification: NOT_VERIFIED.
+The original pass-through layout stays unchanged in presentation: no new tab bar, wrapper or extra visual navigation. Sidebar retains label, icon, order and existing active styling for canonical descendants. Audit Logs leaf contract owns presentation. Existing raw hex/palette/opacity/CSS-variable classes remain legacy exceptions. No visual redesign, token inventory, accessibility or runtime/theme qualification.

@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { OWNER_AUDIT_LOGS_URLS } from './src/app/frontend_owner/owner_audit/audit_logs/owner_audit_logs_url_config';
+import { OWNER_AUDIT_ROUTES } from './src/app/frontend_owner/owner_audit/owner_audit_url_config';
 import { OWNER_REPORTS_ROUTES } from './src/app/frontend_owner/owner_reports/owner_reports_url_config';
 import { OWNER_NOTICES_ROUTES } from './src/app/frontend_owner/owner_notices/owner_notices_url_config';
 import { OWNER_FOOD_MENU_ROUTES } from './src/app/frontend_owner/owner_food/food_menu/owner_food_menu_url_config';
@@ -67,7 +67,7 @@ const nextConfig: NextConfig = {
       { source: '/frontend_owner/security_deposit', destination: '/frontend_owner/owner_security_deposit/security_deposit_records', permanent: false },
       { source: '/frontend_owner/visitors', destination: '/frontend_owner/owner_visitors/visitors_register', permanent: false },
       { source: '/frontend_owner/leave_outing', destination: '/frontend_owner/owner_leave_outing/leave_outing_requests', permanent: false },
-      { source: OWNER_AUDIT_LOGS_URLS.legacy, destination: OWNER_AUDIT_LOGS_URLS.page, permanent: false },
+      { source: OWNER_AUDIT_ROUTES.legacy, destination: OWNER_AUDIT_ROUTES.logs, permanent: false },
       {
         "source": "/frontend_superadmin/superadmin_pgs/:path*",
         "destination": "/frontend_superadmin/superadmin_properties/:path*",

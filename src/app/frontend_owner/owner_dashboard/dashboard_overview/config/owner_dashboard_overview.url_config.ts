@@ -1,4 +1,4 @@
-import { OWNER_AUDIT_LOGS_URLS } from '@/app/frontend_owner/owner_audit/audit_logs/owner_audit_logs_url_config';
+import { OWNER_AUDIT_ROUTES } from '@/app/frontend_owner/owner_audit/owner_audit_url_config';
 import { OWNER_REPORTS_ROUTES } from '@/app/frontend_owner/owner_reports/owner_reports_url_config';
 import { OWNER_NOTICES_ROUTES } from '@/app/frontend_owner/owner_notices/owner_notices_url_config';
 import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
@@ -15,6 +15,6 @@ export const OWNER_DASHBOARD_OVERVIEW_ROUTES = {
   rent: '/frontend_owner/fees_payments/rent',
   notices: OWNER_NOTICES_ROUTES.sample,
   reports: OWNER_REPORTS_ROUTES.analytics,
-  auditLogs: OWNER_AUDIT_LOGS_URLS.page,
+  auditLogs: OWNER_AUDIT_ROUTES.logs,
   accountsReports: '/frontend_owner/accounts/reports',
 } as const;

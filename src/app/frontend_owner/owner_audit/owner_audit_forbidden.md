@@ -1,7 +1,3 @@
-# owner_audit — Migration boundaries
+# Owner Audit — Domain boundaries
 
-- No removal of existing UI actions, forms, filters or records to conceal defects.
-- No direct sibling business imports, shared business state or invented API endpoints.
-- No second business route implementation; legacy URLs redirect at host configuration.
-- Existing mock data, unvalidated forms and nonsemantic styles are legacy findings, not approved patterns.
-- Do not declare delivery or architecture compliance until verified.
+Domain root, layout and URL config are routing-only. Keep the sample viewer in audit_logs; preserve all fixtures, controls, search/module filters, responsive views and legacy redirect. Do not absorb shared audit-event writers or the shared storage collection, or import Superadmin auditApi into the Owner sample viewer. Existing Room, Team, Property and Owner lifecycle writers retain ownership; no event/actor normalization, owner scoping, retention, permissions, new APIs, actual export, logging pipeline or new public route inferred. Preserve query values at root. Source-only closure; no runtime/backend/security/CI or full delivery qualification.
