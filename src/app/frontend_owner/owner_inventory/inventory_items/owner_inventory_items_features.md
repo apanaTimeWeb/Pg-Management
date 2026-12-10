@@ -18,3 +18,9 @@ No consumed HTTP endpoints; empty API map, no invented backend contract. Existin
 
 ## Source migration notes and edge cases
 Legacy pages were identical except component name/heading; their undeclared `title` guard is replaced with explicit route view, recovering intended Items vs Low Stock selection. Stable row IDs and numeric colSpan replace index keys/string span; markup/classes otherwise retained. No trimming or threshold recomputation; no search persistence; no invented action handlers. Stock In, Stock Out, Damage/Loss and mess stock outside S10A. Structural checks only; no runtime, API, standalone, security, theme or CI qualification.
+
+
+## S10E1 — Kitchen stock source ownership
+- Kitchen Stock standalone empty view is now `/frontend_owner/owner_inventory/inventory_items/kitchen_stock` -> OwnerInventoryItemsKitchenStockMain. Legacy `/frontend_owner/mess_food/stock` redirects there preserving query values. Original heading, New Record control and No Records Found message retained.
+- The separate Kitchen Inventory tab in `/frontend_owner/mess_food` mounts OwnerInventoryItemsKitchenInventoryPanel at the existing local tab boundary. The original three rows (Aashirvaad Atta, Toor Dal and Amul Butter), quantities, reorder levels, status badges, Add Stock control and surrounding layout are retained verbatim. The two views are intentionally distinct; do not combine the empty standalone view and populated static tab.
+- No stock actions were wired, no state or backend contract is inferred; kitchen UI belongs to inventory_items as an existing item-stock presentation rather than a new autonomous backend aggregate. No sibling business dependencies are introduced into Inventory. The pre-existing mixed Food route is a documented temporary routing/composition host consumer of the panel; its other tabs and state remain untouched until Food migration. All original Items/Low Stock business files unchanged.

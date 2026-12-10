@@ -54,3 +54,9 @@ Inventory. Independent Tier 3 candidate; verify aggregate boundaries against sup
 - Old Damage / Loss route remains a query-preserving redirect. OwnerLayout sidebar consumes OWNER_INVENTORY_DAMAGE_LOSS_ROUTES.page; S10A–S10C routes, view matching and leaf blobs unchanged. Local fixture/component duplication is intentional under the approved independent leaf plan; backend aggregate boundaries are not verified.
 - All four planned Inventory leaves now own the five original Inventory views. Mess-food stock ownership, pure domain shell, layout, default redirect, canonical navigation configuration, legacy reference and final documentation reconciliation remain pending in S10E.
 - S10D ledger: 17 physical paths (13 new leaf files, one legacy route replacement, OwnerLayout, domain map and role navigation map). Source structure only; no runtime, backend, security or CI work.
+
+
+## S10E1 — Mess-food stock source ownership
+- Standalone Kitchen Stock empty view and the separate populated Kitchen Inventory tab are distinct original presentations of kitchen items. Both now belong to inventory_items; no new autonomous backend aggregate or shared stock dataset asserted. The standalone route redirects to the canonical kitchen_stock page; the pre-existing mixed Mess/Food route mounts the canonical panel at its existing tab boundary, without changing any other content/state.
+- Food domain map records the boundary. Existing five Inventory views and leaf business files unchanged. Original no-op controls and styling retained. Backend contract verification remains explicitly outside scope.
+- S10E1 ledger: 11 physical paths (3 new, 8 modified); final domain routing shell and documentation closure follow in S10E2.
