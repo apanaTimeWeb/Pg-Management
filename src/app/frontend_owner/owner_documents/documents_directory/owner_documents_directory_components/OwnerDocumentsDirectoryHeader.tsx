@@ -13,7 +13,7 @@ export function OwnerDocumentsDirectoryHeader({ onUpload }: { onUpload: () => vo
           <p className="text-[var(--text-disabled)] text-sm mt-1">Securely manage, verify, and track all PG and Student documents.</p>
         </div>
         
-        <button onClick={onUpload} className="flex items-center justify-center gap-2 bg-[#F5A623] hover:bg-[#e09612] text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors">
+        <button data-testid="owner_documents_directory-header-upload" onClick={onUpload} className="flex items-center justify-center gap-2 bg-[#F5A623] hover:bg-[#e09612] text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors">
           <UploadCloud className="w-5 h-5" /> Upload Document
         </button>
       </div>

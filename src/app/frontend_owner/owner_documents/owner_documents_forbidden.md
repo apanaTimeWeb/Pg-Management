@@ -1,0 +1,3 @@
+# Owner Documents — Forbidden Patterns
+
+Domain root/layout/config are routing-only. Do not add business state, duplicate Document Vault, new navigation views or a new public alias without evidence. Preserve original query-preserving legacy URL, canonical default and sidebar identity. Do not absorb Student invoice/bill uploads, Student profile documents placeholder, Property photos or Admissions application verification. Do not invent actual upload/download, verification, archive, storage, API, authorization or identity contracts. Source-only structural closure; no runtime/backend/security/CI qualification.

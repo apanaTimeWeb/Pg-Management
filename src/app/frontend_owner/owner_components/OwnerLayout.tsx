@@ -60,6 +60,7 @@ import { resolveOwnerComplaintsTicketsView } from '@/app/frontend_owner/owner_co
 import { OWNER_FOOD_ROUTES } from '@/app/frontend_owner/owner_food/owner_food_url_config';
 
 import { OWNER_NOTICES_ROUTES } from '@/app/frontend_owner/owner_notices/owner_notices_url_config';
+import { OWNER_DOCUMENTS_ROUTES } from '@/app/frontend_owner/owner_documents/owner_documents_url_config';
 
 const NAV_ITEMS = [
   { key: 'dashboard', label: 'Dashboard', href: '/frontend_owner/dashboard', icon: LayoutDashboard },
@@ -125,7 +126,7 @@ const NAV_ITEMS = [
   ]},
   { key: 'inventory', label: 'Inventory', icon: Package, subItems: OWNER_INVENTORY_SIDEBAR_LINKS },
   { key: 'notices', label: 'Notices', href: OWNER_NOTICES_ROUTES.sample, icon: Megaphone },
-  { key: 'documents', label: 'Documents', href: '/frontend_owner/documents', icon: FileText },
+  { key: 'documents', label: 'Documents', href: OWNER_DOCUMENTS_ROUTES.directory, icon: FileText },
   { key: 'reports_analytics', label: 'Reports & Analytics', href: OWNER_REPORTS_ANALYTICS_URLS.page, icon: TrendingUp },
   { key: 'notifications', label: 'Notifications', href: OWNER_NOTIFICATIONS_INBOX_URLS.page, icon: Bell },
   { key: 'pg_settings', label: 'PG Settings', href: '/frontend_owner/pg_settings', icon: Settings },
@@ -138,7 +139,7 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
   const [isOpen, setIsOpen] = useState(false);
   
   const hasActiveChild = item.subItems?.some((sub: any) => { const path = sub.href.split('?')[0]; return pathname === path || pathname.startsWith(path + '/') || (item.key === 'complaints_maintenance' && sub.href === OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sample && (pathname === OWNER_MAINTENANCE_ROUTES.page || pathname.startsWith(OWNER_MAINTENANCE_ROUTES.page + '/'))); });
-  const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || hasActiveChild || (item.key === 'notices' && (pathname === OWNER_NOTICES_ROUTES.page || pathname.startsWith(OWNER_NOTICES_ROUTES.page + '/'))) || (item.key === 'mess_food' && (pathname === OWNER_FOOD_ROUTES.page || pathname.startsWith(OWNER_FOOD_ROUTES.page + '/')));
+  const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || hasActiveChild || (item.key === 'documents' && (pathname === OWNER_DOCUMENTS_ROUTES.page || pathname.startsWith(OWNER_DOCUMENTS_ROUTES.page + '/'))) || (item.key === 'notices' && (pathname === OWNER_NOTICES_ROUTES.page || pathname.startsWith(OWNER_NOTICES_ROUTES.page + '/'))) || (item.key === 'mess_food' && (pathname === OWNER_FOOD_ROUTES.page || pathname.startsWith(OWNER_FOOD_ROUTES.page + '/')));
 
   // Auto-expand if a child is active
   React.useEffect(() => {

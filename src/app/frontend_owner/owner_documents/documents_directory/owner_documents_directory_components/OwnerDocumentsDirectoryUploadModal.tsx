@@ -12,16 +12,16 @@ export function OwnerDocumentsDirectoryUploadModal({ activeTab, onClose, onUploa
               <h2 className="text-xl font-bold flex items-center gap-2">
                 <UploadCloud className="w-5 h-5 text-blue-400" /> Upload Document
               </h2>
-              <button onClick={onClose} className="p-1.5 hover:bg-white/10 rounded-lg transition-colors">X</button>
+              <button data-testid="owner_documents_directory-uploadmodal-close" onClick={onClose} className="p-1.5 hover:bg-white/10 rounded-lg transition-colors">X</button>
             </div>
             <div className="p-6 space-y-4 bg-page/50">
                <div>
                 <label className="block text-xs font-bold text-secondary uppercase mb-2">Document Name</label>
-                <input type="text" placeholder="e.g. Electricity Bill" className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
+                <input data-testid="owner_documents_directory-uploadmodal-name" type="text" placeholder="e.g. Electricity Bill" className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-secondary uppercase mb-2">Document Type</label>
-                <select className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary">
+                <select data-testid="owner_documents_directory-uploadmodal-type" className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary">
                   <option>Licenses</option>
                   <option>Agreement</option>
                   <option>ID proof</option>
@@ -31,13 +31,13 @@ export function OwnerDocumentsDirectoryUploadModal({ activeTab, onClose, onUploa
               {activeTab === 'student' && (
                 <div>
                   <label className="block text-xs font-bold text-secondary uppercase mb-2">Student Name & ID</label>
-                  <input type="text" placeholder="e.g. Aman Singh (101)" className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
+                  <input data-testid="owner_documents_directory-uploadmodal-student" type="text" placeholder="e.g. Aman Singh (101)" className="w-full px-4 py-2 bg-card border border-border rounded-xl focus:outline-none focus:border-[#F5A623] text-sm font-bold text-primary" />
                 </div>
               )}
             </div>
             <div className="p-5 border-t border-border/50 bg-card flex justify-end gap-3">
-              <button onClick={onClose} className="px-5 py-2 bg-[var(--bg-overlay)] text-secondary rounded-xl font-bold hover:bg-gray-200 transition-colors">Cancel</button>
-              <button onClick={onUpload} className="px-5 py-2 bg-[#F5A623] text-white rounded-xl font-bold">Upload</button>
+              <button data-testid="owner_documents_directory-uploadmodal-cancel" onClick={onClose} className="px-5 py-2 bg-[var(--bg-overlay)] text-secondary rounded-xl font-bold hover:bg-gray-200 transition-colors">Cancel</button>
+              <button data-testid="owner_documents_directory-uploadmodal-submit" onClick={onUpload} className="px-5 py-2 bg-[#F5A623] text-white rounded-xl font-bold">Upload</button>
             </div>
           </div>
         </div>

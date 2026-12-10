@@ -77,3 +77,7 @@ Canonical domain links, sidebar overview target, planner default and all five or
 
 ## S12A — Notices route contract
 Notices sidebar and Dashboard action consume OWNER_NOTICES_ROUTES.sample, preserving the original sample wizard destination. Canonical stored view remains domain root default and role NOTICES destination. Existing registered /owner/notices string now has explicit stored-view redirect. Original frontend_owner sample/stored entries remain redirects. Domain layout links both; Notification Inbox and Preferences navigation unchanged.
+
+
+## S13B — Documents route contract
+Documents sidebar retains its label, icon and order and now consumes OWNER_DOCUMENTS_ROUTES.directory. Active matching includes the canonical domain root and descendants. OWNER_URLS.DOCUMENTS references the same canonical leaf; no prior role-level Documents URL was registered. Domain root redirects to the directory with all query values, and /frontend_owner/documents remains the S13A query-preserving compatibility entry. Single-leaf domain layout adds no visual navigation, preserving original screen composition. Student, Admissions and Properties navigation unchanged. Source-only, targeted reference verification.
