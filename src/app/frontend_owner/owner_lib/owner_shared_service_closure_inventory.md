@@ -125,3 +125,165 @@ Baseline `37796ee3b212a4db51ed6700e2e197de016669c1`. Exact 12 service sources (O
 
 ## RBG-S20D4 — Authentication reference closure disposition (BLOCKED)
 Baseline `f5f2d9dba2abcdde17fb99c0fdd88d4c379ded1d`, tree `aa725056d416434f0011441d5e805ca37f2c4e5e`. Current tree 3,497 entries, 2,461 non-directory, 1,971 JS/TS-family (802 Owner). Exact zipball request rejected by connector; no complete checkout or exhaustive index obtained. Re-read S20D1/D2/D3 documentation, exact OwnerAuth/OwnerSession/OwnerGuards, canonical guard/hook, legacy adapter, layout, shared LoginAuth/LoginSession/LoginGuards and forced-password/login/first-login consumers. All 30 owner_lib TS sources and 33 current distinct session reference paths re-read; six also OwnerAuth. Path/line/blob index in owner_auth_features.md. PropertyContext consumer now canonical state hook instead of provider; no count increase. 90 current source paths added/changed relative to S20D3 tree, all Owner; not all content scanned. OwnerAuth minimum 10 paths incl two auth docs (11 with this inventory); full impact unknown. Session minimum 35 before docs exceeds 18; guards/adapter inbound closure unknown. All live services/adapters retained, no new source/facade/alias or security/behavior change. Existing overlapping shared login implementations and previous unresolved Manager/Student/property/owner defects retained. Three documentation modifications only; full source coverage and architecture closure NOT_VERIFIED. S22X next cumulative source-only follow-up, explicitly retain outstanding archive/consumer prerequisite and session ceiling blocker.
+
+## RBG-S22X — Final cumulative source-only reconciliation checkpoint
+
+Status: **BOUNDED SHARED-SERVICE RECONCILIATION COMPLETE; PUBLIC-PATH, AUTHENTICATION, ROUTE AND FULL ARCHITECTURE CLOSURE NOT VERIFIED**.
+Baseline `3cfb29f9c5c5f20a329e1af97ab9ddd732c140c1`, tree `4595fa5108a0a6facb1a18fc5d397ed488628d83`, gpt_superadmin_review. This section supersedes prior forward-looking batch status, not historical evidence. The preceding S20/S21/S22 ledger and linked feature docs retain individual exact-inverse evidence. S22D is not a standalone historical batch; no invented completion.
+
+### Verification scope and decision
+- Current remote baseline verified; tree 3,497 entries, 2,461 non-directory, nontruncated. Re-read all 30 owner_lib TS blobs (26 API paths incl. ten mixed internals, two auth helpers, seed host and initialization). Returned SHA matched tree on each. Literal local specifier scan of import/from, import(...) and require(...) found 149 occurrences, all existing paths under observed @/* -> src or relative normalization, including two OwnerPayroll requires. This is not compiler resolution or proof of exported symbol compatibility.
+- Compared complete S21H tree `974d799941eb4972fb07247c1ec30a0ee1baff50` (commit `9ea6ecf2bf03eb468803066bf230394769d0fae5`) with current: 48 current leaf TS files added/changed outside owner_lib, all fetched at pinned ref, SHA checked and literal local dependencies scanned. These include utilities, API helpers, internal types and Finance demo fixtures, not 48 public services. All observed local targets exist. Followed helper dependency layer through extracted types and comparator; existing Dashboard metrics type, Staff leaf type, src/lib/types barrel -> models -> storage BaseEntity, storage db and ID utility inspected. External package graph, every downstream feature/UI/config/test graph, computed references and symbol/type compatibility NOT_VERIFIED.
+- All 17 S21H feature seed fixture blobs are identical by SHA/path to S21H. 104 records and pre-extraction reconstruction verified historically in S21H, not rerun here. Current host retains 17 factory calls, shared 12 identity records, conditional session write, original collection sequence recorded above, marker and public exports. Finance-specific S22M2 fixtures separately inventoried among the 48.
+- Compared S22T preflight tree `b1d60d2e32633276897c59b7950a9e209a490f00` to current Owner TS files: only four current paths added/changed (OwnerSeed, property OwnerCreate, S22V amount helper and S22W capacity policy); other current Owner TS blobs unchanged. S22U and S20D4 documentation-only. Read current auth, seed, i18n, property-context, navigation and 15 relevant feature docs. Existing S07 Staff ownership, redaction and validation evidence remains in Staff Directory feature doc and S22F. S20D1–D4, S21A–H, S22A/B/C/E–L/M1/M2/N–W ledger retained.
+- No further meaningful isolated feature-specific extraction identified in inspected remaining bodies: trivial getters/status patches, shared identity/admin and multi-entity reads/writes not forced into new helpers. Prior exact-inverse checks historical; current unchanged blobs verified. No new code, aliases, re-exports, facades, duplicate implementations or contracts. Rulebook and AGENTS read in relevant scope; installed Next guides unavailable. Documentation-only; no runtime/build/backend/security/CI.
+
+### Current 30 retained sources
+Paths relative to frontend_owner. SHA is pinned blob, not a proposed replacement.
+
+| Source | Blob SHA | Retained boundary |
+|---|---|---|
+| `owner_lib/owner_api/OwnerAttendance.ts` | `377422ccc5fad4c66c09f3835e0b42d395a6304b` | Attendance record construction/lookup; host reads/insertion |
+| `owner_lib/owner_api/OwnerAuth.ts` | `83782e1f0d8aa901215851fd4538b70463bad79b` | Auth; exhaustive consumer prerequisite |
+| `owner_lib/owner_api/OwnerBeds.ts` | `ba612bd17ce7415fb129d5c7802d1a33ea4b5a20` | Bed listing/constructor; public CRUD subset |
+| `owner_lib/owner_api/OwnerDashboard.ts` | `8a972b79867a8d6d1b22837f0288fbf4c4db89ad` | Dashboard metrics; storage orchestration/public type |
+| `owner_lib/owner_api/OwnerEnquiries.ts` | `f8ede63cce458e5265138188e1905eb5305bd832` | CRM record construction; public insertion |
+| `owner_lib/owner_api/OwnerFinance.ts` | `736971c369cfdc7aa600f7afd09a96b515d4032a` | Existing finance composition/type re-export |
+| `owner_lib/owner_api/OwnerOperations.ts` | `8a44a974be424aecd5d2ecdcf58c7d3a3a8dcd1b` | Complaints property predicate; existing managerOperationsApi |
+| `owner_lib/owner_api/OwnerPayroll.ts` | `db4accbf3c68622870840c4c4e4f42ab46db880f` | Payroll projection/payment; Team and Accounting orchestration |
+| `owner_lib/owner_api/OwnerPlans.ts` | `e2aee7c6e6eadc541d20fa985ba395ef78868bdf` | Owner catalogue projection; stored plan read |
+| `owner_lib/owner_api/OwnerPricing.ts` | `80c07042a08475af064287ec06226af538265185` | Transient pricing and property predicate; no-op delete |
+| `owner_lib/owner_api/OwnerProperties.ts` | `fbc1a915779ba11c195adebff1a6f127f788f54a` | Existing property composition/type re-export |
+| `owner_lib/owner_api/OwnerReports.ts` | `0c6d8bb85c1078296fce4da1b736f5f189fe236a` | Distinct legacy report metrics; storage orchestration |
+| `owner_lib/owner_api/OwnerRooms.ts` | `c64bdda87e5bb309cf08cbadb7d0095bf22090bb` | Room list/record/generation; bed deletion and audit |
+| `owner_lib/owner_api/OwnerStudents.ts` | `d3b2b1e4e7d8c53bdb9eba4d791f807389d55e8c` | Student profile projection/record; identity/notice/checkout orchestration |
+| `owner_lib/owner_api/OwnerTeam.ts` | `a158674cd4097f7dcdde5b0ec781b78993222ccd` | Staff profile ownership/construction; S07 checks and identity/audit |
+| `owner_lib/owner_api/owner_finance/OwnerSeed.ts` | `354fb39049e0636f1571c453a11c381c901b72e3` | Demo fixture gates/monthly invoicing; S22V amount policy |
+| `owner_lib/owner_api/owner_finance/OwnerStats.ts` | `a5319040395b7565dbb12f356fc2d8d732e439b4` | Finance totals and expense aggregation; scoped reads |
+| `owner_lib/owner_api/owner_finance/OwnerTransactions.ts` | `ab74fd321b444e4c59d3a58eae80e5313002bead` | Payment/expense records; cash/electricity/dues writes |
+| `owner_lib/owner_api/owner_finance/OwnerTypes.ts` | `fa075695dcfef0754a4c60f1dbd6e400557fe3a8` | Existing Invoice, Payment, Expense type exports |
+| `owner_lib/owner_api/owner_properties/OwnerCreate.ts` | `772320166e6f2e2f46b5012330ef17c1e7a80ba3` | S22W capacity policy; shared provisioning/storage/audit |
+| `owner_lib/owner_api/owner_properties/OwnerRead.ts` | `73a426eeead54d9b960d6fa043e05f5df69733e1` | Owner filter helper; existing reads |
+| `owner_lib/owner_api/owner_properties/OwnerTypes.ts` | `269f54d61969a1af8069d04fc9bbf7f3883712eb` | Existing Property type |
+| `owner_lib/owner_api/owners.ts` | `c5a2e8fe23c138d9ea460d41f1d1d879aa56dfd9` | Existing seven-method composition |
+| `owner_lib/owner_api/owners/OwnerCreate.ts` | `8ddd3dc9c4ce840344bcd624939c02890858f0e6` | Mixed administrative provisioning and request approval |
+| `owner_lib/owner_api/owners/OwnerRead.ts` | `60bcc6ba1c9b2f1defc2ad48f7d1891b738364cd` | Owner/user/subscription joins and simulated projections |
+| `owner_lib/owner_api/owners/OwnerUpdate.ts` | `ca35d2bc904e1c36e0f2ea64410512c059236e2a` | Upgrade record helper; mixed admin operations |
+| `owner_lib/owner_auth/OwnerGuards.ts` | `f7ea9b8f07f2f87ce5e4ee3d0663ab7cc4efc475` | requireRole; independent inbound closure |
+| `owner_lib/owner_auth/OwnerSession.ts` | `f14cd7c1e85d169a3cfc2640425a13a656dd16b5` | Session; minimum 35 physical paths before docs |
+| `owner_lib/owner_mock_seed.ts` | `75a36272e3f804a4217e242216d66c69430237ee` | 17 fixture factories, shared identity/session and writes |
+| `owner_lib/owner_seed/OwnerSeedInitialization.ts` | `3ccd1a73feb6990a74ebd0348c7d432d051eb449` | Existing seed guard/marker cleanup |
+
+### Canonical extraction ledger (S22A through S22W)
+48 current leaf TS paths added/changed since S21H; includes internal helper input types and Finance demo fixtures. Actual ownership is the leaf containing each file. Direct host calls and extracted layer's literal local targets present; no exhaustive inbound, duplicate or standalone portability claim.
+
+| Canonical leaf source | Current blob SHA | Comparison |
+|---|---|---|
+| `owner_accounting/accounting_transactions/owner_accounting_transactions_mocks/fixtures/OwnerAccountingTransactionsFinanceDemoExpenses.ts` | `c8ecae88eed9f5620952787b0a15e8d65cc9dc46` | Identical to S22T preflight baseline |
+| `owner_accounting/accounting_transactions/owner_accounting_transactions_utilities/OwnerAccountingTransactionsCreateExpense.ts` | `65ee267a17cbfc92ccf2f62e3d478297d9e34236` | Identical to S22T preflight baseline |
+| `owner_accounting/accounting_transactions/owner_accounting_transactions_utilities/OwnerAccountingTransactionsExpenseTotal.ts` | `26b5fa1cbb714bc0a8432be36dc27aaa25257339` | Identical to S22T preflight baseline |
+| `owner_attendance/attendance_records/owner_attendance_records_types/OwnerAttendanceRecordsStaffLookupInput.ts` | `d045449bfc268841b20ab495e0074298784cd68a` | Identical to S22T preflight baseline |
+| `owner_attendance/attendance_records/owner_attendance_records_utilities/OwnerAttendanceRecordsCreateStaffRecord.ts` | `842832994486f4cefdadc7d4d594aeeb029269cc` | Identical to S22T preflight baseline |
+| `owner_attendance/attendance_records/owner_attendance_records_utilities/OwnerAttendanceRecordsFindStaffRecord.ts` | `2ec2e1d120711f5422301172283a79ee6f987683` | Identical to S22T preflight baseline |
+| `owner_beds/beds_directory/owner_beds_directory_utilities/OwnerBedsDirectoryCreateRecord.ts` | `79bbdb1b7e51971705652830217ebfe0332ea0bf` | Identical to S22T preflight baseline |
+| `owner_beds/beds_directory/owner_beds_directory_utilities/OwnerBedsDirectoryListByProperty.ts` | `e17775d4cf3bdc770ef7c05529cecf34afa1a663` | Identical to S22T preflight baseline |
+| `owner_beds/beds_directory/owner_beds_directory_utilities/OwnerBedsDirectoryListByRoom.ts` | `7679bf28ddc47504eebca8be50383e0cf317b368` | Identical to S22T preflight baseline |
+| `owner_billing/billing_rent/owner_billing_rent_mocks/fixtures/OwnerBillingRentFinanceDemoInvoice.ts` | `6d9b4b3a8ac5c0791f5fd5e096697fda34e49266` | Identical to S22T preflight baseline |
+| `owner_billing/billing_rent/owner_billing_rent_mocks/fixtures/OwnerBillingRentFinanceDemoPayment.ts` | `b037a06f8543684aa6358f649133a235775c9c0a` | Identical to S22T preflight baseline |
+| `owner_billing/billing_rent/owner_billing_rent_utilities/OwnerBillingRentCalculateMonthlyInvoiceAmount.ts` | `832f09a944d10e32cc159f4d09910eff6bc4ae7d` | Added since S22T preflight baseline |
+| `owner_billing/billing_rent/owner_billing_rent_utilities/OwnerBillingRentCollectionTotals.ts` | `290582b9db5872dd361279a37a742d4212098a4f` | Identical to S22T preflight baseline |
+| `owner_billing/billing_rent/owner_billing_rent_utilities/OwnerBillingRentCreateCashPayment.ts` | `0e09af9794ea61ed26f874450861b32bed92dce5` | Identical to S22T preflight baseline |
+| `owner_billing/billing_rent/owner_billing_rent_utilities/OwnerBillingRentCreateMonthlyInvoice.ts` | `30bd1ba50d385c4d68b1fc9e12b5c0610c9fe945` | Identical to S22T preflight baseline |
+| `owner_complaints/complaints_tickets/owner_complaints_tickets_utilities/OwnerComplaintsTicketsFilterStoredByProperty.ts` | `c2c04120166c5f58d6e64b0232a4e125aa80bd35` | Identical to S22T preflight baseline |
+| `owner_crm/crm_enquiries/owner_crm_enquiries_utilities/OwnerCrmEnquiriesCreateRecord.ts` | `4c3c8e13a341c131874e0ce4841c8dfc5cfed76e` | Identical to S22T preflight baseline |
+| `owner_dashboard/dashboard_overview/owner_dashboard_overview_types/OwnerDashboardOverviewAggregationTypes.ts` | `77179c8c8fa622a160b7550e185bb2cd7d99518a` | Identical to S22T preflight baseline |
+| `owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewEmptyMetrics.ts` | `ead7eba0e74c954515a3c5e5d57f2d616ad99cd3` | Identical to S22T preflight baseline |
+| `owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewFinancialMetrics.ts` | `bec56675cfd571cd7884a1e480194024e4adb2e9` | Identical to S22T preflight baseline |
+| `owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewOperationalMetrics.ts` | `2839fcfdc059b482a5c3baa297c3c8c0b60186ca` | Identical to S22T preflight baseline |
+| `owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewProjections.ts` | `431f5ffbc6539151b5b04ed57e0237022b523ed3` | Identical to S22T preflight baseline |
+| `owner_payroll/payroll_disbursements/owner_payroll_disbursements_types/OwnerPayrollDisbursementsProjectionInputs.ts` | `0cb61a03ebb733e7cc33585d06541f150c55098c` | Identical to S22T preflight baseline |
+| `owner_payroll/payroll_disbursements/owner_payroll_disbursements_utilities/OwnerPayrollDisbursementsCreatePayment.ts` | `4a5d8c412a03ecc2e789a148bb23ff02c37085c5` | Identical to S22T preflight baseline |
+| `owner_payroll/payroll_disbursements/owner_payroll_disbursements_utilities/OwnerPayrollDisbursementsMonthlyProjection.ts` | `b5c0348bde7cf534f87e83bd030218722d8a0dc0` | Identical to S22T preflight baseline |
+| `owner_properties/properties_directory/owner_properties_directory_api/OwnerPropertiesDirectoryGenerateRooms.ts` | `bfe0cdc263a48044ee3ab061790bb8f38f991892` | Identical to S22T preflight baseline |
+| `owner_properties/properties_directory/owner_properties_directory_types/OwnerPropertiesDirectoryInitializationTypes.ts` | `2ee6cdf34645b0bf68ae654f9d7e495ed694485f` | Identical to S22T preflight baseline |
+| `owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryCapacityPolicy.ts` | `f696beb490827a2d9e3447e3228b1017e2e500b8` | Added since S22T preflight baseline |
+| `owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryCreateRecord.ts` | `453ffba74d095891a5eb4b276ff4d9063b2c38f1` | Identical to S22T preflight baseline |
+| `owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryCreateTransientPricingRule.ts` | `8c37f750065e73795caa8aa9e632ed7c86d41f16` | Identical to S22T preflight baseline |
+| `owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryFilterByOwner.ts` | `0dc14a82f5ecca56c85985a865fa6531ac81cd5a` | Identical to S22T preflight baseline |
+| `owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryFilterPricingRules.ts` | `f9717661daa7829d1963273062f4f2298b4f1c93` | Identical to S22T preflight baseline |
+| `owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryPlannedBeds.ts` | `40c3ddcca9ef711bfdaf6b7d966eddaae29f98c0` | Identical to S22T preflight baseline |
+| `owner_reports/reports_business_intelligence/owner_reports_business_intelligence_utilities/OwnerReportsBusinessIntelligenceLegacyCollectionEfficiency.ts` | `5c8647a6699ac677a83e738932a5698d4e04e05b` | Identical to S22T preflight baseline |
+| `owner_reports/reports_business_intelligence/owner_reports_business_intelligence_utilities/OwnerReportsBusinessIntelligenceLegacyOccupancy.ts` | `fca56ed53f59dd6ccbd0ec0a54a6173a020ebac0` | Identical to S22T preflight baseline |
+| `owner_reports/reports_business_intelligence/owner_reports_business_intelligence_utilities/OwnerReportsBusinessIntelligenceLegacyOpenComplaints.ts` | `4aa2b18c00923d65f22dccfcf7d76802f5c5676f` | Identical to S22T preflight baseline |
+| `owner_rooms/rooms_directory/owner_rooms_directory_api/OwnerRoomsDirectoryGenerateBeds.ts` | `bf8aa992eb6958403e47e6162b794fb98eb60d37` | Identical to S22T preflight baseline |
+| `owner_rooms/rooms_directory/owner_rooms_directory_types/OwnerRoomsDirectoryInitializationTypes.ts` | `a201335e91b52160d3cb7cf752a19484c827d18d` | Identical to S22T preflight baseline |
+| `owner_rooms/rooms_directory/owner_rooms_directory_utilities/OwnerRoomsDirectoryCreateRecord.ts` | `c7cd5ba2cab1d8f33b199965f3858f6063dfc119` | Identical to S22T preflight baseline |
+| `owner_rooms/rooms_directory/owner_rooms_directory_utilities/OwnerRoomsDirectoryListByProperty.ts` | `472bdec38f661e5b55a46420b2babee66967bda7` | Identical to S22T preflight baseline |
+| `owner_rooms/rooms_directory/owner_rooms_directory_utilities/OwnerRoomsDirectorySort.ts` | `eb5539e7f80d4858f9de9cb9f334bf2bb61495bc` | Identical to S22T preflight baseline |
+| `owner_staff/staff_directory/owner_staff_directory_utilities/OwnerStaffDirectoryCreateProfile.ts` | `232fa9652393980ca66e49fc2791f8b389a2bd71` | Identical to S22T preflight baseline |
+| `owner_staff/staff_directory/owner_staff_directory_utilities/OwnerStaffDirectoryProfileOwnership.ts` | `b3f1ee07b265700a0715158322a40afaaa61ba3f` | Identical to S22T preflight baseline |
+| `owner_students/students_directory/owner_students_directory_types/OwnerStudentsDirectoryProfileInputs.ts` | `e206e32561a341a5cb9df174a32a691cf35a8313` | Identical to S22T preflight baseline |
+| `owner_students/students_directory/owner_students_directory_utilities/OwnerStudentsDirectoryCreateProfile.ts` | `0c3fe121bc3c617519fdb4fb1c35293d6e11bc41` | Identical to S22T preflight baseline |
+| `owner_students/students_directory/owner_students_directory_utilities/OwnerStudentsDirectoryProfileProjection.ts` | `2a9ea7daffba531bae77b376e5df6a5741aa147d` | Identical to S22T preflight baseline |
+| `owner_subscription/subscription_plans/owner_subscription_plans_utilities/OwnerSubscriptionPlansCatalogueProjection.ts` | `90b904a3a61c1621fbd7bfb41d72129d91d456e6` | Identical to S22T preflight baseline |
+| `owner_subscription/subscription_plans/owner_subscription_plans_utilities/OwnerSubscriptionPlansCreateUpgradeRecord.ts` | `36721b8b50d6f69b500f7830e1602eb56f227f26` | Identical to S22T preflight baseline |
+
+### S21 fixture preservation ledger
+All 17 exact S21H blob identities retained; shared identity array remains in seed host.
+
+| Canonical fixture source | Unchanged blob SHA |
+|---|---|
+| `owner_accounting/accounting_transactions/owner_accounting_transactions_mocks/fixtures/OwnerAccountingTransactionsExpensesSeedFixtures.ts` | `de0151c2fa55796f270b8d30a6b4390d51d06f59` |
+| `owner_attendance/attendance_records/owner_attendance_records_mocks/fixtures/OwnerAttendanceRecordsSeedFixtures.ts` | `c5bbe862d2028d1a6bac15d507844345ee7623e0` |
+| `owner_beds/beds_directory/owner_beds_directory_mocks/fixtures/OwnerBedsDirectorySeedFixtures.ts` | `549497943675b37d9cc80c42ee22c2ab8c152301` |
+| `owner_billing/billing_rent/owner_billing_rent_mocks/fixtures/OwnerBillingRentInvoicesSeedFixtures.ts` | `d43f4b2622dffdc4ee5cd020cd91757c00b4da63` |
+| `owner_billing/billing_rent/owner_billing_rent_mocks/fixtures/OwnerBillingRentPaymentsSeedFixtures.ts` | `960d2623f5b9df9985c1ad5dd437682c825199d3` |
+| `owner_complaints/complaints_tickets/owner_complaints_tickets_mocks/fixtures/OwnerComplaintsTicketsSeedFixtures.ts` | `657eaf06c2978ff9113b9cb9b5658890e305bec5` |
+| `owner_crm/crm_enquiries/owner_crm_enquiries_mocks/fixtures/OwnerCrmEnquiriesSeedFixtures.ts` | `b94699810ff17b5763dc453a00db1108cdaca525` |
+| `owner_inventory/inventory_items/owner_inventory_items_mocks/fixtures/OwnerInventoryItemsSeedFixtures.ts` | `519376350e2f9ba780c6d5100bce36f49afc5190` |
+| `owner_maintenance/maintenance_contracts/owner_maintenance_contracts_mocks/fixtures/OwnerMaintenanceContractsSeedFixtures.ts` | `dd9cfe9c88a2b3a9cbf40c41de63c706fef30540` |
+| `owner_maintenance/maintenance_preventive/owner_maintenance_preventive_mocks/fixtures/OwnerMaintenancePreventiveSeedFixtures.ts` | `e5c66deacec2d01db20094cd4183125369496390` |
+| `owner_notices/notices_announcements/owner_notices_announcements_mocks/fixtures/OwnerNoticesAnnouncementsSeedFixtures.ts` | `07dc78544f2616e3cfff90d10263c6ab35fa0c0e` |
+| `owner_properties/properties_directory/owner_properties_directory_mocks/fixtures/OwnerPropertiesDirectorySeedFixtures.ts` | `b9d7fed22b5847910d685cdde7201960ce5574ac` |
+| `owner_rooms/rooms_directory/owner_rooms_directory_mocks/fixtures/OwnerRoomsDirectorySeedFixtures.ts` | `6676135fbcba1f6f75a3be850fc7901b53af3c34` |
+| `owner_security_deposit/security_deposit_records/owner_security_deposit_records_mocks/fixtures/OwnerSecurityDepositRecordsSeedFixtures.ts` | `6f0eaec85d4b97b0954aa12bdffc2aa601da3fe7` |
+| `owner_staff/staff_directory/owner_staff_directory_mocks/fixtures/OwnerStaffDirectorySeedFixtures.ts` | `0577d4c1c1887fe67299672a0e1f976793b68d3a` |
+| `owner_students/students_directory/owner_students_directory_mocks/fixtures/OwnerStudentsDirectorySeedFixtures.ts` | `a7e43a06801dd03b54ea4be35af0a4a7d429a13d` |
+| `owner_subscription/subscription_plans/owner_subscription_plans_mocks/fixtures/OwnerSubscriptionPlansSeedFixtures.ts` | `fa97af99dc5942ee2823e85fa403a58837c80bc2` |
+
+### Retained infrastructure, public contracts and overlap
+- S19C host and S20D1 role layout still compose canonical guard -> OwnerI18nProvider -> OwnerPropertyProvider -> OwnerNavigationHost -> children (layout 886c5268630041a22c5e3ccd007fb41af33e4349). Host 4d81e9d725c23aba540102d4dac45fde3bac50aa uses session get/clear, public property/i18n hooks, shared logout modal and canonical forced-password modal. No provider or navigation change; original complaint query handling and generic pathname matching remain distinct.
+- S21A OwnerI18n.tsx 5e0cd67c737a337eb7e237659afd076dcb5c02db actual provider retains context identity, dictionary dependency, en/hi storage and fallback. S21B OwnerPropertyContext.tsx 9f1290343c6162976e3172a79e1eec0f1f7c9a99 actual provider, not facade; state hook 8b32aad73a4d009d1bad5cc563b8dfd4573c8acf retains seed/session/listByOwner, sessionStorage selection. Public provider paths and seed host independently gated on full consumer closure.
+- S20D4 BLOCKED: 33 verified session paths and six overlapping OwnerAuth paths remain documented pinned minimum; source unchanged since S20D4. OwnerAuth minimum 10 physical paths incl two auth docs (11 incl cumulative inventory); exhaustive impact unknown. OwnerSession minimum 35 before docs, 17 over ceiling. OwnerGuards and legacy OwnerRequireOwner adapter require independent inbound closure; no deletion. Archive request rejected in S20D4; no complete checkout/index obtained. Existing OwnerAuth/LoginAuth implementation overlap (suppression difference), OwnerSession/LoginSession similar storage/migration (type assertion difference), independent LoginGuards and forced-password contract retained.
+- Cross-role evidence from S22U/V/W and S20D4 remains bounded: ManagerApi -> OwnerStudents/Rooms/Beds/Properties/Finance; Manager property context/rooms/finance/students consumers, maintenance expense; StudentOperations payment/invoice and distinct StudentStudents onboarding; Staff attendance/Team dependencies; Superadmin plan retrieval/request approval from property/owner create, independent pricing adapter and owner previews. No sample reconnection. Existing OwnerFinance/OwnerProperties/owners compositions and type re-exports predate this work, not new facades. No public service deletion.
+- Distinct scopes and overlapping implementations retained: Dashboard/Reports/Finance differing status/date/property metrics, legacy report vs UI BI; OwnerOperations vs Manager complaint lifecycle; bulk property vs single-room vs Manager/Student allocation; OwnerPlans vs Superadmin plans; transient OwnerPricing vs persisted Superadmin adapter; Owner360 random/mock projections vs independent previews; initial subscription vs monthly upgrade; sample Billing/Accounting/Beds/Checkin/Profile vs actual shared storage. No repository-wide duplicate scan or claim of absence.
+
+### Current unresolved dependency and behavior register
+These are pre-existing source observations, not fixes or runtime results.
+
+| ID | Evidence | Disposition |
+|---|---|---|
+| DEP-01 | frontend_manager/manager_lib/manager_api/ManagerApi.ts:5 imports OwnerFood; owner_lib/owner_api/OwnerFood.ts absent from exact tree | Missing path, preserve; no invented Food service. |
+| DEP-02 | frontend_manager/manager_components/ManagerAddStudentModal.tsx:71 casts api.students to onboardStudent; ManagerApi binds OwnerStudents which has no onboardStudent | Missing member, preserve; StudentStudents separate. |
+| DEP-03 | frontend_student/student_dashboard/student_dashboard_hooks/useStudentDashboard.ts:40–42 dynamic StudentAuth import then api.managerEnquiries.create; StudentAuth only exports authApi methods | Missing member, preserve; Manager enquiry reward grant separate. |
+| DEP-04 | owner_lib/owner_api/owners/OwnerUpdate.ts:28,57,77 invokes db.OwnerUpdate; src/lib/storage/db.ts exports update at line 43, not OwnerUpdate | Three malformed member calls, preserve. |
+| DEP-05 | owner_lib/owner_api/owner_properties/OwnerCreate.ts:55 uses newPro(p as any).name instead of newProp | Malformed audit expression, preserve earlier writes. |
+| ROUTE-01 | useOwnerAuthGuard and login URL config retain /owner/login, /owner/first-login, /owner/dashboard; physical entries frontend_owner/owner_login, owner_first_login, owner_dashboard and canonical auth leaves; no src/app/owner page or root catch-all in tree; inspected next.config literal entries and prior S20D4 evidence do not establish these aliases | Historical compatibility mismatch; no runtime claim; imported constants and other redirect sources require dedicated route inventory. First-login submit uses /frontend_owner/owner_dashboard. Preserve strings and adapters. |
+| BEH-01 | Room deletion checks occupied; bulk vacant, single-room available, seed Occupied/Vacant, Student checkout Vacant/null; differing allocation IDs | No normalization or merge. |
+| BEH-02 | OwnerStudents empty documents, no-op seed, notice/checkout direct storage; Manager confirmation claims revoke access but Owner checkout does not update USERS | Preserve. |
+| BEH-03 | Finance invoice identity/status/month and payment shape differences; repeated electricity full amount add; referral 20% versus separate 5% score flag; global expense-empty seed gate; Payroll first property expense after salary insert | Preserve sequencing, no settlement/idempotency change. |
+| BEH-04 | Property plan fallback, unfiltered room/bed counts; bedsPlanned floors*10 vs generation floors*4*2; detail delete only soft-deletes property despite associated-data confirmation | Preserve calculations and writes. |
+| BEH-05 | Transient pricing/no-op delete vs guarded persisted Superadmin adapter; Owner360 simulated metrics versus independent previews | No merge or reconnection. |
+| EVID-01 | Auth/provider/seed/service inbound consumer gaps, unresolved full route graph, unavailable installed Next guide, no complete pinned archive | Explicit architecture closure blocker. |
+
+DEP-01–05 rechecked from exact current files/tree. Other behavior evidence from current host reads and pinned S22U/V/W documentation, not newly executed runtime. All original expressions and prior changes preserved.
+
+### Prioritized remaining plan (proposed, not executed)
+1. **RBG-S23A — Owner route compatibility and legacy composition inventory**: independently bounded source-only pass on physical entries, canonical/legacy adapters, owner_url_config, domain URL configs, Next redirects/rewrites, proxy/middleware and actual navigation callers. Resolve imported constants and concrete/dynamic destinations against tree; document confirmed mappings, missing targets and unknowns. No route or guard change, alias activation or adapter deletion without full closure. Useful while archive prerequisite remains blocked.
+2. **Exact revision reference index prerequisite (S20D4 follow-up)**: authenticated read-only exact checkout/archive or equivalent complete index; verify commit/tree; scan all tracked text, relative/absolute/dynamic imports, mocks, typeof, barrels/config/computed references. Deduplicate physical paths, record failures. OwnerAuth atomic move only if complete impact <=18. Do not repeat partial reference checkpoints without new evidence.
+3. **Independent retained-path decisions**: OwnerGuards/legacy adapter, OwnerI18n, OwnerPropertyContext, seed host and mixed services each require verified full inbound impact and compliant destination. OwnerSession direct move exceeds 18 even if archive available; retain or seek explicit separate ceiling/policy decision, never bypass.
+4. **Separate user-authorized functional remediation only**: DEP-01–05, ROUTE-01 and behavior inconsistencies are not structural edits. Do not repair in current sequence. Runtime/build/backend/security/CI remain excluded.
+5. Full architecture qualification requires evidence beyond this source-only checkpoint; portability, runtime and backend/security gates not claimed.
+
+### S22X commit policy
+One modified cumulative Markdown path only; no executable/config/test change. Append-only readback, complete before/after nontruncated tree diff and commit parent/remote HEAD verification required. All original source blobs and modes must remain identical.
