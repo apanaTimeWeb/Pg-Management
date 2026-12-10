@@ -1,12 +1,10 @@
-# reports_business_intelligence — Feature migration record
+# Owner Reports Business Intelligence — Feature Map
 
-Status: PARTIAL / NOT_VERIFIED_IN_SCOPE
+Status: STRUCTURAL_RELOCATION_COMPLETE — RBG-S14B1; further leaf closure pending. Baseline d896b7dd757cf5f4901e3640b54efb9f20e91c4d.
 
-- Canonical route: `/frontend_owner/owner_reports/reports_business_intelligence`.
-- Source: `owner_reports/owner_reports_components/OwnerReportsMain.tsx` at `5a64b49236ec97f2a83e36fd9d1061f28cb9da13`.
-- Preserved feature inventory: Property-scoped overview, financial, students, operations, BI, chart options and existing CSV export.
-- Open findings: 448-line component violates ceiling; browser storage, any types and host context/session imports remain open. Backend contract and branch-wide consumer closure not verified.
-- Required: verify API and permission contracts, complete functional closure, local schemas/MSW/harness, tests, theme contract, and canonical 22-section documentation.
-- Runtime/build: NOT_VERIFIED.
-
-This is a structural checkpoint, not an approved final feature specification.
+- Original five tabs and overview default, four hero KPIs, loading spinner, property summary, expense/revenue charts, student overview and top five debtors, operations, BI forecasts/growth recommendations retained.
+- Hook retains getSession read, OwnerPropertyContext dependency, seven spg_* storage collections, selectedPropertyId-only effect, all/property filtering and !isDeleted semantics. All context properties still appear in property summaries even when a property is selected. Student debtor lookup reads spg_users per rendered row. Local types describe consumed shapes only; no storage validation or contract.
+- Aggregate metrics and ApexCharts options/series moved without changing status case, denominator fallback, rounding, synthetic monthly multipliers, category ordering, dark styling or no-data fallback. BI forecasts remain heuristics, not a new prediction model.
+- Export is JSON, not CSV (corrects previous documentation); original payload keys, ISO date, filename, Blob type and browser click retained. Dedicated export utility pending.
+- Existing OwnerReports.ts reportsApi.getOwnerReport is not imported by BI; its lowercase status conventions and owner-scoped storage aggregation differ. Targeted branch inspection of Dashboard/Finance/Accounting confirms their own sources; default-branch search gave no matches and cannot prove target-branch absence. Service remains untouched pending consumer closure. Analytics sample and Accounting/Finance unchanged.
+- Canonical page and legacy OwnerReportsMain adapter now import the prefixed component; adapter retained. Route config and host stub naming pending. Source-only, no runtime/build/backend/security/CI or full qualification.
