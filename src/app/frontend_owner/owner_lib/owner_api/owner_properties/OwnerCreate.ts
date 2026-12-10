@@ -6,6 +6,7 @@ import { OwnerPropertiesDirectoryCreateRecord } from '@/app/frontend_owner/owner
 import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
 import { listByOwner } from '@/app/frontend_owner/owner_lib/owner_api/owner_properties/OwnerRead';
 import { calculateOwnerPropertiesDirectoryPlannedBeds } from '@/app/frontend_owner/owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryPlannedBeds';
+import { selectOwnerPropertiesDirectoryPlanWithinPropertyLimit, assertOwnerPropertiesDirectoryBedLimit } from '@/app/frontend_owner/owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryCapacityPolicy';
 import { generateOwnerPropertiesDirectoryRooms } from '@/app/frontend_owner/owner_properties/properties_directory/owner_properties_directory_api/OwnerPropertiesDirectoryGenerateRooms';
 
 import type { Property } from '@/app/frontend_owner/owner_lib/owner_api/owner_properties/OwnerTypes';
@@ -27,14 +28,7 @@ export function OwnerCreate(data: Partial<Property> & { ownerId: string, generat
 
   const planId = ownerSub.planId;
   const plans = plansApi.listPlans();
-  // Sometimes seeded plans are 'plan_gold' instead of 'gold' due to seed.ts difference, handle safely:
-  const plan = plans.find(p => p.id === planId || `plan_${p.id}` === planId || p.id === `plan_${planId}`) || plans[0];
-  
-// @ts-expect-error
-  if (activeProps.length >= plan.maxProperties) {
-// @ts-expect-error
-    throw new Error(`Subscription limit reached. Your plan allows max ${plan.maxProperties} properties.`);
-  }
+  const plan = selectOwnerPropertiesDirectoryPlanWithinPropertyLimit(plans, planId, activeProps);
 
   // Existing Beds Calculation
   const allOwnerRooms = db.getAll<any>(STORAGE_KEYS.ROOMS).filter(r => activeProps.some(p => p.id === r.propertyId));
@@ -42,11 +36,7 @@ export function OwnerCreate(data: Partial<Property> & { ownerId: string, generat
 
   const newBedsCount = calculateOwnerPropertiesDirectoryPlannedBeds(data);
 
-// @ts-expect-error
-  if (existingBedsCount + newBedsCount > plan.maxBeds) {
-// @ts-expect-error
-    throw new Error(`Subscription limit reached. Your plan allows max ${plan.maxBeds} beds. You currently have ${existingBedsCount} beds, and are trying to add ${newBedsCount} more.`);
-  }
+  assertOwnerPropertiesDirectoryBedLimit(plan, existingBedsCount, newBedsCount);
 
   const newProp: Property = OwnerPropertiesDirectoryCreateRecord(data);
   db.insert(STORAGE_KEYS.PROPERTIES, newProp);
