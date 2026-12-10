@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { OWNER_FOOD_MENU_ROUTES } from './src/app/frontend_owner/owner_food/food_menu/owner_food_menu_url_config';
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -6,6 +7,7 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      { source: OWNER_FOOD_MENU_ROUTES.legacyRolePlanner, destination: OWNER_FOOD_MENU_ROUTES.page, permanent: false },
       { source: '/owner/maintenance', destination: '/frontend_owner/owner_maintenance/management', permanent: false },
       { source: '/frontend_owner/staff/all', destination: '/frontend_owner/owner_staff/staff_directory', permanent: false },
       { source: '/frontend_owner/staff/managers', destination: '/frontend_owner/owner_staff/staff_directory?view=managers', permanent: false },

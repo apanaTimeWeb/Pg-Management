@@ -49,3 +49,7 @@ Damage / Loss consumes OWNER_INVENTORY_DAMAGE_LOSS_ROUTES.page and retains ordin
 
 ## S10E — Final Inventory navigation contract
 OwnerLayout now consumes OWNER_INVENTORY_SIDEBAR_LINKS from the domain's prefixed navigation constants and OWNER_INVENTORY_ROUTES for active matching. The five original sidebar destinations, order, labels and expansion behavior are retained. Low Stock remains distinct from Items; the canonical standalone Kitchen Stock route highlights Items and is exposed as a sixth link in the domain layout only. OWNER_URLS.INVENTORY points to the new domain root, which redirects to Items. Six old Inventory/Kitchen Stock paths are routing-only compatibility entries. The Mess/Food sidebar continues to point to its original mixed host and keeps the Kitchen Inventory tab composition. No other role-wide infrastructure relocation or runtime qualification.
+
+
+## S11A — Menu route contract
+Existing Mess/Food sidebar continues to point to /frontend_owner/mess_food (original mixed host, Menu default). OWNER_URLS.FOOD now resolves to canonical /frontend_owner/owner_food/food_menu; previous registered /owner/food string is a compatibility redirect, and old /frontend_owner/owner_food root redirects to canonical planner. Legacy mess_food/menu redirects to standalone sample. Kitchen Inventory remains owned by Inventory Items and mounted at the existing mixed route boundary. No sidebar relocation or runtime qualification.
