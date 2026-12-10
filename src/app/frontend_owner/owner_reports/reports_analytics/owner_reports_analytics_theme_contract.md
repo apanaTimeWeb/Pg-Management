@@ -1,3 +1,3 @@
-# reports_analytics — Theme contract (partial)
+# Owner Reports Analytics — Theme Contract
 
-Existing presentation is preserved at relocation. Semantic classes used include `bg-card`, `border-border`, `bg-page`, and legacy foreground classes. Hardcoded colors, opacity modifiers, focus, contrast and responsive behavior require an exact token inventory and verification against WEB_FRONTEND_UI_UX_DESIGN.md. NOT_VERIFIED.
+Original JSX class strings, icons, responsive tab layout, KPI colors and mock capacity bar widths retained; new test IDs are nonvisual. Existing raw palette/hex, opacity and CSS variable patterns are legacy exceptions. No visual redesign, runtime or theme qualification.

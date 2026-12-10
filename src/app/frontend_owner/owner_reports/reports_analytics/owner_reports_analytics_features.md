@@ -1,12 +1,9 @@
-# reports_analytics — Feature migration record
+# Owner Reports Analytics — Feature Map
 
-Status: PARTIAL / NOT_VERIFIED_IN_SCOPE
+Status: STRUCTURAL_RELOCATION_COMPLETE — RBG-S14A1; URL/config and visual section closure pending S14A2. Source baseline fb33cfaffe919f9b85da341504dbd67fd0de0397.
 
-- Canonical route: `/frontend_owner/owner_reports/reports_analytics`.
-- Source: `reports/page.tsx` at `5a64b49236ec97f2a83e36fd9d1061f28cb9da13`.
-- Preserved feature inventory: Occupancy, financial, student, mess, attendance, complaints and inventory report tabs; export controls; all existing static report presentations.
-- Open findings: Existing placeholder tabs and export behavior remain incomplete; data and styles are legacy mocks.
-- Required: verify API and permission contracts, complete functional closure, local schemas/MSW/harness, tests, theme contract, and canonical 22-section documentation.
-- Runtime/build: NOT_VERIFIED.
-
-This is a structural checkpoint, not an approved final feature specification.
+- Original seven tabs in original order; occupancy default; attendance and inventory remain placeholders. Main composes header, tab selection and five populated panels plus placeholder. Hook retains export toggle state independently of tab selection. No property/date filters in this sample source.
+- Constants retain all existing tab icons, colors and 23 KPI fixtures (6 occupancy, 4 financial, 5 student, 4 mess, 4 complaints). Original capacity bar percentages, financial detail figures and student placeholder preserved. No new metric formulas or service data.
+- PDF, Excel and CSV controls remain without handlers; no download, endpoint or permissions invented. Existing real-time wording is legacy copy, not an actual data contract.
+- BI is separately storage-backed with property filtering, charts and a JSON download (not CSV despite prior feature-map wording). Accounting Financial Reports retains transaction filtering, search totals and inert export; Finance retains its own stats and mutation workflows. Existing reportsApi.getOwnerReport aggregates storage data separately; no Analytics import or verified backend contract. Do not merge these sources.
+- Existing canonical route and /frontend_owner/reports Next redirect unchanged. Sidebar stays on Analytics, domain root defaults to BI. Config and contracts paths pending S14A2. Source-only verification; runtime/build/backend/security/CI/MSW and full theme/delivery qualification not performed.

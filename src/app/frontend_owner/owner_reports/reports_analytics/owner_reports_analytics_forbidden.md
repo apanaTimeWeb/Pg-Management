@@ -1,6 +1,3 @@
-# reports_analytics — Migration boundaries
+# Owner Reports Analytics — Forbidden Patterns
 
-- Preserve every existing action, field, filter, tab and report; no feature eviction.
-- No sibling business imports or invented backend contracts.
-- Legacy browser mocks, alerts and nonsemantic classes remain open findings, not approved implementation patterns.
-- Do not declare final compliance until the five-gate, contract, test and delivery checks are verified.
+Do not wire inert export options, invent metrics, repair sample totals or capacity percentages, add property/date filters, populate placeholder tabs, or replace static samples with BI, Finance, Accounting or reportsApi data. Preserve tab order/default and independent export-menu state. Keep role and domain routes separate from business state. No new backend/API/permission contracts, cross-leaf business imports or duplicate implementation. Source-only structural scope.

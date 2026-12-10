@@ -15,3 +15,6 @@
 Distinct existing routes and report presentations are retained as separate autonomous candidates; old domain root continues to target the former BI view. Sidebar targets analytics. Existing financial report ownership review remains open. Legacy url_config.ts and compatibility component kept pending branch-wide import verification.
 
 Source baseline: `5a64b49236ec97f2a83e36fd9d1061f28cb9da13`. Full architecture and runtime closure NOT_VERIFIED.
+
+## RBG-S14A1 — Analytics decomposition
+Original sample Analytics split into local Main, header/export controls, tab selector, five populated report panels and placeholder, typed state hook and local constants. Original seven tabs, static KPI values, capacity bar, financial breakdown, export menu and inert controls retained. BI storage/JSON export, Accounting transaction reports, mixed Finance and reportsApi are independent and unchanged. Legacy redirect and canonical route preserved. S14A2 will complete URL config naming and visual section ownership. 18 physical paths (12 added, 5 modified, 1 deleted). Source-only; no runtime/backend/security/CI qualification.
