@@ -8,3 +8,6 @@ Status: PARTIAL / NOT_VERIFIED
 - Open findings: Mock state and unwired controls remain; no fabricated backend contract.
 - Four original pages are equivalent except initial status/title and create defaults; all are preserved via the view query. No independent occupancy contract established.
 - Full five-gate qualification, API validation, MSW, tests, 22-section docs and runtime checks pending.
+
+## RBG-S21F — Legacy shared property inventory demo seed
+`owner_beds_directory_mocks/fixtures/OwnerBedsDirectorySeedFixtures.ts` owns the original 15 `spg_beds` browser demo seed records as a fresh factory `createOwnerBedsDirectorySeedRecords`. The existing role host `owner_lib/owner_mock_seed.ts` calls the factory at the original array creation position and retains the original storage write. Exact property/room/bed/student IDs and relationships, ownership, timestamps, capacity, status, amounts and other existing fields are preserved wherever present. Existing directory views, separate UI samples and legacy services are unchanged; no new UI wiring, allocation logic, API/MSW contract or production aggregate asserted. Source-only.

@@ -28,6 +28,9 @@ import { createOwnerAttendanceRecordsSeedRecords } from '@/app/frontend_owner/ow
 import { createOwnerBillingRentInvoicesSeedRecords } from '@/app/frontend_owner/owner_billing/billing_rent/owner_billing_rent_mocks/fixtures/OwnerBillingRentInvoicesSeedFixtures';
 import { createOwnerBillingRentPaymentsSeedRecords } from '@/app/frontend_owner/owner_billing/billing_rent/owner_billing_rent_mocks/fixtures/OwnerBillingRentPaymentsSeedFixtures';
 import { createOwnerAccountingTransactionsExpensesSeedRecords } from '@/app/frontend_owner/owner_accounting/accounting_transactions/owner_accounting_transactions_mocks/fixtures/OwnerAccountingTransactionsExpensesSeedFixtures';
+import { createOwnerPropertiesDirectorySeedRecords } from '@/app/frontend_owner/owner_properties/properties_directory/owner_properties_directory_mocks/fixtures/OwnerPropertiesDirectorySeedFixtures';
+import { createOwnerRoomsDirectorySeedRecords } from '@/app/frontend_owner/owner_rooms/rooms_directory/owner_rooms_directory_mocks/fixtures/OwnerRoomsDirectorySeedFixtures';
+import { createOwnerBedsDirectorySeedRecords } from '@/app/frontend_owner/owner_beds/beds_directory/owner_beds_directory_mocks/fixtures/OwnerBedsDirectorySeedFixtures';
 
 function seedIfNeeded(): void {
   const currentSession = getSession();
@@ -70,81 +73,19 @@ function seedIfNeeded(): void {
   // ─────────────────────────────────────────────────
   // 2. PROPERTIES
   // ─────────────────────────────────────────────────
-  const properties = [
-    {
-      id: PROP_1_ID, ownerId: OWNER_ID,
-      name: 'Sunrise PG', slug: 'sunrise-pg', type: 'boys',
-      address: '12, MG Road', city: 'Bangalore', pincode: '560001',
-      landmark: 'Near Metro Station', description: 'Premium boys PG with all amenities.',
-      contactName: 'Satya Prakash', contactPhone: '9876543210',
-      floorsCount: 3, amenities: ['wifi', 'meals', 'laundry', 'ac', 'parking'],
-      nightEntryTime: '22:00', noticePeriodDays: 30,
-      messEnabled: true, visitorCutoff: '20:00',
-      defaultDeposit: 10000, rentCycleDate: 1, photos: [],
-      bedsPlanned: 30, isDeleted: false,
-      createdAt: '2023-01-15T00:00:00Z', updatedAt: now,
-      createdBy: OWNER_ID, updatedBy: OWNER_ID,
-    },
-    {
-      id: PROP_2_ID, ownerId: OWNER_ID,
-      name: 'Moonlight PG', slug: 'moonlight-pg', type: 'girls',
-      address: '45, Brigade Road', city: 'Bangalore', pincode: '560025',
-      landmark: 'Near City Mall', description: 'Safe and comfortable girls PG.',
-      contactName: 'Satya Prakash', contactPhone: '9876543210',
-      floorsCount: 2, amenities: ['wifi', 'meals', 'security', 'cctv'],
-      nightEntryTime: '21:00', noticePeriodDays: 30,
-      messEnabled: true, visitorCutoff: '19:00',
-      defaultDeposit: 8000, rentCycleDate: 1, photos: [],
-      bedsPlanned: 20,
-      createdAt: '2023-03-10T00:00:00Z', updatedAt: now,
-      createdBy: OWNER_ID, updatedBy: OWNER_ID,
-    },
-  ];
+  const properties = createOwnerPropertiesDirectorySeedRecords(PROP_1_ID, PROP_2_ID, OWNER_ID, now);
   localStorage.setItem('spg_properties', JSON.stringify(properties));
 
   // ─────────────────────────────────────────────────
   // 3. ROOMS
   // ─────────────────────────────────────────────────
-  const rooms = [
-    // Sunrise PG
-    { id: 'room_1', propertyId: PROP_1_ID, roomNumber: '101', floor: 1, type: 'Double', capacity: 2, rentAmount: 8000, status: 'Occupied', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'room_2', propertyId: PROP_1_ID, roomNumber: '102', floor: 1, type: 'Double', capacity: 2, rentAmount: 8000, status: 'Occupied', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'room_3', propertyId: PROP_1_ID, roomNumber: '103', floor: 1, type: 'Single', capacity: 1, rentAmount: 12000, status: 'Occupied', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'room_4', propertyId: PROP_1_ID, roomNumber: '201', floor: 2, type: 'Triple', capacity: 3, rentAmount: 6000, status: 'Partially Occupied', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'room_5', propertyId: PROP_1_ID, roomNumber: '202', floor: 2, type: 'Double', capacity: 2, rentAmount: 8000, status: 'Vacant', createdAt: now, updatedAt: now, isDeleted: false },
-    // Moonlight PG
-    { id: 'room_6', propertyId: PROP_2_ID, roomNumber: '101', floor: 1, type: 'Double', capacity: 2, rentAmount: 7500, status: 'Occupied', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'room_7', propertyId: PROP_2_ID, roomNumber: '102', floor: 1, type: 'Single', capacity: 1, rentAmount: 11000, status: 'Occupied', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'room_8', propertyId: PROP_2_ID, roomNumber: '201', floor: 2, type: 'Double', capacity: 2, rentAmount: 7500, status: 'Vacant', createdAt: now, updatedAt: now, isDeleted: false },
-  ];
+  const rooms = createOwnerRoomsDirectorySeedRecords(PROP_1_ID, PROP_2_ID, now);
   localStorage.setItem('spg_rooms', JSON.stringify(rooms));
 
   // ─────────────────────────────────────────────────
   // 4. BEDS
   // ─────────────────────────────────────────────────
-  const beds = [
-    // Room 101 (Sunrise) — 2 beds both occupied
-    { id: 'bed_1', roomId: 'room_1', propertyId: PROP_1_ID, code: 'A', status: 'Occupied', studentId: 'student_1', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'bed_2', roomId: 'room_1', propertyId: PROP_1_ID, code: 'B', status: 'Occupied', studentId: 'student_2', createdAt: now, updatedAt: now, isDeleted: false },
-    // Room 102 (Sunrise)
-    { id: 'bed_3', roomId: 'room_2', propertyId: PROP_1_ID, code: 'A', status: 'Occupied', studentId: 'student_3', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'bed_4', roomId: 'room_2', propertyId: PROP_1_ID, code: 'B', status: 'Occupied', studentId: 'student_4', createdAt: now, updatedAt: now, isDeleted: false },
-    // Room 103 (Sunrise) Single
-    { id: 'bed_5', roomId: 'room_3', propertyId: PROP_1_ID, code: 'A', status: 'Occupied', studentId: 'student_5', createdAt: now, updatedAt: now, isDeleted: false },
-    // Room 201 (Sunrise) Triple — 2 occupied, 1 vacant
-    { id: 'bed_6', roomId: 'room_4', propertyId: PROP_1_ID, code: 'A', status: 'Occupied', studentId: 'student_6', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'bed_7', roomId: 'room_4', propertyId: PROP_1_ID, code: 'B', status: 'Occupied', studentId: 'student_7', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'bed_8', roomId: 'room_4', propertyId: PROP_1_ID, code: 'C', status: 'Vacant', studentId: null, createdAt: now, updatedAt: now, isDeleted: false },
-    // Room 202 (Sunrise) Vacant
-    { id: 'bed_9',  roomId: 'room_5', propertyId: PROP_1_ID, code: 'A', status: 'Vacant', studentId: null, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'bed_10', roomId: 'room_5', propertyId: PROP_1_ID, code: 'B', status: 'Vacant', studentId: null, createdAt: now, updatedAt: now, isDeleted: false },
-    // Moonlight PG
-    { id: 'bed_11', roomId: 'room_6', propertyId: PROP_2_ID, code: 'A', status: 'Occupied', studentId: 'student_8', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'bed_12', roomId: 'room_6', propertyId: PROP_2_ID, code: 'B', status: 'Occupied', studentId: 'student_9', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'bed_13', roomId: 'room_7', propertyId: PROP_2_ID, code: 'A', status: 'Occupied', studentId: 'student_10', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'bed_14', roomId: 'room_8', propertyId: PROP_2_ID, code: 'A', status: 'Vacant', studentId: null, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'bed_15', roomId: 'room_8', propertyId: PROP_2_ID, code: 'B', status: 'Vacant', studentId: null, createdAt: now, updatedAt: now, isDeleted: false },
-  ];
+  const beds = createOwnerBedsDirectorySeedRecords(PROP_1_ID, PROP_2_ID, now);
   localStorage.setItem('spg_beds', JSON.stringify(beds));
 
   // ─────────────────────────────────────────────────
