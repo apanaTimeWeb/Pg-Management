@@ -4,6 +4,8 @@ import { STORAGE_KEYS } from '@/lib/storage/keys';
 
 import type { Property } from '@/app/frontend_owner/owner_lib/owner_api/OwnerProperties';
 import { propertiesApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerProperties';
+import { calculateOwnerDashboardOverviewRevenue, calculateOwnerDashboardOverviewExpenses } from '@/app/frontend_owner/owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewFinancialMetrics';
+import { buildOwnerDashboardOverviewProjections } from '@/app/frontend_owner/owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewProjections';
 
 export interface OwnerDashboardMetrics {
   totalPGs: number;
@@ -59,53 +61,11 @@ export const dashboardApi = {
     const invoices = db.getAll<any>(STORAGE_KEYS.INVOICES).filter(i => propIds.includes(i.propertyId) && !i.isDeleted);
     const payments = db.getAll<any>(STORAGE_KEYS.PAYMENTS).filter(p => !p.isDeleted);
     
-    // Revenue calculations
-    let thisMonthCollection = 0;
-    let pendingRent = 0;
-    const currentMonth = new Date().toISOString().slice(0,7);
-    
-    invoices.forEach(i => {
-      // Get month from either 'month' field or 'dueDate'
-      const invoiceMonth = i.month || (i.dueDate ? i.dueDate.slice(0,7) : '');
-      const amt = Number(i.amount) || 0;
-      
-      if (invoiceMonth === currentMonth) {
-        if (i.status === 'Paid') {
-          thisMonthCollection += amt;
-        } else {
-          pendingRent += amt;
-        }
-      }
-    });
+    const { thisMonthCollection, pendingRent, currentMonth } = calculateOwnerDashboardOverviewRevenue(invoices);
 
     // Expenses calculations
     const expenses = db.getAll<any>(STORAGE_KEYS.EXPENSES).filter(e => propIds.includes(e.propertyId) && !e.isDeleted);
-    let totalExpenses = 0;
-    
-    // Always include standard categories so they appear in the UI
-    const categoryTotals: Record<string, number> = {
-      staff_salary: 0,
-      maintenance: 0,
-      groceries: 0,
-      electricity: 0,
-      water: 0
-    };
-    
-    expenses.forEach(e => {
-      if (e.date?.startsWith(currentMonth) || e.createdAt?.startsWith(currentMonth)) {
-        const amt = Number(e.amount) || 0;
-        totalExpenses += amt;
-        categoryTotals[e.category] = (categoryTotals[e.category] || 0) + amt;
-      }
-    });
-    
-    // Filter out 'other' if it's 0, but keep standard ones
-    const expenseBreakdown = Object.entries(categoryTotals)
-      .filter(([cat, amt]) => amt > 0 || ['staff_salary', 'maintenance', 'groceries'].includes(cat))
-      .map(([cat, amt]) => ({
-        category: cat,
-        amount: amt
-      }));
+    const { totalExpenses, expenseBreakdown } = calculateOwnerDashboardOverviewExpenses(expenses, currentMonth);
 
     const netProfit = thisMonthCollection - totalExpenses;
 
@@ -128,60 +88,7 @@ export const dashboardApi = {
     const staffPresent = staff.length; // Dummy
     const messRevenue = wallets.reduce((sum, w) => sum + (w.balance || 0), 0); // Dummy
 
-    // Charts
-    const occupancyByProperty = contextProps.map(p => {
-      const pRooms = rooms.filter(r => r.propertyId === p.id).map(r => r.id);
-      const pBeds = beds.filter(b => pRooms.includes(b.roomId));
-      return {
-        name: (p as any).name,
-        total: pBeds.length || p.bedsPlanned,
-        occupied: pBeds.filter(b => b.status === 'Occupied' || b.status === 'occupied').length
-      };
-    });
-
-    const collectionVsPending = [
-      { month: 'Jun', collected: thisMonthCollection * 0.8, pending: pendingRent * 1.2 },
-      { month: 'Jul', collected: thisMonthCollection * 0.9, pending: pendingRent * 1.1 },
-      { month: 'Aug', collected: thisMonthCollection, pending: pendingRent }
-    ];
-
-    // Tables
-    const defaulters = invoices
-      .filter(i => i.status.toLowerCase() !== 'paid' && i.amount > 0)
-      .map(i => {
-        const student = students.find(t => t.id === i.studentId);
-        const prop = contextProps.find(p => p.id === student?.propertyId);
-        return {
-          name: student?.name || 'Unknown',
-          room: '101', // Dummy mapped
-          amount: i.amount,
-          property: prop?.name || 'Unknown'
-        };
-      }).slice(0, 5);
-
-    const vacantBedsList = contextBeds
-      .filter(b => b.status !== 'Occupied' && b.status !== 'occupied')
-      .map(b => {
-        const r = rooms.find(r => r.id === b.roomId);
-        const p = contextProps.find(p => p.id === r?.propertyId);
-        return {
-          property: p?.name || 'Unknown',
-          room: r?.roomNumber || 'Unknown',
-          bed: b.code || 'A'
-        };
-      }).slice(0, 5);
-
-    const latestEnquiries = enquiries
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-      .map(e => {
-        const p = contextProps.find(p => p.id === e.propertyId);
-        return {
-          name: e.name,
-          date: new Date(e.createdAt).toLocaleDateString(),
-          status: e.status,
-          property: p?.name || 'Unknown'
-        };
-      }).slice(0, 5);
+    const { occupancyByProperty, collectionVsPending, defaulters, vacantBedsList, latestEnquiries } = buildOwnerDashboardOverviewProjections(contextProps, rooms, beds, contextBeds, invoices, students, enquiries, thisMonthCollection, pendingRent);
 
     return {
       totalPGs: contextProps.length,
