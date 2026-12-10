@@ -4,7 +4,9 @@ import { STORAGE_KEYS } from '@/lib/storage/keys';
 
 import type { Property } from '@/app/frontend_owner/owner_lib/owner_api/OwnerProperties';
 import { propertiesApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerProperties';
-import { calculateOwnerDashboardOverviewRevenue, calculateOwnerDashboardOverviewExpenses } from '@/app/frontend_owner/owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewFinancialMetrics';
+import { calculateOwnerDashboardOverviewRevenue, calculateOwnerDashboardOverviewExpenses, calculateOwnerDashboardOverviewFinancialSummary } from '@/app/frontend_owner/owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewFinancialMetrics';
+import { OwnerDashboardOverviewOperationalMetrics, countOwnerDashboardOverviewOpenComplaints } from '@/app/frontend_owner/owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewOperationalMetrics';
+import { OwnerDashboardOverviewEmptyMetrics } from '@/app/frontend_owner/owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewEmptyMetrics';
 import { buildOwnerDashboardOverviewProjections } from '@/app/frontend_owner/owner_dashboard/dashboard_overview/owner_dashboard_overview_utilities/OwnerDashboardOverviewProjections';
 
 export interface OwnerDashboardMetrics {
@@ -44,12 +46,7 @@ export const dashboardApi = {
 
     // If no properties, return zeroes
     if (propIds.length === 0) {
-      return {
-        totalPGs: 0, totalRooms: 0, totalBeds: 0, occupiedBeds: 0, vacantBeds: 0, occupancyPercent: 0,
-        thisMonthCollection: 0, yearlyRevenue: 0, pendingRent: 0, totalExpenses: 0, netProfit: 0, openComplaints: 0, staffPresent: 0, messRevenue: 0,
-        expenseBreakdown: [],
-        occupancyByProperty: [], collectionVsPending: [], defaulters: [], vacantBedsList: [], latestEnquiries: []
-      };
+      return OwnerDashboardOverviewEmptyMetrics();
     }
 
     // Fetch related collections
@@ -67,26 +64,16 @@ export const dashboardApi = {
     const expenses = db.getAll<any>(STORAGE_KEYS.EXPENSES).filter(e => propIds.includes(e.propertyId) && !e.isDeleted);
     const { totalExpenses, expenseBreakdown } = calculateOwnerDashboardOverviewExpenses(expenses, currentMonth);
 
-    const netProfit = thisMonthCollection - totalExpenses;
-
-    // Yearly projection
-    const yearlyRevenue = thisMonthCollection * 12;
+    const { netProfit, yearlyRevenue } = calculateOwnerDashboardOverviewFinancialSummary(thisMonthCollection, totalExpenses);
 
     const complaints = db.getAll<any>(STORAGE_KEYS.COMPLAINTS).filter(c => propIds.includes(c.propertyId) && !c.isDeleted);
-    const openComplaints = complaints.filter(c => c.status !== 'resolved').length;
+    const openComplaints = countOwnerDashboardOverviewOpenComplaints(complaints);
     const staff = db.getAll<any>(STORAGE_KEYS.STAFF).filter(s => !s.isDeleted && s.assignedPropertyIds?.some((id: string) => propIds.includes(id)));
     const enquiries = db.getAll<any>(STORAGE_KEYS.ENQUIRIES).filter(e => !e.isDeleted && propIds.includes(e.propertyId));
     const wallets = db.getAll<any>(STORAGE_KEYS.WALLETS).filter(w => !w.isDeleted); // Mess revenue proxy
     const students = db.getAll<any>(STORAGE_KEYS.USERS).filter(u => !u.isDeleted && u.role === 'student' && propIds.includes(u.propertyId));
 
-    const totalRooms = roomIds.length;
-    const totalBeds = contextBeds.length;
-    const occupiedBeds = contextBeds.filter(b => b.status === 'Occupied' || b.status === 'occupied').length;
-    const vacantBeds = totalBeds - occupiedBeds;
-    const occupancyPercent = totalBeds > 0 ? Math.round((occupiedBeds / totalBeds) * 100) : 0;
-
-    const staffPresent = staff.length; // Dummy
-    const messRevenue = wallets.reduce((sum, w) => sum + (w.balance || 0), 0); // Dummy
+    const { totalRooms, totalBeds, occupiedBeds, vacantBeds, occupancyPercent, staffPresent, messRevenue } = OwnerDashboardOverviewOperationalMetrics(roomIds, contextBeds, staff, wallets);
 
     const { occupancyByProperty, collectionVsPending, defaulters, vacantBedsList, latestEnquiries } = buildOwnerDashboardOverviewProjections(contextProps, rooms, beds, contextBeds, invoices, students, enquiries, thisMonthCollection, pendingRent);
 

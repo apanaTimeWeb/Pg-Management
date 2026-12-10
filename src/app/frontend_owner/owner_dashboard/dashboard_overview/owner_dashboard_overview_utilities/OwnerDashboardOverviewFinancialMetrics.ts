@@ -1,4 +1,4 @@
-import type { OwnerDashboardOverviewRevenueCalculation, OwnerDashboardOverviewExpenseCalculation } from '@/app/frontend_owner/owner_dashboard/dashboard_overview/owner_dashboard_overview_types/OwnerDashboardOverviewAggregationTypes';
+import type { OwnerDashboardOverviewRevenueCalculation, OwnerDashboardOverviewExpenseCalculation, OwnerDashboardOverviewFinancialSummaryCalculation } from '@/app/frontend_owner/owner_dashboard/dashboard_overview/owner_dashboard_overview_types/OwnerDashboardOverviewAggregationTypes';
 
 // Existing synchronous browser-storage metric expressions; no storage reads in these helpers.
 export function calculateOwnerDashboardOverviewRevenue(invoices: any[]): OwnerDashboardOverviewRevenueCalculation {
@@ -53,4 +53,13 @@ export function calculateOwnerDashboardOverviewExpenses(expenses: any[], current
       }));
 
     return { totalExpenses, expenseBreakdown };
+}
+
+/** Original net profit and annual projection, at the same execution point. */
+export function calculateOwnerDashboardOverviewFinancialSummary(thisMonthCollection: number, totalExpenses: number): OwnerDashboardOverviewFinancialSummaryCalculation {
+    const netProfit = thisMonthCollection - totalExpenses;
+
+    // Yearly projection
+    const yearlyRevenue = thisMonthCollection * 12;
+    return { netProfit, yearlyRevenue };
 }

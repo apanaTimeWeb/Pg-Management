@@ -15,3 +15,6 @@ Approved temporary sequencing expires at verified PF-114 cutover review. Existin
 
 ## RBG-S22A preservation boundary
 The shared service now calls three leaf-owned internal calculation helpers; it retains its existing public interface, storage reads, property filter, occupancy and operational metrics, final assembly and all consumer imports. Do not relocate/delete the public service or public interface until exhaustive consumer closure; do not add a facade, alias, re-export, mock dependency, new storage read or alter calculation assumptions. Existing PF-EX-001 exceptions and unresolved qualification remain. New helpers must remain independent of storage and other business leaves.
+
+## RBG-S22K preservation boundary
+Keep original zero shape and fresh arrays; retain exact room/bed joins, case-sensitive occupancy status alternatives, rounding, non-resolved complaint count, staff-count dummy, unscoped wallet proxy, profit/yearly formulas and all S22A projections. Do not correct KPI definitions, omit unused payment reads, alter owner/property selection, move storage reads into helpers, change public service exports/imports or infer attendance, accounting or other domain contracts. No new facade, duplicate implementation or qualification claim.

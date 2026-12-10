@@ -14,3 +14,6 @@ export interface OwnerDashboardOverviewPropertyMetricInput {
 
 export type OwnerDashboardOverviewExpenseCalculation = Pick<OwnerDashboardOverviewMetrics, 'totalExpenses' | 'expenseBreakdown'>;
 export type OwnerDashboardOverviewProjectionCalculation = Pick<OwnerDashboardOverviewMetrics, 'occupancyByProperty' | 'collectionVsPending' | 'defaulters' | 'vacantBedsList' | 'latestEnquiries'>;
+
+export type OwnerDashboardOverviewOperationalCalculation = Pick<OwnerDashboardOverviewMetrics, 'totalRooms' | 'totalBeds' | 'occupiedBeds' | 'vacantBeds' | 'occupancyPercent' | 'staffPresent' | 'messRevenue'>;
+export type OwnerDashboardOverviewFinancialSummaryCalculation = Pick<OwnerDashboardOverviewMetrics, 'netProfit' | 'yearlyRevenue'>;
