@@ -17,3 +17,6 @@ Use the root `owner_complaints_tickets_url_config.ts` for URLs only. Use prefixe
 
 ### S09D1
 Keep read-only Log behavior distinct from Oversight; no duplicate log table or storage read in maintenance. Route-level host composition may consume the existing leaf, never introduce a sibling import within leaf business code.
+
+### S09D final closure
+Use the exact OwnerComplaintsTicketsMain dispatcher. The separate management route group is the sole documented mixed-view host consumer of Log hook/table and count. Never introduce a sibling business dependency into this leaf.
