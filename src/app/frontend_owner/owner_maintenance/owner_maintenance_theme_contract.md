@@ -6,3 +6,6 @@ AMC table styles and all mixed header/KPI/tab markup preserved. Canonical leaf r
 
 ### S09C
 Stored schedule table styling relocated unchanged. Mixed header, KPIs and tabs unchanged; canonical ScheduleMain reuses spinner/refresh styling. See maintenance_preventive theme contract.
+
+### S09D2
+Management header, four KPI cards and three tabs extracted with original markup/classes unchanged. Pure domain navigation uses existing shell token pattern; no design overhaul, theme certification or runtime verification.

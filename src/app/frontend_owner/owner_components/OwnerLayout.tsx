@@ -50,6 +50,8 @@ import { OWNER_ACCOUNTING_TAX_ROUTES } from '@/app/frontend_owner/owner_accounti
 
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 
+import { OWNER_MAINTENANCE_ROUTES } from '@/app/frontend_owner/owner_maintenance/owner_maintenance_url_config';
+import { OWNER_MAINTENANCE_PREVENTIVE_ROUTES } from '@/app/frontend_owner/owner_maintenance/maintenance_preventive/owner_maintenance_preventive_url_config';
 import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
 import { resolveOwnerComplaintsTicketsView } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_utilities/OwnerComplaintsTicketsRouteUtilities';
 
@@ -111,7 +113,7 @@ const NAV_ITEMS = [
   { key: 'visitors', label: 'Visitors', href: OWNER_VISITORS_REGISTER_URLS.page, icon: Users },
   { key: 'complaints_maintenance', label: 'Complaints & Maint.', icon: Wrench, subItems: [
       { label: 'Complaints', href: OWNER_COMPLAINTS_TICKETS_ROUTES.complaints },
-      { label: 'Maintenance', href: '/frontend_owner/complaints_maintenance/maintenance' },
+      { label: 'Maintenance', href: OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sample },
       { label: 'Assignments', href: OWNER_COMPLAINTS_TICKETS_ROUTES.assignments },
       { label: 'History', href: OWNER_COMPLAINTS_TICKETS_ROUTES.history },
   ]},
@@ -135,7 +137,7 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   
-  const hasActiveChild = item.subItems?.some((sub: any) => { const path = sub.href.split('?')[0]; return pathname === path || pathname.startsWith(path + '/'); });
+  const hasActiveChild = item.subItems?.some((sub: any) => { const path = sub.href.split('?')[0]; return pathname === path || pathname.startsWith(path + '/') || (item.key === 'complaints_maintenance' && sub.href === OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sample && (pathname === OWNER_MAINTENANCE_ROUTES.page || pathname.startsWith(OWNER_MAINTENANCE_ROUTES.page + '/'))); });
   const isActive = pathname === item.href || pathname.startsWith(item.href + '/') || hasActiveChild;
 
   // Auto-expand if a child is active
@@ -177,7 +179,10 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
           <div className="mt-1 pl-4 space-y-1">
             {item.subItems.map((sub: any) => {
               const isComplaintView = item.key === 'complaints_maintenance' && sub.href.startsWith(OWNER_COMPLAINTS_TICKETS_ROUTES.page + '?');
-              const isSubActive = isComplaintView
+              const isMaintenanceView = item.key === 'complaints_maintenance' && sub.href === OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sample;
+              const isSubActive = isMaintenanceView
+                ? pathname === OWNER_MAINTENANCE_ROUTES.page || pathname.startsWith(OWNER_MAINTENANCE_ROUTES.page + '/')
+                : isComplaintView
                 ? pathname === OWNER_COMPLAINTS_TICKETS_ROUTES.page && complaintView !== undefined && sub.href === OWNER_COMPLAINTS_TICKETS_ROUTES[complaintView]
                 : pathname === sub.href || pathname.startsWith(sub.href + '/');
               return (

@@ -9,3 +9,6 @@ Do not reintroduce AMC data reads, calculations or table markup at domain root. 
 
 ### S09C
 Do not reintroduce preventive schedule reads, overdue calculations or table markup at domain root. Preserve the exact mixed load sequence and original complaint log until S09D ownership reconciliation.
+
+### S09D2
+Only the routing-only management host may compose the three leaf views to preserve the existing mixed screen; no business feature may import sibling behavior. Keep the domain root pure navigation/redirect. Never place storage reads, filtering, models or KPI arithmetic in the route group. Do not introduce a third business leaf or duplicate view code. Keep original AMC default, local tabs and ordered refresh.
