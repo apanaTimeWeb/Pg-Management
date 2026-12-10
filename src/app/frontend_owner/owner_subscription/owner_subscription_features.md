@@ -11,3 +11,6 @@ Owner subscription plans and entitlement lifecycle, distinct from student billin
 - P0: raw payment-card inputs and timer-based success allow local entitlement changes without verified settlement. No new collection, payment execution, service or expanded sidebar exposure. Production checkout must remain blocked until authoritative backend/provider contracts, authorization and security remediation are verified. Do not enter real payment details.
 
 Baseline: `2a9adbeebc0f7dfe776b7a41754ae36bf4d0541e`. Planned workload 17 changed paths. Full autonomous qualification, documentation, runtime and security closure pending.
+
+## RBG-S22Q — Owner catalogue service internal separation
+At baseline `5403d98929dc4761a106e3a8eb9377f68a9264be`, OwnerPlans is an independent read/projection service, not a compatibility-only export. Subscription Plans owns its original catalogue projection while the public service retains storage access and export. S06I catalogue/overview/payment components, S21C subscription seed, mixed owners service and S22B/S22N property subscription dependencies remain unchanged. Superadmin plan validation/seeding/mutation is a distinct contract and is not relocated or copied. Source-only.
