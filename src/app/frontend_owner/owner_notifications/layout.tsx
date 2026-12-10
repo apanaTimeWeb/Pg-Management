@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Bell } from 'lucide-react';
-import { OWNER_NOTIFICATIONS_INBOX_URLS } from '@/app/frontend_owner/owner_notifications/notifications_inbox/config/owner_notifications_inbox.url_config';
+import { OWNER_NOTIFICATIONS_INBOX_URLS } from '@/app/frontend_owner/owner_notifications/notifications_inbox/owner_notifications_inbox_url_config';
 import { OWNER_NOTIFICATIONS_PREFERENCES_URLS } from '@/app/frontend_owner/owner_notifications/notifications_preferences/config/owner_notifications_preferences.url_config';
 
 export default function Layout({ children }: { children: ReactNode }) {

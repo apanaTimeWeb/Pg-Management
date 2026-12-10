@@ -23,7 +23,7 @@ import { OWNER_AUDIT_ROUTES } from '@/app/frontend_owner/owner_audit/owner_audit
 
 import { OWNER_REPORTS_ROUTES } from '@/app/frontend_owner/owner_reports/owner_reports_url_config';
 import { OWNER_PROFILE_ROUTES } from '@/app/frontend_owner/owner_profile/owner_profile_url_config';
-import { OWNER_NOTIFICATIONS_INBOX_URLS } from '@/app/frontend_owner/owner_notifications/notifications_inbox/config/owner_notifications_inbox.url_config';
+import { OWNER_NOTIFICATIONS_INBOX_URLS } from '@/app/frontend_owner/owner_notifications/notifications_inbox/owner_notifications_inbox_url_config';
 
 import { OWNER_PROPERTIES_DIRECTORY_URLS } from '@/app/frontend_owner/owner_properties/properties_directory/config/owner_properties_directory.url_config';
 import { OWNER_PROPERTIES_BUILDINGS_URLS } from '@/app/frontend_owner/owner_properties/properties_buildings/config/owner_properties_buildings.url_config';
