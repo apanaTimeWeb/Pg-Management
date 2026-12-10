@@ -1,6 +1,6 @@
 # Owner Role navigation (infrastructure) — Domain Map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
+**Migration status:** PARTIAL — S19A sidebar and route matching relocated; role header/host closure pending.
 
 ## Ownership
 
@@ -115,3 +115,8 @@ Owner sidebar imports OWNER_NOTIFICATIONS_ROUTES, keeps Inbox as destination, an
 
 ## S18C — PG Settings navigation closure
 Sidebar consumes OWNER_SETTINGS_ROUTES.sample, preserving the original sample destination; active matching includes domain root and both canonical views. OWNER_URLS.SETTINGS resolves operational canonical route, with existing registered /owner/settings string now explicitly redirected to the same operational view. Legacy sample alias unchanged. Domain layout adds no UI/navigation; shared ancestor loading/error files unchanged. Existing role shell size/theme debt outside this batch. Source-only targeted inspection.
+
+## S19A — Sidebar structural migration
+- Baseline 098bb9d69371b1749b1e123ab41b7533e5452cea. Original 25-entry sidebar registry extracted to OwnerNavigationSidebarConstants; typed links/groups preserve route and icon references. OwnerNavigationSidebar owns original backdrop, brand header and map; OwnerNavigationItem owns expansion and first-child push; OwnerNavigationGroup renders nested children. OwnerNavigationActiveState preserves original parent and child matching (including domain descendants, Maintenance/Inventory special cases). OwnerNavigationComplaintItem preserves sole query reader, existing resolver and original Suspense fallback. No new navigation item, label, route, permission, visibility rule or query behavior.
+- Original role host retains mobile open state, mobile/desktop headers, session, property selector, logout, notification bell, profile menus, password modal and i18n hook. Role layout/provider order and auth untouched. Existing query-bearing child links outside Complaint remain pathname-only, intentionally not corrected. Existing Dashboard legacy destination retained. Direct sidebar URL config imports and role route registry/Next aliases inspected, no domain config or route mutation. No exhaustive reference audit or indirect config audit claimed.
+- Source-only; installed Next docs unavailable through connector; existing framework conventions retained. No runtime/build/backend/security/CI or full qualification. Header/host decomposition deferred to S19B.

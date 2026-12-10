@@ -1,0 +1,3 @@
+# Owner Navigation — Boundaries
+
+Role navigation is routing and host presentation only. Preserve existing labels, icons, order, routes, group first-child push, auto-expansion effect, manual collapse, mobile overlay and closing behavior. Only Complaint query wrapper reads view; preserve original resolver and Suspense fallback. Do not add query matching to other groups, change legacy links, invent access/permission rules, or expose new screens. Keep business state and service ownership in domains. Property context, i18n, session, guard, password modal, notification bell and logout behavior remain unchanged. No runtime/backend/security/CI or full qualification.
