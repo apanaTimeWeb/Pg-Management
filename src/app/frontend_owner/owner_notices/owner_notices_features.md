@@ -1,6 +1,6 @@
 # Owner Notices — Domain Map
 
-**Migration status:** IN_PROGRESS — S12A1 sample Notices migrated; stored communication pending
+**Migration status:** IN_PROGRESS — S12A1–S12A2 sample and stored communication relocated; navigation closure pending
 
 ## Ownership
 
@@ -26,3 +26,7 @@ Notices. Independent Tier 3 candidate; verify aggregate boundaries against suppl
 
 ## S12A1 — Sample notices
 Canonical notices_announcements/sample owns original local wizard and five fixtures, search, audience selection, preview and local publish alert. Legacy notices route forwards queries. Notifications Inbox/Preferences and stored OwnerNoticesMain unchanged. No actual delivery contract inferred. 17 physical paths (15 added, 2 modified).
+
+
+## S12A2 — Stored notices and broadcasts
+Stored communication Main split into seven visual sections and local orchestration hook, types and constants. Original spg_notices and spg_broadcast_history semantics, property filtering, CRUD, soft delete, simulated broadcast history and timers retained. No actual delivery or HTTP contract. Old business component removed; domain root retains stored default by redirect. Sample and Notifications unchanged. 17 physical paths (12 added, 4 modified, 1 deleted).
