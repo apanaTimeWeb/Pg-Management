@@ -4,6 +4,8 @@ import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
 import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
 import { listByOwner } from '@/app/frontend_owner/owner_lib/owner_api/owner_properties/OwnerRead';
+import { calculateOwnerPropertiesDirectoryPlannedBeds } from '@/app/frontend_owner/owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryPlannedBeds';
+import { generateOwnerPropertiesDirectoryRooms } from '@/app/frontend_owner/owner_properties/properties_directory/owner_properties_directory_api/OwnerPropertiesDirectoryGenerateRooms';
 
 import type { Property } from '@/app/frontend_owner/owner_lib/owner_api/owner_properties/OwnerTypes';
 
@@ -37,14 +39,7 @@ export function OwnerCreate(data: Partial<Property> & { ownerId: string, generat
   const allOwnerRooms = db.getAll<any>(STORAGE_KEYS.ROOMS).filter(r => activeProps.some(p => p.id === r.propertyId));
   const existingBedsCount = db.getAll<any>(STORAGE_KEYS.BEDS).filter(b => allOwnerRooms.some(r => r.id === b.roomId)).length;
 
-  let newBedsCount = 0;
-  if (data.generateRooms) {
-    if ((data.singleRoomsCount || 0) > 0 || (data.doubleRoomsCount || 0) > 0 || (data.tripleRoomsCount || 0) > 0) {
-      newBedsCount = (data.singleRoomsCount || 0) * 1 + (data.doubleRoomsCount || 0) * 2 + (data.tripleRoomsCount || 0) * 3;
-    } else if (data.floorsCount && data.floorsCount > 0) {
-      newBedsCount = data.floorsCount * 4 * 2; // legacy fallback: 4 rooms per floor * 2 beds
-    }
-  }
+  const newBedsCount = calculateOwnerPropertiesDirectoryPlannedBeds(data);
 
 // @ts-expect-error
   if (existingBedsCount + newBedsCount > plan.maxBeds) {
@@ -87,92 +82,7 @@ export function OwnerCreate(data: Partial<Property> & { ownerId: string, generat
   };
   db.insert(STORAGE_KEYS.PROPERTIES, newProp);
 
-  // 3. Optionally generate rooms
-  if (data.generateRooms) {
-    if ((data.singleRoomsCount || 0) > 0 || (data.doubleRoomsCount || 0) > 0 || (data.tripleRoomsCount || 0) > 0) {
-      let roomCounter = 1;
-      const createRoomsForType = (count: number, sharing: number) => {
-        for (let i = 0; i < count; i++) {
-          const roomNumber = `${100 + roomCounter}`; // Sequentially 101, 102...
-          const roomId = createId('room');
-// @ts-expect-error
-          db.insert(STORAGE_KEYS.ROOMS, {
-            id: roomId,
-            propertyId: newProp.id,
-            number: roomNumber,
-            floor: 1,
-            sharing: sharing,
-            rentPerBed: newProp.defaultDeposit || 5000,
-            deposit: newProp.defaultDeposit || 5000,
-            amenities: [],
-            status: 'available',
-            photos: [],
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-            createdBy: data.ownerId,
-            updatedBy: data.ownerId,
-            isDeleted: false
-          } as unknown);
-
-          // Add Beds
-          const bedCodes = ['A', 'B', 'C', 'D', 'E'];
-          for(let b = 0; b < sharing; b++) {
-// @ts-expect-error
-            db.insert(STORAGE_KEYS.BEDS, {
-              id: createId('bed'),
-              roomId,
-              code: bedCodes[b] || `${b+1}`,
-              status: 'vacant',
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-              createdBy: data.ownerId,
-              updatedBy: data.ownerId,
-              isDeleted: false
-            } as unknown);
-          }
-          roomCounter++;
-        }
-      };
-
-      createRoomsForType(data.singleRoomsCount || 0, 1);
-      createRoomsForType(data.doubleRoomsCount || 0, 2);
-      createRoomsForType(data.tripleRoomsCount || 0, 3);
-    } else if (newProp.floorsCount > 0) {
-      // Fallback legacy behavior
-      for (let floor = 1; floor <= newProp.floorsCount; floor++) {
-        for (let room = 1; room <= 4; room++) { // 4 rooms per floor
-          const roomNumber = `${floor}0${room}`;
-          const roomId = createId('room');
-// @ts-expect-error
-          db.insert(STORAGE_KEYS.ROOMS, {
-            id: roomId,
-            propertyId: newProp.id,
-            number: roomNumber,
-            floor: floor,
-            sharing: 2,
-            rentPerBed: 5000,
-            deposit: 5000,
-            status: 'available',
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-            createdBy: data.ownerId,
-            updatedBy: data.ownerId,
-            isDeleted: false
-          } as unknown);
-
-          // 2 beds per room
-// @ts-expect-error
-          db.insert(STORAGE_KEYS.BEDS, {
-            id: createId('bed'), roomId, code: 'A', status: 'vacant', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: data.ownerId, updatedBy: data.ownerId, isDeleted: false
-          } as unknown);
-// @ts-expect-error
-          db.insert(STORAGE_KEYS.BEDS, {
-            id: createId('bed'), roomId, code: 'B', status: 'vacant', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: data.ownerId, updatedBy: data.ownerId, isDeleted: false
-          } as unknown);
-        }
-      }
-    }
-  }
+  generateOwnerPropertiesDirectoryRooms(data, newProp);
 
   // 4. Audit Log
 // @ts-expect-error

@@ -8,3 +8,6 @@ Status: PARTIAL — canonical component relocation.
 - properties_information: PG details and editing.
 
 Legacy component adapters, dynamic route redirects, root loading/error and url_config remain pending consumer closure and root quarantine. Actual property/building/floor aggregate contracts are not verified. No API behavior invented.
+
+## RBG-S22B — Bounded property service separation
+Properties Directory now owns internal planned-bed calculation, optional room/bed initialization and helper input types. Original public create/read/type/service paths remain, including existing storage and plan dependencies. Original property/audit operations and read behavior are unchanged. Public consumer closure, root quarantine and actual aggregate/API contracts remain pending; source-only verification.
