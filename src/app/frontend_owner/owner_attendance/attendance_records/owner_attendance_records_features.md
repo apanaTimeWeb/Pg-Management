@@ -24,3 +24,6 @@ Status: PARTIAL / NOT_VERIFIED — RBG-S05B.
 - Temporary compatibility adapter, root URL config and loading/error boundaries remain. Canonical docs, local schema/API, localization, MSW, tests, standalone harness and runtime verification pending.
 
 Baseline: `7daaf0f756398eb206fbaf32873f226da06c3721`. RBG file budget: 17 changed paths (additions + modifications + deletions). No final architecture compliance claim.
+
+## RBG-S21D — Legacy shared operational demo seed
+`owner_attendance_records_mocks/fixtures/OwnerAttendanceRecordsSeedFixtures.ts` contains the original `spg_staff_attendance` browser demo seed records as a fresh factory `createOwnerAttendanceRecordsSeedRecords`. The existing role host `owner_lib/owner_mock_seed.ts` calls the factory at the original collection position and retains the existing storage write. Original IDs, record expressions, property relationships, and date calculations are unchanged. This is distinct from existing feature-local UI samples, API/MSW contracts and live data; no new UI wiring, status translation, storage or business behavior. Source-only; no runtime qualification.

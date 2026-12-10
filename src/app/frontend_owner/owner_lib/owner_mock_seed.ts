@@ -21,6 +21,10 @@ import { createOwnerSubscriptionPlansSeedRecords } from '@/app/frontend_owner/ow
 import { createOwnerSecurityDepositRecordsSeedRecords } from '@/app/frontend_owner/owner_security_deposit/security_deposit_records/owner_security_deposit_records_mocks/fixtures/OwnerSecurityDepositRecordsSeedFixtures';
 import { createOwnerMaintenanceContractsSeedRecords } from '@/app/frontend_owner/owner_maintenance/maintenance_contracts/owner_maintenance_contracts_mocks/fixtures/OwnerMaintenanceContractsSeedFixtures';
 import { createOwnerMaintenancePreventiveSeedRecords } from '@/app/frontend_owner/owner_maintenance/maintenance_preventive/owner_maintenance_preventive_mocks/fixtures/OwnerMaintenancePreventiveSeedFixtures';
+import { createOwnerComplaintsTicketsSeedRecords } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_mocks/fixtures/OwnerComplaintsTicketsSeedFixtures';
+import { createOwnerCrmEnquiriesSeedRecords } from '@/app/frontend_owner/owner_crm/crm_enquiries/owner_crm_enquiries_mocks/fixtures/OwnerCrmEnquiriesSeedFixtures';
+import { createOwnerNoticesAnnouncementsSeedRecords } from '@/app/frontend_owner/owner_notices/notices_announcements/owner_notices_announcements_mocks/fixtures/OwnerNoticesAnnouncementsSeedFixtures';
+import { createOwnerAttendanceRecordsSeedRecords } from '@/app/frontend_owner/owner_attendance/attendance_records/owner_attendance_records_mocks/fixtures/OwnerAttendanceRecordsSeedFixtures';
 
 function seedIfNeeded(): void {
   const currentSession = getSession();
@@ -239,44 +243,25 @@ function seedIfNeeded(): void {
   // ─────────────────────────────────────────────────
   // 11. COMPLAINTS
   // ─────────────────────────────────────────────────
-  const complaints = [
-    { id: 'comp_1', propertyId: PROP_1_ID, studentId: 'student_2', title: 'Water leakage in room 101', description: 'There is water leaking from the ceiling near the bathroom.', status: 'open', priority: 'high', category: 'maintenance', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'comp_2', propertyId: PROP_1_ID, studentId: 'student_4', title: 'WiFi not working', description: 'Internet has been down since yesterday morning.', status: 'in_progress', priority: 'medium', category: 'utilities', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'comp_3', propertyId: PROP_2_ID, studentId: 'student_8', title: 'Food quality issue', description: 'The dinner quality has been poor for the past week.', status: 'open', priority: 'medium', category: 'food', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'comp_4', propertyId: PROP_1_ID, studentId: 'student_6', title: 'AC not cooling', description: 'The AC in room 201 is not working properly.', status: 'resolved', priority: 'low', category: 'maintenance', createdAt: now, updatedAt: now, isDeleted: false },
-  ];
+  const complaints = createOwnerComplaintsTicketsSeedRecords(PROP_1_ID, PROP_2_ID, now);
   localStorage.setItem('spg_complaints', JSON.stringify(complaints));
 
   // ─────────────────────────────────────────────────
   // 12. ENQUIRIES
   // ─────────────────────────────────────────────────
-  const enquiries = [
-    { id: 'enq_1', propertyId: PROP_1_ID, name: 'Rahul Gupta', phone: '9111000001', email: 'rahul.g@example.com', status: 'Interested', source: 'Website', expectedMoveIn: `${thisMonth}-15`, notes: 'Looking for double room', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'enq_2', propertyId: PROP_1_ID, name: 'Amit Joshi', phone: '9111000002', email: 'amit.j@example.com', status: 'Visited', source: 'Referral', expectedMoveIn: `${thisMonth}-20`, notes: 'Visited on Saturday, liked the facilities', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'enq_3', propertyId: PROP_2_ID, name: 'Sneha Pillai', phone: '9111000003', email: 'sneha@example.com', status: 'Interested', source: 'Social Media', expectedMoveIn: `${thisMonth}-10`, notes: 'Wants single AC room', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'enq_4', propertyId: PROP_1_ID, name: 'Deepak Rao', phone: '9111000004', email: 'deepak@example.com', status: 'Dropped', source: 'Walk-in', expectedMoveIn: null, notes: 'Found another PG', createdAt: now, updatedAt: now, isDeleted: false },
-  ];
+  const enquiries = createOwnerCrmEnquiriesSeedRecords(PROP_1_ID, PROP_2_ID, thisMonth, now);
   localStorage.setItem('spg_enquiries', JSON.stringify(enquiries));
 
   // ─────────────────────────────────────────────────
   // 13. NOTICES
   // ─────────────────────────────────────────────────
-  const notices = [
-    { id: 'not_1', propertyId: PROP_1_ID, title: 'Maintenance Shutdown - Water Supply', content: 'Water supply will be shut down on Sunday from 10 AM to 2 PM for tank cleaning.', priority: 'high', targetRole: 'all', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'not_2', propertyId: PROP_1_ID, title: 'Rent Due Reminder', content: 'Please pay your monthly rent by the 5th of every month to avoid late fees.', priority: 'medium', targetRole: 'student', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'not_3', propertyId: PROP_2_ID, title: 'New Mess Menu', content: 'Updated mess menu for the month. Please check with the warden for details.', priority: 'low', targetRole: 'student', createdAt: now, updatedAt: now, isDeleted: false },
-  ];
+  const notices = createOwnerNoticesAnnouncementsSeedRecords(PROP_1_ID, PROP_2_ID, now);
   localStorage.setItem('spg_notices', JSON.stringify(notices));
 
   // ─────────────────────────────────────────────────
   // 14. ATTENDANCE (staff)
   // ─────────────────────────────────────────────────
-  const attendance = [
-    { id: 'att_1', staffId: 'staff_1', propertyId: PROP_1_ID, date: thisMonth + '-01', status: 'present', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'att_2', staffId: 'staff_2', propertyId: PROP_1_ID, date: thisMonth + '-01', status: 'present', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'att_3', staffId: 'staff_3', propertyId: PROP_2_ID, date: thisMonth + '-01', status: 'absent', createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'att_4', staffId: 'staff_4', propertyId: PROP_1_ID, date: thisMonth + '-01', status: 'present', createdAt: now, updatedAt: now, isDeleted: false },
-  ];
+  const attendance = createOwnerAttendanceRecordsSeedRecords(PROP_1_ID, PROP_2_ID, thisMonth, now);
   localStorage.setItem('spg_staff_attendance', JSON.stringify(attendance));
 
   // ─────────────────────────────────────────────────

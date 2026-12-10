@@ -125,3 +125,6 @@ Oversight already recognizes category `food`; original static Recent Food Compla
 
 ### S11E3 — Canonical Food overview integration
 The static Food Feedback panel and KPI are mounted by the canonical /frontend_owner/owner_food/overview route-only composition host; legacy mixed path redirects there. Feedback and opt-out panels remain side by side. Existing ticket/Oversight/Log views and complaint storage unchanged. No new business dependencies inside complaints_tickets.
+
+## RBG-S21D — Legacy shared operational demo seed
+`owner_complaints_tickets_mocks/fixtures/OwnerComplaintsTicketsSeedFixtures.ts` contains the original `spg_complaints` browser demo seed records as a fresh factory `createOwnerComplaintsTicketsSeedRecords`. The existing role host `owner_lib/owner_mock_seed.ts` calls the factory at the original collection position and retains the existing storage write. Original IDs, record expressions, property relationships, and date calculations are unchanged. This is distinct from existing feature-local UI samples, API/MSW contracts and live data; no new UI wiring, status translation, storage or business behavior. Source-only; no runtime qualification.
