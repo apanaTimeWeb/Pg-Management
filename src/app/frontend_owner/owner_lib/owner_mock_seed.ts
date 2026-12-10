@@ -31,6 +31,8 @@ import { createOwnerAccountingTransactionsExpensesSeedRecords } from '@/app/fron
 import { createOwnerPropertiesDirectorySeedRecords } from '@/app/frontend_owner/owner_properties/properties_directory/owner_properties_directory_mocks/fixtures/OwnerPropertiesDirectorySeedFixtures';
 import { createOwnerRoomsDirectorySeedRecords } from '@/app/frontend_owner/owner_rooms/rooms_directory/owner_rooms_directory_mocks/fixtures/OwnerRoomsDirectorySeedFixtures';
 import { createOwnerBedsDirectorySeedRecords } from '@/app/frontend_owner/owner_beds/beds_directory/owner_beds_directory_mocks/fixtures/OwnerBedsDirectorySeedFixtures';
+import { createOwnerStudentsDirectorySeedRecords } from '@/app/frontend_owner/owner_students/students_directory/owner_students_directory_mocks/fixtures/OwnerStudentsDirectorySeedFixtures';
+import { createOwnerStaffDirectorySeedRecords } from '@/app/frontend_owner/owner_staff/staff_directory/owner_staff_directory_mocks/fixtures/OwnerStaffDirectorySeedFixtures';
 
 function seedIfNeeded(): void {
   const currentSession = getSession();
@@ -114,29 +116,13 @@ function seedIfNeeded(): void {
   // ─────────────────────────────────────────────────
   // 6. STUDENTS (profile records)
   // ─────────────────────────────────────────────────
-  const students = [
-    { id: 'student_1', userId: 'student_1', propertyId: PROP_1_ID, bedId: 'bed_1', roomId: 'room_1', status: 'active', rentAmount: 8000, depositAmount: 10000, moveInDate: '2024-01-01', pgScore: 92, duesAmount: 0, discountApplied: false, createdAt: '2024-01-01T00:00:00Z', updatedAt: now, isDeleted: false },
-    { id: 'student_2', userId: 'student_2', propertyId: PROP_1_ID, bedId: 'bed_2', roomId: 'room_1', status: 'active', rentAmount: 8000, depositAmount: 10000, moveInDate: '2024-01-15', pgScore: 78, duesAmount: 8000, discountApplied: false, createdAt: '2024-01-15T00:00:00Z', updatedAt: now, isDeleted: false },
-    { id: 'student_3', userId: 'student_3', propertyId: PROP_1_ID, bedId: 'bed_3', roomId: 'room_2', status: 'active', rentAmount: 8000, depositAmount: 10000, moveInDate: '2024-02-01', pgScore: 85, duesAmount: 0, discountApplied: false, createdAt: '2024-02-01T00:00:00Z', updatedAt: now, isDeleted: false },
-    { id: 'student_4', userId: 'student_4', propertyId: PROP_1_ID, bedId: 'bed_4', roomId: 'room_2', status: 'active', rentAmount: 8000, depositAmount: 10000, moveInDate: '2024-02-10', pgScore: 60, duesAmount: 16000, discountApplied: false, createdAt: '2024-02-10T00:00:00Z', updatedAt: now, isDeleted: false },
-    { id: 'student_5', userId: 'student_5', propertyId: PROP_1_ID, bedId: 'bed_5', roomId: 'room_3', status: 'active', rentAmount: 12000, depositAmount: 15000, moveInDate: '2024-02-20', pgScore: 95, duesAmount: 0, discountApplied: true, createdAt: '2024-02-20T00:00:00Z', updatedAt: now, isDeleted: false },
-    { id: 'student_6', userId: 'student_6', propertyId: PROP_1_ID, bedId: 'bed_6', roomId: 'room_4', status: 'on_notice', rentAmount: 6000, depositAmount: 8000, moveInDate: '2024-03-01', pgScore: 45, duesAmount: 12000, discountApplied: false, createdAt: '2024-03-01T00:00:00Z', updatedAt: now, isDeleted: false },
-    { id: 'student_7', userId: 'student_7', propertyId: PROP_1_ID, bedId: 'bed_7', roomId: 'room_4', status: 'active', rentAmount: 6000, depositAmount: 8000, moveInDate: '2024-03-05', pgScore: 72, duesAmount: 0, discountApplied: false, createdAt: '2024-03-05T00:00:00Z', updatedAt: now, isDeleted: false },
-    { id: 'student_8', userId: 'student_8', propertyId: PROP_2_ID, bedId: 'bed_11', roomId: 'room_6', status: 'active', rentAmount: 7500, depositAmount: 8000, moveInDate: '2024-01-20', pgScore: 88, duesAmount: 0, discountApplied: false, createdAt: '2024-01-20T00:00:00Z', updatedAt: now, isDeleted: false },
-    { id: 'student_9', userId: 'student_9', propertyId: PROP_2_ID, bedId: 'bed_12', roomId: 'room_6', status: 'active', rentAmount: 7500, depositAmount: 8000, moveInDate: '2024-02-05', pgScore: 91, duesAmount: 0, discountApplied: false, createdAt: '2024-02-05T00:00:00Z', updatedAt: now, isDeleted: false },
-    { id: 'student_10', userId: 'student_10', propertyId: PROP_2_ID, bedId: 'bed_13', roomId: 'room_7', status: 'active', rentAmount: 11000, depositAmount: 8000, moveInDate: '2024-02-25', pgScore: 67, duesAmount: 11000, discountApplied: false, createdAt: '2024-02-25T00:00:00Z', updatedAt: now, isDeleted: false },
-  ];
+  const students = createOwnerStudentsDirectorySeedRecords(PROP_1_ID, PROP_2_ID, now);
   localStorage.setItem('spg_students', JSON.stringify(students));
 
   // ─────────────────────────────────────────────────
   // 7. STAFF
   // ─────────────────────────────────────────────────
-  const staff = [
-    { id: 'staff_1', userId: 'staff_u1', name: 'Ramesh Babu', role: 'manager', phone: '8001234501', email: 'ramesh@spg.com', assignedPropertyIds: [PROP_1_ID], salary: 25000, salaryStatus: 'Paid', status: 'Active', propertyId: PROP_1_ID, ownerId: OWNER_ID, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'staff_2', userId: 'staff_u2', name: 'Suresh Cook', role: 'cook', phone: '8001234502', email: 'suresh@spg.com', assignedPropertyIds: [PROP_1_ID], salary: 15000, salaryStatus: 'Pending', status: 'Active', propertyId: PROP_1_ID, ownerId: OWNER_ID, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'staff_3', userId: 'staff_u3', name: 'Meena Devi', role: 'warden', phone: '8001234503', email: 'meena@spg.com', assignedPropertyIds: [PROP_2_ID], salary: 18000, salaryStatus: 'Paid', status: 'Active', propertyId: PROP_2_ID, ownerId: OWNER_ID, createdAt: now, updatedAt: now, isDeleted: false },
-    { id: 'staff_4', userId: 'staff_u4', name: 'Lakshmi Helper', role: 'housekeeping', phone: '8001234504', email: 'lakshmi@spg.com', assignedPropertyIds: [PROP_1_ID, PROP_2_ID], salary: 10000, salaryStatus: 'Paid', status: 'Active', propertyId: PROP_1_ID, ownerId: OWNER_ID, createdAt: now, updatedAt: now, isDeleted: false },
-  ];
+  const staff = createOwnerStaffDirectorySeedRecords(PROP_1_ID, PROP_2_ID, OWNER_ID, now);
   localStorage.setItem('spg_staff', JSON.stringify(staff));
 
   // ─────────────────────────────────────────────────
