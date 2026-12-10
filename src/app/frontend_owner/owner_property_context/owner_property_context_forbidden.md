@@ -1,0 +1,3 @@
+# Owner Property Context — Preservation boundaries
+
+Keep the existing public context/provider/hook path and context identity. Preserve the original default value, state initialization, effect order and dependencies, seed-before-session order, owner-only property list/refresh conditions, sessionStorage key and restoration condition, setter order and provider value fields. Do not add fallback validation, new session handling, memoization, aliases, facades, duplicate state, business workflows, routes or sidebar entries. Do not move OwnerSession, OwnerAuth, seed, property service or other providers as part of this batch. Public path relocation requires complete consumer evidence. Source-only verification; no runtime, backend, security or CI claims.
