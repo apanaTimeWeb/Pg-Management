@@ -1,12 +1,9 @@
-# profile_details — Feature migration record
+# Owner Profile Details — Feature Map
 
-Status: PARTIAL / NOT_VERIFIED_IN_SCOPE
+Status: STRUCTURAL_RELOCATION_COMPLETE — S16A1; URL/contracts and documentation closure pending S16A2. Baseline 8cf35213622f7a90d61aeb3928e240c13c4d3c6d.
 
-- Canonical route: `/frontend_owner/owner_profile/profile_details`.
-- Source: `my_profile/page.tsx` at `5a64b49236ec97f2a83e36fd9d1061f28cb9da13`.
-- Preserved feature inventory: Personal information, PG information, contact, security/2FA, sessions, notification preferences, including existing incomplete panels.
-- Open findings: Profile save uses browser alert; security and other controls are incomplete; verified identity and account API contracts missing.
-- Required: verify API and permission contracts, complete functional closure, local schemas/MSW/harness, tests, theme contract, and canonical 22-section documentation.
-- Runtime/build: NOT_VERIFIED.
-
-This is a structural checkpoint, not an approved final feature specification.
+- Six original tabs/order, personal default, valid single-string ?tab selection, invalid/repeated query fallback and key-based remount retained. Local tab clicks do not change URL.
+- Personal panel preserves uncontrolled First Name Admin, Last Name Owner, Gender options, Date of Birth, avatar O and inert camera. Save Changes retains exactly alert('Profile Updated Successfully!'); no persistence. Profile logout remains inert.
+- Security & 2FA retains original Update and Enable 2FA inert buttons. Sessions retains three original fixtures, first Current badge, other Revoke controls inert. PG Information, Contact and Notification Preferences remain original placeholders. No actual identity/session/security contract inferred.
+- OwnerAuth/OwnerSession have independent login/password/session functions; OwnerLoginMain and OwnerFirstLoginMain are actual consumers, OwnerLayout has its own logout and force-password-change modal (uses frontend_login auth/session). Owner lifecycle resetPassword is separate admin workflow. Settings sample and property-backed settings retain their own forms; Notification Inbox and Channels Setup own independent sample functionality. No imports or relocation of these services into the profile sample viewer.
+- Source-only; no runtime/build/backend/security/CI or full qualification. Targeted consumer inspection only.
