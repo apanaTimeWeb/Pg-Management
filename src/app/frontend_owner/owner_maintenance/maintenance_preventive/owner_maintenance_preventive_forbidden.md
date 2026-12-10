@@ -7,4 +7,6 @@
 
 ### S09C
 - Preserve spg_preventive_schedule, exact property filter, lack of deleted filter, original Overdue predicate, status fallback, date formatting and read-only table.
-- Do not reintroduce stored schedule reads or KPI calculations in the domain parent. Do not change sample default or unrelated views. Mixed parent remains a temporary composition consumer.
+- Do not reintroduce stored schedule reads or KPI calculations in the domain parent. Do not change sample default or unrelated views. Only the routing-only management host composes schedule data/table; it owns no business calculations.
+
+- Keep the canonical Main view selection and fixed sample legacy redirect. No sibling leaf business imports.

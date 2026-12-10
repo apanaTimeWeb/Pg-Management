@@ -3,3 +3,5 @@ S09A retains existing sample markup/classes: bg-card, bg-page, bg-input, border-
 
 ### S09C
 Stored schedule table markup and classes relocated intact: bg-card/page, border-border, text-primary/secondary, semantic status tokens, #2D7D9A and rgba(45,125,154,0.1), opacity and hover variants. ScheduleMain reuses existing spinner and refresh button. Mixed header, KPIs, tabs and sample unchanged. No visual qualification.
+
+S09D: original leaf markup and palette unchanged. Management header, KPI cards and tabs now route-only presentation; no visual certification.
