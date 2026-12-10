@@ -22,7 +22,7 @@ import { OWNER_LEAVE_OUTING_REQUESTS_URLS } from '@/app/frontend_owner/owner_lea
 import { OWNER_AUDIT_ROUTES } from '@/app/frontend_owner/owner_audit/owner_audit_url_config';
 
 import { OWNER_REPORTS_ROUTES } from '@/app/frontend_owner/owner_reports/owner_reports_url_config';
-import { OWNER_PROFILE_DETAILS_URLS } from '@/app/frontend_owner/owner_profile/profile_details/config/owner_profile_details.url_config';
+import { OWNER_PROFILE_DETAILS_URLS } from '@/app/frontend_owner/owner_profile/profile_details/owner_profile_details_url_config';
 import { OWNER_NOTIFICATIONS_INBOX_URLS } from '@/app/frontend_owner/owner_notifications/notifications_inbox/config/owner_notifications_inbox.url_config';
 
 import { OWNER_PROPERTIES_DIRECTORY_URLS } from '@/app/frontend_owner/owner_properties/properties_directory/config/owner_properties_directory.url_config';
@@ -310,10 +310,10 @@ export function OwnerLayout({ children }: { children: React.ReactNode }) {
                   <Link href={OWNER_PROFILE_DETAILS_URLS.page} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
                     <User className="w-4 h-4 mr-3 text-gray-400 dark:text-gray-500" /> My Profile
                   </Link>
-                  <Link href={OWNER_PROFILE_DETAILS_URLS.page + '?tab=personal'} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
+                  <Link href={OWNER_PROFILE_DETAILS_URLS.personal} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
                     <FileText className="w-4 h-4 mr-3 text-gray-400 dark:text-gray-500" /> Personal Information
                   </Link>
-                  <Link href={OWNER_PROFILE_DETAILS_URLS.page + '?tab=security'} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
+                  <Link href={OWNER_PROFILE_DETAILS_URLS.security} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold transition-colors">
                     <ShieldCheck className="w-4 h-4 mr-3 text-gray-400 dark:text-gray-500" /> Security Settings
                   </Link>
                 </div>
@@ -482,13 +482,13 @@ export function OwnerLayout({ children }: { children: React.ReactNode }) {
                       <Link href={OWNER_PROFILE_DETAILS_URLS.page} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
                         <User className="w-4 h-4 mr-3 text-gray-400" /> My Profile
                       </Link>
-                      <Link href={OWNER_PROFILE_DETAILS_URLS.page + '?tab=personal'} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
+                      <Link href={OWNER_PROFILE_DETAILS_URLS.personal} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
                         <FileText className="w-4 h-4 mr-3 text-gray-400" /> Personal Information
                       </Link>
-                      <Link href={OWNER_PROFILE_DETAILS_URLS.page + '?tab=security'} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
+                      <Link href={OWNER_PROFILE_DETAILS_URLS.security} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
                         <ShieldCheck className="w-4 h-4 mr-3 text-gray-400" /> Security (2FA/Password)
                       </Link>
-                      <Link href={OWNER_PROFILE_DETAILS_URLS.page + '?tab=sessions'} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
+                      <Link href={OWNER_PROFILE_DETAILS_URLS.sessions} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2 text-sm text-secondary hover:bg-page">
                         <HistoryIcon className="w-4 h-4 mr-3 text-gray-400" /> Active Sessions
                       </Link>
                     </div>

@@ -97,3 +97,7 @@ Activity / Audit sidebar and existing domain root retain the canonical Audit Log
 
 ## S15B — Audit domain navigation closure
 Activity / Audit sidebar, Dashboard View All Audit Logs action and role OWNER_URLS.AUDIT resolve the existing canonical Audit Logs leaf via OWNER_AUDIT_ROUTES. Sidebar active matching includes the domain root and descendants. Single-leaf layout remains pass-through; no tabs or duplicate navigation added. Domain root forwards repeated/unrelated query values and legacy /frontend_owner/activity_audit redirect keeps permanent:false. No /owner/audit alias or additional business route introduced. Targeted source inspection only.
+
+
+## S16A2 — Profile Details route contract
+Existing sidebar and mobile/desktop profile menu links keep identical destinations via canonical OWNER_PROFILE_DETAILS_URLS (page, personal, security, sessions). Legacy /frontend_owner/my_profile Next redirect remains permanent:false. Canonical leaf validates single-string tab query and keys Main to initialTab; existing local clicks remain local. Role logout and first-login flows unchanged. Domain root remains default profile redirect; query forwarding and domain composition deferred to S16B. No new aliases. Targeted source-only inspection.

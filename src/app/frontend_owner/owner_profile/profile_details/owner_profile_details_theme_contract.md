@@ -1,3 +1,3 @@
-# profile_details — Theme contract (partial)
+# Owner Profile Details — Theme Contract
 
-Existing presentation is preserved at relocation. Semantic classes used include `bg-card`, `border-border`, `bg-page`, and legacy foreground classes. Hardcoded colors, opacity modifiers, focus, contrast and responsive behavior require an exact token inventory and verification against WEB_FRONTEND_UI_UX_DESIGN.md. NOT_VERIFIED.
+Original JSX/class strings, avatar, field defaults, tab ordering/selection styling, session icons, status badge, placeholders and responsive layout retained. Added module-scoped test identifiers are nonvisual. Existing hex/palette/opacity/CSS-variable classes remain legacy exceptions. No visual redesign or runtime/theme/accessibility qualification.

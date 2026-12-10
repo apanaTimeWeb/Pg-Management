@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { OWNER_PROFILE_DETAILS_URLS } from './src/app/frontend_owner/owner_profile/profile_details/owner_profile_details_url_config';
 import { OWNER_AUDIT_ROUTES } from './src/app/frontend_owner/owner_audit/owner_audit_url_config';
 import { OWNER_REPORTS_ROUTES } from './src/app/frontend_owner/owner_reports/owner_reports_url_config';
 import { OWNER_NOTICES_ROUTES } from './src/app/frontend_owner/owner_notices/owner_notices_url_config';
@@ -62,7 +63,7 @@ const nextConfig: NextConfig = {
       { source: '/owner/rooms/:id', destination: '/frontend_owner/owner_rooms/rooms_directory/:id', permanent: false },
       { source: OWNER_REPORTS_ROUTES.legacyAnalytics, destination: OWNER_REPORTS_ROUTES.analytics, permanent: false },
       { source: OWNER_REPORTS_ROUTES.legacyRole, destination: OWNER_REPORTS_ROUTES.businessIntelligence, permanent: false },
-      { source: '/frontend_owner/my_profile', destination: '/frontend_owner/owner_profile/profile_details', permanent: false },
+      { source: OWNER_PROFILE_DETAILS_URLS.legacy, destination: OWNER_PROFILE_DETAILS_URLS.page, permanent: false },
       { source: '/frontend_owner/notifications', destination: '/frontend_owner/owner_notifications/notifications_inbox', permanent: false },
       { source: '/frontend_owner/security_deposit', destination: '/frontend_owner/owner_security_deposit/security_deposit_records', permanent: false },
       { source: '/frontend_owner/visitors', destination: '/frontend_owner/owner_visitors/visitors_register', permanent: false },

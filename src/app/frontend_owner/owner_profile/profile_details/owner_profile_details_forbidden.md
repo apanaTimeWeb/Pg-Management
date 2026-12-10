@@ -1,6 +1,3 @@
-# profile_details — Migration boundaries
+# Owner Profile Details — Forbidden Patterns
 
-- Preserve every existing action, field, filter, tab and report; no feature eviction.
-- No sibling business imports or invented backend contracts.
-- Legacy browser mocks, alerts and nonsemantic classes remain open findings, not approved implementation patterns.
-- Do not declare final compliance until the five-gate, contract, test and delivery checks are verified.
+Preserve original six tabs, valid single-string query selection and fallback, keyed remount, local tab state, uncontrolled fields/defaults, alert-only save, sample sessions and placeholders. Do not invent profile persistence, photo upload, logout, password/2FA, revoke, contact verification or notification workflows. Do not absorb OwnerAuth/OwnerSession, first-login/forced-password workflows, owner lifecycle reset, property Settings or Notification Inbox/Channels. No new API/identity/permission contracts or sibling business imports. Keep canonical URL config and no-host-import stub; no duplicate business implementation. Source-only; runtime/backend/security/CI and full qualification excluded.
