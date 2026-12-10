@@ -215,7 +215,7 @@ export function OwnerDashboardOverviewExecutiveView() {
               </Link>
             </div>
             <div className="p-3 border-t border-border bg-page text-center">
-              <Link href="/frontend_owner/activity_audit" className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus text-xs font-bold text-primary-text hover:underline flex items-center justify-center gap-1">
+              <Link href={OWNER_DASHBOARD_OVERVIEW_ROUTES.auditLogs} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus text-xs font-bold text-primary-text hover:underline flex items-center justify-center gap-1">
                 View All Audit Logs <ArrowRight className="w-3 h-3" />
               </Link>
             </div>

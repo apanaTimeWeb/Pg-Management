@@ -89,3 +89,7 @@ Existing Reports & Analytics sidebar still points to the sample leaf. Dashboard 
 
 ## S14C — Reports domain navigation closure
 Reports & Analytics sidebar and Dashboard Reports action retain the Analytics destination through OWNER_REPORTS_ROUTES.analytics. Sidebar now highlights both canonical leaf routes and the domain root. Domain layout preserves both link labels/order/classes; root defaults to BI and forwards repeated/unrelated queries. Existing /frontend_owner/reports redirect preserved; previously registered /owner/reports string now has explicit BI redirect, matching the domain default. OWNER_URLS.REPORTS targets canonical BI; historical OWNER_REPORTS_URL retains the legacy string via compatibility export. Accounting Financial Reports route unchanged. Targeted source inspection only; no runtime qualification.
+
+
+## S15A2 — Audit Logs route contract
+Activity / Audit sidebar and existing domain root retain the canonical Audit Logs destination via the renamed leaf config. Dashboard View All Audit Logs action now points to the same existing canonical leaf instead of its legacy redirect. Next config preserves /frontend_owner/activity_audit and permanent:false using the leaf constants. Domain-level navigation and query-preserving root closure deferred to S15B. No role alias or new business route invented. Source-only targeted consumer inspection.

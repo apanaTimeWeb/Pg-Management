@@ -19,7 +19,7 @@ import type { DictKey } from '@/app/frontend_owner/OwnerI18n';
 import { OWNER_SECURITY_DEPOSIT_RECORDS_URLS } from '@/app/frontend_owner/owner_security_deposit/security_deposit_records/config/owner_security_deposit_records.url_config';
 import { OWNER_VISITORS_REGISTER_URLS } from '@/app/frontend_owner/owner_visitors/visitors_register/config/owner_visitors_register.url_config';
 import { OWNER_LEAVE_OUTING_REQUESTS_URLS } from '@/app/frontend_owner/owner_leave_outing/leave_outing_requests/config/owner_leave_outing_requests.url_config';
-import { OWNER_AUDIT_LOGS_URLS } from '@/app/frontend_owner/owner_audit/audit_logs/config/owner_audit_logs.url_config';
+import { OWNER_AUDIT_LOGS_URLS } from '@/app/frontend_owner/owner_audit/audit_logs/owner_audit_logs_url_config';
 
 import { OWNER_REPORTS_ROUTES } from '@/app/frontend_owner/owner_reports/owner_reports_url_config';
 import { OWNER_PROFILE_DETAILS_URLS } from '@/app/frontend_owner/owner_profile/profile_details/config/owner_profile_details.url_config';
