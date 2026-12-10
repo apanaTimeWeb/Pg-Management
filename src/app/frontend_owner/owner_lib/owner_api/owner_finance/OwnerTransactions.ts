@@ -1,7 +1,8 @@
 // @ts-nocheck
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
-import { createId } from '@/lib/utils/id';
+import { OwnerBillingRentCreateCashPayment } from '@/app/frontend_owner/owner_billing/billing_rent/owner_billing_rent_utilities/OwnerBillingRentCreateCashPayment';
+import { OwnerAccountingTransactionsCreateExpense } from '@/app/frontend_owner/owner_accounting/accounting_transactions/owner_accounting_transactions_utilities/OwnerAccountingTransactionsCreateExpense';
 
 import type { Invoice, Payment, Expense } from '@/app/frontend_owner/owner_lib/owner_api/owner_finance/OwnerTypes';
 
@@ -10,21 +11,7 @@ export function listInvoices(propertyId: string) {
 }
 
 export function recordCashPayment(data: Partial<Payment>, actorId: string, invoiceId?: string) {
-  const payment: Payment = {
-    id: createId('pay'),
-    propertyId: data.propertyId!,
-    studentId: data.studentId!,
-    amount: data.amount!,
-// @ts-expect-error
-    method: data.method as unknown,
-    date: new Date().toISOString(),
-    referenceNo: data.referenceNo,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    createdBy: actorId,
-    updatedBy: actorId,
-    isDeleted: false
-  };
+  const payment: Payment = OwnerBillingRentCreateCashPayment(data, actorId);
   db.insert(STORAGE_KEYS.PAYMENTS, payment);
 
   if (invoiceId) {
@@ -65,20 +52,6 @@ export function updateElectricityBill(invoiceId: string, amount: number, imageUr
 }
 
 export function createExpense(data: Partial<Expense>, actorId: string) {
-  const expense: Expense = {
-    id: createId('exp'),
-    propertyId: data.propertyId!,
-// @ts-expect-error
-    category: data.category as unknown,
-    amount: data.amount!,
-    date: new Date().toISOString(),
-    description: data.description!,
-    recordedBy: actorId,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    createdBy: actorId,
-    updatedBy: actorId,
-    isDeleted: false
-  };
+  const expense: Expense = OwnerAccountingTransactionsCreateExpense(data, actorId);
   db.insert(STORAGE_KEYS.EXPENSES, expense);
 }

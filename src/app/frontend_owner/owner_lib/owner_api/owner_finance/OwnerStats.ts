@@ -1,6 +1,8 @@
 // @ts-nocheck
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
+import { OwnerBillingRentCollectionTotals } from '@/app/frontend_owner/owner_billing/billing_rent/owner_billing_rent_utilities/OwnerBillingRentCollectionTotals';
+import { OwnerAccountingTransactionsExpenseTotal } from '@/app/frontend_owner/owner_accounting/accounting_transactions/owner_accounting_transactions_utilities/OwnerAccountingTransactionsExpenseTotal';
 
 import type { Invoice, Payment, Expense } from '@/app/frontend_owner/owner_lib/owner_api/owner_finance/OwnerTypes';
 
@@ -17,9 +19,8 @@ export function getStats(ownerId: string, propertyId?: string) {
   const payments = db.getAll<Payment>(STORAGE_KEYS.PAYMENTS).filter(p => propIds.includes(p.propertyId) && !p.isDeleted);
   const expenses = db.getAll<Expense>(STORAGE_KEYS.EXPENSES).filter(e => propIds.includes(e.propertyId) && !e.isDeleted);
 
-  const revenue = payments.reduce((acc, curr) => acc + curr.amount, 0);
-  const pendingDues = invoices.filter(i => i.status.toLowerCase() !== 'paid').reduce((acc, curr) => acc + curr.amount, 0);
-  const totalExpenses = expenses.reduce((acc, curr) => acc + curr.amount, 0);
+  const { revenue, pendingDues } = OwnerBillingRentCollectionTotals(payments, invoices);
+  const totalExpenses = OwnerAccountingTransactionsExpenseTotal(expenses);
 
   return { revenue, pendingDues, totalExpenses, invoices, payments, expenses };
 }

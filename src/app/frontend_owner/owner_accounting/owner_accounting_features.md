@@ -17,3 +17,6 @@ Baseline: `34a7fe3ef0a0fa8c2be804e931002962f1baae7e`. Full documentation, schema
 RBG-S06E baseline: `b08f4477eb9f1dd54edda7c8d66a1b5bc37b905b`. Nine changed paths planned. The legacy Reports URL is retained through a temporary redirect. Vendors, Tax, mixed Finance and general Reports remain outside the scope.
 
 RBG-S06G baseline: `8d5d1d3bfe807867a778f4cdaef695e291ae6255`. Narrowed relocation-only checkpoint, 13 changed paths planned. Mixed Finance and other domains unchanged; no filing or verified statutory operation introduced.
+
+## RBG-S22M1 — Existing Finance accounting calculations
+Canonical accounting_transactions now owns the original expense sum and expense record construction, distinct from sample transactions and S21E seed. Mixed Finance host retains owner/property filtering, reads/writes and public contracts; Payroll and Manager complaint expense calls unchanged. Seed-specific separation remains RBG-S22M2. Source-only.

@@ -15,3 +15,6 @@ Baseline: `a536fff877e755b8fc396bc50e85262732cb5591`. Full documentation, schema
 RBG-S06B baseline: `c54889474b3b84c2f493b2fc5e21c70ef87817ca`. Ten changed paths planned (including both legacy deletions). Payment and receipt services are not invented; existing mixed finance module remains outside this RBG.
 
 RBG-S06C baseline: `9e4d24e20e05064403080505e6bb78779506739b`. Ten changed paths planned (including both legacy deletions). No new financial service, real money movement or persistent mock storage. Mixed Finance and separate Security Deposit remain outside this RBG.
+
+## RBG-S22M1 — Existing Finance billing calculations
+Canonical billing_rent now owns original payment revenue/pending invoice totals and cash payment record construction. Mixed Finance host retains owner/property filters, invoice and student mutation orchestration, electricity updates and existing public contracts. Seed-specific separation remains RBG-S22M2. No sample wiring or new payment contract.
