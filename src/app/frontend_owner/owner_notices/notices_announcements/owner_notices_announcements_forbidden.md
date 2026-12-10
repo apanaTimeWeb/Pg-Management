@@ -1,0 +1,2 @@
+# Owner Notices Announcements — Forbidden Patterns
+Do not merge sample and stored notices, invent real notification dispatch, recipient picker, read receipts, validation or API. Keep sample wizard local, original audience labels, fallbacks and transitions. No sibling/cross-role business imports. Notifications Inbox/Preferences remain separate. Preserve routes; no runtime/backend/security/CI qualification.

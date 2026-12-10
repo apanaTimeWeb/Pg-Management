@@ -1,6 +1,6 @@
 # Owner Notices — Domain Map
 
-**Migration status:** PLANNED — domain directory established; code not yet relocated
+**Migration status:** IN_PROGRESS — S12A1 sample Notices migrated; stored communication pending
 
 ## Ownership
 
@@ -22,3 +22,7 @@ Notices. Independent Tier 3 candidate; verify aggregate boundaries against suppl
 - Candidate names are the approved migration baseline, not a verified backend contract.
 - Existing routes remain authoritative until their atomic migration batch is completed.
 - Final documentation, five-gate qualification, API/MSW integration, runtime verification and delivery freeze: NOT_VERIFIED.
+
+
+## S12A1 — Sample notices
+Canonical notices_announcements/sample owns original local wizard and five fixtures, search, audience selection, preview and local publish alert. Legacy notices route forwards queries. Notifications Inbox/Preferences and stored OwnerNoticesMain unchanged. No actual delivery contract inferred. 17 physical paths (15 added, 2 modified).
