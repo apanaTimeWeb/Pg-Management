@@ -1,3 +1,3 @@
-# notifications_inbox — Theme contract (partial)
+# Owner Notification Inbox — Theme Contract
 
-Existing presentation is preserved at relocation. Semantic classes used include `bg-card`, `border-border`, `bg-page`, and legacy foreground classes. Hardcoded colors, opacity modifiers, focus, contrast and responsive behavior require an exact token inventory and verification against WEB_FRONTEND_UI_UX_DESIGN.md. NOT_VERIFIED.
+Original JSX/classes, unread styling, icons, responsive layout, card pointer styling, channel tooltips and empty state retained. Added module-scoped test IDs are nonvisual. Domain heading/navigation remains in layout. Raw hex/palette/opacity/CSS-variable classes are legacy exceptions; no visual redesign or theme/accessibility qualification.

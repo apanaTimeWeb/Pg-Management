@@ -1,12 +1,9 @@
-# notifications_inbox — Feature migration record
+# Owner Notification Inbox — Feature Map
 
-Status: PARTIAL / NOT_VERIFIED_IN_SCOPE
+Status: STRUCTURAL_RELOCATION_COMPLETE — S17A1; config/contracts and route closure pending S17A2. Baseline d9faf3a6bb9e002636f39290416dce6ca698727e.
 
-- Canonical route: `/frontend_owner/owner_notifications/notifications_inbox`.
-- Source: `notifications/page.tsx — Inbox branch` at `5a64b49236ec97f2a83e36fd9d1061f28cb9da13`.
-- Preserved feature inventory: All/unread filters, categories, notification cards, delivery channels, mark-all-read control and empty state.
-- Open findings: Category and mark-all-read controls lack handlers; mock notification records remain; API not verified.
-- Required: verify API and permission contracts, complete functional closure, local schemas/MSW/harness, tests, theme contract, and canonical 22-section documentation.
-- Runtime/build: NOT_VERIFIED.
-
-This is a structural checkpoint, not an approved final feature specification.
+- All ten original fixtures in original order, two unread flags, titles/types/descriptions/times/icons/colors and channel arrays unchanged. All/Unread only local state and filtering retained; unread badge remains the original static 2.
+- Main composes sidebar filters/categories, list header, list/card, channel icons and empty state. Six original category buttons, card pointer styling and Mark all as read remain unwired. Five delivery icon variants and null fallback preserved; no actual delivery implied by fixture metadata. Domain layout retains shared Notification Center heading and tabs.
+- Preferences has independent locked in-app and uncontrolled channel switches/alert save. Notices owns sample publish and stored spg_notices/spg_broadcast_history workflows; no actual dispatch contract. Profile notification tab and PG settings notification tab remain placeholders. Dashboard operational alerts use dashboard metrics and executive alerts are samples; role header bell is unwired. No source connection to Inbox fixtures.
+- Targeted scan of all 26 Owner API source files found no notification reader or read-state operations by searched symbols; shared storage keys has notices/broadcasts but no notification key. StudentOperations.getNotifications is consumed by useStudentNotifications, and Manager notifications hook owns its own state. Neither is an Owner inbox contract. No service relocation or invented delivery/persistence.
+- Source-only; no runtime/build/backend/security/CI or full qualification. Default-branch code search cannot establish exhaustive target-branch consumer closure.

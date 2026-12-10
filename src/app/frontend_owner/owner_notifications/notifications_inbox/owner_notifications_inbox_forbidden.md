@@ -1,6 +1,3 @@
-# notifications_inbox — Migration boundaries
+# Owner Notification Inbox — Forbidden Patterns
 
-- Preserve every existing action, field, filter, tab and report; no feature eviction.
-- No sibling business imports or invented backend contracts.
-- Legacy browser mocks, alerts and nonsemantic classes remain open findings, not approved implementation patterns.
-- Do not declare final compliance until the five-gate, contract, test and delivery checks are verified.
+Preserve all ten records, unread flags/count, local filter state, six category controls, card layout and channel icon switch/fallback, mark-all control and empty state. Do not wire originally inert controls or invent read-state persistence, delivery pipelines, events, channels, permissions or API contracts. Keep Preferences, Notices, Profile and Dashboard independent; do not import Student/Manager business sources. No duplicate business implementation or sibling business imports. Source-only; runtime/backend/security/CI and full qualification excluded.

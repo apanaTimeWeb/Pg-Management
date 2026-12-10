@@ -1,4 +1,4 @@
-import OwnerNotificationsInboxMain from '@/app/frontend_owner/owner_notifications/notifications_inbox/components/OwnerNotificationsInboxMain';
+import OwnerNotificationsInboxMain from './owner_notifications_inbox_components/OwnerNotificationsInboxMain';
 
 export default function Page() {
   return <OwnerNotificationsInboxMain />;
