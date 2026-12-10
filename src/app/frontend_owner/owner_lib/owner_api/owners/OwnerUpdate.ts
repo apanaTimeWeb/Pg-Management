@@ -3,6 +3,7 @@
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
+import { OwnerSubscriptionPlansCreateUpgradeRecord } from '@/app/frontend_owner/owner_subscription/subscription_plans/owner_subscription_plans_utilities/OwnerSubscriptionPlansCreateUpgradeRecord';
 
 import type { User } from '@/lib/types/models';
 
@@ -31,24 +32,7 @@ export function upgradePlan(ownerId: string, newPlanId: string) {
   }
 
   // Create new subscription
-  const newSub = {
-    id: createId('sub'),
-    ownerId,
-    planId: newPlanId,
-    billingCycle: 'monthly', // default
-    maxProperties: newPlan.maxProperties,
-    maxBeds: newPlan.maxBeds,
-    maxStaff: newPlan.maxStaff,
-    features: newPlan.features,
-    status: 'active',
-    startDate: now,
-    endDate: new Date(Date.now() + 30*24*60*60*1000).toISOString(),
-    createdAt: now,
-    updatedAt: now,
-    createdBy: ownerId,
-    updatedBy: ownerId,
-    isDeleted: false
-  };
+  const newSub = OwnerSubscriptionPlansCreateUpgradeRecord(ownerId, newPlanId, newPlan, now);
   db.insert(STORAGE_KEYS.SUBSCRIPTIONS, newSub);
 
   // Audit log
