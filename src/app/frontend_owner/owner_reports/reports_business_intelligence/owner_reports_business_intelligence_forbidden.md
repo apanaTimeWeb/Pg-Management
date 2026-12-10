@@ -1,3 +1,6 @@
 # Owner Reports Business Intelligence — Forbidden Patterns
 
 Do not merge BI with Analytics sample, Accounting transaction reports, Finance or the separate reportsApi service. Preserve exact spg_* keys, selectedPropertyId-only effect, deleted filtering, property iteration, case-sensitive statuses, chart multipliers and fallback, debtor lookups and JSON export behavior. Do not add owner scoping, status normalization, validation, storage listeners, CSV/export options, actual predictive models or backend contracts in this structural phase. No duplicate business implementation or generic internal folders. Host session/property context and existing ApexCharts loader remain explicit dependencies. No runtime/security/backend/CI qualification.
+
+### RBG-S22L legacy-report ownership boundary
+The new distinctly named legacy-report calculation utilities are co-located in BI for storage-backed reporting ownership only. Do not merge them with BI's existing metrics or Analytics sample, normalize status case, add deleted filtering/date ranges/authorization, alter direct property relations, rounding or count-based ratios, or introduce new export or persistence. Keep public OwnerReports path and storage read/calculation sequence until exhaustive consumer closure; no facade or alias. Existing S14 BI/Analytics and S22 Dashboard semantics unchanged.
