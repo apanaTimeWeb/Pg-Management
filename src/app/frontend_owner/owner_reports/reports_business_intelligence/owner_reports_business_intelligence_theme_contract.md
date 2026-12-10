@@ -1,3 +1,3 @@
-# reports_business_intelligence — Theme contract (partial)
+# Owner Reports Business Intelligence — Theme Contract
 
-Existing presentation is preserved at relocation. Semantic classes used include `bg-card`, `border-border`, `bg-page`, and legacy foreground classes. Hardcoded colors, opacity modifiers, focus, contrast and responsive behavior require an exact token inventory and verification against WEB_FRONTEND_UI_UX_DESIGN.md. NOT_VERIFIED.
+Original JSX, class strings, ApexCharts dark options and colors, forecast bars, loading and error visuals retained. New test identifiers are nonvisual. Existing raw palette, opacity, hex and legacy chart styling are recorded exceptions, not verified theme compliance. No visual redesign or runtime/theme qualification.

@@ -3,6 +3,7 @@
 import { useOwnerReportsBusinessIntelligence } from '../owner_reports_business_intelligence_hooks/useOwnerReportsBusinessIntelligence';
 import { calculateOwnerReportsBIMetrics } from '../owner_reports_business_intelligence_utils/OwnerReportsBusinessIntelligenceMetrics';
 import { buildOwnerReportsBICharts } from '../owner_reports_business_intelligence_utils/OwnerReportsBusinessIntelligenceCharts';
+import { exportOwnerReportsBI } from '../owner_reports_business_intelligence_utils/OwnerReportsBusinessIntelligenceExport';
 import { OwnerReportsBusinessIntelligenceHeader } from './OwnerReportsBusinessIntelligenceHeader';
 import { OwnerReportsBusinessIntelligenceKpis } from './OwnerReportsBusinessIntelligenceKpis';
 import { OwnerReportsBusinessIntelligenceTabs } from './OwnerReportsBusinessIntelligenceTabs';
@@ -17,14 +18,7 @@ export function OwnerReportsBusinessIntelligenceMain() {
   const { data, activeTab, setActiveTab, loading } = useOwnerReportsBusinessIntelligence();
   const metrics = calculateOwnerReportsBIMetrics(data);
   const charts = buildOwnerReportsBICharts(data, metrics);
-  const { occupancyRate, totalRevenue, netProfit, profitMargin } = metrics;
-  const { students } = data;
-  const handleExport = () => {
-    const data = { occupancyRate, totalRevenue, netProfit, profitMargin, totalStudents: students.length, generatedAt: new Date().toISOString() };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = `pg_report_${new Date().toISOString().split('T')[0]}.json`; a.click();
-  };
+  const handleExport = () => exportOwnerReportsBI(metrics, data.students);
   if (loading) return <div data-testid="owner_reports_business_intelligence-main-loading" className="flex items-center justify-center min-h-[400px]"><div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" /></div>;
   return (
     <div className="space-y-6 pb-20 animate-in fade-in duration-300">

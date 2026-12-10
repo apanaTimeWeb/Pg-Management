@@ -1,6 +1,3 @@
-# reports_business_intelligence — Migration boundaries
+# Owner Reports Business Intelligence — Forbidden Patterns
 
-- Preserve every existing action, field, filter, tab and report; no feature eviction.
-- No sibling business imports or invented backend contracts.
-- Legacy browser mocks, alerts and nonsemantic classes remain open findings, not approved implementation patterns.
-- Do not declare final compliance until the five-gate, contract, test and delivery checks are verified.
+Do not merge BI with Analytics sample, Accounting transaction reports, Finance or the separate reportsApi service. Preserve exact spg_* keys, selectedPropertyId-only effect, deleted filtering, property iteration, case-sensitive statuses, chart multipliers and fallback, debtor lookups and JSON export behavior. Do not add owner scoping, status normalization, validation, storage listeners, CSV/export options, actual predictive models or backend contracts in this structural phase. No duplicate business implementation or generic internal folders. Host session/property context and existing ApexCharts loader remain explicit dependencies. No runtime/security/backend/CI qualification.

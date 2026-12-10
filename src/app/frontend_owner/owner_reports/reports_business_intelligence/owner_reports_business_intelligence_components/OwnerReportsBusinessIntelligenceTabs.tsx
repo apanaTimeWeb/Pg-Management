@@ -1,15 +1,7 @@
 'use client';
 
-import { Activity, DollarSign, Users, BarChart3, Zap } from 'lucide-react';
+import { TABS } from '../owner_reports_business_intelligence_constants/OwnerReportsBusinessIntelligenceConstants';
 import type { ReportTab } from '../owner_reports_business_intelligence_types/OwnerReportsBusinessIntelligenceTypes';
-
-const TABS = [
-    { key: 'overview',   label: 'Overview',    icon: Activity },
-    { key: 'financial',  label: 'Financial',   icon: DollarSign },
-    { key: 'students',   label: 'Students',    icon: Users },
-    { key: 'operations', label: 'Operations',  icon: BarChart3 },
-    { key: 'bi',         label: 'Business Intelligence', icon: Zap },
-] as const;
 
 /** Five original tabs with overview as initial selection. */
 export function OwnerReportsBusinessIntelligenceTabs({ activeTab, setActiveTab }: { activeTab: ReportTab; setActiveTab: (tab: ReportTab) => void }) {

@@ -21,3 +21,9 @@ Original sample Analytics split into local Main, header/export controls, tab sel
 
 ## RBG-S14A2 — Analytics leaf closure
 Canonical prefixed config/contracts paths, capacity chart and three-card financial breakdown separated. Existing Analytics sidebar and domain layout consume renamed leaf config, Dashboard action uses the existing canonical destination and Next redirect keeps identical public URL/target. BI remains domain root default; BI, Finance, Accounting and reportsApi sources untouched. 17 physical paths (4 added, 11 modified, 2 deleted). Targeted consumer inspection, not exhaustive branch-wide content scan. Full domain closure, BI migration and runtime/backend/security/CI/delivery qualification pending.
+
+## RBG-S14B1 — BI decomposition
+Existing storage-backed BI separated into Main, header, KPIs, tabs, five view panels, chart loader, typed property-scoped hook, metrics and chart utilities. Exact seven effect storage keys, per-row users lookup, case-sensitive status predicates, aggregate calculations, chart options/series, heuristic forecasts and JSON export retained. Legacy adapter updated to canonical Main; Analytics, Finance and Accounting unchanged. 18 physical paths (14 added, 3 modified, 1 deleted). Source-only.
+
+## RBG-S14B2 — BI leaf closure
+Local JSON export utility, tab constants, forecast/growth components, prefixed contracts and canonical URL config. Domain layout and root continue to target original Analytics/BI destinations. Existing reportsApi.getOwnerReport is not imported by BI; inspected target-branch Dashboard/Finance/Accounting sources use separate data sources. Default-branch search yielded no results, so no branch-wide consumer closure is claimed and service stays unchanged. Legacy adapter remains for final domain closure. 18 physical paths (6 added, 10 modified, 2 deleted). No runtime/build/backend/security/CI or full qualification.
