@@ -15,7 +15,7 @@ const OWNER_SEED_KEY = 'spg_owner_demo_seeded_v4';
 const PROP_1_ID = 'prop_1';
 const PROP_2_ID = 'prop_2';
 
-import { getSession } from './owner_auth/OwnerSession';
+import { getSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
 
 function seedIfNeeded(): void {
   const currentSession = getSession();

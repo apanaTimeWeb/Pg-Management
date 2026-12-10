@@ -4,3 +4,6 @@ Preserve distinct Owner Login, First Login and forced-password modal behaviors; 
 
 ## S20D1 — Guard and service boundaries
 Canonical guard hook retains original seed/session order, role and pathname checks, redirect strings, effect dependencies and authorized state. Do not activate historical aliases, correct guard behavior, add role rules or change demo seed. Temporary legacy guard component only composes canonical guard; no second guard implementation. Do not delete or relocate shared service/session/requireRole sources before full consumer reconciliation; avoid new facades, re-exports or duplicate business logic. Shared frontend_login services and property/i18n providers remain independent. Source-only.
+
+## S20D2 — Reference closure requirement
+Include test harness imports, vi.mock module paths and typeof import host contracts when calculating physical-file impact. Do not delete OwnerAuth, OwnerSession, OwnerGuards or legacy guard adapter on partial reference evidence. Existing mock seed imports same session helper via absolute path; no seed logic change. No duplicate or re-export facade, new routing alias or changed test behavior. Require complete target-branch reference inventory before atomic service move; session minimum exceeds 18 paths and needs compliant staging. Source-only.
