@@ -32,3 +32,6 @@ The pure owner_inventory root redirects to Items. Domain layout and sidebar cons
 
 ## S11E3 — Food overview host reconciliation
 The former mixed /frontend_owner/mess_food page is now a query-preserving redirect to /frontend_owner/owner_food/overview. The canonical Food overview route-only host mounts OwnerInventoryItemsKitchenInventoryPanel at the same original tab boundary. Standalone Kitchen Stock alias and canonical Inventory route unchanged. No Inventory business source or storage contract changes.
+
+## RBG-S21C — Legacy shared demo-seed fixture ownership
+` owner_inventory_items_mocks/fixtures/OwnerInventoryItemsSeedFixtures.ts ` contains the original `spg_inventory` browser demo seed records as a fresh factory `createOwnerInventoryItemsSeedRecords`. The existing role host `owner_lib/owner_mock_seed.ts` calls it at the original collection position and retains the existing storage write. This is separate from feature-local UI samples, API/MSW contracts and live data; no new UI wiring or business behavior. The original record expressions, IDs, field values and date calculations are retained. Source-only; no runtime qualification.

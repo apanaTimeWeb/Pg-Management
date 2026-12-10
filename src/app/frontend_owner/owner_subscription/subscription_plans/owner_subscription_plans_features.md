@@ -23,3 +23,6 @@ Status: PARTIAL / NOT_VERIFIED — RBG-S06I.
 - AGENTS.md requires installed Next.js guides, which are not accessible in this connector session. Build/typecheck and runtime NOT_VERIFIED.
 
 Baseline: `2a9adbeebc0f7dfe776b7a41754ae36bf4d0541e`. Planned workload 17 changed paths. Exact source-section reconstruction, original checkout blob identity, route and tree scope verification required before commit.
+
+## RBG-S21C — Legacy shared demo-seed fixture ownership
+` owner_subscription_plans_mocks/fixtures/OwnerSubscriptionPlansSeedFixtures.ts ` contains the original `spg_subscriptions` browser demo seed records as a fresh factory `createOwnerSubscriptionPlansSeedRecords`. The existing role host `owner_lib/owner_mock_seed.ts` calls it at the original collection position and retains the existing storage write. This is separate from feature-local UI samples, API/MSW contracts and live data; no new UI wiring or business behavior. The original record expressions, IDs, field values and date calculations are retained. Source-only; no runtime qualification.

@@ -13,3 +13,6 @@ Status: PARTIAL / NOT_VERIFIED_IN_SCOPE
 - Runtime test/build: NOT_VERIFIED.
 
 This is an honest migration record, not a finished documentation or compliance artifact.
+
+## RBG-S21C — Legacy shared demo-seed fixture ownership
+` owner_security_deposit_records_mocks/fixtures/OwnerSecurityDepositRecordsSeedFixtures.ts ` contains the original `spg_deposits` browser demo seed records as a fresh factory `createOwnerSecurityDepositRecordsSeedRecords`. The existing role host `owner_lib/owner_mock_seed.ts` calls it at the original collection position and retains the existing storage write. This is separate from feature-local UI samples, API/MSW contracts and live data; no new UI wiring or business behavior. The original record expressions, IDs, field values and date calculations are retained. Source-only; no runtime qualification.
