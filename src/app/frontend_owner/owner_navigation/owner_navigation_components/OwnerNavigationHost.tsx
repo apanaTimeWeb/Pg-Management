@@ -1,7 +1,7 @@
 // @ts-nocheck
 'use client';
 
-// RESPONSIBILITY: Renders the OwnerLayout component. Receives data via props/hooks.
+/** Canonical Owner navigation shell; consume existing role providers and authentication callbacks. */
 
 import React, { useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
@@ -16,7 +16,7 @@ import { OwnerNavigationMobileHeader } from '@/app/frontend_owner/owner_navigati
 import { OwnerNavigationDesktopHeader } from '@/app/frontend_owner/owner_navigation/owner_navigation_components/OwnerNavigationDesktopHeader';
 import { OwnerNavigationSidebar } from '@/app/frontend_owner/owner_navigation/owner_navigation_components/OwnerNavigationSidebar';
 
-export function OwnerLayout({ children }: { children: React.ReactNode }) {
+export function OwnerNavigationHost({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const user = typeof window !== 'undefined' ? getSession() : null;

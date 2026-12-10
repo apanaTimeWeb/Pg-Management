@@ -4,3 +4,6 @@ Role navigation is routing and host presentation only. Preserve existing labels,
 
 ## S19B — Header boundaries
 Maintain one shared profile menu open state across both responsive headers; retain original avatar casing and mobile/desktop link differences. Property selection calls existing context then closes dropdown. Global search, Messages, Quick Add and bell remain inert except native input editing. Do not invent search, delivery, profile or property workflows; retain shared ThemeToggle, LogoutModal and existing authentication ownership. No new routes, permissions or role state contracts.
+
+## S19C — Host ownership boundaries
+The canonical navigation host owns only original shell composition and local shared UI state/callbacks. Role layout owns metadata and the original guard/provider nesting. Do not move shared property/i18n providers, session service, guard or forced-password business logic into navigation; do not duplicate them. Preserve original session access and logout ordering, password success callback and all existing responsive behavior. Keep owner_url_config.ts as existing role-level registry and direct domain route imports in sidebar constants; no new routes, aliases, API paths or state contracts. No compatibility duplicate host.

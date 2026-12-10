@@ -1,22 +1,23 @@
 # Owner Role navigation (infrastructure) — Domain Map
 
-**Migration status:** PARTIAL — S19A sidebar and S19B headers relocated; canonical role host closure pending.
+**Migration status:** STRUCTURAL_MIGRATION_COMPLETE — S19A–S19C, source scope only.
 
 ## Ownership
 
 Role navigation (infrastructure). Role infrastructure, not counted as a business sidebar domain.
 
-## Existing sources
+## Canonical ownership
 
-- `owner_components/OwnerLayout.tsx`
-- `OwnerPropertyContext.tsx`
-- `OwnerI18n.tsx`
-- `owner_url_config.ts`
+- `owner_navigation_components/OwnerNavigationHost.tsx` — canonical shell replacing historical `owner_components/OwnerLayout.tsx`.
+- `owner_navigation_components/` — original sidebar, items/groups, complaint query wrapper, mobile/desktop headers, property selector, profile menus, inert search/actions and notification bell.
+- `owner_navigation_constants/`, `owner_navigation_types/`, `owner_navigation_utilities/` — existing navigation registry, presentation types and route matching.
+- `frontend_owner/layout.tsx` — role-level metadata and guard/provider/host composition.
+- `owner_components/OwnerPropertyContext.tsx`, `OwnerI18n.tsx` — shared role providers, not navigation-only state.
+- `owner_url_config.ts` — shared role route/API-prefix registry, not a duplicate sidebar registry.
 
-## Candidate autonomous capabilities
+## Infrastructure capability
 
-- `Role navigation per Rule 0A.4`
-- `host ownership verification pending`
+- Role navigation and responsive host composition. Not a business leaf; no new page, URL or API contract.
 
 ## Evidence and scope
 
@@ -125,3 +126,11 @@ Sidebar consumes OWNER_SETTINGS_ROUTES.sample, preserving the original sample de
 - Baseline 33291bfb9545ae6742522d6921a2eefbaf367b64. MobileHeader and DesktopHeader compose original responsive wrappers. MobileProfileMenu and DesktopProfileMenu preserve distinct markup, avatar casing, fallback strings, three/four route links, overlay and logout behavior. HeaderActions owns existing bell, inert Messages and Quick Add, separator and ThemeToggle; GlobalSearch preserves original uncontrolled input; PropertySelector uses existing property context values and callbacks supplied by host. HeaderTypes describes presentation only. No new constants/state/hooks necessary: existing canonical profile routes and single shared host state retained.
 - OwnerLayout retains session read, property context, i18n read, mobile open state, shared profile open state, property menu state, logout confirmation and forced password state in original order. Provider stack, shared ThemeToggle/LogoutModal, password modal, notification bell and authentication sources unchanged. Mobile and desktop controls remain mounted as before via responsive CSS; no new wrappers in extracted fragments. No search handlers, notifications or property operations added. Existing profile links and fallback labels/classes retained; test IDs added to moved interactive elements only.
 - S19A sidebar source, resolver and registry unchanged. Installed Next docs unavailable through connector; established client component patterns used. Source-only verification, runtime/build/backend/security/CI excluded. Canonical role host ownership and documentation closure deferred to S19C.
+
+## S19C — Final infrastructure structural closure
+- Baseline 5ffd33f62ffe17568422cf21fcb8673c69ca7a0b. Relocate remaining 73-line OwnerLayout to canonical OwnerNavigationHost; only component identifier and responsibility comment change. Direct role layout import and provider composition updated; original metadata, guard → I18n → property provider → host → children ordering and host markup/state/callbacks preserved. Remove legacy host file rather than add duplicate or barrel. All 29 existing Owner layout files inspected at target branch: only role root imports legacy host. Default-branch code search returned no matches; no exhaustive consumer claim for all 706 role TS/TSX files or external callers.
+- Host retains original render-time session read, property context read, shared mobile/profile/property menu state, logout state, i18n subscription and forced-password state/callback. No extra hook/store: these closely related local states and handlers are already a single small composition owner. Original logout prevents default, closes profile menu, opens confirmation; confirm closes modal, clears session and pushes /. Forced-password modal continues to receive user and original success callback; no new auth conditions. Legacy host ts-nocheck retained to avoid unrelated type remediation.
+- Existing OwnerPropertyContext supplies property selection to role features (e.g. operational Settings), persists existing selection via sessionStorage, and owns property list refresh; it remains shared infrastructure. OwnerI18n supplies existing dictionaries/provider and localStorage language state; unchanged. Guard, session helpers, forced-password modal and their existing dependencies remain auth infrastructure pending separate owner_auth structural work. Shared ThemeToggle/LogoutModal remain global UI. No additional provider or persistence.
+- owner_url_config.ts is retained byte-for-byte as existing role-level route/API-prefix registry; navigation sidebar registry already consumes feature/domain URL configs. Do not duplicate it under navigation, rewrite unresolved legacy role URL strings, add redirects, or reinterpret existing role destinations. No route changes, no new URL file for non-route infrastructure.
+- All existing S19A/S19B navigation source files unchanged; preserves 25 top-level items, nine groups, original active matching and complaint query fallback, original responsive headers and controls, property selector, profile links, native uncontrolled search and inert actions. No business relocation or new permission/notification/search contract.
+- Source-only closure. Existing theme, legacy route/type suppression and auth debt not remediated. Installed Next docs unavailable through connector; established client/layout conventions retained. Runtime/build/backend/security/CI and five-gate qualification NOT_VERIFIED. Owner authentication remains separately planned.
