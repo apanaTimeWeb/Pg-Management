@@ -1,6 +1,3 @@
-# notifications_preferences — Migration boundaries
+# Owner Notification Preferences — Forbidden Patterns
 
-- Preserve every existing action, field, filter, tab and report; no feature eviction.
-- No sibling business imports or invented backend contracts.
-- Legacy browser mocks, alerts and nonsemantic classes remain open findings, not approved implementation patterns.
-- Do not declare final compliance until the five-gate, contract, test and delivery checks are verified.
+Preserve the five original channels, order, labels, icons, descriptions, default checkbox values, locked Always On branch, native uncontrolled inputs and alert-only save. Do not add state hooks, persistence, delivery integrations, validation, events, channel APIs or permission contracts. Do not derive Inbox read-state or broadcast channel selection from these fixtures. Keep Notices, Inbox, Profile, Settings and other roles independent; no sibling business imports. No duplicate screen or new route. Source-only; runtime/backend/security/CI and full qualification excluded.

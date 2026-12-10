@@ -1,4 +1,4 @@
-import OwnerNotificationsPreferencesMain from '@/app/frontend_owner/owner_notifications/notifications_preferences/components/OwnerNotificationsPreferencesMain';
+import OwnerNotificationsPreferencesMain from './owner_notifications_preferences_components/OwnerNotificationsPreferencesMain';
 
 export default function Page() {
   return <OwnerNotificationsPreferencesMain />;
