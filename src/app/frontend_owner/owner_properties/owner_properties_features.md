@@ -14,3 +14,6 @@ Properties Directory now owns internal planned-bed calculation, optional room/be
 
 ## RBG-S22N — Remaining property-specific internal separation
 At baseline `78a387d52845ae24ffc06e8fb4b7a17f68bcec20`, existing S22B planned-bed calculation and room/bed generation remain unchanged. Properties Directory now additionally owns the original property record construction/defaults and owner-scoped list filter. Public OwnerProperties/OwnerCreate/OwnerRead/OwnerTypes paths remain, with subscription checks, storage reads/writes, room generation and audit orchestration unchanged. Information, Buildings and Floors retain independent existing sample/editing behavior; no aggregate contract inferred. Source-only.
+
+## RBG-S22R — Owner seasonal pricing service internals
+At baseline `842896ae6b126ea4324fbad20a1d94e6a977ab37`, Properties Directory owns the existing seasonal pricing rule predicate and transient record construction, based on the verified dynamic detail consumer. Public OwnerPricing service retains its storage read, existing three operations and no-op deletion. There is no separate Owner pricing leaf in the inspected tree. Superadmin Portfolio pricing adapter is independent and unchanged. No persistence, calculation, new contract or UI wiring. Source-only.
