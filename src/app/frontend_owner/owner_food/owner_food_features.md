@@ -1,6 +1,6 @@
 # Owner Mess / Food — Domain Map
 
-**Migration status:** IN_PROGRESS — S11A Menu, S11B Meals and S11C Meal Attendance structural migrations complete
+**Migration status:** IN_PROGRESS — S11A–S11D planned Food leaf migrations complete; domain closure pending
 
 ## Ownership
 
@@ -55,3 +55,10 @@ Original planner route boundaries moved to food_menu; old unprefixed URL config 
 - Legacy `mess_food/attendance` remains query-preserving redirect to canonical standalone view. Populated tab remains distinct; no new route/tab or behavior invented. Original New Record/Edit Counts no-ops and uncontrolled non-filtering search retained. Static 82%, 12 and opt-out examples are not recomputed from table data.
 - General Owner Attendance source and STAFF_ATTENDANCE service untouched; meal attendance has no consumed API or persistence. Local typed sample records and meal keys; no hooks/sibling business imports. Source evidence only, not verified backend aggregate.
 - S11C ledger: 18 physical paths (14 added, 4 modified). No runtime, build, backend, security or CI work. Food Wastage migration follows in S11D.
+
+
+## S11D — Food Wastage
+- Canonical leaf: `food_wastage`; original mixed Food Wastage presentation relocated into Main, Header, Kpis and LogStatus with canonical page, URL map and feature/forbidden/theme docs. Original mixed host mounts Main at the same tab boundary. Canonical standalone route exposes the same existing UI, with no invented legacy alias.
+- Original static 4.5 Kg total, ₹ 350 loss, 2.0 Kg savings and log-status message retained; Log Wastage remains no-op. No new data, calculations, persistence or API. No dependency on food_attendance opt-out records, no Cook-role source migration.
+- Mixed host default Menu, existing selectors, other food views, Feedback, general attendance and kitchen inventory unchanged except replacing inline Wastage presentation with its leaf component. Targeted Owner reference inspection only; no verified backend aggregate.
+- S11D ledger: 12 physical paths (9 added, 3 modified). Source structure only; no runtime/build, backend, security or CI work. Final domain layout, navigation, mixed host/remaining Feedback ownership and documentation closure follow in S11E.

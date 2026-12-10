@@ -61,3 +61,7 @@ Standalone `/frontend_owner/mess_food/meals` is a query-preserving redirect to O
 
 ## S11C — Meal Attendance route and composition
 Standalone `/frontend_owner/mess_food/attendance` is a query-preserving redirect to OWNER_FOOD_ATTENDANCE_ROUTES.page (`/frontend_owner/owner_food/food_attendance`). Mixed Mess/Food sidebar, default Menu and original Meal Attendance/Feedback tab selectors unchanged; populated attendance panel, opt-out panel and two overview cards now mount canonical food_attendance exports. General Owner Attendance routes/sidebar unaffected. Final domain navigation reconciliation deferred to Food closure.
+
+
+## S11D — Food Wastage route and composition
+Existing /frontend_owner/mess_food sidebar destination, default Menu and Food Wastage tab selector remain unchanged. The Wastage tab mounts OwnerFoodWastageMain from its canonical leaf; OWNER_FOOD_WASTAGE_ROUTES.page (/frontend_owner/owner_food/food_wastage) exposes that same existing presentation for future domain navigation. No separate legacy Owner wastage route or new sidebar item invented. Final domain navigation reconciliation deferred to S11E.

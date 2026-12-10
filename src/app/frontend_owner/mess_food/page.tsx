@@ -2,6 +2,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { OwnerFoodWastageMain } from '@/app/frontend_owner/owner_food/food_wastage/owner_food_wastage_components/OwnerFoodWastageMain';
 import { OwnerFoodAttendancePanel } from '@/app/frontend_owner/owner_food/food_attendance/owner_food_attendance_components/OwnerFoodAttendancePanel';
 import { OwnerFoodAttendanceOptOutPanel } from '@/app/frontend_owner/owner_food/food_attendance/owner_food_attendance_components/OwnerFoodAttendanceOptOutPanel';
 import { OwnerFoodAttendanceKpis } from '@/app/frontend_owner/owner_food/food_attendance/owner_food_attendance_components/OwnerFoodAttendanceKpis';
@@ -136,35 +137,7 @@ export default function MessFoodPage() {
 
         {activeTab === 'inventory' && <OwnerInventoryItemsKitchenInventoryPanel />}
 
-        {activeTab === 'wastage' && (
-          <div className="p-5 animate-in fade-in">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="font-bold text-primary flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-red-500"/> Daily Food Wastage Log</h3>
-              <button className="flex items-center gap-2 bg-[#1A3A5C] hover:bg-[#122a42] text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition-colors">
-                <Plus className="w-4 h-4" /> Log Wastage
-              </button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-              <div className="bg-red-50 border border-red-100 p-4 rounded-xl">
-                <p className="text-xs font-bold text-red-600 uppercase">Total Wastage Today</p>
-                <h4 className="text-2xl font-black text-red-700">4.5 Kg</h4>
-              </div>
-              <div className="bg-orange-50 border border-orange-100 p-4 rounded-xl">
-                <p className="text-xs font-bold text-orange-600 uppercase">Estimated Loss</p>
-                <h4 className="text-2xl font-black text-orange-700">₹ 350</h4>
-              </div>
-              <div className="bg-green-50 border border-green-100 p-4 rounded-xl">
-                <p className="text-xs font-bold text-green-600 uppercase">Saved from Opt-outs</p>
-                <h4 className="text-2xl font-black text-green-700">2.0 Kg</h4>
-              </div>
-            </div>
-            <div className="bg-page border border-border/50 rounded-xl p-6 text-center">
-              <AlertTriangle className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-              <h4 className="font-bold text-primary">Wastage Logging System Active</h4>
-              <p className="text-sm text-secondary mt-1">Start logging daily wastage per meal to analyze and reduce food waste.</p>
-            </div>
-          </div>
-        )}
+        {activeTab === 'wastage' && <OwnerFoodWastageMain />}
 
       </div>
     </div>
