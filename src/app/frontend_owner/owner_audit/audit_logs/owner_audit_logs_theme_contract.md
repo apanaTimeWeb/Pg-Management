@@ -1,3 +1,3 @@
-# owner_audit_logs — Theme contract (partial)
+# Owner Audit Logs — Theme Contract
 
-Source: relocated OwnerAuditLogsMain.tsx. Existing UI is retained for the structural checkpoint. Existing semantic class usage includes `bg-card`, `bg-page`, `border-border` and legacy `text-primary` / `text-secondary`. Hardcoded colors, arbitrary CSS-variable classes and raw opacity variants require remediation against WEB_FRONTEND_UI_UX_DESIGN.md. Final token inventory and light/dark WCAG verification: NOT_VERIFIED.
+Original desktop/mobile JSX, semantic and legacy class strings, icon sizes, status colors, responsive breakpoints and mobile accent expression retained. New test IDs are nonvisual. Raw hex/palette/opacity/CSS-variable classes remain legacy exceptions; no visual redesign or theme qualification.

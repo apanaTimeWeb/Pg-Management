@@ -1,7 +1,3 @@
-# owner_audit_logs — Migration boundaries
+# Owner Audit Logs — Forbidden Patterns
 
-- No removal of existing UI actions, forms, filters or records to conceal defects.
-- No direct sibling business imports, shared business state or invented API endpoints.
-- No second business route implementation; legacy URLs redirect at host configuration.
-- Existing mock data, unvalidated forms and nonsemantic styles are legacy findings, not approved patterns.
-- Do not declare delivery or architecture compliance until verified.
+Do not replace fixtures with shared audit storage, move cross-role writers, invent event contracts, actor scope, permission/retention logic, refresh/export/date filtering/pagination behavior or logging pipelines. Preserve the original search fields, module order, responsive views, status variants, icon styles, empty states and placeholder count. No sibling business imports or duplicate business implementation. No runtime/backend/security/CI qualification.

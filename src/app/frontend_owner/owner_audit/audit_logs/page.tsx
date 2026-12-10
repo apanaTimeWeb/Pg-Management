@@ -1,4 +1,4 @@
-import OwnerAuditLogsMain from '@/app/frontend_owner/owner_audit/audit_logs/components/OwnerAuditLogsMain';
+import OwnerAuditLogsMain from './owner_audit_logs_components/OwnerAuditLogsMain';
 
 export default function Page() {
   return <OwnerAuditLogsMain />;
