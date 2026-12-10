@@ -5,6 +5,7 @@ import { OwnerAccountingTransactionsFinanceDemoExpenses, createOwnerAccountingTr
 import { OwnerBillingRentFinanceDemoPayment, createOwnerBillingRentFinanceDemoBankPayment } from '@/app/frontend_owner/owner_billing/billing_rent/owner_billing_rent_mocks/fixtures/OwnerBillingRentFinanceDemoPayment';
 import { OwnerBillingRentFinanceDemoInvoice } from '@/app/frontend_owner/owner_billing/billing_rent/owner_billing_rent_mocks/fixtures/OwnerBillingRentFinanceDemoInvoice';
 import { OwnerBillingRentCreateMonthlyInvoice } from '@/app/frontend_owner/owner_billing/billing_rent/owner_billing_rent_utilities/OwnerBillingRentCreateMonthlyInvoice';
+import { OwnerBillingRentCalculateMonthlyInvoiceAmount } from '@/app/frontend_owner/owner_billing/billing_rent/owner_billing_rent_utilities/OwnerBillingRentCalculateMonthlyInvoiceAmount';
 
 import type { Invoice, Payment, Expense } from '@/app/frontend_owner/owner_lib/owner_api/owner_finance/OwnerTypes';
 
@@ -44,14 +45,8 @@ export function seedMonthlyInvoices(propertyId: string) {
   activeStudents.forEach(student => {
     const hasInvoice = existingInvoices.some(i => i.studentId === student.id);
     if (!hasInvoice) {
-      let invAmount = student.rentAmount || 0;
-      let isDiscounted = false;
-
-      // Apply 20% Referral Discount if applicable
-      if (student.pendingReferralRewards && student.pendingReferralRewards > 0) {
-        const discount = Math.round(invAmount * 0.20);
-        invAmount = invAmount - discount;
-        isDiscounted = true;
+      const { invAmount, isDiscounted } = OwnerBillingRentCalculateMonthlyInvoiceAmount(student);
+      if (isDiscounted) {
         
         db.update<any>(STORAGE_KEYS.STUDENTS, student.id, {
           pendingReferralRewards: student.pendingReferralRewards - 1,
