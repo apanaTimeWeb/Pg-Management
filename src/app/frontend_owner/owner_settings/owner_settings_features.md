@@ -1,17 +1,17 @@
 # Owner PG Settings — Domain Map
 
-**Migration status:** PARTIAL — S18A sample and S18B operational views structurally migrated; final domain closure pending.
+**Migration status:** STRUCTURAL_MIGRATION_COMPLETE — S18A–S18C (source scope only).
 
 ## Ownership
 
-PG Settings. Independent Tier 3 candidate; verify aggregate boundaries against supplied contracts before final closure.
+PG Settings owns two independent configuration views within one leaf; no verified backend aggregate or update contract.
 
-## Existing sources
+## Historical sources
 
-- `pg_settings`
-- `owner_settings`
+- `pg_settings/page.tsx` — removed in S18A; legacy redirect retained.
+- `owner_settings_components/OwnerSettingsMain.tsx` — removed in S18B; canonical operational view retained.
 
-## Candidate autonomous capabilities
+## Canonical submodule
 
 - `settings_configuration`
 
@@ -34,3 +34,10 @@ PG Settings. Independent Tier 3 candidate; verify aggregate boundaries against s
 - Main, Header, FinancialRules, OperationalRules, Save, PropertySnapshot, AdminAccess, Empty, hook, local types and defaults/timer constants separated. Render-time session access, property context selection/fallback, four controlled fields and parseInt behavior, input constraints, 800ms simulation and 3000ms success reset preserved. No form reset on property selection, no persistence or timer cleanup introduced. Existing copy about staff/manager propagation remains copy only.
 - Property API exposes reads/create only; creation and directory own stored property fields and separate pricing workflows. Manager settings local state and alert remain independent. Targeted inspection; no verified settings-update consumer, no service relocation. No notification integration.
 - 18 physical paths (12 added, 5 modified, 1 deleted). Sample implementation unchanged. Source-only; installed Next docs unavailable through connector, established query redirect convention followed. S18C final navigation/config/docs and ancestor boundary reconciliation pending. Runtime/build/backend/security/CI excluded.
+
+## S18C — Domain structural closure
+- Pure pass-through layout, query-forwarding default operational redirect and canonical owner_settings_url_config.ts. Sidebar still targets sample, active on root and both views. OWNER_URLS.SETTINGS now targets operational canonical route. Historical /owner/settings string (previously registered in both legacy configs but no physical route or redirect found) is resolved via explicit temporary redirect to operational view; legacy sample redirect unchanged. Historical OWNER_SETTINGS_URL export retained in canonical config; generic url_config.ts removed. No new visible navigation controls or business screen.
+- Existing domain loading/error files are shared ancestor boundaries for both migrated screens and default redirect. Retained byte-for-byte at domain root deliberately; moving them into leaf would narrow root coverage. No duplicate boundary or change to retry/loading UI. Leaf owns all actual business components and state.
+- Sample and operational component, hook, type, constant and leaf route files unchanged. Distinct 10 sample tabs / 3 panels / 7 placeholders, alert-only save, uncontrolled state, inert logo and mobile/desktop selection; operational 4 controlled values, context/session, auto-selection and fallback, snapshot, empty, Admin Access copy, 800/3000ms simulated save. No backend update or manager propagation.
+- Re-inspected OwnerPropertyContext, OwnerProperties, OwnerCreate, directory create/details, OwnerPricing, Manager settings hook, Owner Notification Preferences and Profile placeholder. All remain independent; stored property fields are not operational form persistence. No settings API or integration invented. Default-branch search for legacy symbols returned no matches; target-branch tree and targeted route/source reads do not prove exhaustive repository-wide consumer closure.
+- Existing token debt and role shell size remain outside structural scope. Installed Next docs unavailable through connector; existing project alias and query conventions used. No runtime/build/backend/security/CI or full qualification.

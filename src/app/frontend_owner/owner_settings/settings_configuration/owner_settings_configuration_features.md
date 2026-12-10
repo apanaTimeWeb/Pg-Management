@@ -1,6 +1,6 @@
 # Owner PG Settings — Configuration
 
-Status: STRUCTURAL_MIGRATION_COMPLETE — S18A sample and S18B operational leaves, source scope; domain closure pending S18C.
+Status: STRUCTURAL_MIGRATION_COMPLETE — S18A–S18C, source scope only.
 
 ## Purpose and inventory
 Sample view: ten original tabs (General Info, Room Settings, Fee Settings, Admissions, Mess / Food, Leave Settings, Visitor Settings, Complaints SLA, Notifications, House Rules). General, Fees and House Rules contain native uncontrolled inputs; seven remaining tabs render the original placeholder. No settings endpoint verified; save only calls alert('Settings Saved Successfully!').
@@ -22,3 +22,6 @@ Source-only; runtime/build/backend/security/CI and full qualification excluded.
 - Header and Empty preserve original messages; FinancialRules and OperationalRules own controlled input markup and original native constraints/parsing. Save displays original disabled/success states. PropertySnapshot displays name/type/city/bedsPlanned with original fallbacks. AdminAccess shows original copy and owner name; no propagation is implemented.
 - Edge cases: no properties shows original empty state even before context loading resolves; invalid selection uses first-property fallback without rewriting selection; no form reset on switching properties; empty numeric input still parseInt behavior; no property on submit returns immediately; original nested timers and no cleanup retained.
 - OwnerProperties reads/create, property directory/create, pricing and Manager settings remain separate. No changes to sample code, shared context or other role. Source-only.
+
+## S18C — Domain reconciliation
+Domain aggregates the two unchanged leaf URLs, retains query-preserving operational default and sample sidebar destination, and resolves the registered legacy role settings URL to operational view. Shared ancestor loading/error files remain unchanged for both routes and default redirect. No added navigation, feature state, data contract or business code. All original sample and operational source files unchanged. Independent property, pricing, Manager Settings, Notifications and Profile ownership retained.

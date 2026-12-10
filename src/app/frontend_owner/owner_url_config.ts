@@ -1,6 +1,7 @@
 // @ts-nocheck
 // RESPONSIBILITY: Centralized URL configuration for the Owner module.
 
+import { OWNER_SETTINGS_ROUTES } from '@/app/frontend_owner/owner_settings/owner_settings_url_config';
 import { OWNER_PROFILE_ROUTES } from '@/app/frontend_owner/owner_profile/owner_profile_url_config';
 import { OWNER_AUDIT_ROUTES } from '@/app/frontend_owner/owner_audit/owner_audit_url_config';
 import { OWNER_REPORTS_ROUTES } from '@/app/frontend_owner/owner_reports/owner_reports_url_config';
@@ -32,7 +33,7 @@ export const OWNER_URLS = {
   AUDIT: OWNER_AUDIT_ROUTES.logs,
   PROFILE: OWNER_PROFILE_ROUTES.details,
   TAX: '/owner/tax',
-  SETTINGS: '/owner/settings',
+  SETTINGS: OWNER_SETTINGS_ROUTES.configuration,
   SUBSCRIPTION: '/owner/subscription',
   
   // API Routes (Prefixes)

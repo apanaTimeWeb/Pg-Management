@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { OWNER_SETTINGS_CONFIGURATION_ROUTES } from './settings_configuration/owner_settings_configuration_url_config';
+import { OWNER_SETTINGS_ROUTES } from './owner_settings_url_config';
 
 /** Original operational destination, forwarding all query values including repeated keys. */
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -9,5 +9,5 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     else if (value !== undefined) params.append(key, value);
   }
   const query = params.toString();
-  redirect(OWNER_SETTINGS_CONFIGURATION_ROUTES.page + (query ? '?' + query : ''));
+  redirect(OWNER_SETTINGS_ROUTES.configuration + (query ? '?' + query : ''));
 }

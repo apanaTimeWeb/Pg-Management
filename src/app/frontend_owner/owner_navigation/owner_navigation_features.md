@@ -112,3 +112,6 @@ Existing Notifications sidebar, domain default redirect and Inbox domain navigat
 
 ## S17C — Notification navigation closure
 Owner sidebar imports OWNER_NOTIFICATIONS_ROUTES, keeps Inbox as destination, and recognizes domain root and both leaf routes as active. Extracted OwnerNavigationNotificationBell owns original desktop header button and static red dot with unchanged styling; remains inert, no link, click handler, unread count or service. Legacy Next redirect uses domain URL composition. Existing role layout size/theme debt outside notification scope remains open. Source-only.
+
+## S18C — PG Settings navigation closure
+Sidebar consumes OWNER_SETTINGS_ROUTES.sample, preserving the original sample destination; active matching includes domain root and both canonical views. OWNER_URLS.SETTINGS resolves operational canonical route, with existing registered /owner/settings string now explicitly redirected to the same operational view. Legacy sample alias unchanged. Domain layout adds no UI/navigation; shared ancestor loading/error files unchanged. Existing role shell size/theme debt outside this batch. Source-only targeted inspection.

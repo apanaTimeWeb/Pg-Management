@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { OWNER_SETTINGS_CONFIGURATION_ROUTES } from './src/app/frontend_owner/owner_settings/settings_configuration/owner_settings_configuration_url_config';
+import { OWNER_SETTINGS_ROUTES } from './src/app/frontend_owner/owner_settings/owner_settings_url_config';
 import { OWNER_NOTIFICATIONS_ROUTES } from './src/app/frontend_owner/owner_notifications/owner_notifications_url_config';
 import { OWNER_PROFILE_ROUTES } from './src/app/frontend_owner/owner_profile/owner_profile_url_config';
 import { OWNER_AUDIT_ROUTES } from './src/app/frontend_owner/owner_audit/owner_audit_url_config';
@@ -66,7 +66,8 @@ const nextConfig: NextConfig = {
       { source: OWNER_REPORTS_ROUTES.legacyAnalytics, destination: OWNER_REPORTS_ROUTES.analytics, permanent: false },
       { source: OWNER_REPORTS_ROUTES.legacyRole, destination: OWNER_REPORTS_ROUTES.businessIntelligence, permanent: false },
       { source: OWNER_PROFILE_ROUTES.legacy, destination: OWNER_PROFILE_ROUTES.details, permanent: false },
-      { source: OWNER_SETTINGS_CONFIGURATION_ROUTES.legacySample, destination: OWNER_SETTINGS_CONFIGURATION_ROUTES.sample, permanent: false },
+      { source: OWNER_SETTINGS_ROUTES.legacySample, destination: OWNER_SETTINGS_ROUTES.sample, permanent: false },
+      { source: OWNER_SETTINGS_ROUTES.legacyRole, destination: OWNER_SETTINGS_ROUTES.configuration, permanent: false },
       { source: OWNER_NOTIFICATIONS_ROUTES.legacy, destination: OWNER_NOTIFICATIONS_ROUTES.inbox, permanent: false },
       { source: '/frontend_owner/security_deposit', destination: '/frontend_owner/owner_security_deposit/security_deposit_records', permanent: false },
       { source: '/frontend_owner/visitors', destination: '/frontend_owner/owner_visitors/visitors_register', permanent: false },
