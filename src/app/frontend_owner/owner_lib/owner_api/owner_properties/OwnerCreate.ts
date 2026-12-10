@@ -2,6 +2,7 @@
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
+import { OwnerPropertiesDirectoryCreateRecord } from '@/app/frontend_owner/owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryCreateRecord';
 import { plansApi } from '@/app/frontend_superadmin/superadmin_plans/plans_subscriptions/api/superadmin_plans_subscriptions.api';
 import { listByOwner } from '@/app/frontend_owner/owner_lib/owner_api/owner_properties/OwnerRead';
 import { calculateOwnerPropertiesDirectoryPlannedBeds } from '@/app/frontend_owner/owner_properties/properties_directory/owner_properties_directory_utilities/OwnerPropertiesDirectoryPlannedBeds';
@@ -47,39 +48,7 @@ export function OwnerCreate(data: Partial<Property> & { ownerId: string, generat
     throw new Error(`Subscription limit reached. Your plan allows max ${plan.maxBeds} beds. You currently have ${existingBedsCount} beds, and are trying to add ${newBedsCount} more.`);
   }
 
-  // 2. Generate slug if empty
-  const slug = data.slug || data.name?.toLowerCase().replace(/[^a-z0-9]+/g, '-') || createId('prop');
-
-  const newProp: Property = {
-    ...data,
-    id: createId('prop'),
-    ownerId: data.ownerId,
-    name: data.name || 'New Property',
-    slug,
-    type: data.type || 'coed',
-    address: data.address || '',
-    city: data.city || '',
-    pincode: data.pincode || '',
-    landmark: data.landmark || '',
-    description: data.description || '',
-    contactName: data.contactName || '',
-    contactPhone: data.contactPhone || '',
-    floorsCount: data.floorsCount || 0,
-    amenities: data.amenities || [],
-    nightEntryTime: data.nightEntryTime || '23:00',
-    noticePeriodDays: data.noticePeriodDays || 30,
-    messEnabled: data.messEnabled ?? false,
-    visitorCutoff: data.visitorCutoff || '20:00',
-    defaultDeposit: data.defaultDeposit || 0,
-    rentCycleDate: data.rentCycleDate || 1,
-    photos: data.photos || [],
-    bedsPlanned: data.bedsPlanned || (data.floorsCount ? data.floorsCount * 10 : 0),
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    createdBy: data.ownerId,
-    updatedBy: data.ownerId,
-    isDeleted: false
-  };
+  const newProp: Property = OwnerPropertiesDirectoryCreateRecord(data);
   db.insert(STORAGE_KEYS.PROPERTIES, newProp);
 
   generateOwnerPropertiesDirectoryRooms(data, newProp);

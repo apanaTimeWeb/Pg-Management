@@ -11,3 +11,6 @@ Legacy component adapters, dynamic route redirects, root loading/error and url_c
 
 ## RBG-S22B — Bounded property service separation
 Properties Directory now owns internal planned-bed calculation, optional room/bed initialization and helper input types. Original public create/read/type/service paths remain, including existing storage and plan dependencies. Original property/audit operations and read behavior are unchanged. Public consumer closure, root quarantine and actual aggregate/API contracts remain pending; source-only verification.
+
+## RBG-S22N — Remaining property-specific internal separation
+At baseline `78a387d52845ae24ffc06e8fb4b7a17f68bcec20`, existing S22B planned-bed calculation and room/bed generation remain unchanged. Properties Directory now additionally owns the original property record construction/defaults and owner-scoped list filter. Public OwnerProperties/OwnerCreate/OwnerRead/OwnerTypes paths remain, with subscription checks, storage reads/writes, room generation and audit orchestration unchanged. Information, Buildings and Floors retain independent existing sample/editing behavior; no aggregate contract inferred. Source-only.
