@@ -3,7 +3,7 @@
  * Owner Module — Comprehensive Mock Data Seed
  * 
  * DATA FLOW: This file seeds localStorage with rich demo data on every owner 
- * page load when no data exists (detected via spg_owner_seeded key).
+ * page load when the current owner has no stored properties; the marker is spg_owner_demo_seeded_v4.
  * 
  * All IDs are stable so cross-collection references work correctly.
  * Owner ID: 'owner_demo_1'
@@ -16,6 +16,7 @@ const PROP_1_ID = 'prop_1';
 const PROP_2_ID = 'prop_2';
 
 import { getSession } from '@/app/frontend_owner/owner_lib/owner_auth/OwnerSession';
+import { prepareOwnerSeed } from '@/app/frontend_owner/owner_lib/owner_seed/OwnerSeedInitialization';
 import { createOwnerInventoryItemsSeedRecords } from '@/app/frontend_owner/owner_inventory/inventory_items/owner_inventory_items_mocks/fixtures/OwnerInventoryItemsSeedFixtures';
 import { createOwnerSubscriptionPlansSeedRecords } from '@/app/frontend_owner/owner_subscription/subscription_plans/owner_subscription_plans_mocks/fixtures/OwnerSubscriptionPlansSeedFixtures';
 import { createOwnerSecurityDepositRecordsSeedRecords } from '@/app/frontend_owner/owner_security_deposit/security_deposit_records/owner_security_deposit_records_mocks/fixtures/OwnerSecurityDepositRecordsSeedFixtures';
@@ -40,20 +41,7 @@ function seedIfNeeded(): void {
 
   if (typeof window === 'undefined') return;
   
-  // Check if properties for THIS owner already exist
-  const existingProps = localStorage.getItem('spg_properties');
-  if (existingProps) {
-    try {
-      const props = JSON.parse(existingProps);
-      if (Array.isArray(props) && props.some((p: any) => p.ownerId === OWNER_ID)) return;
-    } catch (_) {}
-  }
-  
-  const isSeeded = localStorage.getItem(OWNER_SEED_KEY);
-  if (isSeeded) {
-    // Clear old stale seed for different owner
-    localStorage.removeItem(OWNER_SEED_KEY);
-  }
+  if (!prepareOwnerSeed(OWNER_ID, OWNER_SEED_KEY)) return;
 
   const now = new Date().toISOString();
   const thisMonth = now.slice(0, 7);
