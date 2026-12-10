@@ -53,3 +53,7 @@ OwnerLayout now consumes OWNER_INVENTORY_SIDEBAR_LINKS from the domain's prefixe
 
 ## S11A — Menu route contract
 Existing Mess/Food sidebar continues to point to /frontend_owner/mess_food (original mixed host, Menu default). OWNER_URLS.FOOD now resolves to canonical /frontend_owner/owner_food/food_menu; previous registered /owner/food string is a compatibility redirect, and old /frontend_owner/owner_food root redirects to canonical planner. Legacy mess_food/menu redirects to standalone sample. Kitchen Inventory remains owned by Inventory Items and mounted at the existing mixed route boundary. No sidebar relocation or runtime qualification.
+
+
+## S11B — Meals route contract
+Standalone `/frontend_owner/mess_food/meals` is a query-preserving redirect to OWNER_FOOD_MEALS_ROUTES.page (`/frontend_owner/owner_food/food_meals`). Existing Mess/Food sidebar destination and mixed default Menu remain unchanged; no sidebar item or tab invented. Canonical domain navigation reconciliation deferred to Food final closure.

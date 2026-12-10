@@ -1,6 +1,6 @@
 # Owner Mess / Food — Domain Map
 
-**Migration status:** IN_PROGRESS — S11A Menu structural migration complete (S11A1–S11A3)
+**Migration status:** IN_PROGRESS — S11A Menu and S11B Meals structural migrations complete
 
 ## Ownership
 
@@ -41,3 +41,10 @@ Existing property-based Owner Food planner and browser-storage service relocated
 
 ## S11A3 — Final Menu route reconciliation
 Original planner route boundaries moved to food_menu; old unprefixed URL config removed. Existing registered /owner/food URL string (no corresponding route found in inspected tree) now redirects to canonical planner through Next config; role OWNER_URLS.FOOD consumes canonical route. Existing mixed Mess/Food sidebar and default Menu composition unchanged. All Menu feature/forbidden/theme documentation reconciled. Menu structural phase complete; Food domain layout, remaining meal/attendance/wastage/feedback ownership and final closure remain pending. No runtime, backend, security or CI qualification. Targeted legacy reference inspection only. S11A3 ledger: 13 physical paths (2 added, 8 modified, 3 deleted).
+
+
+## S11B — Meals Tracking
+- Canonical leaf: `food_meals`; original standalone static Meals Tracking empty-state presentation moved to OwnerFoodMealsMain, with thin page, URL map, query-forwarding route utility and feature/forbidden/theme documentation. Existing no-op New Record retained. No unused hooks, invented records, business state, persistence or endpoints.
+- Legacy `mess_food/meals` remains a query-preserving compatibility redirect. Existing mixed Mess/Food host has no independent prepared-meal tab/workflow; static Meals Planned KPI retained in the host pending final composition closure. All other mixed content, stored/sample Menu leaves, attendance, wastage, feedback and canonical kitchen inventory ownership unchanged.
+- Owner navigation remains the original mixed Mess/Food sidebar destination; canonical Meals view is not added to sidebar ahead of domain closure. No additional Meals Tracking implementation found in inspected Owner routing/service/dashboard/seed source scope; backend aggregate boundaries not verified.
+- S11B ledger: 10 physical paths (7 added, 3 modified). Source structure only; no runtime, build, backend, security or CI work. Meal Attendance migration follows in S11C.
