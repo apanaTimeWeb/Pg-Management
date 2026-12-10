@@ -50,6 +50,7 @@ import { OWNER_ACCOUNTING_TAX_ROUTES } from '@/app/frontend_owner/owner_accounti
 
 import { OWNER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_owner/owner_staff/staff_directory/config/owner_staff_directory.url_config';
 
+import { OWNER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_owner/owner_inventory/inventory_items/owner_inventory_items_url_config';
 import { OWNER_MAINTENANCE_ROUTES } from '@/app/frontend_owner/owner_maintenance/owner_maintenance_url_config';
 import { OWNER_MAINTENANCE_PREVENTIVE_ROUTES } from '@/app/frontend_owner/owner_maintenance/maintenance_preventive/owner_maintenance_preventive_url_config';
 import { OWNER_COMPLAINTS_TICKETS_ROUTES } from '@/app/frontend_owner/owner_complaints/complaints_tickets/owner_complaints_tickets_url_config';
@@ -118,10 +119,10 @@ const NAV_ITEMS = [
       { label: 'History', href: OWNER_COMPLAINTS_TICKETS_ROUTES.history },
   ]},
   { key: 'inventory', label: 'Inventory', icon: Package, subItems: [
-      { label: 'Items', href: '/frontend_owner/inventory/items' },
+      { label: 'Items', href: OWNER_INVENTORY_ITEMS_ROUTES.page },
       { label: 'Stock In', href: '/frontend_owner/inventory/stock_in' },
       { label: 'Stock Out', href: '/frontend_owner/inventory/stock_out' },
-      { label: 'Low Stock', href: '/frontend_owner/inventory/low_stock' },
+      { label: 'Low Stock', href: OWNER_INVENTORY_ITEMS_ROUTES.lowStock },
       { label: 'Damage / Loss', href: '/frontend_owner/inventory/damage_loss' },
   ]},
   { key: 'notices', label: 'Notices', href: '/frontend_owner/notices', icon: Megaphone },
@@ -180,7 +181,10 @@ function NavItemComponent({ item, pathname, isMobileMenuOpen, setIsMobileMenuOpe
             {item.subItems.map((sub: any) => {
               const isComplaintView = item.key === 'complaints_maintenance' && sub.href.startsWith(OWNER_COMPLAINTS_TICKETS_ROUTES.page + '?');
               const isMaintenanceView = item.key === 'complaints_maintenance' && sub.href === OWNER_MAINTENANCE_PREVENTIVE_ROUTES.sample;
-              const isSubActive = isMaintenanceView
+              const isInventoryItemsView = item.key === 'inventory' && sub.href === OWNER_INVENTORY_ITEMS_ROUTES.page;
+              const isSubActive = isInventoryItemsView
+                ? pathname === OWNER_INVENTORY_ITEMS_ROUTES.page
+                : isMaintenanceView
                 ? pathname === OWNER_MAINTENANCE_ROUTES.page || pathname.startsWith(OWNER_MAINTENANCE_ROUTES.page + '/')
                 : isComplaintView
                 ? pathname === OWNER_COMPLAINTS_TICKETS_ROUTES.page && complaintView !== undefined && sub.href === OWNER_COMPLAINTS_TICKETS_ROUTES[complaintView]
