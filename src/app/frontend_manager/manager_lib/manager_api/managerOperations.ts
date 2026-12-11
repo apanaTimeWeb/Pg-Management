@@ -10,6 +10,7 @@ import { listInventory, updateInventory, addInventoryItem } from '@/app/frontend
 import { listVisitors, updateVisitorStatus } from '@/app/frontend_manager/manager_visitors/visitors_register/visitors_register_api/ManagerVisitorsRegisterApi';
 import { listBroadcasts, createBroadcast } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/broadcasts_announcements_api/ManagerBroadcastsAnnouncementsApi';
 import { listDocuments } from '@/app/frontend_manager/manager_students/students_documents/students_documents_api/ManagerStudentsDocumentsApi';
+import { listStudentAttendanceToday, markStudentAttendance } from '@/app/frontend_manager/manager_students/students_attendance/students_attendance_api/ManagerStudentsAttendanceApi';
 export const managerOperationsApi = {
   // Visitors
   listVisitors,
@@ -27,22 +28,8 @@ export const managerOperationsApi = {
                                                       return { profile: p, user: { id: user?.id || '', name: (user?.name as string) || 'Unknown', phone: (user?.phone as string) || '', email: (user?.email as string) || '' }, roomNumber: (room?.number as string) || (room?.roomNumber as string) || '' };
                                     });
                 },
-                      listStudentAttendanceToday: (propertyId: string) => {
-                                            const today = new Date().toISOString().split('T')[0];
-                    return db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>('spg_student_attendance').filter(a => a.propertyId === propertyId && a.date === today && !a.isDeleted);
-                    },
-                markStudentAttendance: (studentId: string, propertyId: string, status: 'Present' | 'Absent' | 'On Leave', managerId: string) => {
-                                            const today = new Date().toISOString().split('T')[0];
-                                    const existing = db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>('spg_student_attendance').find(a => a.studentId === studentId && a.date === today && !a.isDeleted);
-                                        if (existing) {
-                        db.update<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>('spg_student_attendance', existing.id, { status, updatedBy: managerId as string | undefined as string | undefined, updatedAt: new Date().toISOString() });
-                                } else {
-                                                                  db.insert('spg_student_attendance', {
-                                                                        id: createId('att'), studentId, propertyId, date: today, status,
-                                                        createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: managerId as string | undefined as string | undefined, updatedBy: managerId as string | undefined as string | undefined, isDeleted: false
-                                                      });
-                                            }
-                      },
+  listStudentAttendanceToday,
+  markStudentAttendance,
                 // Gate Logs
   listGateLogs,
   addGateLog,

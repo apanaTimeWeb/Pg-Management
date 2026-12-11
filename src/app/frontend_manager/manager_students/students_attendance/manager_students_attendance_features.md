@@ -114,3 +114,8 @@ Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
 ## Batch 10 attendance ownership reconciliation
 
 The separate EMP-* mock attendance panel, local state hook and fixture factory are now owned by `manager_staff_attendance/staff_attendance_records`. The existing mixed Student/Staff Attendance remains the sole route and retains the original tab, search, property-reset and fetch sequence; no new route or permissions. Mixed host composition imports the extracted staff panel, hook and fixture; this dependency is explicitly retained pending independent route/composition closure. No change to directory stf-* identities or persistent OwnerAttendance. Exact reverse reconstruction of the original mixed hook and JSX host passed. Full isolation and runtime/build remain NOT_VERIFIED.
+
+
+## E.02c.3 — Stored attendance service ownership
+
+`students_attendance_api/ManagerStudentsAttendanceApi.ts` owns the original `listStudentAttendanceToday` and `markStudentAttendance` arrow functions, still referenced by the existing managerOperationsApi object in original property order. Attendance main/data and Directory read consumers, main/action write consumers, UTC day, literal storage key, first-match update without property predicate, original statuses, profile IDs, actor values and insert/update semantics remain unchanged. Existing main hook manager-1 and alternate userId behavior retained; no new authorization, alternate-hook activation or historical-date functionality. `listStudents` remains shared migration debt across Attendance, Directory, Fees, Expenses and Rooms. No new sibling import or duplicate implementation. Full compliance NOT_VERIFIED.
