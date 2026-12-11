@@ -19,7 +19,7 @@ export function ManagerFinanceFeesTable({
   handleMarkPaid 
 }: ManagerFinanceFeesTableProps) {
   return (
-    <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm">
+    <div className="bg-card border border rounded-lg overflow-hidden shadow-sm">
       <div className="p-4 border-b border flex gap-2 overflow-x-auto">
         <button 
           onClick={() => setFilter('all')}

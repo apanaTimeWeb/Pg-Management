@@ -26,7 +26,7 @@ export function ManagerStudentsAttendanceTable({ paginatedData, attendance, sear
             placeholder="Search student by name or room..." 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-input border border rounded-[var(--radius-md,8px)] text-sm focus:outline-none focus:border-primary text-primary motion-safe:transition-colors"
+            className="w-full pl-9 pr-4 py-2 bg-input border border rounded-md text-sm focus:outline-none focus:border-primary text-primary motion-safe:transition-colors"
           />
         </div>
       </div>

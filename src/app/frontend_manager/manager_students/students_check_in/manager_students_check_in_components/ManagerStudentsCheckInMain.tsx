@@ -39,7 +39,7 @@ export default function ManagerStudentsCheckInMain({ initialTab = 'checkin' }: {
   };
 
   return (
-    <div className="p-4 md:p-8 space-y-6 animate-in fade-in duration-500 w-full h-[calc(100vh-4rem)] flex flex-col">
+    <div className="p-4 md:p-8 space-y-6 animate-in fade-in duration-500 w-full min-h-[calc(100dvh-4rem)] lg:h-[calc(100dvh-4rem)] flex flex-col">
       
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0">
@@ -50,22 +50,22 @@ export default function ManagerStudentsCheckInMain({ initialTab = 'checkin' }: {
             </div>
             Check-In / Check-Out Operations
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Manage student onboarding (Check-in) and offboarding (Check-out) flows.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Manage student onboarding (Check-in) and offboarding (Check-out) flows.</p>
         </div>
       </div>
 
       <div className="bg-card border border-border/60 rounded-2xl shadow-sm flex flex-col flex-1 min-h-0 overflow-hidden">
         
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-1 p-2 border-b border-border/50 bg-page/30 shrink-0">
+        <div className="flex items-center gap-1 p-2 border-b border-border/50 bg-page shrink-0 overflow-x-auto">
           <button 
-            onClick={() => setActiveTab('checkin')}
+            onClick={() => setActiveTab('checkin')} aria-pressed={activeTab === 'checkin'}
             className={`px-4 py-2.5 rounded-lg text-sm font-bold transition-colors whitespace-nowrap flex items-center gap-2 ${activeTab === 'checkin' ? 'bg-card text-indigo-600 shadow-sm border border-border/50' : 'text-secondary hover:bg-page hover:text-primary'}`}
           >
             <LogIn className="w-4 h-4" /> Check-In Flow
           </button>
           <button 
-            onClick={() => setActiveTab('checkout')}
+            onClick={() => setActiveTab('checkout')} aria-pressed={activeTab === 'checkout'}
             className={`px-4 py-2.5 rounded-lg text-sm font-bold transition-colors whitespace-nowrap flex items-center gap-2 ${activeTab === 'checkout' ? 'bg-card text-indigo-600 shadow-sm border border-border/50' : 'text-secondary hover:bg-page hover:text-primary'}`}
           >
             <LogOut className="w-4 h-4" /> Check-Out Flow
@@ -91,7 +91,7 @@ export default function ManagerStudentsCheckInMain({ initialTab = 'checkin' }: {
             <div className="flex-1 overflow-y-auto p-2 space-y-1">
               {(activeTab === 'checkin' ? CHECKIN_LIST : CHECKOUT_LIST).map(item => (
                 <div 
-                  key={item.id}
+                  key={item.id} role="button" tabIndex={0} aria-pressed={(activeTab === 'checkin' ? selectedIn?.id : selectedOut?.id) === item.id} onKeyDown={event => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.click(); } }}
                   onClick={() => {
                     if(activeTab === 'checkin') { setSelectedIn(item); setStepIn(1); setInChecks({}); }
                     else { setSelectedOut(item); setStepOut(1); setOutChecks({}); }

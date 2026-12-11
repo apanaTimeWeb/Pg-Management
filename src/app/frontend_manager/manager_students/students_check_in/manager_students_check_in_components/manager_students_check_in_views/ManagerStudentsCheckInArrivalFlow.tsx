@@ -107,15 +107,15 @@ export function ManagerStudentsCheckInArrivalFlow({ selectedIn, stepIn, inChecks
                         <div className="space-y-4">
                           <div>
                             <label className="text-sm font-bold text-secondary">Room/Cupboard Key Number</label>
-                            <input type="text" placeholder="e.g. K-102-B" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
+                            <input aria-label="Room/Cupboard Key Number" type="text" placeholder="e.g. K-102-B" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
                           </div>
                           <div>
                             <label className="text-sm font-bold text-secondary">Sub-meter Reading (Optional)</label>
-                            <input type="number" placeholder="Current electricity meter reading" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
+                            <input aria-label="Sub-meter Reading (Optional)" type="number" placeholder="Current electricity meter reading" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
                           </div>
                           <div>
                             <label className="text-sm font-bold text-secondary">Check-in Remarks</label>
-                            <textarea rows={2} placeholder="Any notes..." className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                            <textarea aria-label="Check-in Remarks" rows={2} placeholder="Any notes..." className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500 resize-none"></textarea>
                           </div>
                         </div>
                         <label className="flex items-center gap-3 p-4 border border-border rounded-xl cursor-pointer hover:bg-gray-50 transition-colors">

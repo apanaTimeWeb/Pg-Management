@@ -62,7 +62,7 @@ export default function ManagerStudentsDocumentsMain() {
             </div>
             Document Verification
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Verify and manage operational documents for students.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Verify and manage operational documents for students.</p>
         </div>
       </div>
 

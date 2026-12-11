@@ -17,7 +17,7 @@ export function ManagerFinanceExpensesList({
 }: Props) {
   return (
     <>
-      <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm">
+      <div className="bg-card border border rounded-lg overflow-hidden shadow-sm">
         <div className="p-4 border-b border bg-input">
           <h2 className="font-bold text-primary flex items-center gap-2">
             <Receipt className="w-5 h-5 text-primary" /> Recent Expenses

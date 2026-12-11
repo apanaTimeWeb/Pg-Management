@@ -38,7 +38,7 @@ export default function ManagerFinanceFeesMain({ initialFilter = 'all' }: { init
             </div>
             Fees & Dues Collection
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Manage operational fee collection, record payments, and follow-ups.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Manage operational fee collection, record payments, and follow-ups.</p>
         </div>
       </div>
 

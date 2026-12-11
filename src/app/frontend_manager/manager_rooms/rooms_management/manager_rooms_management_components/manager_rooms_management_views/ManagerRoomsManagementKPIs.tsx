@@ -12,16 +12,16 @@ export function ManagerRoomsManagementKPIs({ rooms }: Props) {
   const filledBeds = totalBeds - vacantBeds;
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div className="bg-card border border rounded-[var(--radius-lg,12px)] p-5 shadow-sm flex items-center justify-between group hover:border-theme-primary transition-colors">
+      <div className="bg-card border border rounded-lg p-5 shadow-sm flex items-center justify-between group hover:border-primary transition-colors">
         <div>
           <p className="text-xs text-secondary font-bold uppercase tracking-wider mb-1">Total Rooms</p>
           <p className="text-2xl font-black text-primary">{totalRooms}</p>
         </div>
-        <div className="w-12 h-12 rounded-full bg-primary-subtle flex items-center justify-center text-theme-primary group-hover:scale-110 transition-transform">
+        <div className="w-12 h-12 rounded-full bg-primary-subtle flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
           <Hash className="w-6 h-6" />
         </div>
       </div>
-      <div className="bg-card border border rounded-[var(--radius-lg,12px)] p-5 shadow-sm flex items-center justify-between group hover:border-info transition-colors">
+      <div className="bg-card border border rounded-lg p-5 shadow-sm flex items-center justify-between group hover:border-info transition-colors">
         <div>
           <p className="text-xs text-secondary font-bold uppercase tracking-wider mb-1">Total Beds</p>
           <p className="text-2xl font-black text-primary">{totalBeds}</p>
@@ -30,7 +30,7 @@ export function ManagerRoomsManagementKPIs({ rooms }: Props) {
           <BedDouble className="w-6 h-6" />
         </div>
       </div>
-      <div className="bg-card border border rounded-[var(--radius-lg,12px)] p-5 shadow-sm flex items-center justify-between group hover:border-success transition-colors">
+      <div className="bg-card border border rounded-lg p-5 shadow-sm flex items-center justify-between group hover:border-success transition-colors">
         <div>
           <p className="text-xs text-secondary font-bold uppercase tracking-wider mb-1">Occupied Beds</p>
           <p className="text-2xl font-black text-primary">{filledBeds}</p>
@@ -39,7 +39,7 @@ export function ManagerRoomsManagementKPIs({ rooms }: Props) {
           <CheckCircle2 className="w-6 h-6" />
         </div>
       </div>
-      <div className="bg-card border border rounded-[var(--radius-lg,12px)] p-5 shadow-sm flex items-center justify-between group hover:border-danger transition-colors">
+      <div className="bg-card border border rounded-lg p-5 shadow-sm flex items-center justify-between group hover:border-danger transition-colors">
         <div>
           <p className="text-xs text-secondary font-bold uppercase tracking-wider mb-1">Vacant Beds</p>
           <p className="text-2xl font-black text-primary">{vacantBeds}</p>

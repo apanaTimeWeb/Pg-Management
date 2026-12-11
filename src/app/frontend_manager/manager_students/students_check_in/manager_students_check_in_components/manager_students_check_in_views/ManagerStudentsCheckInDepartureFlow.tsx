@@ -57,11 +57,11 @@ export function ManagerStudentsCheckInDepartureFlow({ selectedOut, stepOut, outC
                         <div className="space-y-4">
                           <div>
                             <label className="text-sm font-bold text-secondary">Final Sub-meter Reading (Optional)</label>
-                            <input type="number" placeholder="Reading at the time of exit" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-orange-500" />
+                            <input aria-label="Final Sub-meter Reading (Optional)" type="number" placeholder="Reading at the time of exit" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-orange-500" />
                           </div>
                           <div>
                             <label className="text-sm font-bold text-secondary">Room Condition Note</label>
-                            <textarea rows={2} placeholder="e.g. Needs deep cleaning, Wall painted dirty..." className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-orange-500 resize-none"></textarea>
+                            <textarea aria-label="Room Condition Note" rows={2} placeholder="e.g. Needs deep cleaning, Wall painted dirty..." className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-orange-500 resize-none"></textarea>
                           </div>
                         </div>
                         <label className="flex items-center gap-3 p-4 border border-border rounded-xl cursor-pointer hover:bg-gray-50 transition-colors">
@@ -85,7 +85,7 @@ export function ManagerStudentsCheckInDepartureFlow({ selectedOut, stepOut, outC
                         
                         <div className="mt-4">
                           <label className="text-sm font-bold text-red-600">Report Damage / Lost Items (₹)</label>
-                          <input type="text" placeholder="e.g. Pillow lost (₹200)" className="w-full px-4 py-2 mt-1 border border-red-200 bg-red-50 rounded-lg focus:outline-none focus:border-red-500" />
+                          <input aria-label="Report Damage / Lost Items (₹)" type="text" placeholder="e.g. Pillow lost (₹200)" className="w-full px-4 py-2 mt-1 border border-red-200 bg-red-50 rounded-lg focus:outline-none focus:border-red-500" />
                         </div>
 
                         <label className="flex items-center gap-3 p-4 border border-border rounded-xl cursor-pointer hover:bg-gray-50 transition-colors mt-4">

@@ -60,7 +60,7 @@ export default function ManagerStudentsAttendanceMain({ initialTab = 'students' 
             </div>
             Attendance System
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Record daily presence, absences, and leaves.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Record daily presence, absences, and leaves.</p>
         </div>
       </div>
 

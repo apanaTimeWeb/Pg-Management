@@ -24,7 +24,7 @@ return <>
 
               <div>
                 <label className="text-sm font-bold text-secondary">Select Student</label>
-                <select required className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-red-500">
+                <select aria-label="Select Student" required className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-red-500">
                   <option value="">-- Choose Student --</option>
                   <option value="1">Rahul Sharma (102)</option>
                   <option value="2">Amit Kumar (205)</option>
@@ -33,23 +33,23 @@ return <>
 
               <div>
                 <label className="text-sm font-bold text-secondary">Reason / Destination</label>
-                <input required type="text" placeholder="Where are they going and why?" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-red-500" />
+                <input aria-label="Reason / Destination" required type="text" placeholder="Where are they going and why?" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-red-500" />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-bold text-secondary">Emergency Contact</label>
-                  <input required type="text" placeholder="Mobile / Relation" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-red-500" />
+                  <input aria-label="Emergency Contact" required type="text" placeholder="Mobile / Relation" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-red-500" />
                 </div>
                 <div>
                   <label className="text-sm font-bold text-secondary">Expected Return</label>
-                  <input required type="datetime-local" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-red-500" />
+                  <input aria-label="Expected Return" required type="datetime-local" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-red-500" />
                 </div>
               </div>
 
               <div>
                 <label className="text-sm font-bold text-secondary text-red-600">Audit Note (Mandatory)</label>
-                <textarea required rows={2} placeholder="Explain why manager approval was given instantly..." className="w-full px-4 py-2 mt-1 border border-red-200 bg-red-50 rounded-lg focus:outline-none focus:border-red-500 resize-none"></textarea>
+                <textarea aria-label="Audit Note (Mandatory)" required rows={2} placeholder="Explain why manager approval was given instantly..." className="w-full px-4 py-2 mt-1 border border-red-200 bg-red-50 rounded-lg focus:outline-none focus:border-red-500 resize-none"></textarea>
               </div>
 
               <div className="p-4 border-t border-border/50 bg-gray-50 flex items-center justify-end gap-3 mt-4 -mx-6 -mb-6">

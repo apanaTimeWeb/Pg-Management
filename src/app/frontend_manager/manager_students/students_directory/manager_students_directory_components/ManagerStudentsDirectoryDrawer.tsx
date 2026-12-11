@@ -86,7 +86,7 @@ export function ManagerStudentsDirectoryDrawer({ student, isOpen, onClose }: Pro
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-1.5 px-4 py-3 text-xs font-bold whitespace-nowrap transition-colors border-b-2 ${
                 activeTab === tab.id 
-                  ? 'border-theme-primary text-theme-primary bg-theme-primary/5' 
+                  ? 'border-primary text-primary bg-theme-primary/5' 
                   : 'border-transparent text-secondary hover:text-primary hover:bg-input/50'
               }`}
             >
@@ -152,7 +152,7 @@ export function ManagerStudentsDirectoryDrawer({ student, isOpen, onClose }: Pro
           <button className="px-4 py-2 text-xs font-bold text-secondary hover:text-primary transition-colors">
             Disable Account
           </button>
-          <button className="px-4 py-2 text-xs font-bold bg-theme-primary text-white rounded-[var(--radius-md)] hover:bg-theme-primary-hover shadow-sm transition-colors">
+          <button className="px-4 py-2 text-xs font-bold bg-primary text-white rounded-md hover:bg-primary-hover shadow-sm transition-colors">
             Edit Student
           </button>
         </div>

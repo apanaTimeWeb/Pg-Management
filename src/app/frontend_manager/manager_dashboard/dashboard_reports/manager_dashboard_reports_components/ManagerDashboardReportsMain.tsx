@@ -22,7 +22,7 @@ export default function ManagerReportsMain() {
             </div>
             Operational Reports
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Generate and export day-to-day operational reports.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Generate and export day-to-day operational reports.</p>
         </div>
         
         <div className="flex items-center gap-2">

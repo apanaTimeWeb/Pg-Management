@@ -26,17 +26,17 @@ export function ManagerStudentsDirectoryEditProfileModal({ editModalOpen, setEdi
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-bold text-secondary">Full Name</label>
-                  <input required type="text" defaultValue={selectedStudent.name} className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
+                  <input aria-label="Full Name" required type="text" defaultValue={selectedStudent.name} className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
                 </div>
                 <div>
                   <label className="text-sm font-bold text-secondary">Mobile No.</label>
-                  <input required type="text" defaultValue={selectedStudent.mobile} className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
+                  <input aria-label="Mobile No." required type="text" defaultValue={selectedStudent.mobile} className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
                 </div>
               </div>
 
               <div>
                 <label className="text-sm font-bold text-secondary">Emergency Contact</label>
-                <input type="text" defaultValue="+91 9998887776 (Father)" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
+                <input aria-label="Emergency Contact" type="text" defaultValue="+91 9998887776 (Father)" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
               </div>
 
               <div className="grid grid-cols-2 gap-4 opacity-70">

@@ -24,23 +24,23 @@ export function ManagerAdmissionsApplicationsNewEnquiryModal({ enquiryModalOpen,
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-bold text-secondary">Full Name</label>
-                  <input required type="text" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
+                  <input aria-label="Full Name" required type="text" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
                 </div>
                 <div>
                   <label className="text-sm font-bold text-secondary">Mobile No.</label>
-                  <input required type="text" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
+                  <input aria-label="Mobile No." required type="text" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
                 </div>
               </div>
 
               <div>
                 <label className="text-sm font-bold text-secondary">Email (Optional)</label>
-                <input type="email" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
+                <input aria-label="Email (Optional)" type="email" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-bold text-secondary">Preferred Room Type</label>
-                  <select required className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500">
+                  <select aria-label="Preferred Room Type" required className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500">
                     <option>1 Sharing</option>
                     <option>2 Sharing</option>
                     <option>3 Sharing</option>
@@ -48,13 +48,13 @@ export function ManagerAdmissionsApplicationsNewEnquiryModal({ enquiryModalOpen,
                 </div>
                 <div>
                   <label className="text-sm font-bold text-secondary">Expected Join Date</label>
-                  <input required type="date" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
+                  <input aria-label="Expected Join Date" required type="date" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
                 </div>
               </div>
 
               <div>
                 <label className="text-sm font-bold text-secondary">Remarks / Source</label>
-                <input type="text" placeholder="e.g. Walk-in, Google Ads, Reference" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
+                <input aria-label="Remarks / Source" type="text" placeholder="e.g. Walk-in, Google Ads, Reference" className="w-full px-4 py-2 mt-1 border rounded-lg focus:outline-none focus:border-indigo-500" />
               </div>
 
               <div className="p-4 border-t border-border/50 bg-page/50 flex items-center justify-end gap-3 mt-4 -mx-6 -mb-6">

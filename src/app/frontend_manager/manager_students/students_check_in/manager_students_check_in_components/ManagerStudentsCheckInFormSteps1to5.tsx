@@ -22,26 +22,26 @@ export function ManagerStudentsCheckInFormSteps1to5({ step, formData, setFormDat
           <h2 className="text-xl font-bold text-primary flex items-center gap-2"><User className="text-primary" /> Personal Details</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1">Full Name</label>              <input type="text" value={formData.personal.name} onChange={e => {setFormData({...formData, personal: {...formData.personal, name: e.target.value}}); setErrors({...errors, name: ''});}} className={`w-full bg-input border ${errors.name ? 'border-danger' : 'border'} rounded px-3 py-2 text-primary focus:border-primary outline-none`} />
+              <label className="block text-sm font-medium text-secondary mb-1">Full Name</label>              <input aria-label="Full Name" type="text" value={formData.personal.name} onChange={e => {setFormData({...formData, personal: {...formData.personal, name: e.target.value}}); setErrors({...errors, name: ''});}} className={`w-full bg-input border ${errors.name ? 'border-danger' : 'border'} rounded px-3 py-2 text-primary focus:border-primary outline-none`} />
               <InputError message={errors.name} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1">Phone</label>              <input type="tel" value={formData.personal.phone} onChange={e => {setFormData({...formData, personal: {...formData.personal, phone: e.target.value}}); setErrors({...errors, phone: ''});}} className={`w-full bg-input border ${errors.phone ? 'border-danger' : 'border'} rounded px-3 py-2 text-primary focus:border-primary outline-none`} />
+              <label className="block text-sm font-medium text-secondary mb-1">Phone</label>              <input aria-label="Phone" type="tel" value={formData.personal.phone} onChange={e => {setFormData({...formData, personal: {...formData.personal, phone: e.target.value}}); setErrors({...errors, phone: ''});}} className={`w-full bg-input border ${errors.phone ? 'border-danger' : 'border'} rounded px-3 py-2 text-primary focus:border-primary outline-none`} />
               <InputError message={errors.phone} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1">Email</label>              <input type="email" value={formData.personal.email} onChange={e => setFormData({...formData, personal: {...formData.personal, email: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
+              <label className="block text-sm font-medium text-secondary mb-1">Email</label>              <input aria-label="Email" type="email" value={formData.personal.email} onChange={e => setFormData({...formData, personal: {...formData.personal, email: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1">Date of Birth</label>              <input type="date" value={formData.personal.dob} onChange={e => setFormData({...formData, personal: {...formData.personal, dob: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
+              <label className="block text-sm font-medium text-secondary mb-1">Date of Birth</label>              <input aria-label="Date of Birth" type="date" value={formData.personal.dob} onChange={e => setFormData({...formData, personal: {...formData.personal, dob: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1">Gender</label>              <select value={formData.personal.gender} onChange={e => setFormData({...formData, personal: {...formData.personal, gender: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none">
+              <label className="block text-sm font-medium text-secondary mb-1">Gender</label>              <select aria-label="Gender" value={formData.personal.gender} onChange={e => setFormData({...formData, personal: {...formData.personal, gender: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none">
                 <option>Male</option><option>Female</option><option>Other</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1">College / Workplace</label>              <input type="text" value={formData.personal.college} onChange={e => setFormData({...formData, personal: {...formData.personal, college: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
+              <label className="block text-sm font-medium text-secondary mb-1">College / Workplace</label>              <input aria-label="College / Workplace" type="text" value={formData.personal.college} onChange={e => setFormData({...formData, personal: {...formData.personal, college: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
             </div>
           </div>
         </div>
@@ -51,10 +51,10 @@ export function ManagerStudentsCheckInFormSteps1to5({ step, formData, setFormDat
           <h2 className="text-xl font-bold text-primary flex items-center gap-2"><FileText className="text-primary" /> Documents</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1">Aadhar Number</label>              <input type="text" placeholder="12-digit Aadhar" value={formData.documents.aadharNumber} onChange={e => setFormData({...formData, documents: {...formData.documents, aadharNumber: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
+              <label className="block text-sm font-medium text-secondary mb-1">Aadhar Number</label>              <input aria-label="Aadhar Number" type="text" placeholder="12-digit Aadhar" value={formData.documents.aadharNumber} onChange={e => setFormData({...formData, documents: {...formData.documents, aadharNumber: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1">PAN Number</label>              <input type="text" placeholder="10-digit PAN (Optional)" value={formData.documents.panNumber} onChange={e => setFormData({...formData, documents: {...formData.documents, panNumber: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none uppercase" />
+              <label className="block text-sm font-medium text-secondary mb-1">PAN Number</label>              <input aria-label="PAN Number" type="text" placeholder="10-digit PAN (Optional)" value={formData.documents.panNumber} onChange={e => setFormData({...formData, documents: {...formData.documents, panNumber: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none uppercase" />
             </div>
           </div>
           <div className="border-2 border-dashed border rounded-xl p-8 text-center bg-primary-subtle mt-4">
@@ -70,15 +70,15 @@ export function ManagerStudentsCheckInFormSteps1to5({ step, formData, setFormDat
           <p className="text-sm text-secondary mb-4">A parent user will be automatically created and linked.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1">Parent Name</label>              <input type="text" value={formData.parent.name} onChange={e => {setFormData({...formData, parent: {...formData.parent, name: e.target.value}}); setErrors({...errors, parentName: ''});}} className={`w-full bg-input border ${errors.parentName ? 'border-danger' : 'border'} rounded px-3 py-2 text-primary focus:border-primary outline-none`} />
+              <label className="block text-sm font-medium text-secondary mb-1">Parent Name</label>              <input aria-label="Parent Name" type="text" value={formData.parent.name} onChange={e => {setFormData({...formData, parent: {...formData.parent, name: e.target.value}}); setErrors({...errors, parentName: ''});}} className={`w-full bg-input border ${errors.parentName ? 'border-danger' : 'border'} rounded px-3 py-2 text-primary focus:border-primary outline-none`} />
               <InputError message={errors.parentName} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1">Parent Phone</label>              <input type="tel" value={formData.parent.phone} onChange={e => {setFormData({...formData, parent: {...formData.parent, phone: e.target.value}}); setErrors({...errors, parentPhone: ''});}} className={`w-full bg-input border ${errors.parentPhone ? 'border-danger' : 'border'} rounded px-3 py-2 text-primary focus:border-primary outline-none`} />
+              <label className="block text-sm font-medium text-secondary mb-1">Parent Phone</label>              <input aria-label="Parent Phone" type="tel" value={formData.parent.phone} onChange={e => {setFormData({...formData, parent: {...formData.parent, phone: e.target.value}}); setErrors({...errors, parentPhone: ''});}} className={`w-full bg-input border ${errors.parentPhone ? 'border-danger' : 'border'} rounded px-3 py-2 text-primary focus:border-primary outline-none`} />
               <InputError message={errors.parentPhone} />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-secondary mb-1">Parent Email (Optional)</label>              <input type="email" value={formData.parent.email} onChange={e => setFormData({...formData, parent: {...formData.parent, email: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
+              <label className="block text-sm font-medium text-secondary mb-1">Parent Email (Optional)</label>              <input aria-label="Parent Email (Optional)" type="email" value={formData.parent.email} onChange={e => setFormData({...formData, parent: {...formData.parent, email: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
             </div>
           </div>
         </div>
@@ -124,12 +124,12 @@ export function ManagerStudentsCheckInFormSteps1to5({ step, formData, setFormDat
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
              <div>
-                <label className="block text-sm font-medium text-secondary mb-1">Sleep Schedule</label>                <select value={formData.compatibility.sleepSchedule} onChange={e => setFormData({...formData, compatibility: {...formData.compatibility, sleepSchedule: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none">
+                <label className="block text-sm font-medium text-secondary mb-1">Sleep Schedule</label>                <select aria-label="Sleep Schedule" value={formData.compatibility.sleepSchedule} onChange={e => setFormData({...formData, compatibility: {...formData.compatibility, sleepSchedule: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none">
                   <option value="early">Early Bird</option><option value="normal">Normal</option><option value="late">Night Owl</option>
                 </select>
              </div>
              <div>
-                <label className="block text-sm font-medium text-secondary mb-1">Study Habits</label>                <select value={formData.compatibility.studyHabits} onChange={e => setFormData({...formData, compatibility: {...formData.compatibility, studyHabits: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none">
+                <label className="block text-sm font-medium text-secondary mb-1">Study Habits</label>                <select aria-label="Study Habits" value={formData.compatibility.studyHabits} onChange={e => setFormData({...formData, compatibility: {...formData.compatibility, studyHabits: e.target.value}})} className="w-full bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none">
                   <option value="quiet">Needs Absolute Quiet</option><option value="moderate">Moderate Noise OK</option><option value="loud">Loud / Group Study</option>
                 </select>
              </div>

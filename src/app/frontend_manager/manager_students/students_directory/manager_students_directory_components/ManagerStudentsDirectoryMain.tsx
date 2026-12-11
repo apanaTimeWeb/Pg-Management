@@ -72,7 +72,7 @@ export default function ManagerStudentsDirectoryMain({ initialStatus = 'All' }: 
             </div>
             Student Management
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Master list of all students, operational status, and quick actions.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Master list of all students, operational status, and quick actions.</p>
         </div>
       </div>
 

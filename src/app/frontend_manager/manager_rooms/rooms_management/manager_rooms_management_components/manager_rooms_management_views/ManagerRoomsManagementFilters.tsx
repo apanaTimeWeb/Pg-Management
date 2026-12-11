@@ -17,7 +17,7 @@ export function ManagerRoomsManagementFilters({
   filterStatus, setFilterStatus 
 }: Props) {
   return (
-    <div className="flex flex-col sm:flex-row gap-4 bg-card p-4 border border rounded-[var(--radius-md,8px)] relative">
+    <div className="flex flex-col sm:flex-row gap-4 bg-card p-4 border border rounded-md relative">
       <div className="flex-1 relative">
         <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
         <input 
@@ -25,12 +25,12 @@ export function ManagerRoomsManagementFilters({
           placeholder="Search room number or floor..." 
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-9 pr-4 py-2 bg-input border border rounded-[var(--radius-md,8px)] text-sm focus:outline-none focus:border-primary text-primary motion-safe:transition-colors"
+          className="w-full pl-9 pr-4 py-2 bg-input border border rounded-md text-sm focus:outline-none focus:border-primary text-primary motion-safe:transition-colors"
         />
       </div>
       <button 
         onClick={() => setShowFilters(!showFilters)}
-        className={`flex items-center gap-2 px-4 py-2 border rounded-[var(--radius-md,8px)] text-sm font-medium motion-safe:transition-colors ${
+        className={`flex items-center gap-2 px-4 py-2 border rounded-md text-sm font-medium motion-safe:transition-colors ${
           showFilters || filterSharing !== 'all' || filterStatus !== 'all'
             ? 'border-primary bg-[rgba(99,102,241,0.05)] text-primary' 
             : 'border text-primary hover:bg-input'
@@ -41,7 +41,7 @@ export function ManagerRoomsManagementFilters({
       </button>
       {/* Filter Popover */}
       {showFilters && (
-        <div className="absolute top-full right-0 mt-2 w-72 bg-card border border rounded-[var(--radius-lg,12px)] shadow-xl z-10 p-4 flex flex-col gap-4">
+        <div className="absolute top-full right-0 mt-2 w-72 bg-card border border rounded-lg shadow-xl z-10 p-4 flex flex-col gap-4">
           <div className="flex items-center justify-between border-b border pb-2">
             <h3 className="font-semibold text-primary text-sm">Filter Rooms</h3>
             <button 
@@ -56,7 +56,7 @@ export function ManagerRoomsManagementFilters({
           </div>
           <div className="space-y-1">
             <label className="text-xs font-medium text-secondary">Sharing Type</label>
-            <select 
+            <select aria-label="Sharing Type" 
               value={filterSharing}
               onChange={(e) => setFilterSharing(e.target.value)}
               className="w-full px-3 py-2 border border rounded-md text-sm text-primary bg-input focus:outline-none focus:border-primary"
@@ -69,7 +69,7 @@ export function ManagerRoomsManagementFilters({
           </div>
           <div className="space-y-1">
             <label className="text-xs font-medium text-secondary">Vacancy Status</label>
-            <select 
+            <select aria-label="Vacancy Status" 
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
               className="w-full px-3 py-2 border border rounded-md text-sm text-primary bg-input focus:outline-none focus:border-primary"

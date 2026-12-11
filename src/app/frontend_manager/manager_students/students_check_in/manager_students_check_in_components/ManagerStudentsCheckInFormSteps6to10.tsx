@@ -19,10 +19,10 @@ export function ManagerStudentsCheckInFormSteps6to10({ step, formData, setFormDa
         <div className="space-y-4 animate-in fade-in slide-in-from-right-4">
           <h2 className="text-xl font-bold text-primary flex items-center gap-2"><Wallet className="text-primary" /> Deposit & Rent</h2>
           <div>
-            <label className="block text-sm font-medium text-secondary mb-1">Agreed Monthly Rent (₹)</label>            <input type="number" value={formData.deposit.rentAmount} onChange={e => setFormData({...formData, deposit: {...formData.deposit, rentAmount: e.target.value}})} className="w-full max-w-sm bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
+            <label className="block text-sm font-medium text-secondary mb-1">Agreed Monthly Rent (₹)</label>            <input aria-label="Agreed Monthly Rent (₹)" type="number" value={formData.deposit.rentAmount} onChange={e => setFormData({...formData, deposit: {...formData.deposit, rentAmount: e.target.value}})} className="w-full max-w-sm bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none" />
           </div>
           <div className="mt-4">
-            <label className="block text-sm font-medium text-secondary mb-1">Stay Duration (Months)</label>            <select value={formData.deposit.stayDuration} onChange={e => setFormData({...formData, deposit: {...formData.deposit, stayDuration: e.target.value}})} className="w-full max-w-sm bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none">
+            <label className="block text-sm font-medium text-secondary mb-1">Stay Duration (Months)</label>            <select aria-label="Stay Duration (Months)" value={formData.deposit.stayDuration} onChange={e => setFormData({...formData, deposit: {...formData.deposit, stayDuration: e.target.value}})} className="w-full max-w-sm bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none">
               {[1, 2, 3, 4, 5, 6, 9, 12].map(months => (
                 <option key={months} value={months.toString()}>{months} {months === 1 ? 'Month' : 'Months'}</option>
               ))}
@@ -41,7 +41,7 @@ export function ManagerStudentsCheckInFormSteps6to10({ step, formData, setFormDa
             </div>
           </div>          {formData.deposit.type === 'zero_deposit' && (
             <div className="mt-4 animate-in fade-in">
-              <label className="block text-sm font-medium text-secondary mb-1">Loan Partner</label>              <select value={formData.deposit.loanPartner} onChange={e => setFormData({...formData, deposit: {...formData.deposit, loanPartner: e.target.value}})} className="w-full max-w-sm bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none">
+              <label className="block text-sm font-medium text-secondary mb-1">Loan Partner</label>              <select aria-label="Loan Partner" value={formData.deposit.loanPartner} onChange={e => setFormData({...formData, deposit: {...formData.deposit, loanPartner: e.target.value}})} className="w-full max-w-sm bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none">
                 <option value="">Select Partner</option>
                 <option value="Liquiloans">Liquiloans</option>
                 <option value="Eduvanz">Eduvanz</option>
@@ -94,7 +94,7 @@ export function ManagerStudentsCheckInFormSteps6to10({ step, formData, setFormDa
           <h2 className="text-xl font-bold text-primary flex items-center gap-2"><Key className="text-primary" /> Credentials Setup</h2>
           <p className="text-sm text-secondary">Set a temporary password for the Student. They will be forced to change it on their first login.</p>
           <div>
-            <label className="block text-sm font-medium text-secondary mb-1">Temporary Password</label>            <input type="text" value={formData.credentials.password} onChange={e => setFormData({...formData, credentials: { password: e.target.value }})} className="w-full max-w-sm bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none font-mono" />
+            <label className="block text-sm font-medium text-secondary mb-1">Temporary Password</label>            <input aria-label="Temporary Password" type="text" value={formData.credentials.password} onChange={e => setFormData({...formData, credentials: { password: e.target.value }})} className="w-full max-w-sm bg-input border border rounded px-3 py-2 text-primary focus:border-primary outline-none font-mono" />
           </div>
           <div className="bg-warning-bg border border-warning text-warning p-3 rounded-lg text-sm flex items-start gap-2">
             <Lock className="w-4 h-4 mt-0.5 shrink-0" />            <p>System will enforce password reset when {formData.personal.email || 'student'} logs in.</p>

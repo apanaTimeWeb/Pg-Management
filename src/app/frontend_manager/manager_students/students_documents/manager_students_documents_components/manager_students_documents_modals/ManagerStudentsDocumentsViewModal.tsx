@@ -7,7 +7,7 @@ return <>
 
       {viewModalOpen && selectedDocToView && selectedStudent && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 p-4">
-          <div className="bg-card w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+          <div role="dialog" aria-label="Document preview" className="bg-card w-full max-w-4xl max-h-[calc(100dvh-2rem)] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
             {/* Modal Header */}
             <div className="p-4 border-b border-border/50 bg-page/80 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -23,7 +23,7 @@ return <>
                 </div>
               </div>
               <button 
-                onClick={() => setViewModalOpen(false)}
+                aria-label="Close document preview" onClick={() => setViewModalOpen(false)}
                 className="p-2 text-secondary hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -31,9 +31,9 @@ return <>
             </div>
             
             {/* Modal Body - Document Viewer Placeholder */}
-            <div className="flex-1 bg-page/50 p-6 flex flex-col items-center justify-center min-h-[400px] overflow-y-auto relative">
+            <div className="flex-1 bg-page p-3 sm:p-6 flex flex-col items-center justify-start min-h-0 overflow-y-auto relative">
               
-              <div className="w-full max-w-2xl bg-card aspect-[1/1.4] rounded-lg shadow-sm border border-border flex items-center justify-center relative overflow-hidden">
+              <div className="w-full max-w-2xl bg-card aspect-[1/1.4] shrink-0 rounded-lg shadow-sm border border-border flex items-center justify-center relative overflow-hidden">
                 {/* Watermark / Placeholder styling */}
                 <div className="absolute inset-0 opacity-5 flex items-center justify-center pointer-events-none">
                   <div className="rotate-[-45deg] text-6xl font-black whitespace-nowrap">SMART PG SECURE</div>
@@ -55,7 +55,7 @@ return <>
             </div>
 
             {/* Modal Footer - Actions */}
-            <div className="p-4 border-t border-border/50 bg-card flex items-center justify-between shrink-0">
+            <div className="p-4 border-t border-border/50 bg-card flex flex-wrap gap-3 items-center justify-between shrink-0">
               <button 
                 onClick={() => {
                   handleRequestCorrection(selectedDocToView.name);
@@ -66,7 +66,7 @@ return <>
                 Request Correction
               </button>
               
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <button 
                   onClick={() => setViewModalOpen(false)}
                   className="px-5 py-2.5 bg-page text-secondary border border-border/60 hover:text-primary hover:bg-page/80 font-bold rounded-xl text-sm transition-colors"

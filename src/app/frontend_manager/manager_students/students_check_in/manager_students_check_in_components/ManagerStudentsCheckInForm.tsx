@@ -26,7 +26,7 @@ export function ManagerStudentsCheckInForm({
 }: Props) {
   return (
     <>
-      <div className="bg-card border border rounded-[var(--radius-xl,16px)] p-6 shadow-sm min-h-[400px]">
+      <div className="bg-card border border rounded-xl p-6 shadow-sm min-h-[400px]">
         <ManagerStudentsCheckInFormSteps1to5 
           step={step} 
           formData={formData} 

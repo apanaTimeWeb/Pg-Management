@@ -61,7 +61,7 @@ export default function ManagerDashboardMain() {
             </div>
             Good Morning, Manager
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Here's your operational overview for today.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Here's your operational overview for today.</p>
         </div>
         <p className="text-sm font-bold text-secondary bg-card px-4 py-2 rounded-xl border border-border shadow-sm">
           {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}

@@ -23,7 +23,7 @@ export default function ManagerFinanceExpensesLegacyPlaceholder() {
             </div>
             Petty Cash & Expenses
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Manage petty cash & expenses and daily PG operations.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Manage petty cash & expenses and daily PG operations.</p>
         </div>
         
         <div className="flex items-center gap-3">

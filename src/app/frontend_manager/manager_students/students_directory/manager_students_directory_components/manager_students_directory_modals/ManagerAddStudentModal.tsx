@@ -105,19 +105,19 @@ export function ManagerAddStudentModal({ propertyId, onClose, onSuccess }: AddSt
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-secondary mb-1">Full Name *</label>
-                <input type="text" name="name" required value={String(formData.name || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="John Doe" />
+                <input aria-label="Full Name *" type="text" name="name" required value={String(formData.name || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="John Doe" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-secondary mb-1">Email *</label>
-                <input type="email" name="email" required value={String(formData.email || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="john@example.com" />
+                <input aria-label="Email *" type="email" name="email" required value={String(formData.email || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="john@example.com" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-secondary mb-1">Phone Number *</label>
-                <input type="tel" name="phone" required value={String(formData.phone || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="+91 9876543210" />
+                <input aria-label="Phone Number *" type="tel" name="phone" required value={String(formData.phone || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="+91 9876543210" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-secondary mb-1">Temporary Password</label>
-                <input type="text" name="password" value={String(formData.password || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="Default: Student@123" />
+                <input aria-label="Temporary Password" type="text" name="password" value={String(formData.password || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="Default: Student@123" />
               </div>
             </div>
           </section>
@@ -129,7 +129,7 @@ export function ManagerAddStudentModal({ propertyId, onClose, onSuccess }: AddSt
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-secondary mb-1">Select Room & Bed *</label>
-                <select name="bedId" required value={String(formData.bedId || '')} onChange={handleBedChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary">
+                <select aria-label="Select Room & Bed *" name="bedId" required value={String(formData.bedId || '')} onChange={handleBedChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary">
                   <option value="">-- Select Available Bed --</option>
                   {availableBeds.map(bed => {
                     const room = rooms.find(r => String(r.id) === String(bed.roomId));
@@ -151,7 +151,7 @@ export function ManagerAddStudentModal({ propertyId, onClose, onSuccess }: AddSt
               </div>
               <div className="col-span-1 md:col-span-2">
                 <label className="block text-sm font-medium text-secondary mb-1">Stay Duration (Months) *</label>
-                <select name="stayDuration" required value={String(formData.stayDuration || '3')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary">
+                <select aria-label="Stay Duration (Months) *" name="stayDuration" required value={String(formData.stayDuration || '3')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary">
                   {[1, 2, 3, 4, 5, 6, 9, 12].map(months => (
                     <option key={months} value={months}>{months} {months === 1 ? 'Month' : 'Months'}</option>
                   ))}
@@ -165,7 +165,7 @@ export function ManagerAddStudentModal({ propertyId, onClose, onSuccess }: AddSt
                     name="hasMessFacility" 
                     checked={Boolean(formData.hasMessFacility)} 
                     onChange={handleChange} 
-                    className="w-5 h-5 accent-[var(--primary)]"
+                    className="w-5 h-5 accent-primary"
                   />
                   <div>
                     <div className="font-bold text-primary">Enable Mess Facility</div>
@@ -183,15 +183,15 @@ export function ManagerAddStudentModal({ propertyId, onClose, onSuccess }: AddSt
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-secondary mb-1">Parent Name</label>
-                <input type="text" name="parentName" value={String(formData.parentName || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="Parent's Name" />
+                <input aria-label="Parent Name" type="text" name="parentName" value={String(formData.parentName || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="Parent's Name" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-secondary mb-1">Parent Email</label>
-                <input type="email" name="parentEmail" value={String(formData.parentEmail || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="For Parent App Access" />
+                <input aria-label="Parent Email" type="email" name="parentEmail" value={String(formData.parentEmail || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="For Parent App Access" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-secondary mb-1">Parent Phone</label>
-                <input type="tel" name="parentPhone" value={String(formData.parentPhone || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="+91 9876543210" />
+                <input aria-label="Parent Phone" type="tel" name="parentPhone" value={String(formData.parentPhone || '')} onChange={handleChange} className="w-full bg-input border border rounded-lg px-3 py-2 text-primary focus:outline-none focus:border-primary" placeholder="+91 9876543210" />
               </div>
             </div>
           </section>

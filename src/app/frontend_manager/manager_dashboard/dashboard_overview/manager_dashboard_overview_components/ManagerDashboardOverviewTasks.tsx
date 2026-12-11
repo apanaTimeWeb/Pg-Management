@@ -10,14 +10,14 @@ export function ManagerDashboardTasks() {
 
   return (
     <div className="h-full flex flex-col p-6 bg-card border border-border/50 rounded-3xl shadow-sm relative overflow-hidden">
-      <div className="absolute top-0 right-0 p-4 opacity-5"><CheckCircle2 className="w-32 h-32 text-theme-primary" /></div>
+      <div className="absolute top-0 right-0 p-4 opacity-5"><CheckCircle2 className="w-32 h-32 text-primary" /></div>
       
       <div className="flex items-center justify-between border-b border-border/50 pb-4 mb-4 relative z-10">
         <h3 className="font-black text-primary text-lg flex items-center gap-2">
-          <div className="p-1.5 bg-primary-subtle rounded-lg text-theme-primary"><CheckCircle2 className="w-5 h-5" /></div>
+          <div className="p-1.5 bg-primary-subtle rounded-lg text-primary"><CheckCircle2 className="w-5 h-5" /></div>
           Today's Tasks
         </h3>
-        <span className="bg-primary-subtle text-theme-primary text-xs font-black px-3 py-1.5 rounded-lg shadow-sm border border-theme-primary/20">
+        <span className="bg-primary-subtle text-primary text-xs font-black px-3 py-1.5 rounded-lg shadow-sm border border-theme-primary/20">
           {tasks.filter(t => t.status === 'pending').length} Pending
         </span>
       </div>
@@ -43,7 +43,7 @@ export function ManagerDashboardTasks() {
             </div>
             
             <div>
-              <p className={`text-sm font-bold ${task.status === 'completed' ? 'line-through text-secondary' : 'text-primary group-hover:text-theme-primary transition-colors'}`}>
+              <p className={`text-sm font-bold ${task.status === 'completed' ? 'line-through text-secondary' : 'text-primary group-hover:text-primary transition-colors'}`}>
                 {task.title}
               </p>
               <p className="text-xs text-secondary mt-1 font-medium bg-bg-page inline-block px-2 py-0.5 rounded border border-border/50">{task.time}</p>
@@ -52,7 +52,7 @@ export function ManagerDashboardTasks() {
         ))}
       </div>
       
-      <button className="w-full mt-4 text-sm font-bold text-theme-primary bg-primary-subtle border border-theme-primary/20 hover:bg-theme-primary hover:text-white py-3 rounded-xl transition-colors shadow-sm relative z-10">
+      <button className="w-full mt-4 text-sm font-bold text-primary bg-primary-subtle border border-theme-primary/20 hover:bg-primary hover:text-white py-3 rounded-xl transition-colors shadow-sm relative z-10">
         View All Tasks
       </button>
     </div>

@@ -71,7 +71,7 @@ export default function ManagerStudentsLeavesMain({ initialStatus = 'All' }: { i
             </div>
             Leave & Outing Management
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Review requests and track student exits/returns.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Review requests and track student exits/returns.</p>
         </div>
         
         <div className="flex items-center gap-3">

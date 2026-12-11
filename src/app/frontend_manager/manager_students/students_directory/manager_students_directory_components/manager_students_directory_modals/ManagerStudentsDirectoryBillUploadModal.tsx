@@ -26,7 +26,7 @@ export function ManagerStudentsDirectoryBillUploadModal({ isOpen, onClose, onSub
   };
   return (
     <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-card w-full max-w-md rounded-[var(--radius-lg,12px)] shadow-2xl overflow-hidden border border">
+      <div className="bg-card w-full max-w-md rounded-lg shadow-2xl overflow-hidden border border">
         <div className="flex justify-between items-center p-5 border-b border bg-input">
           <div>
             <h2 className="text-lg font-black text-primary">Add Electricity Bill</h2>
@@ -48,13 +48,13 @@ export function ManagerStudentsDirectoryBillUploadModal({ isOpen, onClose, onSub
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="0.00"
-                className="w-full pl-10 pr-4 py-2.5 bg-page border border rounded-[var(--radius-md,8px)] text-primary focus:outline-none focus:border-primary font-medium"
+                className="w-full pl-10 pr-4 py-2.5 bg-page border border rounded-md text-primary focus:outline-none focus:border-primary font-medium"
               />
             </div>
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-bold text-secondary">Upload Bill Image</label>
-            <div className="border-2 border-dashed border rounded-[var(--radius-md,8px)] p-6 flex flex-col items-center justify-center text-center hover:bg-input motion-safe:transition-colors cursor-pointer group">
+            <div className="border-2 border-dashed border rounded-md p-6 flex flex-col items-center justify-center text-center hover:bg-input motion-safe:transition-colors cursor-pointer group">
               <div className="w-12 h-12 rounded-full bg-primary-subtle flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                 <Upload className="w-6 h-6 text-primary" />
               </div>
@@ -66,14 +66,14 @@ export function ManagerStudentsDirectoryBillUploadModal({ isOpen, onClose, onSub
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 font-bold text-secondary hover:bg-input rounded-[var(--radius-md,8px)] motion-safe:transition-colors"
+              className="px-4 py-2 font-bold text-secondary hover:bg-input rounded-md motion-safe:transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || !amount}
-              className="px-6 py-2 bg-primary text-white font-bold rounded-[var(--radius-md,8px)] hover:bg-primary-hover motion-safe:transition-colors disabled:opacity-50 flex items-center gap-2"
+              className="px-6 py-2 bg-primary text-white font-bold rounded-md hover:bg-primary-hover motion-safe:transition-colors disabled:opacity-50 flex items-center gap-2"
             >
               {loading ? 'Saving...' : 'Save Bill'}
             </button>

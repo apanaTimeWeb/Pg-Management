@@ -17,7 +17,7 @@ export function ManagerDashboardKitchenAlerts({ kitchenRequests }: ManagerDashbo
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {kitchenRequests.map(req => (
-          <div key={req.id} className="bg-[rgba(239,68,68,0.05)] border border-[rgba(239,68,68,0.3)] rounded-[var(--radius-lg,12px)] p-5">
+          <div key={req.id} className="bg-[rgba(239,68,68,0.05)] border border-[rgba(239,68,68,0.3)] rounded-lg p-5">
             <div className="flex items-start justify-between mb-3">
               <div>
                 <h3 className="font-bold text-primary text-lg">{req.itemName}</h3>

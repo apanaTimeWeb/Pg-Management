@@ -23,7 +23,7 @@ export default function ManagerAdmissionsEnquiriesLegacyPlaceholder() {
             </div>
             Admissions & Enquiries
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Manage admissions & enquiries and daily PG operations.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Manage admissions & enquiries and daily PG operations.</p>
         </div>
         
         <div className="flex items-center gap-3">
