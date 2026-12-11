@@ -10,8 +10,8 @@ import { managerEnquiriesApi } from '@/app/frontend_manager/manager_lib/manager_
 import { managerCheckinApi } from '@/app/frontend_manager/manager_lib/manager_api/managerCheckin';
 import { mealsApi } from '@/app/frontend_manager/manager_lib/manager_api/ManagerMeals';
 import { managerOperationsApi } from '@/app/frontend_manager/manager_lib/manager_api/managerOperations';
-import { managerDashboardApi } from '@/app/frontend_manager/manager_lib/manager_api/managerDashboard';
-import { authApi } from '@/app/frontend_manager/manager_lib/manager_api/ManagerAuth';
+import { managerDashboardApi } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/api/managerDashboard';
+import { authApi } from '@/app/frontend_manager/manager_auth/manager_auth_api/ManagerAuth';
 export const api = {
   ...authApi,
   managerDashboard: managerDashboardApi,

@@ -5,3 +5,8 @@ Login and first-login are one authentication lifecycle, with separate local subm
 ## E.02a — Host-integrated authentication modal ownership
 
 `manager_auth_components/ManagerForcePasswordChangeModal.tsx` owns the existing host-integrated forced password-change action. It is distinct from the first-login screen and stays mounted by ManagerLayout in exactly the existing position. The component blob is unchanged; the sole verified shell consumer imports its new direct absolute path. Shared LoginAuth/LoginSession, validation, session write, callback and visual behavior are unchanged. No new route, feature, auth consolidation or permission change. Host guard, ManagerGuards, session hook and property context remain in place. Full authentication and UI/UX certification NOT_VERIFIED.
+
+
+## E.02b — Authentication service ownership
+
+`manager_auth_api/ManagerAuth.ts` is the unchanged existing auth service. `ManagerApi` imports this canonical file and still spreads the same `authApi` methods. Login and first-login callers, storage keys, credentials, errors and session writes are unchanged. `ManagerSession` remains role-level session plumbing; shared LoginAuth/LoginSession and forced-change behavior remain separate. Aggregate coupling and full portability NOT_VERIFIED.

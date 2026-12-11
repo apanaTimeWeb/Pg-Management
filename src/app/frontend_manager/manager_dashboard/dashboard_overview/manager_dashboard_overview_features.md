@@ -114,3 +114,8 @@ Copy only after host dependencies are isolated and contracts/harness are verifie
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration only. Portability score NOT_VERIFIED; 8/8 not claimed. Existing feature source retained; test and release gates remain open.
+
+
+## E.02b — Dashboard data service ownership
+
+`api/managerDashboard.ts` is the unchanged existing dashboard statistics and demo-seeding service. The role aggregate still exposes the same `managerDashboard` object. Existing dashboard call sites, seeded data, financial calculations and `OwnerFinance` dependency are unchanged. The latter is a pre-existing cross-role firewall gap, not an approved infrastructure dependency. Full portability NOT_VERIFIED.
