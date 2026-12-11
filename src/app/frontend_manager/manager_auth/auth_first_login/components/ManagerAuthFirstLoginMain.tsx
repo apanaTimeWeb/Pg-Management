@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Shield } from 'lucide-react';
 import Link from 'next/link';
-import { MANAGER_AUTH_FIRST_LOGIN_ROUTES } from '@/app/frontend_manager/manager_auth/auth_first_login/config/manager_auth_first_login.url_config';
+import { MANAGER_AUTH_FIRST_LOGIN_ROUTES } from '@/app/frontend_manager/manager_auth/auth_first_login/manager_auth_first_login_url_config';
 
 import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
 import { getSession, setSession } from '@/app/frontend_manager/manager_lib/manager_auth/ManagerSession';

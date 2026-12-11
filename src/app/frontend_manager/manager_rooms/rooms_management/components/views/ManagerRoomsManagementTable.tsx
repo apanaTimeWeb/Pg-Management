@@ -2,7 +2,7 @@
 // RESPONSIBILITY: Renders the ManagerRoomsManagementTable component.
 import { BedDouble, ChevronRight, User, Users, MapPin } from 'lucide-react';
 import Link from 'next/link';
-import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/config/manager_rooms_management.url_config';
+import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/manager_rooms_management_url_config';
 
 import type { ManagerRoomData } from '@/app/frontend_manager/manager_rooms/rooms_management/types/ManagerRoomsManagement.types';
 interface Props {

@@ -24,7 +24,7 @@ Manager views the original five-step arrival and departure checklist screens. Ar
 - `components/ManagerStudentsCheckInProgress.tsx`
 - `components/views/ManagerStudentsCheckInArrivalFlow.tsx`
 - `components/views/ManagerStudentsCheckInDepartureFlow.tsx`
-- `config/manager_students_check_in.url_config.ts`
+- `manager_students_check_in_url_config.ts`
 - `constants/ManagerStudentsCheckIn.constants.ts`
 - `error.tsx`
 - `hooks/useManagerStudentsCheckInData.ts`

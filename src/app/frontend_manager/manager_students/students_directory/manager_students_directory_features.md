@@ -24,7 +24,7 @@ Manager lists students, searches name/phone/room, filters status, selects a stud
 - `components/ManagerStudentsDirectoryTable.tsx`
 - `components/modals/ManagerStudentsDirectoryBillUploadModal.tsx`
 - `components/modals/ManagerStudentsDirectoryEditProfileModal.tsx`
-- `config/manager_students_directory.url_config.ts`
+- `manager_students_directory_url_config.ts`
 - `error.tsx`
 - `hooks/useManagerStudentsDirectory.ts`
 - `loading.tsx`

@@ -11,7 +11,7 @@ Original local delayed repair fixtures, selected task, filters, workflow status 
 - `components/ManagerMaintenanceRepairsDetails.tsx`
 - `components/ManagerMaintenanceRepairsMain.tsx`
 - `hooks/useManagerMaintenanceRepairs.ts`
-- `config/manager_maintenance_repairs.url_config.ts`
+- `manager_maintenance_repairs_url_config.ts`
 
 ## 3. Navigation Contract & User Flows
 

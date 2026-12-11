@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { MANAGER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_staff/staff_directory/config/manager_staff_directory.url_config';
+import { MANAGER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_staff/staff_directory/manager_staff_directory_url_config';
 export default async function ManagerStaffDomainPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(await searchParams)) {

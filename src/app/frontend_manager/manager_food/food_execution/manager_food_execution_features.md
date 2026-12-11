@@ -22,7 +22,7 @@ Existing mixed sample screen only: daily count/meal selection, menu preview and 
 - `page.tsx`
 - `error.tsx`
 - `loading.tsx`
-- `config/manager_food_execution.url_config.ts`
+- `manager_food_execution_url_config.ts`
 
 ## 3. Navigation Contract & User Flows
 

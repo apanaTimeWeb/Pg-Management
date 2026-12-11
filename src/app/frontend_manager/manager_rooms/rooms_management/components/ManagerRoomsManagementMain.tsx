@@ -3,7 +3,7 @@ import { Bed } from 'lucide-react';
 import Link from 'next/link';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 import type { RoomsView } from '@/app/frontend_manager/manager_rooms/rooms_management/types/ManagerRoomsManagement.types';
-import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/config/manager_rooms_management.url_config';
+import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/manager_rooms_management_url_config';
 import { useManagerRoomsManagement } from '@/app/frontend_manager/manager_rooms/rooms_management/hooks/useManagerRoomsManagement';
 import { useManagerRoomsManagementActions } from '@/app/frontend_manager/manager_rooms/rooms_management/hooks/useManagerRoomsManagementActions';
 import { filterRooms } from '@/app/frontend_manager/manager_rooms/rooms_management/utils/manager_rooms_management.utils';

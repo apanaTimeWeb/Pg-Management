@@ -25,7 +25,7 @@ Existing active stored inventory item screen only; original Current Stock, Stock
 - `page.tsx`
 - `error.tsx`
 - `loading.tsx`
-- `config/manager_inventory_items.url_config.ts`
+- `manager_inventory_items_url_config.ts`
 
 ## 3. Navigation Contract & User Flows
 

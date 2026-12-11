@@ -25,7 +25,7 @@ Existing Main composes Header, List, Modal. Old sample page preserved as inactiv
 - `components/ManagerFinanceExpensesMain.tsx`
 - `components/modals/ManagerFinanceExpensesModal.tsx`
 - `components/views/ManagerFinanceExpensesLegacyPlaceholder.tsx`
-- `config/manager_finance_expenses.url_config.ts`
+- `manager_finance_expenses_url_config.ts`
 - `constants/manager_finance_expenses.constants.ts`
 - `error.tsx`
 - `hooks/useManagerFinanceExpenses.ts`

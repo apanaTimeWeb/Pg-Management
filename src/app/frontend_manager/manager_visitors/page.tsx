@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { MANAGER_VISITORS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_visitors/visitors_register/config/manager_visitors_register.url_config';
+import { MANAGER_VISITORS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_visitors/visitors_register/manager_visitors_register_url_config';
 export default async function ManagerDomainPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(await searchParams)) {

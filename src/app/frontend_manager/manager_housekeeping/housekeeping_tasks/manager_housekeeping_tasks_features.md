@@ -10,7 +10,7 @@ Original routed sample status screen preserved; alternate functional local task 
 - `components/ManagerHousekeepingTasksMain.tsx`
 - `hooks/useManagerHousekeepingTasks.ts`
 - `page.tsx`
-- `config/manager_housekeeping_tasks.url_config.ts`
+- `manager_housekeeping_tasks_url_config.ts`
 
 ## 3. Navigation Contract & User Flows
 

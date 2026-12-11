@@ -3,7 +3,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { MANAGER_PROFILE_ACCOUNT_ROUTES } from '@/app/frontend_manager/manager_profile/profile_account/config/manager_profile_account.url_config';
+import { MANAGER_PROFILE_ACCOUNT_ROUTES } from '@/app/frontend_manager/manager_profile/profile_account/manager_profile_account_url_config';
 import { usePathname } from 'next/navigation';
 import { 
   Menu, X, ShieldAlert, Building2, LogOut, ChevronDown, ChevronRight, User, FileText, ShieldCheck

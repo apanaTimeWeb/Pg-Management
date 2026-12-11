@@ -29,7 +29,7 @@ Main composes original header, Metrics (five capacity/status counts), Toolbar (f
 - `components/views/ManagerRoomsManagementFilters.tsx`
 - `components/views/ManagerRoomsManagementKPIs.tsx`
 - `components/views/ManagerRoomsManagementTable.tsx`
-- `config/manager_rooms_management.url_config.ts`
+- `manager_rooms_management_url_config.ts`
 - `constants/manager_rooms_management.constants.ts`
 - `error.tsx`
 - `hooks/useManagerRoomsManagement.ts`

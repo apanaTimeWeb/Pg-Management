@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
 import type { ReactNode } from 'react';
-import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/config/manager_rooms_management.url_config';
+import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/manager_rooms_management_url_config';
 import { MANAGER_ROOMS_MANAGEMENT_VIEWS } from '@/app/frontend_manager/manager_rooms/rooms_management/constants/manager_rooms_management.constants';
 function RoomsNavigation() {
   const current = useSearchParams().get('view') ?? 'rooms';

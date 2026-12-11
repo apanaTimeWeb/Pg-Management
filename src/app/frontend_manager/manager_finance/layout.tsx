@@ -2,8 +2,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { MANAGER_FINANCE_FEES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_fees/config/manager_finance_fees.url_config';
-import { MANAGER_FINANCE_EXPENSES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_expenses/config/manager_finance_expenses.url_config';
+import { MANAGER_FINANCE_FEES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_fees/manager_finance_fees_url_config';
+import { MANAGER_FINANCE_EXPENSES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_expenses/manager_finance_expenses_url_config';
 const tabs = [{ label: 'Fees & Dues', href: MANAGER_FINANCE_FEES_ROUTES.page }, { label: 'Expenses', href: MANAGER_FINANCE_EXPENSES_ROUTES.page }] as const;
 export default function ManagerFinanceLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();

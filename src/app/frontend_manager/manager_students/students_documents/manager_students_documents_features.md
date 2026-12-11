@@ -20,7 +20,7 @@ Manager selects a student, reviews existing document status list, opens preview,
 - `components/ManagerStudentsDocumentsMain.tsx`
 - `components/ManagerStudentsDocumentsStatusBadge.tsx`
 - `components/modals/ManagerStudentsDocumentsViewModal.tsx`
-- `config/manager_students_documents.url_config.ts`
+- `manager_students_documents_url_config.ts`
 - `error.tsx`
 - `hooks/useManagerStudentsDocuments.ts`
 - `loading.tsx`

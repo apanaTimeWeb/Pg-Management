@@ -19,7 +19,7 @@ Routed visitor register uses property-selected delayed mock records and local Re
 - `types/ManagerVisitorsRegisterLegacy.types.ts`
 - `error.tsx`
 - `loading.tsx`
-- `config/manager_visitors_register.url_config.ts`
+- `manager_visitors_register_url_config.ts`
 
 ## 3. Navigation Contract & User Flows
 

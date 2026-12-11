@@ -21,7 +21,7 @@ Manager views leave requests, filters/searches students, reviews reasons and tim
 - `components/ManagerStudentsLeavesMain.tsx`
 - `components/modals/ManagerStudentsLeavesEmergencyModal.tsx`
 - `components/views/ManagerStudentsLeavesLegacyMain.tsx`
-- `config/manager_students_leaves.url_config.ts`
+- `manager_students_leaves_url_config.ts`
 - `hooks/useManagerStudentsLeaves.ts`
 - `mocks/fixtures/manager_students_leaves.fixtures.ts`
 - `page.tsx`

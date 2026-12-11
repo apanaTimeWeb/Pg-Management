@@ -27,7 +27,7 @@ Main composes extracted original Metrics, List, Details and PaymentModal. Altern
 - `components/modals/ManagerFinanceFeesPaymentModal.tsx`
 - `components/views/ManagerFinanceFeesStats.tsx`
 - `components/views/ManagerFinanceFeesTable.tsx`
-- `config/manager_finance_fees.url_config.ts`
+- `manager_finance_fees_url_config.ts`
 - `constants/manager_finance_fees.constants.ts`
 - `error.tsx`
 - `hooks/useManagerFinanceFees.ts`

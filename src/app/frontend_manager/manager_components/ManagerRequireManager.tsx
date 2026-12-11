@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 
-import { MANAGER_AUTH_LOGIN_ROUTES } from '@/app/frontend_manager/manager_auth/auth_login/config/manager_auth_login.url_config';
+import { MANAGER_AUTH_LOGIN_ROUTES } from '@/app/frontend_manager/manager_auth/auth_login/manager_auth_login_url_config';
 import { getSession } from '@/app/frontend_manager/manager_lib/manager_auth/ManagerSession';
 export function ManagerRequireManager({ children }: { children: React.ReactNode }) {
   const router = useRouter();

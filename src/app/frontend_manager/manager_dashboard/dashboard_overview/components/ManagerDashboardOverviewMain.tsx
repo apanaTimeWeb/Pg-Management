@@ -7,7 +7,7 @@ import {
   ShieldAlert, Bell, Plus, FileText, ArrowRight, UserPlus
 } from 'lucide-react';
 import Link from 'next/link';
-import { MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/config/manager_dashboard_overview.url_config';
+import { MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/manager_dashboard_overview_url_config';
 import { useManagerDashboard } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/hooks/useManagerDashboardOverview';
 
 import { ManagerDashboardOverviewPrimaryMetrics } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/components/ManagerDashboardOverviewPrimaryMetrics';

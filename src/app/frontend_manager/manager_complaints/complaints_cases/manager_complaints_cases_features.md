@@ -22,7 +22,7 @@ Owns complaint cases only; repair tasks remain independent.
 - `components/ManagerComplaintsCasesKPIs.tsx`
 - `page.tsx`
 - `[id]/page.tsx`
-- `config/manager_complaints_cases.url_config.ts`
+- `manager_complaints_cases_url_config.ts`
 
 ## 3. Navigation Contract & User Flows
 
@@ -103,3 +103,8 @@ Host property context, session, ManagerApi and pagination required; portability 
 ## 22. Deliverables & Version History
 
 Version 1; portability NOT_VERIFIED.
+
+
+## Consolidated E.02c.4/E.03 ownership
+
+`complaints_cases_api/ManagerComplaintsCasesApi.ts` owns the original listComplaints, updateComplaintStatus and assignComplaint implementations; all aggregate properties and callers remain unchanged. `resolveComplaintWithCost` stays in the legacy aggregate because it writes complaint resolution before invoking OwnerFinance.createExpense for positive cost; moving it would introduce a direct cross-role feature dependency. Keep original property, actor, cost, category and description, no new authorization or financial behavior. URL config now resides at feature root, exact source blob. Full firewall/runtime compliance NOT_VERIFIED.

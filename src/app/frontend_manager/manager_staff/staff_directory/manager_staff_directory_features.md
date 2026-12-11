@@ -20,7 +20,7 @@ Staff directory and existing selected-profile operational views. No independent 
 - `hooks/useManagerStaffDirectory.ts`
 - `types/ManagerStaffDirectory.types.ts`
 - `page.tsx`
-- `config/manager_staff_directory.url_config.ts`
+- `manager_staff_directory_url_config.ts`
 
 ## 3. Navigation Contract & User Flows
 

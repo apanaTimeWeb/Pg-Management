@@ -4,7 +4,7 @@
 // Responsibility: Manages enquiry Kanban board state, form state, and status transitions.
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { MANAGER_ENQUIRIES_CHECK_IN_URL } from '@/app/frontend_manager/manager_admissions/admissions_enquiries/config/manager_admissions_enquiries.url_config';
+import { MANAGER_ENQUIRIES_CHECK_IN_URL } from '@/app/frontend_manager/manager_admissions/admissions_enquiries/manager_admissions_enquiries_url_config';
 
 import { useManagerUrlPagination } from '@/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination';
 import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';

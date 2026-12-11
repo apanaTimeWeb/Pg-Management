@@ -1,7 +1,7 @@
 // @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerDashboardKitchenAlerts component.
 import Link from 'next/link';
-import { MANAGER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_manager/manager_inventory/inventory_items/config/manager_inventory_items.url_config';
+import { MANAGER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_manager/manager_inventory/inventory_items/manager_inventory_items_url_config';
 import { AlertTriangle } from 'lucide-react';
 
 import type { StockRequest } from '@/app/frontend_staff/staff_lib/staff_api/StaffStockRequests';

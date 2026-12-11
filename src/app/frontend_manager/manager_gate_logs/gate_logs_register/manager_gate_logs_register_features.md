@@ -15,7 +15,7 @@ The original routed page is a sample records screen; it stays routed. The separa
 - `error.tsx`
 - `loading.tsx`
 - `page.tsx`
-- `config/manager_gate_logs_register.url_config.ts`
+- `manager_gate_logs_register_url_config.ts`
 
 ## 3. Navigation Contract & User Flows
 

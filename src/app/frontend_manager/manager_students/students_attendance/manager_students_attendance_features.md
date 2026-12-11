@@ -20,7 +20,7 @@ Manager views student and staff attendance, searches records, selects date label
 - `components/ManagerStudentsAttendanceMain.tsx`
 - `components/ManagerStudentsAttendanceSummary.tsx`
 - `components/ManagerStudentsAttendanceTable.tsx`
-- `config/manager_students_attendance.url_config.ts`
+- `manager_students_attendance_url_config.ts`
 - `error.tsx`
 - `hooks/useManagerStudentsAttendance.ts`
 - `hooks/useManagerStudentsAttendanceActions.ts`

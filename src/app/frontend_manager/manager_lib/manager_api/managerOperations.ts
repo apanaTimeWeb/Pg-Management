@@ -11,6 +11,7 @@ import { listVisitors, updateVisitorStatus } from '@/app/frontend_manager/manage
 import { listBroadcasts, createBroadcast } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/broadcasts_announcements_api/ManagerBroadcastsAnnouncementsApi';
 import { listDocuments } from '@/app/frontend_manager/manager_students/students_documents/students_documents_api/ManagerStudentsDocumentsApi';
 import { listStudentAttendanceToday, markStudentAttendance } from '@/app/frontend_manager/manager_students/students_attendance/students_attendance_api/ManagerStudentsAttendanceApi';
+import { listComplaints, updateComplaintStatus, assignComplaint } from '@/app/frontend_manager/manager_complaints/complaints_cases/complaints_cases_api/ManagerComplaintsCasesApi';
 export const managerOperationsApi = {
   // Visitors
   listVisitors,
@@ -43,12 +44,8 @@ export const managerOperationsApi = {
   updateInventory,
   addInventoryItem,
               // Complaints
-                listComplaints: (propertyId: string) => {
-                                    return db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.COMPLAINTS).filter(c => c.propertyId === propertyId && !c.isDeleted).sort((a,b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-                  },
-                  updateComplaintStatus: (id: string, status: string, managerId: string) => {
-                            db.update<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.COMPLAINTS, id, { status, updatedAt: new Date().toISOString(), updatedBy: managerId as string | undefined });
-          },
+  listComplaints,
+  updateComplaintStatus,
                       resolveComplaintWithCost: (id: string, cost: number, notes: string, managerId: string) => {
                     const complaint = db.getById<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.COMPLAINTS, id);
                                 if (!complaint) return;
@@ -69,7 +66,5 @@ export const managerOperationsApi = {
                                           }, managerId);
                                     }
           },
-          assignComplaint: (id: string, staffId: string, managerId: string) => {
-                            db.update<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.COMPLAINTS, id, { assignedTo: staffId, updatedAt: new Date().toISOString(), updatedBy: managerId as string | undefined });
-                }
+  assignComplaint
 };
