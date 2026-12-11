@@ -1,5 +1,6 @@
-// DATA FLOW: ManagerPropertyContext → api + stockRequestsApi + stockBatchesApi → local state → ManagerInventoryMain
-// [DATA HOOK] useManagerInventory
+'use client';
+// DATA FLOW: ManagerPropertyContext → api + stockRequestsApi + stockBatchesApi → local state → ManagerInventoryItemsMain
+// [DATA HOOK] useManagerInventoryItems
 // Responsibility: Manages inventory items, kitchen requests, and stock batches for the selected property.
 import { useState, useEffect, useCallback } from 'react';
 
@@ -9,9 +10,9 @@ import { stockRequestsApi } from '@/app/frontend_staff/staff_lib/staff_api/Staff
 import { stockBatchesApi } from '@/app/frontend_staff/staff_lib/staff_api/StaffStock';
 
 import type { StockBatch } from '@/app/frontend_staff/staff_lib/staff_api/StaffStock';
-import type { ManagerInventoryItem, ManagerKitchenRequest, ManagerInventoryTab } from '@/app/frontend_manager/manager_inventory/manager_inventory_types/ManagerInventory.types';
+import type { ManagerInventoryItem, ManagerKitchenRequest, ManagerInventoryTab } from '@/app/frontend_manager/manager_inventory/inventory_items/types/ManagerInventoryItems.types';
 
-export function useManagerInventory(selectedPropertyId: string | null, ctxLoading: boolean, userId: string | undefined) {
+export function useManagerInventoryItems(selectedPropertyId: string | null, ctxLoading: boolean, userId: string | undefined) {
   const [inventory, setInventory] = useState<ManagerInventoryItem[]>([]);
   const [requests, setRequests] = useState<ManagerKitchenRequest[]>([]);
   const [batches, setBatches] = useState<StockBatch[]>([]);

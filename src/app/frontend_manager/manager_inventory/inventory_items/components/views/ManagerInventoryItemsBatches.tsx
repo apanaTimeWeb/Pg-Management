@@ -1,10 +1,10 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerInventoryBatches component.
+// RESPONSIBILITY: Renders the ManagerInventoryItemsBatches component.
 import type { StockBatch } from '@/app/frontend_staff/staff_lib/staff_api/StaffStock';
 interface Props {
   batches: StockBatch[];
 }
-export function ManagerInventoryBatches({ batches }: Props) {
+export function ManagerInventoryItemsBatches({ batches }: Props) {
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm">
       <div className="p-6 border-b border bg-[rgba(99,102,241,0.02)] flex justify-between items-center">

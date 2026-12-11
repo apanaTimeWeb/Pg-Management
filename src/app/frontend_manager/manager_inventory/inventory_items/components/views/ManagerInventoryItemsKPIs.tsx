@@ -7,7 +7,7 @@ interface Props {
   totalItems: number;
 }
 
-export function ManagerInventoryKPIs({ pendingCount, alertCount, totalItems }: Props) {
+export function ManagerInventoryItemsKPIs({ pendingCount, alertCount, totalItems }: Props) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
       <div className="bg-card border border rounded-[var(--radius-lg,12px)] p-5 shadow-sm group hover:border-theme-primary transition-colors">

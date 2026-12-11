@@ -1,0 +1,108 @@
+# Inventory Items — Feature Map
+
+## 1. Scope and Non-Scope (Module Purpose, System Context & Dependencies)
+
+Existing active stored inventory item screen only; original Current Stock, Stock In/Out, Damage & Lost, Purchase Requests tabs and modal lifetime preserved. Kitchen requests and batch records differ in lifecycle and tables; they are independent ownership candidates, not merged business aggregates. Existing mixed hook and inactive views retained pending independent source/consumer closure. No new route activating them.
+
+## 2. Screen Inventory & Component Responsibility Map
+
+- `components/ManagerInventoryItemsHeader.tsx`
+- `components/ManagerInventoryItemsNavigation.tsx`
+- `components/ManagerInventoryItemsFilters.tsx`
+- `components/ManagerInventoryItemsStockTable.tsx`
+- `components/ManagerInventoryItemsPlaceholder.tsx`
+- `components/ManagerInventoryItemsStockOutModal.tsx`
+- `components/ManagerInventoryItemsPurchaseRequestModal.tsx`
+- `components/ManagerInventoryItemsMain.tsx`
+- `components/views/ManagerInventoryItemsAlerts.tsx`
+- `components/views/ManagerInventoryItemsBatches.tsx`
+- `components/views/ManagerInventoryItemsKPIs.tsx`
+- `components/views/ManagerInventoryItemsLive.tsx`
+- `components/views/ManagerInventoryItemsRequests.tsx`
+- `components/views/ManagerInventoryItemsLegacyTabs.tsx`
+- `hooks/useManagerInventoryItems.ts`
+- `types/ManagerInventoryItems.types.ts`
+- `page.tsx`
+- `error.tsx`
+- `loading.tsx`
+- `config/manager_inventory_items.url_config.ts`
+
+## 3. Navigation Contract & User Flows
+
+Canonical /frontend_manager/manager_inventory/inventory_items; default stock tab and original category/search preserved. Legacy short and role URLs redirect with query values retained. Existing view queries are not consumed by the active screen; no new behavior. Dashboard old link resolves through alias.
+
+## 4. API Contract & UI Data Requirements
+
+Existing hook reads in exact sequence: api.managerOperations.listInventory(property), StaffStockRequests.getByProperty(property) excluding verified, StaffStock.stockBatchesApi.getByProperty(property). Manager and Staff share INVENTORY but differ in deletion filtering, sort, threshold field and ID defaults. KITCHEN_REQUESTS and STOCK_BATCHES separate. No new API or data contracts.
+
+## 5. Query Key Registry & Server State
+
+React local state and existing useManagerUrlPagination; no server query registry.
+
+## 6. Mutation Inventory & Lifecycle Operations
+
+Existing dormant handlers update quantity (Math.max floor via managerOperations), add stock, and markPurchased (positive parseInt cost, quantity/date fallback). Staff markPurchased updates request then creates OwnerFinance expense. Staff verifyReceipt updates request then inserts batch then updates/adds live stock. No service change. Active Stock Out confirmation and Send to Owner only close modal. Stock In/Damage buttons disconnected. Alert request handler inserts a zero-quantity inventory item, not a request; retained inactive defect.
+
+## 7. Permissions and Role Rules
+
+Existing manager shell, property context and hardcoded manager-1 actor. No verified server permission or Owner approval contract; modal wording only.
+
+## 8. State Ownership & Architecture Flow
+
+Original mixed hook unchanged except identifier/import/client directive; property reload and pagination reset retained. Original state, filter expressions, threshold check, category icons and event handlers retained in Main; pure JSX extracted.
+
+## 9. Offline, Loading, Empty, and Error States
+
+Existing loading/error boundaries moved; alternate empty states retained. No runtime audit.
+
+## 10. Security and PII Rules (Data Masking & Guards)
+
+No new writes, logs, personal data or authorization. Existing mock actor and cross-role imports are gaps.
+
+## 11. Accessibility Requirements (A11y)
+
+Original JSX preserved; focus, keyboard, contrast, motion and responsive checks not executed.
+
+## 12. Background Tasks & Realtime Events
+
+No new background tasks or realtime.
+
+## 13. Feature Flags & Tenant Settings
+
+No new settings or feature flags.
+
+## 14. Cache Invalidation & Consistency
+
+Original reload after mutations, no new cache behavior.
+
+## 15. Migration, Rollback & Edge Cases (AI Warnings)
+
+Baseline 68ea87a9b8c7; revert batch to roll back; no data migration. Preserve mixed hook read order and modal inputs.
+
+## 16. Test Coverage Map & Quality Gates
+
+Static source reconstruction/import/tree comparison; no build/typecheck/lint/runtime.
+
+## 17. Architecture Exceptions (ADRs)
+
+Independent request procurement lifecycle and batch ownership remain unresolved; shared mixed hook retained rather than changing read/mutation behavior. Legacy inactive UI, type contracts and shared Staff/Owner/Manager service dependencies retained. No approved waiver.
+
+## 18. Known Contract Gaps & Bug Log
+
+CONTRACT_MISSING: actual active stock-in/out, damage/loss ledger, purchase submission and approval, query-tab wiring. Existing threshold vs lowStockThreshold mismatch, undefined InventoryCategory type assertion under ts-nocheck, fixed Recent Batches KPI=5 and alert insert defect retained. Existing OwnerFood transitive import blocker outside scope.
+
+## 19. Rule Compliance Checklist (35+ Verification Items)
+
+Canonical route/category folders, docs, no invented writes. Full compliance NOT_VERIFIED.
+
+## 20. Standalone Run, Mock & Test Harness
+
+No fabricated fixtures/MSW. Original stored reads and inactive controls preserved.
+
+## 21. Module Portability & Host Integration Guide
+
+ManagerApi, selected property, pagination, StaffStockRequests/StaffStock, shared storage and OwnerFinance dependency retained. Portability NOT_VERIFIED.
+
+## 22. Deliverables & Version History (8/8 Portability Score)
+
+Structural migration v1; independent ownership and portability NOT_VERIFIED.

@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Batch 09: preserve existing inventory destination and query values.
+      { source: '/manager/inventory', destination: '/frontend_manager/manager_inventory/inventory_items', permanent: false },
+      { source: '/frontend_manager/manager_inventory', destination: '/frontend_manager/manager_inventory/inventory_items', permanent: false },
       // Batch 08: retain the existing mixed food screen and legacy query parameters.
       { source: '/manager/food', destination: '/frontend_manager/manager_food/food_execution', permanent: false },
       { source: '/frontend_manager/manager_food', destination: '/frontend_manager/manager_food/food_execution', permanent: false },

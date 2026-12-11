@@ -1,10 +1,10 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerInventoryAlerts component.
+// RESPONSIBILITY: Renders the ManagerInventoryItemsAlerts component.
 import { AlertTriangle, CheckCircle } from 'lucide-react';
 
 import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
 
-import type { ManagerInventoryItem, ManagerKitchenRequest } from '@/app/frontend_manager/manager_inventory/manager_inventory_types/ManagerInventory.types';
+import type { ManagerInventoryItem, ManagerKitchenRequest } from '@/app/frontend_manager/manager_inventory/inventory_items/types/ManagerInventoryItems.types';
 interface Props {
   alertCount: number;
   expiryAlerts: ManagerInventoryItem[];
@@ -14,7 +14,7 @@ interface Props {
   userId: string | undefined;
   loadData: () => void;
 }
-export function ManagerInventoryAlerts({
+export function ManagerInventoryItemsAlerts({
   alertCount, expiryAlerts, lowStockAlerts, requests, selectedPropertyId, userId, loadData
 }: Props) {
   if (alertCount === 0) {

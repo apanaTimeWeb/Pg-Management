@@ -1,3 +1,4 @@
+import { MANAGER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_manager/manager_inventory/inventory_items/config/manager_inventory_items.url_config';
 import { MANAGER_FOOD_EXECUTION_ROUTES } from '@/app/frontend_manager/manager_food/food_execution/config/manager_food_execution.url_config';
 import { MANAGER_VISITORS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_visitors/visitors_register/config/manager_visitors_register.url_config';
 import { MANAGER_GATE_LOGS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/config/manager_gate_logs_register.url_config';
@@ -124,13 +125,13 @@ export const MENU_ITEMS = [
     ]
   },
   { 
-    key: 'inventory', icon: Archive, href: '/frontend_manager/manager_inventory', label: 'Inventory',
+    key: 'inventory', icon: Archive, href: MANAGER_INVENTORY_ITEMS_ROUTES.page, label: 'Inventory',
     subItems: [
-      { label: 'Stock', href: '/frontend_manager/manager_inventory' },
-      { label: 'Stock In', href: '/frontend_manager/manager_inventory?view=in' },
-      { label: 'Stock Out', href: '/frontend_manager/manager_inventory?view=out' },
-      { label: 'Low Stock', href: '/frontend_manager/manager_inventory?view=low' },
-      { label: 'Damage / Loss', href: '/frontend_manager/manager_inventory?view=damage' }
+      { label: 'Stock', href: MANAGER_INVENTORY_ITEMS_ROUTES.page },
+      { label: 'Stock In', href: MANAGER_INVENTORY_ITEMS_ROUTES.page + '?view=in' },
+      { label: 'Stock Out', href: MANAGER_INVENTORY_ITEMS_ROUTES.page + '?view=out' },
+      { label: 'Low Stock', href: MANAGER_INVENTORY_ITEMS_ROUTES.page + '?view=low' },
+      { label: 'Damage / Loss', href: MANAGER_INVENTORY_ITEMS_ROUTES.page + '?view=damage' }
     ]
   },
   { 

@@ -1,6 +1,7 @@
 // @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerDashboardKitchenAlerts component.
 import Link from 'next/link';
+import { MANAGER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_manager/manager_inventory/inventory_items/config/manager_inventory_items.url_config';
 import { AlertTriangle } from 'lucide-react';
 
 import type { StockRequest } from '@/app/frontend_staff/staff_lib/staff_api/StaffStockRequests';
@@ -30,7 +31,7 @@ export function ManagerDashboardKitchenAlerts({ kitchenRequests }: ManagerDashbo
               </span>
             </div>
             <div className="flex gap-2 mt-4">
-              <Link href="/frontend_manager/manager_inventory" className="flex-1 bg-primary text-white px-3 py-2 rounded text-xs font-bold text-center hover:bg-primary-hover motion-safe:transition-colors">
+              <Link href={MANAGER_INVENTORY_ITEMS_ROUTES.page} className="flex-1 bg-primary text-white px-3 py-2 rounded text-xs font-bold text-center hover:bg-primary-hover motion-safe:transition-colors">
                 Fulfill in Inventory
               </Link>
             </div>

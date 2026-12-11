@@ -1,8 +1,8 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerInventoryLive component.
+// RESPONSIBILITY: Renders the ManagerInventoryItemsLive component.
 import { AlertTriangle, Minus, Plus } from 'lucide-react';
 
-import type { ManagerInventoryItem } from '@/app/frontend_manager/manager_inventory/manager_inventory_types/ManagerInventory.types';
+import type { ManagerInventoryItem } from '@/app/frontend_manager/manager_inventory/inventory_items/types/ManagerInventoryItems.types';
 interface Props {
   inventory: ManagerInventoryItem[];
   handleUpdateQty: (id: string, delta: number) => void;
@@ -10,7 +10,7 @@ interface Props {
   setFormData: (val: unknown) => void;
   handleAdd: (e: React.FormEvent) => void;
 }
-export function ManagerInventoryLive({ inventory, handleUpdateQty, formData, setFormData, handleAdd }: Props) {
+export function ManagerInventoryItemsLive({ inventory, handleUpdateQty, formData, setFormData, handleAdd }: Props) {
   return (
     <div className="flex flex-col lg:flex-row gap-6">
       <div className="flex-1 bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden">

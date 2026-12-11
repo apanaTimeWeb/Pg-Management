@@ -1,8 +1,8 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerInventoryRequests component.
+// RESPONSIBILITY: Renders the ManagerInventoryItemsRequests component.
 import { CheckCircle, Clock, ShoppingCart } from 'lucide-react';
 
-import type { ManagerKitchenRequest } from '@/app/frontend_manager/manager_inventory/manager_inventory_types/ManagerInventory.types';
+import type { ManagerKitchenRequest } from '@/app/frontend_manager/manager_inventory/inventory_items/types/ManagerInventoryItems.types';
 interface Props {
   requests: ManagerKitchenRequest[];
   purchasedQty: { [key: string]: string };
@@ -13,7 +13,7 @@ interface Props {
   setPurchaseCost: (val: unknown) => void;
   handleMarkPurchased: (id: string, defaultQty: number) => void;
 }
-export function ManagerInventoryRequests({
+export function ManagerInventoryItemsRequests({
   requests, purchasedQty, setPurchasedQty,
   purchaseDate, setPurchaseDate,
   purchaseCost, setPurchaseCost,
