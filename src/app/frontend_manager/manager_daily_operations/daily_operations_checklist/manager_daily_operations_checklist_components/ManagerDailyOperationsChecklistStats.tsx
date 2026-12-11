@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { CheckCircle2, Wrench, ClipboardCheck, Users } from 'lucide-react';
 import type { DailyOperationsStats } from '@/app/frontend_manager/manager_daily_operations/daily_operations_checklist/manager_daily_operations_checklist_types/ManagerDailyOperationsChecklistTypes';
 

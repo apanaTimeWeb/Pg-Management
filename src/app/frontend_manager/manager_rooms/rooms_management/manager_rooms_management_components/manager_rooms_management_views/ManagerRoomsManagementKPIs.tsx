@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerRoomsManagementKPIs component.
 import { Hash, BedDouble, CheckCircle2, AlertCircle } from 'lucide-react';
 

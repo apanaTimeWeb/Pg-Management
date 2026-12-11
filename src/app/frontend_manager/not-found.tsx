@@ -1,3 +1,4 @@
+import { MANAGER_DASHBOARD_ROUTES } from '@/app/frontend_manager/manager_dashboard/manager_dashboard_url_config';
 // RESPONSIBILITY: Renders the not-found component.
 import Link from 'next/link';
 import { AlertCircle } from 'lucide-react';
@@ -12,7 +13,7 @@ export default function ManagerNotFound() {
         The page you are looking for does not exist in the Manager portal.
       </p>
       <Link 
-        href="/frontend_manager/manager_dashboard" 
+        href={MANAGER_DASHBOARD_ROUTES.root} 
         className="bg-primary text-white px-6 py-2.5 rounded-[var(--radius-md,8px)] font-medium hover:bg-primary-hover motion-safe:transition-colors"
       >
         Return to Dashboard

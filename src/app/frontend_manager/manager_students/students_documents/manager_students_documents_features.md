@@ -17,15 +17,15 @@ Manager selects a student, reviews existing document status list, opens preview,
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `manager_students_documents_manager_students_documents_components/ManagerStudentsDocumentsMain.tsx`
-- `manager_students_documents_manager_students_documents_components/ManagerStudentsDocumentsStatusBadge.tsx`
-- `manager_students_documents_manager_students_documents_components/manager_students_documents_modals/ManagerStudentsDocumentsViewModal.tsx`
+- `manager_students_documents_components/ManagerStudentsDocumentsMain.tsx`
+- `manager_students_documents_components/ManagerStudentsDocumentsStatusBadge.tsx`
+- `manager_students_documents_components/manager_students_documents_modals/ManagerStudentsDocumentsViewModal.tsx`
 - `manager_students_documents_url_config.ts`
 - `error.tsx`
-- `manager_students_documents_manager_students_documents_hooks/useManagerStudentsDocuments.ts`
+- `manager_students_documents_hooks/useManagerStudentsDocuments.ts`
 - `loading.tsx`
 - `page.tsx`
-- `manager_students_documents_manager_students_documents_types/ManagerStudentsDocumentsTypes.ts`
+- `manager_students_documents_types/ManagerStudentsDocumentsTypes.ts`
 
 Hook owns students, documents, loading; main owns search, selected student, selected document and preview visibility. Status badge and preview modal extracted.
 
@@ -113,3 +113,11 @@ Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
 ## E.02c.2 — Stored document reader ownership
 
 `manager_manager_students_documents_api/ManagerStudentsDocumentsApi.ts` owns the original `listDocuments` reader, still exposed through the existing aggregate object. No actual method caller was detected among aggregate consumers. Preserve its exact property/deletion filtering, descending timestamp ordering and read-only behavior. The routed mock document review hook, preview and upload limitations remain unchanged; Student Check-in's existing storage writes remain separate. No new access, persistence, permission, upload, route or preview behavior. Aggregate coupling remains unresolved; full compliance NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 11; physical page entries: page.tsx.
+- Local regression files: manager_students_documents_tests/ManagerStudentsDocumentsApi.test.ts.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/utils/id.ts.
+- Remaining suppression candidates: 0; UI token candidates: 4.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

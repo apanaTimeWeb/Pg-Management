@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerStudentsDirectoryDetailMain component.
 'use client';
 import { useState, useEffect, useCallback } from 'react';

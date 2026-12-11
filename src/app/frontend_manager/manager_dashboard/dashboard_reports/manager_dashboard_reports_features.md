@@ -20,11 +20,11 @@ View existing report categories: Students, Occupancy, Attendance, Fees, Leave, C
 Main renders the report header and detailed-data placeholder, Categories renders existing category selection, Metrics renders original mock metrics; hook retains mock report data; manager_dashboard_reports_types retain OccupancyStats, FinancialStats and Defaulter.
 
 Existing executable files:
-- `manager_dashboard_reports_manager_dashboard_reports_components/ManagerDashboardReportsMain.tsx`
-- `manager_dashboard_reports_manager_dashboard_reports_hooks/useManagerDashboardReports.ts`
-- `manager_dashboard_reports_manager_dashboard_reports_types/ManagerDashboardReportsTypes.ts`
-- `manager_dashboard_reports_manager_dashboard_reports_components/ManagerDashboardReportsCategories.tsx`
-- `manager_dashboard_reports_manager_dashboard_reports_components/ManagerDashboardReportsMetrics.tsx`
+- `manager_dashboard_reports_components/ManagerDashboardReportsMain.tsx`
+- `manager_dashboard_reports_hooks/useManagerDashboardReports.ts`
+- `manager_dashboard_reports_types/ManagerDashboardReportsTypes.ts`
+- `manager_dashboard_reports_components/ManagerDashboardReportsCategories.tsx`
+- `manager_dashboard_reports_components/ManagerDashboardReportsMetrics.tsx`
 
 ## 3. Navigation Contract & User Flows
 
@@ -105,3 +105,11 @@ Copy only after host dependencies are isolated and contracts/harness are verifie
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration only. Portability score NOT_VERIFIED; 8/8 not claimed. Existing feature source retained; test and release gates remain open.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 7; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx.
+- Remaining suppression candidates: 0; UI token candidates: 3.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

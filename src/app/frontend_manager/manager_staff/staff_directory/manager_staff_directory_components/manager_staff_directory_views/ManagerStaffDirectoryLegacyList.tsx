@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { ShieldAlert, Utensils, Wrench, Broom, CheckCircle2, XCircle, Clock } from 'lucide-react';
 import type { StaffMember, StaffAttendance } from '@/app/frontend_manager/manager_staff/staff_directory/manager_staff_directory_types/ManagerStaffDirectoryTypes';
 

@@ -7,10 +7,10 @@ Original local delayed repair fixtures, selected task, filters, workflow status 
 ## 2. Screen Inventory & Component Responsibility Map
 
 - `page.tsx`
-- `manager_maintenance_repairs_manager_maintenance_repairs_components/ManagerMaintenanceRepairsList.tsx`
-- `manager_maintenance_repairs_manager_maintenance_repairs_components/ManagerMaintenanceRepairsDetails.tsx`
-- `manager_maintenance_repairs_manager_maintenance_repairs_components/ManagerMaintenanceRepairsMain.tsx`
-- `manager_maintenance_repairs_manager_maintenance_repairs_hooks/useManagerMaintenanceRepairs.ts`
+- `manager_maintenance_repairs_components/ManagerMaintenanceRepairsList.tsx`
+- `manager_maintenance_repairs_components/ManagerMaintenanceRepairsDetails.tsx`
+- `manager_maintenance_repairs_components/ManagerMaintenanceRepairsMain.tsx`
+- `manager_maintenance_repairs_hooks/useManagerMaintenanceRepairs.ts`
 - `manager_maintenance_repairs_url_config.ts`
 
 ## 3. Navigation Contract & User Flows
@@ -92,3 +92,11 @@ Requires existing host property context; portability not verified.
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Version 1; portability score NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 6; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx.
+- Remaining suppression candidates: 1; UI token candidates: 3.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

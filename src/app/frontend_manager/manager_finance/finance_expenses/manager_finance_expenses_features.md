@@ -19,27 +19,27 @@ Manager reviews the existing expense list and expense form, category labels, gro
 
 Existing Main composes Header, List, Modal. Old sample page preserved as inactive view. Existing hook owns read/form/pagination; adapter preserves original service functions; utility holds grocery metrics/sort; extracted schema validates form.
 
-- `manager_finance_expenses_manager_finance_expenses_api/ManagerFinanceExpensesApi.ts`
-- `manager_finance_expenses_manager_finance_expenses_components/ManagerFinanceExpensesHeader.tsx`
-- `manager_finance_expenses_manager_finance_expenses_components/ManagerFinanceExpensesList.tsx`
-- `manager_finance_expenses_manager_finance_expenses_components/ManagerFinanceExpensesMain.tsx`
-- `manager_finance_expenses_manager_finance_expenses_components/manager_finance_expenses_modals/ManagerFinanceExpensesModal.tsx`
-- `manager_finance_expenses_manager_finance_expenses_components/manager_finance_expenses_views/ManagerFinanceExpensesLegacyPlaceholder.tsx`
+- `manager_finance_expenses_api/ManagerFinanceExpensesApi.ts`
+- `manager_finance_expenses_components/ManagerFinanceExpensesHeader.tsx`
+- `manager_finance_expenses_components/ManagerFinanceExpensesList.tsx`
+- `manager_finance_expenses_components/ManagerFinanceExpensesMain.tsx`
+- `manager_finance_expenses_components/manager_finance_expenses_modals/ManagerFinanceExpensesModal.tsx`
+- `manager_finance_expenses_components/manager_finance_expenses_views/ManagerFinanceExpensesLegacyPlaceholder.tsx`
 - `manager_finance_expenses_url_config.ts`
-- `manager_finance_expenses_manager_finance_expenses_constants/ManagerFinanceExpensesConstants.ts`
+- `manager_finance_expenses_constants/ManagerFinanceExpensesConstants.ts`
 - `error.tsx`
-- `manager_finance_expenses_manager_finance_expenses_hooks/useManagerFinanceExpenses.ts`
+- `manager_finance_expenses_hooks/useManagerFinanceExpenses.ts`
 - `loading.tsx`
-- `manager_finance_expenses_manager_finance_expenses_mocks/manager_finance_expenses_fixtures/manager_finance_expenses.fixtures.ts`
+- `manager_finance_expenses_mocks/manager_finance_expenses_fixtures/manager_finance_expenses.fixtures.ts`
 - `page.tsx`
-- `manager_finance_expenses_manager_finance_expenses_schemas/ManagerFinanceExpensesSchemas.ts`
-- `manager_finance_expenses_manager_finance_expenses_tests/manager_finance_expenses.manager_finance_expenses_utils.test.ts`
-- `manager_finance_expenses_manager_finance_expenses_types/ManagerFinanceExpensesTypes.ts`
-- `manager_finance_expenses_manager_finance_expenses_utils/ManagerFinanceExpensesUtils.ts`
+- `manager_finance_expenses_schemas/ManagerFinanceExpensesSchemas.ts`
+- `manager_finance_expenses_tests/manager_finance_expenses.manager_finance_expenses_utils.test.ts`
+- `manager_finance_expenses_types/ManagerFinanceExpensesTypes.ts`
+- `manager_finance_expenses_utils/ManagerFinanceExpensesUtils.ts`
 
 ## 3. Navigation Contract & User Flows
 
-Open Finance → Expenses at /frontend_manager/manager_finance/finance_expenses. /manager/expenses and /frontend_manager/manager_expenses redirect here. Original sample page retained inactive in manager_finance_expenses_manager_finance_expenses_components/manager_finance_expenses_views. Review Expense Form opens the original RHF/Zod form, but submit is disabled and handler explicitly blocks writes. Existing pagination controls and category options retained.
+Open Finance → Expenses at /frontend_manager/manager_finance/finance_expenses. /manager/expenses and /frontend_manager/manager_expenses redirect here. Original sample page retained inactive in manager_finance_expenses_components/manager_finance_expenses_views. Review Expense Form opens the original RHF/Zod form, but submit is disabled and handler explicitly blocks writes. Existing pagination controls and category options retained.
 
 ## 4. API Contract & UI Data Requirements
 
@@ -116,3 +116,11 @@ Copy only after approved manager read/write contract and host auth/tenant isolat
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1. No 8/8 portability score or production ledger certification.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 17; physical page entries: page.tsx.
+- Local regression files: manager_finance_expenses_tests/manager_finance_expenses.utils.test.ts.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_components/manager_hooks/useManagerSession.ts, src/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination.ts, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/components/ui/Pagination.tsx, src/lib/utils/formatters.ts.
+- Remaining suppression candidates: 0; UI token candidates: 5.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

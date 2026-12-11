@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerDashboardKitchenAlerts component.
 import Link from 'next/link';
 import { MANAGER_DASHBOARD_OVERVIEW_INVENTORY_ITEMS_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/manager_dashboard_overview_url_config';

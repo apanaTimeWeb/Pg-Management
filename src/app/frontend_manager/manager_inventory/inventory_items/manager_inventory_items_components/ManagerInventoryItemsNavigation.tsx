@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import type { ManagerInventoryItem } from '@/app/frontend_manager/manager_inventory/inventory_items/manager_inventory_items_types/ManagerInventoryItemsTypes';

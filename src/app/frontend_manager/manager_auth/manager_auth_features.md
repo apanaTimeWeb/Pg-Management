@@ -10,3 +10,11 @@ Login and first-login are one authentication lifecycle, with separate local subm
 ## E.02b — Authentication service ownership
 
 `manager_auth_api/ManagerAuthApi.ts` is the unchanged existing auth service. `ManagerApi` imports this canonical file and still spreads the same `authApi` methods. Login and first-login callers, storage keys, credentials, errors and session writes are unchanged. `ManagerSession` remains role-level session plumbing; shared LoginAuth/LoginSession and forced-change behavior remain separate. Aggregate coupling and full portability NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 3; physical page entries: none; no route invented.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_login/login_lib/login_api/LoginAuth.ts, src/app/frontend_login/login_lib/login_auth/LoginSession.ts, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/types/index.ts, src/lib/types/models.ts.
+- Remaining suppression candidates: 0; UI token candidates: 1.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

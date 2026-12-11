@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerComplaintsCasesLog component.
 import { IndianRupee } from 'lucide-react';
 

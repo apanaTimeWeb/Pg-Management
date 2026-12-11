@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { X, MailOpen } from 'lucide-react';

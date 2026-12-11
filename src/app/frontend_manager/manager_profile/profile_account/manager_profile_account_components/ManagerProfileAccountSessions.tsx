@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { Monitor, Laptop, Smartphone, Clock } from 'lucide-react';

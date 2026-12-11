@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerFinanceExpensesHeader component.
 import { Plus } from 'lucide-react';
 

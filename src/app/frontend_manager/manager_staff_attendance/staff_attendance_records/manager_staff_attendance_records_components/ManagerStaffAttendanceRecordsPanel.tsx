@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { Lock, CheckCircle2, XCircle, Clock, CalendarOff } from 'lucide-react';

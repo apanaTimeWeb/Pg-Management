@@ -6,22 +6,22 @@ Existing active stored inventory item screen only; original Current Stock, Stock
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsHeader.tsx`
-- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsNavigation.tsx`
-- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsFilters.tsx`
-- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsStockTable.tsx`
-- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsPlaceholder.tsx`
-- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsStockOutModal.tsx`
-- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsPurchaseRequestModal.tsx`
-- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsMain.tsx`
-- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsAlerts.tsx`
-- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsBatches.tsx`
-- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsKPIs.tsx`
-- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsLive.tsx`
-- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsRequests.tsx`
-- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsLegacyTabs.tsx`
-- `manager_inventory_items_manager_inventory_items_hooks/useManagerInventoryItems.ts`
-- `manager_inventory_items_manager_inventory_items_types/ManagerInventoryItemsTypes.ts`
+- `manager_inventory_items_components/ManagerInventoryItemsHeader.tsx`
+- `manager_inventory_items_components/ManagerInventoryItemsNavigation.tsx`
+- `manager_inventory_items_components/ManagerInventoryItemsFilters.tsx`
+- `manager_inventory_items_components/ManagerInventoryItemsStockTable.tsx`
+- `manager_inventory_items_components/ManagerInventoryItemsPlaceholder.tsx`
+- `manager_inventory_items_components/ManagerInventoryItemsStockOutModal.tsx`
+- `manager_inventory_items_components/ManagerInventoryItemsPurchaseRequestModal.tsx`
+- `manager_inventory_items_components/ManagerInventoryItemsMain.tsx`
+- `manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsAlerts.tsx`
+- `manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsBatches.tsx`
+- `manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsKPIs.tsx`
+- `manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsLive.tsx`
+- `manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsRequests.tsx`
+- `manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsLegacyTabs.tsx`
+- `manager_inventory_items_hooks/useManagerInventoryItems.ts`
+- `manager_inventory_items_types/ManagerInventoryItemsTypes.ts`
 - `page.tsx`
 - `error.tsx`
 - `loading.tsx`
@@ -111,3 +111,11 @@ Structural migration v1; independent ownership and portability NOT_VERIFIED.
 ## E.02c.1 — Inventory implementation ownership
 
 `manager_manager_inventory_items_api/ManagerInventoryItemsApi.ts` owns the original listInventory, updateInventory and addInventoryItem arrow functions. Existing managerOperationsApi object imports the same bodies and exposes the same property names/order. Existing quantity floor, threshold fields, IDs, timestamps, actor and deletion filtering unchanged; no Staff service merge, hook/route activation or new direct consumer. Aggregate and cross-role dependencies remain documented gaps. Full compliance NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 22; physical page entries: page.tsx.
+- Local regression files: manager_inventory_items_tests/ManagerInventoryItemsApi.test.ts.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination.ts, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/app/frontend_staff/staff_lib/staff_api/StaffStock.ts, src/app/frontend_staff/staff_lib/staff_api/StaffStockRequests.ts, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/utils/id.ts.
+- Remaining suppression candidates: 2; UI token candidates: 13.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

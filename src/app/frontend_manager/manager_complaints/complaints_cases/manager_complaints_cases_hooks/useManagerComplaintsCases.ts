@@ -1,5 +1,4 @@
 'use client';
-// @ts-nocheck
 // DATA FLOW: [AI_TODO: Document data flow direction for useManagerComplaintsCases.ts]
 // [DATA HOOK] useManagerComplaintsCases
 // Responsibility: Fetches complaints, manages resolve modal state, and handles complaint status mutations.

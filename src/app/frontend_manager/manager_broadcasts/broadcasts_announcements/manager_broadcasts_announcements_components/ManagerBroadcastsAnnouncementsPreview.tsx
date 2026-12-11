@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { Megaphone, Eye, CalendarClock, FileText } from 'lucide-react';

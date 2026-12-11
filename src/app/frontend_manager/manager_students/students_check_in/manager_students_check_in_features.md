@@ -17,26 +17,26 @@ Manager views the original five-step arrival and departure checklist screens. Ar
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `manager_students_check_in_manager_students_check_in_components/ManagerStudentsCheckInForm.tsx`
-- `manager_students_check_in_manager_students_check_in_components/ManagerStudentsCheckInFormSteps1to5.tsx`
-- `manager_students_check_in_manager_students_check_in_components/ManagerStudentsCheckInFormSteps6to10.tsx`
-- `manager_students_check_in_manager_students_check_in_components/ManagerStudentsCheckInMain.tsx`
-- `manager_students_check_in_manager_students_check_in_components/ManagerStudentsCheckInProgress.tsx`
-- `manager_students_check_in_manager_students_check_in_components/manager_students_check_in_views/ManagerStudentsCheckInArrivalFlow.tsx`
-- `manager_students_check_in_manager_students_check_in_components/manager_students_check_in_views/ManagerStudentsCheckInDepartureFlow.tsx`
+- `manager_students_check_in_components/ManagerStudentsCheckInForm.tsx`
+- `manager_students_check_in_components/ManagerStudentsCheckInFormSteps1to5.tsx`
+- `manager_students_check_in_components/ManagerStudentsCheckInFormSteps6to10.tsx`
+- `manager_students_check_in_components/ManagerStudentsCheckInMain.tsx`
+- `manager_students_check_in_components/ManagerStudentsCheckInProgress.tsx`
+- `manager_students_check_in_components/manager_students_check_in_views/ManagerStudentsCheckInArrivalFlow.tsx`
+- `manager_students_check_in_components/manager_students_check_in_views/ManagerStudentsCheckInDepartureFlow.tsx`
 - `manager_students_check_in_url_config.ts`
-- `manager_students_check_in_manager_students_check_in_constants/ManagerStudentsCheckInConstants.ts`
+- `manager_students_check_in_constants/ManagerStudentsCheckInConstants.ts`
 - `error.tsx`
-- `manager_students_check_in_manager_students_check_in_hooks/useManagerStudentsCheckInData.ts`
-- `manager_students_check_in_manager_students_check_in_hooks/useManagerStudentsCheckInForm.ts`
+- `manager_students_check_in_hooks/useManagerStudentsCheckInData.ts`
+- `manager_students_check_in_hooks/useManagerStudentsCheckInForm.ts`
 - `loading.tsx`
-- `manager_students_check_in_manager_students_check_in_mocks/manager_students_check_in_fixtures/manager_students_check_in.fixtures.ts`
+- `manager_students_check_in_mocks/manager_students_check_in_fixtures/manager_students_check_in.fixtures.ts`
 - `page.tsx`
-- `manager_students_check_in_manager_students_check_in_types/ManagerStudentsCheckInTypes.ts`
-- `manager_students_check_in_manager_students_check_in_types/ManagerStudentsCheckInProcessTypes.ts`
+- `manager_students_check_in_types/ManagerStudentsCheckInTypes.ts`
+- `manager_students_check_in_types/ManagerStudentsCheckInProcessTypes.ts`
 
 Main owns independent arrival/departure selections, steps and checkboxes; extracted views consume those props. Ten-step form hook owns separate form state and Zod per-step validation.
-- `manager_students_check_in_manager_students_check_in_schemas/ManagerStudentsCheckInSchemas.ts` — original per-step Zod validation extracted unchanged from the type file.
+- `manager_students_check_in_schemas/ManagerStudentsCheckInSchemas.ts` — original per-step Zod validation extracted unchanged from the type file.
 
 ## 3. Navigation Contract & User Flows
 
@@ -125,3 +125,11 @@ Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
 
 ## Major Batch 2 — size-bounded check-in API
 ManagerStudentsCheckInApi.ts retains the three-property object. ManagerStudentsCheckInCommitApi.ts owns the exact original commitCheckin arrow initializer; CheckinData is type-only in ManagerStudentsCheckInDataTypes.ts. Mutation order, data, actor and calculation behavior preserved. Existing checkin/managerCheckin alias mismatch remains outside the ownership-only change.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 21; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/app/frontend_manager/manager_lib/manager_api/managerEnquiries.ts, src/components/ui/InputError.tsx, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/types/models.ts, src/lib/utils/id.ts.
+- Remaining suppression candidates: 6; UI token candidates: 7.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

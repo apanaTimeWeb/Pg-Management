@@ -19,25 +19,25 @@ Manager views property invoice records, searches by student/room, filters status
 
 Main composes extracted original Metrics, List, Details and PaymentModal. Alternative Stats/Table retained as inactive views. Hook owns read/filter/settlement, adapter owns existing service calls, utility holds arithmetic and checks, schema validates mapped invoice.
 
-- `manager_finance_fees_manager_finance_fees_api/ManagerFinanceFeesApi.ts`
-- `manager_finance_fees_manager_finance_fees_components/ManagerFinanceFeesDetails.tsx`
-- `manager_finance_fees_manager_finance_fees_components/ManagerFinanceFeesList.tsx`
-- `manager_finance_fees_manager_finance_fees_components/ManagerFinanceFeesMain.tsx`
-- `manager_finance_fees_manager_finance_fees_components/ManagerFinanceFeesMetrics.tsx`
-- `manager_finance_fees_manager_finance_fees_components/manager_finance_fees_modals/ManagerFinanceFeesPaymentModal.tsx`
-- `manager_finance_fees_manager_finance_fees_components/manager_finance_fees_views/ManagerFinanceFeesStats.tsx`
-- `manager_finance_fees_manager_finance_fees_components/manager_finance_fees_views/ManagerFinanceFeesTable.tsx`
+- `manager_finance_fees_api/ManagerFinanceFeesApi.ts`
+- `manager_finance_fees_components/ManagerFinanceFeesDetails.tsx`
+- `manager_finance_fees_components/ManagerFinanceFeesList.tsx`
+- `manager_finance_fees_components/ManagerFinanceFeesMain.tsx`
+- `manager_finance_fees_components/ManagerFinanceFeesMetrics.tsx`
+- `manager_finance_fees_components/manager_finance_fees_modals/ManagerFinanceFeesPaymentModal.tsx`
+- `manager_finance_fees_components/manager_finance_fees_views/ManagerFinanceFeesStats.tsx`
+- `manager_finance_fees_components/manager_finance_fees_views/ManagerFinanceFeesTable.tsx`
 - `manager_finance_fees_url_config.ts`
-- `manager_finance_fees_manager_finance_fees_constants/ManagerFinanceFeesConstants.ts`
+- `manager_finance_fees_constants/ManagerFinanceFeesConstants.ts`
 - `error.tsx`
-- `manager_finance_fees_manager_finance_fees_hooks/useManagerFinanceFees.ts`
+- `manager_finance_fees_hooks/useManagerFinanceFees.ts`
 - `loading.tsx`
-- `manager_finance_fees_manager_finance_fees_mocks/manager_finance_fees_fixtures/manager_finance_fees.fixtures.ts`
+- `manager_finance_fees_mocks/manager_finance_fees_fixtures/manager_finance_fees.fixtures.ts`
 - `page.tsx`
-- `manager_finance_fees_manager_finance_fees_schemas/ManagerFinanceFeesSchemas.ts`
-- `manager_finance_fees_manager_finance_fees_tests/manager_finance_fees.manager_finance_fees_utils.test.ts`
-- `manager_finance_fees_manager_finance_fees_types/ManagerFinanceFeesTypes.ts`
-- `manager_finance_fees_manager_finance_fees_utils/ManagerFinanceFeesUtils.ts`
+- `manager_finance_fees_schemas/ManagerFinanceFeesSchemas.ts`
+- `manager_finance_fees_tests/manager_finance_fees.manager_finance_fees_utils.test.ts`
+- `manager_finance_fees_types/ManagerFinanceFeesTypes.ts`
+- `manager_finance_fees_utils/ManagerFinanceFeesUtils.ts`
 
 ## 3. Navigation Contract & User Flows
 
@@ -118,3 +118,11 @@ Standalone copy requires approved host read/write contract, auth/tenant guard, l
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1. 8/8 portability NOT_VERIFIED. No full release or security certification.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 19; physical page entries: page.tsx.
+- Local regression files: manager_finance_fees_tests/manager_finance_fees.utils.test.ts.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_components/manager_hooks/useManagerSession.ts, src/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination.ts, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts.
+- Remaining suppression candidates: 0; UI token candidates: 9.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

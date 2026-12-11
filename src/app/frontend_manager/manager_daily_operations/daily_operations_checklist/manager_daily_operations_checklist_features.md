@@ -7,13 +7,13 @@ Daily checklist and summary only; independent housekeeping, maintenance and comp
 ## 2. Screen Inventory & Component Responsibility Map
 
 - `page.tsx`
-- `manager_daily_operations_checklist_manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistHousekeeping.tsx`
-- `manager_daily_operations_checklist_manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistInspections.tsx`
-- `manager_daily_operations_checklist_manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistMain.tsx`
-- `manager_daily_operations_checklist_manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistMaintenance.tsx`
-- `manager_daily_operations_checklist_manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistStats.tsx`
-- `manager_daily_operations_checklist_manager_daily_operations_checklist_hooks/useManagerDailyOperationsChecklist.ts`
-- `manager_daily_operations_checklist_manager_daily_operations_checklist_types/ManagerDailyOperationsChecklistTypes.ts`
+- `manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistHousekeeping.tsx`
+- `manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistInspections.tsx`
+- `manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistMain.tsx`
+- `manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistMaintenance.tsx`
+- `manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistStats.tsx`
+- `manager_daily_operations_checklist_hooks/useManagerDailyOperationsChecklist.ts`
+- `manager_daily_operations_checklist_types/ManagerDailyOperationsChecklistTypes.ts`
 
 ## 3. Navigation Contract & User Flows
 
@@ -94,3 +94,11 @@ Requires ManagerPropertyContext; host build and portability not verified.
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1; portability score NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 9; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx.
+- Remaining suppression candidates: 0; UI token candidates: 5.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

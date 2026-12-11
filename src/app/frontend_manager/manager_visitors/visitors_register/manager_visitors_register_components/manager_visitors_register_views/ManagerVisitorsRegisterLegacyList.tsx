@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerVisitorsRegisterLegacyList component.
 import { Check, X, LogIn, LogOut } from 'lucide-react';
 

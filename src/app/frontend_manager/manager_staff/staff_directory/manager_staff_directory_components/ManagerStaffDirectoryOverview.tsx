@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { MapPin, Clock, CalendarDays, MessageSquarePlus, Lock } from 'lucide-react';

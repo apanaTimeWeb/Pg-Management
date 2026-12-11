@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { CheckCircle2, Circle } from 'lucide-react';
 import type { HousekeepingTask } from '@/app/frontend_manager/manager_daily_operations/daily_operations_checklist/manager_daily_operations_checklist_types/ManagerDailyOperationsChecklistTypes';
 

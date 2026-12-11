@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { useState } from 'react';
 import { X, User as UserIcon, MapPin, IndianRupee, ShieldCheck, MessageSquare, Calendar, Users, ClipboardList, CheckSquare, FileText, Clock } from 'lucide-react';
 import type { ManagerStudentData } from '@/app/frontend_manager/manager_students/students_directory/manager_students_directory_types/ManagerStudentsDirectoryTypes';

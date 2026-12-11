@@ -17,16 +17,16 @@ Manager views leave requests, filters/searches students, reviews reasons and tim
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `manager_students_leaves_manager_students_leaves_components/ManagerStudentsLeavesDetails.tsx`
-- `manager_students_leaves_manager_students_leaves_components/ManagerStudentsLeavesMain.tsx`
-- `manager_students_leaves_manager_students_leaves_components/manager_students_leaves_modals/ManagerStudentsLeavesEmergencyModal.tsx`
-- `manager_students_leaves_manager_students_leaves_components/manager_students_leaves_views/ManagerStudentsLeavesLegacyMain.tsx`
+- `manager_students_leaves_components/ManagerStudentsLeavesDetails.tsx`
+- `manager_students_leaves_components/ManagerStudentsLeavesMain.tsx`
+- `manager_students_leaves_components/manager_students_leaves_modals/ManagerStudentsLeavesEmergencyModal.tsx`
+- `manager_students_leaves_components/manager_students_leaves_views/ManagerStudentsLeavesLegacyMain.tsx`
 - `manager_students_leaves_url_config.ts`
-- `manager_students_leaves_manager_students_leaves_hooks/useManagerStudentsLeaves.ts`
-- `manager_students_leaves_manager_students_leaves_mocks/manager_students_leaves_fixtures/manager_students_leaves.fixtures.ts`
+- `manager_students_leaves_hooks/useManagerStudentsLeaves.ts`
+- `manager_students_leaves_mocks/manager_students_leaves_fixtures/manager_students_leaves.fixtures.ts`
 - `page.tsx`
-- `manager_students_leaves_manager_students_leaves_types/ManagerStudentsLeavesTypes.ts`
-- `manager_students_leaves_manager_students_leaves_utils/ManagerStudentsLeavesUtils.ts`
+- `manager_students_leaves_types/ManagerStudentsLeavesTypes.ts`
+- `manager_students_leaves_utils/ManagerStudentsLeavesUtils.ts`
 
 Hook owns demo records/loading; main owns filter, selected leave and emergency modal. Existing detail and emergency JSX extracted; selected request re-syncs on list refresh.
 
@@ -109,3 +109,11 @@ After isolating dependencies: copy submodule, register route, align verified hos
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 10; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx.
+- Remaining suppression candidates: 1; UI token candidates: 5.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

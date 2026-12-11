@@ -87,3 +87,11 @@ Role shell and React required; portability NOT_VERIFIED.
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Batch 12 structural migration; 8/8 portability NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 10; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): none.
+- Remaining suppression candidates: 0; UI token candidates: 6.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

@@ -6,19 +6,19 @@ Staff directory and existing selected-profile operational views. No independent 
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `manager_staff_directory_manager_staff_directory_types/ManagerStaffDirectoryViewTypes.ts`
-- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryPlusIcon.tsx`
-- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryHeader.tsx`
-- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryRoster.tsx`
-- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryProfileHeader.tsx`
-- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryTabs.tsx`
-- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryOverview.tsx`
-- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryDuties.tsx`
-- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryTasks.tsx`
-- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryMain.tsx`
-- `manager_staff_directory_manager_staff_directory_components/manager_staff_directory_views/ManagerStaffDirectoryLegacyList.tsx`
-- `manager_staff_directory_manager_staff_directory_hooks/useManagerStaffDirectory.ts`
-- `manager_staff_directory_manager_staff_directory_types/ManagerStaffDirectoryTypes.ts`
+- `manager_staff_directory_types/ManagerStaffDirectoryViewTypes.ts`
+- `manager_staff_directory_components/ManagerStaffDirectoryPlusIcon.tsx`
+- `manager_staff_directory_components/ManagerStaffDirectoryHeader.tsx`
+- `manager_staff_directory_components/ManagerStaffDirectoryRoster.tsx`
+- `manager_staff_directory_components/ManagerStaffDirectoryProfileHeader.tsx`
+- `manager_staff_directory_components/ManagerStaffDirectoryTabs.tsx`
+- `manager_staff_directory_components/ManagerStaffDirectoryOverview.tsx`
+- `manager_staff_directory_components/ManagerStaffDirectoryDuties.tsx`
+- `manager_staff_directory_components/ManagerStaffDirectoryTasks.tsx`
+- `manager_staff_directory_components/ManagerStaffDirectoryMain.tsx`
+- `manager_staff_directory_components/manager_staff_directory_views/ManagerStaffDirectoryLegacyList.tsx`
+- `manager_staff_directory_hooks/useManagerStaffDirectory.ts`
+- `manager_staff_directory_types/ManagerStaffDirectoryTypes.ts`
 - `page.tsx`
 - `manager_staff_directory_url_config.ts`
 
@@ -105,3 +105,11 @@ Structural migration v1; full 8/8 portability NOT_VERIFIED.
 ## Batch 10 attendance ownership reconciliation
 
 The separate EMP-* mock attendance panel, local state hook and fixture factory are now owned by `manager_staff_attendance/staff_attendance_records`. The existing mixed Student/Staff Attendance remains the sole route and retains the original tab, search, property-reset and fetch sequence; no new route or permissions. Mixed host composition imports the extracted staff panel, hook and fixture; this dependency is explicitly retained pending independent route/composition closure. No change to directory stf-* identities or persistent OwnerAttendance. Exact reverse reconstruction of the original mixed hook and JSX host passed. Full isolation and runtime/build remain NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 15; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx.
+- Remaining suppression candidates: 1; UI token candidates: 6.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

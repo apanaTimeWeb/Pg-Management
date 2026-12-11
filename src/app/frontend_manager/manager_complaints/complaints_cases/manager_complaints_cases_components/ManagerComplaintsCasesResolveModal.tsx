@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerComplaintsCasesResolveModal component.
 // [COMPONENT] ManagerComplaintsCasesResolveModal
 // Responsibility: Renders the complaint resolution modal wired to React Hook Form (resolveForm).

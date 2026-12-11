@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerFinanceExpensesModal component.
 // [COMPONENT] ManagerFinanceExpensesModal
 // Responsibility: Renders the expense creation modal wired to React Hook Form.

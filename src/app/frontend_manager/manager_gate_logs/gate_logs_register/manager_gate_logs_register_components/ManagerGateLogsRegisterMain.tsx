@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerGateLogsRegisterMain component.
 'use client';
 import { Pagination } from '@/components/ui/Pagination';

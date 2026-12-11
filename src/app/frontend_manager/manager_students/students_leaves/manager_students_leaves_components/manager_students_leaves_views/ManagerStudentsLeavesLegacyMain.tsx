@@ -87,14 +87,14 @@ export function ManagerStudentsLeavesLegacyMain() {
                         <button 
                           onClick={() => updateStatus(leave.id, 'approved')}
                           className="p-2 bg-success-bg text-success hover:bg-success hover:text-white rounded-lg transition-colors"
-                          title="Approve"
+                          title="Approve" aria-label="Approve"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                         </button>
                         <button 
                           onClick={() => updateStatus(leave.id, 'rejected')}
                           className="p-2 bg-danger-bg text-danger hover:bg-danger hover:text-white rounded-lg transition-colors"
-                          title="Reject"
+                          title="Reject" aria-label="Reject"
                         >
                           <XCircle className="w-4 h-4" />
                         </button>

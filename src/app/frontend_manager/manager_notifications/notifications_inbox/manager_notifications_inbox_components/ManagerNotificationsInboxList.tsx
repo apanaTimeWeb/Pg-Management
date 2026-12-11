@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { Bell, MailOpen, Trash2 } from 'lucide-react';
@@ -46,7 +45,7 @@ export default function ManagerNotificationsInboxList({ filteredNotifications, s
                         <button 
                           onClick={(e) => markAsRead(notif.id, e)}
                           className="p-1.5 text-secondary hover:text-indigo-600 hover:bg-indigo-50 rounded-lg"
-                          title="Mark as Read"
+                          title="Mark as Read" aria-label="Mark as Read"
                         >
                           <MailOpen className="w-4 h-4" />
                         </button>
@@ -54,7 +53,7 @@ export default function ManagerNotificationsInboxList({ filteredNotifications, s
                       <button 
                         onClick={(e) => deleteNotification(notif.id, e)}
                         className="p-1.5 text-secondary hover:text-red-600 hover:bg-red-50 rounded-lg"
-                        title="Delete"
+                        title="Delete" aria-label="Delete"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

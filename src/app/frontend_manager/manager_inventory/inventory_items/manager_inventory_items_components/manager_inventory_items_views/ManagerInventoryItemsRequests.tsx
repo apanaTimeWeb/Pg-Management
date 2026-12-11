@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerInventoryItemsRequests component.
 import { CheckCircle, Clock, ShoppingCart } from 'lucide-react';
 

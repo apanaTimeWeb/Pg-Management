@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { Users, DoorClosed, ChefHat, CheckCircle2 } from 'lucide-react';

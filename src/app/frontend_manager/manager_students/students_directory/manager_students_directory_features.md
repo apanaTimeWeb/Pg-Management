@@ -18,18 +18,18 @@ Manager lists students, searches name/phone/room, filters status, selects a stud
 ## 2. Screen Inventory & Component Responsibility Map
 
 - `[id]/page.tsx`
-- `manager_students_directory_manager_students_directory_components/ManagerStudentsDirectoryDetailMain.tsx`
-- `manager_students_directory_manager_students_directory_components/ManagerStudentsDirectoryDrawer.tsx`
-- `manager_students_directory_manager_students_directory_components/ManagerStudentsDirectoryMain.tsx`
-- `manager_students_directory_manager_students_directory_components/ManagerStudentsDirectoryTable.tsx`
-- `manager_students_directory_manager_students_directory_components/manager_students_directory_modals/ManagerStudentsDirectoryBillUploadModal.tsx`
-- `manager_students_directory_manager_students_directory_components/manager_students_directory_modals/ManagerStudentsDirectoryEditProfileModal.tsx`
+- `manager_students_directory_components/ManagerStudentsDirectoryDetailMain.tsx`
+- `manager_students_directory_components/ManagerStudentsDirectoryDrawer.tsx`
+- `manager_students_directory_components/ManagerStudentsDirectoryMain.tsx`
+- `manager_students_directory_components/ManagerStudentsDirectoryTable.tsx`
+- `manager_students_directory_components/manager_students_directory_modals/ManagerStudentsDirectoryBillUploadModal.tsx`
+- `manager_students_directory_components/manager_students_directory_modals/ManagerStudentsDirectoryEditProfileModal.tsx`
 - `manager_students_directory_url_config.ts`
 - `error.tsx`
-- `manager_students_directory_manager_students_directory_hooks/useManagerStudentsDirectory.ts`
+- `manager_students_directory_hooks/useManagerStudentsDirectory.ts`
 - `loading.tsx`
 - `page.tsx`
-- `manager_students_directory_manager_students_directory_types/ManagerStudentsDirectoryTypes.ts`
+- `manager_students_directory_types/ManagerStudentsDirectoryTypes.ts`
 
 Existing hook reads selected property and owns list/loading state; screen owns search, status filter, selected student and modal state. Selected student now re-syncs to refreshed list; no-selection fallback prevents dereference. Detail owns invoice and bill-modal state.
 
@@ -115,9 +115,17 @@ Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
 
 ## E.02a — Retained student account creation component
 
-`manager_students_directory_manager_students_directory_components/manager_students_directory_modals/ManagerAddStudentModal.tsx` is the unchanged legacy account-onboarding modal, previously in the role-wide manager_students_directory_components folder. Its responsibility is creating a student account (including room/bed assignment, stay and parent details), not the distinct existing five-step arrival/check-in transaction. The pinned E.01 graph found zero direct or transitive consumers and zero raw-only source matches. This is source ownership only: no new entry point, route, activation, data or duplicate implementation. Existing ManagerApi room/bed/student and session dependencies, form state, dates, calculations, callbacks and styles remain unchanged. Full dependency firewall and UI/UX compliance NOT_VERIFIED. Historical evidence reports retain their original pinned paths.
+`manager_students_directory_components/manager_students_directory_modals/ManagerAddStudentModal.tsx` is the unchanged legacy account-onboarding modal, previously in the role-wide manager_students_directory_components folder. Its responsibility is creating a student account (including room/bed assignment, stay and parent details), not the distinct existing five-step arrival/check-in transaction. The pinned E.01 graph found zero direct or transitive consumers and zero raw-only source matches. This is source ownership only: no new entry point, route, activation, data or duplicate implementation. Existing ManagerApi room/bed/student and session dependencies, form state, dates, calculations, callbacks and styles remain unchanged. Full dependency firewall and UI/UX compliance NOT_VERIFIED. Historical evidence reports retain their original pinned paths.
 
 
 ## E.02c.3 — Attendance read dependency and shared roster
 
 `listStudentAttendanceToday` now has its sole implementation in `manager_students/students_attendance/students_attendance_api/ManagerStudentsAttendanceApi.ts`; the existing Directory hook still calls `api.managerOperations.listStudentAttendanceToday` with no source change or new direct sibling import. `listStudents` remains in the original Operations aggregate because six caller files share its profile/user/room join contract. Preserve existing invoice seeding/read order, profile IDs, dues calculation, attendance mapping and all fallback values. This is a retained dependency, not an approved firewall exception. Full compliance NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 14; physical page entries: [id]/page.tsx, page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_components/manager_hooks/useManagerSession.ts, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/app/frontend_owner/owner_lib/owner_api/OwnerFinance.ts, src/app/frontend_student/student_lib/student_api/StudentOperations.ts.
+- Remaining suppression candidates: 0; UI token candidates: 8.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

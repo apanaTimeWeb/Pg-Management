@@ -17,30 +17,30 @@ Manager reviews rooms, beds, room capacity, occupancy, vacant/reserved/maintenan
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-Main composes original header, Metrics (five capacity/status counts), Toolbar (floor and search), Grid (room and bed cards), BedActions drawer (maintenance, block, availability, transfer, check-out guidance), TransferModal (destination and reason). Original alternative Filters, KPIs and Table are preserved in manager_rooms_management_manager_rooms_management_components/manager_rooms_management_views and remain inactive; their old detail link now selects the room by ID on the canonical screen. The read hook owns source snapshot and filters, actions hook owns preview controls; API adapter retains original mapping; local manager_rooms_management_types, schema, manager_rooms_management_constants and utilities isolate implementation.
+Main composes original header, Metrics (five capacity/status counts), Toolbar (floor and search), Grid (room and bed cards), BedActions drawer (maintenance, block, availability, transfer, check-out guidance), TransferModal (destination and reason). Original alternative Filters, KPIs and Table are preserved in manager_rooms_management_components/manager_rooms_management_views and remain inactive; their old detail link now selects the room by ID on the canonical screen. The read hook owns source snapshot and filters, actions hook owns preview controls; API adapter retains original mapping; local manager_rooms_management_types, schema, manager_rooms_management_constants and utilities isolate implementation.
 
-- `manager_rooms_management_manager_rooms_management_api/ManagerRoomsManagementApi.ts`
-- `manager_rooms_management_manager_rooms_management_components/ManagerRoomsManagementGrid.tsx`
-- `manager_rooms_management_manager_rooms_management_components/ManagerRoomsManagementMain.tsx`
-- `manager_rooms_management_manager_rooms_management_components/ManagerRoomsManagementMetrics.tsx`
-- `manager_rooms_management_manager_rooms_management_components/ManagerRoomsManagementToolbar.tsx`
-- `manager_rooms_management_manager_rooms_management_components/manager_rooms_management_modals/ManagerRoomsManagementBedActions.tsx`
-- `manager_rooms_management_manager_rooms_management_components/manager_rooms_management_modals/ManagerRoomsManagementTransferModal.tsx`
-- `manager_rooms_management_manager_rooms_management_components/manager_rooms_management_views/ManagerRoomsManagementFilters.tsx`
-- `manager_rooms_management_manager_rooms_management_components/manager_rooms_management_views/ManagerRoomsManagementKPIs.tsx`
-- `manager_rooms_management_manager_rooms_management_components/manager_rooms_management_views/ManagerRoomsManagementTable.tsx`
+- `manager_rooms_management_api/ManagerRoomsManagementApi.ts`
+- `manager_rooms_management_components/ManagerRoomsManagementGrid.tsx`
+- `manager_rooms_management_components/ManagerRoomsManagementMain.tsx`
+- `manager_rooms_management_components/ManagerRoomsManagementMetrics.tsx`
+- `manager_rooms_management_components/ManagerRoomsManagementToolbar.tsx`
+- `manager_rooms_management_components/manager_rooms_management_modals/ManagerRoomsManagementBedActions.tsx`
+- `manager_rooms_management_components/manager_rooms_management_modals/ManagerRoomsManagementTransferModal.tsx`
+- `manager_rooms_management_components/manager_rooms_management_views/ManagerRoomsManagementFilters.tsx`
+- `manager_rooms_management_components/manager_rooms_management_views/ManagerRoomsManagementKPIs.tsx`
+- `manager_rooms_management_components/manager_rooms_management_views/ManagerRoomsManagementTable.tsx`
 - `manager_rooms_management_url_config.ts`
-- `manager_rooms_management_manager_rooms_management_constants/ManagerRoomsManagementConstants.ts`
+- `manager_rooms_management_constants/ManagerRoomsManagementConstants.ts`
 - `error.tsx`
-- `manager_rooms_management_manager_rooms_management_hooks/useManagerRoomsManagement.ts`
-- `manager_rooms_management_manager_rooms_management_hooks/useManagerRoomsManagementActions.ts`
+- `manager_rooms_management_hooks/useManagerRoomsManagement.ts`
+- `manager_rooms_management_hooks/useManagerRoomsManagementActions.ts`
 - `loading.tsx`
-- `manager_rooms_management_manager_rooms_management_mocks/manager_rooms_management_fixtures/manager_rooms_management.fixtures.ts`
+- `manager_rooms_management_mocks/manager_rooms_management_fixtures/manager_rooms_management.fixtures.ts`
 - `page.tsx`
-- `manager_rooms_management_manager_rooms_management_schemas/ManagerRoomsManagementSchemas.ts`
-- `manager_rooms_management_manager_rooms_management_tests/manager_rooms_management.manager_rooms_management_utils.test.ts`
-- `manager_rooms_management_manager_rooms_management_types/ManagerRoomsManagementTypes.ts`
-- `manager_rooms_management_manager_rooms_management_utils/ManagerRoomsManagementUtils.ts`
+- `manager_rooms_management_schemas/ManagerRoomsManagementSchemas.ts`
+- `manager_rooms_management_tests/manager_rooms_management.manager_rooms_management_utils.test.ts`
+- `manager_rooms_management_types/ManagerRoomsManagementTypes.ts`
+- `manager_rooms_management_utils/ManagerRoomsManagementUtils.ts`
 
 ## 3. Navigation Contract & User Flows
 
@@ -121,3 +121,11 @@ Submodule copy requires actual host ManagerPropertyContext and ManagerApi reads 
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1. Portability NOT_VERIFIED; no 8/8 score or release certification. Scope is existing room/bed lifecycle, not wholesale backend implementation.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 22; physical page entries: page.tsx.
+- Local regression files: manager_rooms_management_tests/manager_rooms_management.utils.test.ts.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts.
+- Remaining suppression candidates: 0; UI token candidates: 11.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

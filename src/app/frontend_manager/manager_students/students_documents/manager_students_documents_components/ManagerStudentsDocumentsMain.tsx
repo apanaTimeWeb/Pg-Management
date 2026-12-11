@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState } from 'react';
@@ -193,7 +192,7 @@ export default function ManagerStudentsDocumentsMain() {
                           onClick={() => openViewModal(doc)}
                           disabled={doc.status === 'Missing'}
                           className="p-2 bg-card border border-border/60 text-secondary hover:text-indigo-600 hover:border-indigo-200 rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                          title="View Document"
+                          title="View Document" aria-label="View Document"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
@@ -203,7 +202,7 @@ export default function ManagerStudentsDocumentsMain() {
                           onClick={() => handleVerify(doc.name)}
                           disabled={doc.status === 'Verified' || doc.status === 'Missing'}
                           className="p-2 bg-card border border-border/60 text-secondary hover:text-green-600 hover:border-green-200 rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                          title="Mark as Verified"
+                          title="Mark as Verified" aria-label="Mark as Verified"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                         </button>
@@ -213,7 +212,7 @@ export default function ManagerStudentsDocumentsMain() {
                           onClick={() => handleRequestCorrection(doc.name)}
                           disabled={doc.status === 'Missing'}
                           className="p-2 bg-card border border-border/60 text-secondary hover:text-orange-600 hover:border-orange-200 rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                          title="Request Correction"
+                          title="Request Correction" aria-label="Request Correction"
                         >
                           <AlertTriangle className="w-4 h-4" />
                         </button>
@@ -222,7 +221,7 @@ export default function ManagerStudentsDocumentsMain() {
                         {doc.status === 'Missing' && (
                           <button 
                             className="p-2 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 rounded-lg shadow-sm transition-all"
-                            title="Upload Document"
+                            title="Upload Document" aria-label="Upload Document"
                           >
                             <Upload className="w-4 h-4" />
                           </button>
@@ -232,7 +231,7 @@ export default function ManagerStudentsDocumentsMain() {
                         <button 
                           onClick={() => handleAddNote(doc.name)}
                           className="p-2 bg-card border border-border/60 text-secondary hover:text-primary rounded-lg shadow-sm transition-all"
-                          title="Add Note"
+                          title="Add Note" aria-label="Add Note"
                         >
                           <MessageSquare className="w-4 h-4" />
                         </button>

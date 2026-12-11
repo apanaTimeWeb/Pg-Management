@@ -87,3 +87,11 @@ Existing ManagerApi, ManagerSession, role shell, homepage CSS, ThemeToggle; port
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Batch 13 structural migration; 8/8 portability NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 4; physical page entries: none; no route invented.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/app/frontend_manager/manager_lib/manager_auth/ManagerSession.ts, src/app/homepage.css, src/components/ui/ThemeToggle.tsx.
+- Remaining suppression candidates: 0; UI token candidates: 3.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

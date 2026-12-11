@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerFinanceExpensesMain component.
 'use client';
 import { AlertCircle, Loader2 } from 'lucide-react';

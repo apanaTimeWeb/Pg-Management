@@ -20,12 +20,12 @@ View, search and filter the existing activity history log. Manager role only; no
 Main owns the search/filter state and composes the existing header, toolbar, table and footer. Toolbar handles search and module selection; Table renders the existing log rows and empty state; utility preserves existing date formatting and filter logic; typed mock fixture preserves the six original sample logs.
 
 Existing executable files:
-- `manager_dashboard_activity_history_manager_dashboard_activity_history_components/ManagerDashboardActivityHistoryMain.tsx`
-- `manager_dashboard_activity_history_manager_dashboard_activity_history_components/ManagerDashboardActivityHistoryToolbar.tsx`
-- `manager_dashboard_activity_history_manager_dashboard_activity_history_components/ManagerDashboardActivityHistoryTable.tsx`
-- `manager_dashboard_activity_history_manager_dashboard_activity_history_types/ManagerDashboardActivityHistoryTypes.ts`
-- `manager_dashboard_activity_history_manager_dashboard_activity_history_utils/ManagerDashboardActivityHistoryUtils.ts`
-- `manager_dashboard_activity_history_manager_dashboard_activity_history_mocks/manager_dashboard_activity_history_fixtures/manager_dashboard_activity_history.fixtures.tsx`
+- `manager_dashboard_activity_history_components/ManagerDashboardActivityHistoryMain.tsx`
+- `manager_dashboard_activity_history_components/ManagerDashboardActivityHistoryToolbar.tsx`
+- `manager_dashboard_activity_history_components/ManagerDashboardActivityHistoryTable.tsx`
+- `manager_dashboard_activity_history_types/ManagerDashboardActivityHistoryTypes.ts`
+- `manager_dashboard_activity_history_utils/ManagerDashboardActivityHistoryUtils.ts`
+- `manager_dashboard_activity_history_mocks/manager_dashboard_activity_history_fixtures/manager_dashboard_activity_history.fixtures.tsx`
 
 ## 3. Navigation Contract & User Flows
 
@@ -106,3 +106,11 @@ Copy only after host dependencies are isolated and contracts/harness are verifie
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration only. Portability score NOT_VERIFIED; 8/8 not claimed. Existing feature source retained; test and release gates remain open.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 8; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): none.
+- Remaining suppression candidates: 0; UI token candidates: 2.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

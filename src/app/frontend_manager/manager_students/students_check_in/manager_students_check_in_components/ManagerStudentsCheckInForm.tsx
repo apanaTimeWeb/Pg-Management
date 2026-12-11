@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerStudentsCheckInForm component.
 import { ArrowRight, ArrowLeft, CheckCircle } from 'lucide-react';
 

@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerFoodExecutionWeeklySchedule component.
 import { Calendar, UtensilsCrossed } from 'lucide-react';
 

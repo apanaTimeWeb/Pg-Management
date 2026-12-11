@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerDashboardNoProperty component.
 import { useState } from 'react';
 import { Lock } from 'lucide-react';

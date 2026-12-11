@@ -17,12 +17,12 @@ Manager uses the application pipeline to inspect candidates, filter by stage, ve
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- manager_admissions_applications_manager_admissions_applications_components/ManagerAdmissionsApplicationsMain.tsx — candidate list, filters, selection and local stage actions
-- manager_admissions_applications_manager_admissions_applications_components/ManagerAdmissionsApplicationsDetails.tsx — extracted original candidate detail, operational pipeline and action controls
-- manager_admissions_applications_manager_admissions_applications_components/manager_admissions_applications_modals/ManagerAdmissionsApplicationsNewEnquiryModal.tsx — original local enquiry form
-- manager_admissions_applications_manager_admissions_applications_hooks/useManagerAdmissionsApplications.ts — reads enquiries and maps stages
-- manager_admissions_applications_manager_admissions_applications_types/ManagerAdmissionsApplicationsTypes.ts — original candidate and stage declarations
-- manager_admissions_applications_manager_admissions_applications_utils/ManagerAdmissionsApplicationsUtils.ts — original stage color mapping
+- manager_admissions_applications_components/ManagerAdmissionsApplicationsMain.tsx — candidate list, filters, selection and local stage actions
+- manager_admissions_applications_components/ManagerAdmissionsApplicationsDetails.tsx — extracted original candidate detail, operational pipeline and action controls
+- manager_admissions_applications_components/manager_admissions_applications_modals/ManagerAdmissionsApplicationsNewEnquiryModal.tsx — original local enquiry form
+- manager_admissions_applications_hooks/useManagerAdmissionsApplications.ts — reads enquiries and maps stages
+- manager_admissions_applications_types/ManagerAdmissionsApplicationsTypes.ts — original candidate and stage declarations
+- manager_admissions_applications_utils/ManagerAdmissionsApplicationsUtils.ts — original stage color mapping
 
 ## 3. Navigation Contract & User Flows
 
@@ -103,3 +103,11 @@ Copy only after separating business dependencies and verifying host interfaces, 
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1; portability NOT_VERIFIED. No 8/8 claim.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 9; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts.
+- Remaining suppression candidates: 0; UI token candidates: 4.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

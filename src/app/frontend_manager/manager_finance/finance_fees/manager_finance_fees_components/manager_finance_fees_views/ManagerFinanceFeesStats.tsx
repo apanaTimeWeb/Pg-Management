@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerFinanceFeesStats component.
 import { IndianRupee, PieChart } from 'lucide-react';
 

@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { ChevronRight, ShieldAlert, Send } from 'lucide-react';

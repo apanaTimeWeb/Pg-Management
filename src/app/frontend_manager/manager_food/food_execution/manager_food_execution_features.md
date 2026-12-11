@@ -6,19 +6,19 @@ Existing mixed sample screen only: daily count/meal selection, menu preview and 
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `manager_food_execution_manager_food_execution_types/ManagerFoodExecutionTypes.ts`
-- `manager_food_execution_manager_food_execution_mocks/manager_food_execution_fixtures/manager_food_execution.fixtures.ts`
-- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionHeader.tsx`
-- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionTabs.tsx`
-- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionDailyCounts.tsx`
-- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionMenu.tsx`
-- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionComplaints.tsx`
-- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionComplaintModal.tsx`
-- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionMain.tsx`
-- `manager_food_execution_manager_food_execution_components/manager_food_execution_views/ManagerFoodExecutionWeeklySchedule.tsx`
-- `manager_food_execution_manager_food_execution_components/manager_food_execution_views/ManagerFoodExecutionEmptyState.tsx`
-- `manager_food_execution_manager_food_execution_hooks/useManagerFoodExecutionMenu.ts`
-- `manager_food_execution_manager_food_execution_types/ManagerFoodExecutionMenuTypes.ts`
+- `manager_food_execution_types/ManagerFoodExecutionTypes.ts`
+- `manager_food_execution_mocks/manager_food_execution_fixtures/manager_food_execution.fixtures.ts`
+- `manager_food_execution_components/ManagerFoodExecutionHeader.tsx`
+- `manager_food_execution_components/ManagerFoodExecutionTabs.tsx`
+- `manager_food_execution_components/ManagerFoodExecutionDailyCounts.tsx`
+- `manager_food_execution_components/ManagerFoodExecutionMenu.tsx`
+- `manager_food_execution_components/ManagerFoodExecutionComplaints.tsx`
+- `manager_food_execution_components/ManagerFoodExecutionComplaintModal.tsx`
+- `manager_food_execution_components/ManagerFoodExecutionMain.tsx`
+- `manager_food_execution_components/manager_food_execution_views/ManagerFoodExecutionWeeklySchedule.tsx`
+- `manager_food_execution_components/manager_food_execution_views/ManagerFoodExecutionEmptyState.tsx`
+- `manager_food_execution_hooks/useManagerFoodExecutionMenu.ts`
+- `manager_food_execution_types/ManagerFoodExecutionMenuTypes.ts`
 - `page.tsx`
 - `error.tsx`
 - `loading.tsx`
@@ -115,3 +115,11 @@ ManagerMeals now resides at `manager_dashboard/dashboard_overview/api/ManagerMea
 
 ## Major Batch 2 — historical service import repair
 ManagerApi imports the renamed Owner menu service as foodApi, preserving the food aggregate property and single service object. Historical migration b1ac8dd141564d096ffbefa1dfb25db0a8646fed; exact runtime method bodies verified against original blob c966876b440174e3af0790482ffabac9c0b533ee. No Owner file changed; cross-role dependency remains.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 17; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/app/frontend_staff/staff_lib/staff_api/StaffFood.ts.
+- Remaining suppression candidates: 0; UI token candidates: 9.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

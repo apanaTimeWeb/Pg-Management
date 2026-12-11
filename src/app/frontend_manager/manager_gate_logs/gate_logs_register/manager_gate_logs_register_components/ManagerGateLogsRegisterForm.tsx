@@ -1,5 +1,4 @@
 'use client';
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerGateLogsRegisterForm component.
 // [COMPONENT] ManagerGateLogsRegisterForm
 // Responsibility: Standalone form for manually logging student entry/exit events.

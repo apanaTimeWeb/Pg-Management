@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerRoomsManagementFilters component.
 import { Search, Filter } from 'lucide-react';
 interface Props {

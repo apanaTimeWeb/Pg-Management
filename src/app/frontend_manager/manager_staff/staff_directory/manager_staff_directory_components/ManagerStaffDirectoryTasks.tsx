@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { ClipboardList, CheckCircle2 } from 'lucide-react';

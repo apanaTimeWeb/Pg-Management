@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerAuthLoginMain component.
 'use client';
 import { useState } from 'react';

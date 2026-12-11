@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerFinanceFeesTable component.
 import { IndianRupee, CheckCircle, Receipt, Bell, User as UserIcon, Calendar } from 'lucide-react';
 
@@ -93,7 +92,7 @@ export function ManagerFinanceFeesTable({
                         <button 
                           onClick={() => handleSendReminder(inv.studentName || 'Student')} 
                           className="p-2 text-warning hover:bg-warning-bg rounded-md motion-safe:transition-colors"
-                          title="Send Reminder"
+                          title="Send Reminder" aria-label="Send Reminder"
                         >
                           <Bell className="w-4 h-4" />
                         </button>

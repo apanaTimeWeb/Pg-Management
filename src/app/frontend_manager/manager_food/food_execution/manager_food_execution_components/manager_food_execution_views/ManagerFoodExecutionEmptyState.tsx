@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerFoodExecutionEmptyState component.
 import { UtensilsCrossed } from 'lucide-react';
 export function ManagerFoodExecutionEmptyState() {

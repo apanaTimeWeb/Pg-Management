@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import type { BaseEntity } from '@/lib/storage/db';

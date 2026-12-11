@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerStudentsDirectoryTable component.
 import { ChevronRight, IndianRupee } from 'lucide-react';
 

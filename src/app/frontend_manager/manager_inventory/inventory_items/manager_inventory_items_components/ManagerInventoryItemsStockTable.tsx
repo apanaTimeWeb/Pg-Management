@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { AlertTriangle, CheckCircle2, ArrowDownToLine, ArrowUpFromLine } from 'lucide-react';
@@ -54,20 +53,20 @@ export default function ManagerInventoryItemsStockTable({ filteredInventory, get
                         <div className="flex items-center justify-end gap-2">
                           <button 
                             className="p-1.5 text-secondary hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors border border-transparent hover:border-green-200"
-                            title="Stock In"
+                            title="Stock In" aria-label="Stock In"
                           >
                             <ArrowDownToLine className="w-4 h-4" />
                           </button>
                           <button 
                             onClick={() => { setSelectedItem(item); setStockOutModalOpen(true); }}
                             className="p-1.5 text-secondary hover:text-orange-600 hover:bg-orange-50 rounded-lg transition-colors border border-transparent hover:border-orange-200"
-                            title="Stock Out / Consume"
+                            title="Stock Out / Consume" aria-label="Stock Out / Consume"
                           >
                             <ArrowUpFromLine className="w-4 h-4" />
                           </button>
                           <button 
                             className="p-1.5 text-secondary hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors border border-transparent hover:border-red-200"
-                            title="Report Damaged / Lost"
+                            title="Report Damaged / Lost" aria-label="Report Damaged / Lost"
                           >
                             <AlertTriangle className="w-4 h-4" />
                           </button>

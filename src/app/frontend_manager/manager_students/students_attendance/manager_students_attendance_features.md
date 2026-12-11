@@ -17,17 +17,17 @@ Manager views student and staff attendance, searches records, selects date label
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `manager_students_attendance_manager_students_attendance_components/ManagerStudentsAttendanceMain.tsx`
-- `manager_students_attendance_manager_students_attendance_components/ManagerStudentsAttendanceSummary.tsx`
-- `manager_students_attendance_manager_students_attendance_components/ManagerStudentsAttendanceTable.tsx`
+- `manager_students_attendance_components/ManagerStudentsAttendanceMain.tsx`
+- `manager_students_attendance_components/ManagerStudentsAttendanceSummary.tsx`
+- `manager_students_attendance_components/ManagerStudentsAttendanceTable.tsx`
 - `manager_students_attendance_url_config.ts`
 - `error.tsx`
-- `manager_students_attendance_manager_students_attendance_hooks/useManagerStudentsAttendance.ts`
-- `manager_students_attendance_manager_students_attendance_hooks/useManagerStudentsAttendanceActions.ts`
-- `manager_students_attendance_manager_students_attendance_hooks/useManagerStudentsAttendanceData.ts`
+- `manager_students_attendance_hooks/useManagerStudentsAttendance.ts`
+- `manager_students_attendance_hooks/useManagerStudentsAttendanceActions.ts`
+- `manager_students_attendance_hooks/useManagerStudentsAttendanceData.ts`
 - `loading.tsx`
 - `page.tsx`
-- `manager_students_attendance_manager_students_attendance_types/ManagerStudentsAttendanceTypes.ts`
+- `manager_students_attendance_types/ManagerStudentsAttendanceTypes.ts`
 
 Main owns tab, date filter and search; hook owns student/staff arrays and loading. Original helper manager_students_attendance_hooks and manager_students_attendance_types retained; no new cache semantics.
 
@@ -119,3 +119,11 @@ The separate EMP-* mock attendance panel, local state hook and fixture factory a
 ## E.02c.3 — Stored attendance service ownership
 
 `manager_manager_students_attendance_api/ManagerStudentsAttendanceApi.ts` owns the original `listStudentAttendanceToday` and `markStudentAttendance` arrow functions, still referenced by the existing managerOperationsApi object in original property order. Attendance main/data and Directory read consumers, main/action write consumers, UTC day, literal storage key, first-match update without property predicate, original statuses, profile IDs, actor values and insert/update semantics remain unchanged. Existing main hook manager-1 and alternate userId behavior retained; no new authorization, alternate-hook activation or historical-date functionality. `listStudents` remains shared migration debt across Attendance, Directory, Fees, Expenses and Rooms. No new sibling import or duplicate implementation. Full compliance NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 13; physical page entries: page.tsx.
+- Local regression files: manager_students_attendance_tests/ManagerStudentsAttendanceApi.test.ts.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/app/frontend_manager/manager_staff_attendance/staff_attendance_records/manager_staff_attendance_records_components/ManagerStaffAttendanceRecordsPanel.tsx, src/app/frontend_manager/manager_staff_attendance/staff_attendance_records/manager_staff_attendance_records_hooks/useManagerStaffAttendanceRecords.ts, src/app/frontend_manager/manager_staff_attendance/staff_attendance_records/manager_staff_attendance_records_mocks/manager_staff_attendance_records_fixtures/manager_staff_attendance_records.fixtures.ts, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/utils/id.ts.
+- Remaining suppression candidates: 0; UI token candidates: 4.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

@@ -6,9 +6,9 @@ Original routed sample status screen preserved; alternate functional local task 
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `manager_housekeeping_tasks_manager_housekeeping_tasks_components/ManagerHousekeepingTasksStatusPage.tsx`
-- `manager_housekeeping_tasks_manager_housekeeping_tasks_components/ManagerHousekeepingTasksMain.tsx`
-- `manager_housekeeping_tasks_manager_housekeeping_tasks_hooks/useManagerHousekeepingTasks.ts`
+- `manager_housekeeping_tasks_components/ManagerHousekeepingTasksStatusPage.tsx`
+- `manager_housekeeping_tasks_components/ManagerHousekeepingTasksMain.tsx`
+- `manager_housekeeping_tasks_hooks/useManagerHousekeepingTasks.ts`
 - `page.tsx`
 - `manager_housekeeping_tasks_url_config.ts`
 
@@ -91,3 +91,11 @@ Requires existing host property context; portability not verified.
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Version 1; portability score NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 5; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts.
+- Remaining suppression candidates: 0; UI token candidates: 2.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

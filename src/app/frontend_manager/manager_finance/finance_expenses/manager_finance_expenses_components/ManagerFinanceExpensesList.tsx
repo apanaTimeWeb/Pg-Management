@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerFinanceExpensesList component.
 import { Receipt, IndianRupee } from 'lucide-react';
 

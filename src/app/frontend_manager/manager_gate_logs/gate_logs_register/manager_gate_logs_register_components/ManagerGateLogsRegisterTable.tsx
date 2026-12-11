@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerGateLogsRegisterTable component.
 import { LogIn, LogOut, AlertTriangle } from 'lucide-react';
 

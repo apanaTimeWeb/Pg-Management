@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerRoomsManagementTable component.
 import { BedDouble, ChevronRight, User, Users, MapPin } from 'lucide-react';
 import Link from 'next/link';

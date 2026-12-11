@@ -6,20 +6,20 @@ Owns complaint cases only; repair tasks remain independent.
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `manager_complaints_cases_manager_complaints_cases_types/ManagerComplaintsCasesViewTypes.ts`
-- `manager_complaints_cases_manager_complaints_cases_mocks/manager_complaints_cases_fixtures/manager_complaints_cases.fixtures.ts`
-- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesList.tsx`
-- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesDetails.tsx`
-- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesMain.tsx`
-- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesDetailMain.tsx`
-- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesActive.tsx`
-- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesLog.tsx`
-- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesResolveModal.tsx`
-- `manager_complaints_cases_manager_complaints_cases_hooks/useManagerComplaintsCases.ts`
-- `manager_complaints_cases_manager_complaints_cases_types/ManagerComplaintsCasesTypes.ts`
+- `manager_complaints_cases_types/ManagerComplaintsCasesViewTypes.ts`
+- `manager_complaints_cases_mocks/manager_complaints_cases_fixtures/manager_complaints_cases.fixtures.ts`
+- `manager_complaints_cases_components/ManagerComplaintsCasesList.tsx`
+- `manager_complaints_cases_components/ManagerComplaintsCasesDetails.tsx`
+- `manager_complaints_cases_components/ManagerComplaintsCasesMain.tsx`
+- `manager_complaints_cases_components/ManagerComplaintsCasesDetailMain.tsx`
+- `manager_complaints_cases_components/ManagerComplaintsCasesActive.tsx`
+- `manager_complaints_cases_components/ManagerComplaintsCasesLog.tsx`
+- `manager_complaints_cases_components/ManagerComplaintsCasesResolveModal.tsx`
+- `manager_complaints_cases_hooks/useManagerComplaintsCases.ts`
+- `manager_complaints_cases_types/ManagerComplaintsCasesTypes.ts`
 - `error.tsx`
 - `loading.tsx`
-- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesKPIs.tsx`
+- `manager_complaints_cases_components/ManagerComplaintsCasesKPIs.tsx`
 - `page.tsx`
 - `[id]/page.tsx`
 - `manager_complaints_cases_url_config.ts`
@@ -111,3 +111,11 @@ Version 1; portability NOT_VERIFIED.
 
 ## Major Batch 2 — type and route reconciliation
 Removed resolver and date-field assertions with identical emitted JavaScript. Detail navigation uses the existing feature route constant. No financial or mutation behavior changed.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 19; physical page entries: [id]/page.tsx, page.tsx.
+- Local regression files: manager_complaints_cases_tests/ManagerComplaintsCasesApi.test.ts.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_components/manager_hooks/useManagerSession.ts, src/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination.ts, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/utils/id.ts.
+- Remaining suppression candidates: 2; UI token candidates: 8.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

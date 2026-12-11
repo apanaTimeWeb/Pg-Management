@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerInventoryItemsBatches component.
 import type { StockBatch } from '@/app/frontend_staff/staff_lib/staff_api/StaffStock';
 interface Props {

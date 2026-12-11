@@ -1,4 +1,3 @@
-// @ts-nocheck
 // DATA FLOW: ManagerPropertyContext → api.managerEnquiries → local state → ManagerEnquiriesMain
 // [DATA HOOK] useManagerEnquiries
 // Responsibility: Manages enquiry Kanban board state, form state, and status transitions.

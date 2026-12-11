@@ -1,3 +1,6 @@
+import { MANAGER_ADMISSIONS_ROUTES } from '@/app/frontend_manager/manager_admissions/manager_admissions_url_config';
+import { MANAGER_STUDENTS_ROUTES } from '@/app/frontend_manager/manager_students/manager_students_url_config';
+import { MANAGER_DASHBOARD_ROUTES } from '@/app/frontend_manager/manager_dashboard/manager_dashboard_url_config';
 import { MANAGER_PROFILE_ACCOUNT_ROUTES } from '@/app/frontend_manager/manager_profile/profile_account/manager_profile_account_url_config';
 import { MANAGER_BROADCASTS_ANNOUNCEMENTS_ROUTES } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/manager_broadcasts_announcements_url_config';
 import { MANAGER_NOTIFICATIONS_INBOX_ROUTES } from '@/app/frontend_manager/manager_notifications/notifications_inbox/manager_notifications_inbox_url_config';
@@ -19,7 +22,8 @@ import { MANAGER_STUDENTS_ATTENDANCE_ROUTES } from '@/app/frontend_manager/manag
 import { MANAGER_STUDENTS_LEAVES_ROUTES } from '@/app/frontend_manager/manager_students/students_leaves/manager_students_leaves_url_config';
 import { MANAGER_STUDENTS_DOCUMENTS_ROUTES } from '@/app/frontend_manager/manager_students/students_documents/manager_students_documents_url_config';
 import { MANAGER_ENQUIRIES_URL } from '@/app/frontend_manager/manager_admissions/admissions_enquiries/manager_admissions_enquiries_url_config';
-import { MANAGER_ADMISSIONS_APPLICATIONS_URL, MANAGER_ADMISSIONS_STAGES } from '@/app/frontend_manager/manager_admissions/admissions_applications/manager_admissions_applications_url_config';
+import { MANAGER_ADMISSIONS_APPLICATIONS_URL } from '@/app/frontend_manager/manager_admissions/admissions_applications/manager_admissions_applications_url_config';
+import { MANAGER_ADMISSIONS_STAGES } from '@/app/frontend_manager/manager_admissions/admissions_applications/manager_admissions_applications_constants/ManagerAdmissionsApplicationsConstants';
 import { MANAGER_DASHBOARD_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/manager_dashboard_overview_url_config';
 import { MANAGER_DASHBOARD_REPORTS_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_reports/manager_dashboard_reports_url_config';
 import { MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_activity_history/manager_dashboard_activity_history_url_config';
@@ -33,13 +37,13 @@ import {
 } from 'lucide-react';
 
 export const MENU_ITEMS = [
-  { key: 'dashboard', icon: LayoutDashboard, href: '/frontend_manager/manager_dashboard', label: 'Dashboard & Analytics', subItems: [
+  { key: 'dashboard', icon: LayoutDashboard, href: MANAGER_DASHBOARD_ROUTES.root, label: 'Dashboard & Analytics', subItems: [
     { label: 'Overview', href: MANAGER_DASHBOARD_URL },
     { label: 'Reports', href: MANAGER_DASHBOARD_REPORTS_URL },
     { label: 'Activity History', href: MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL },
   ] },
   {
-    key: 'students', icon: Users, href: '/frontend_manager/manager_students', label: 'Students',
+    key: 'students', icon: Users, href: MANAGER_STUDENTS_ROUTES.root, label: 'Students',
     subItems: [
       { label: 'All Students', href: MANAGER_STUDENTS_DIRECTORY_ROUTES.page },
       { label: 'Active Students', href: MANAGER_STUDENTS_DIRECTORY_ROUTES.page + '?status=active' },
@@ -61,7 +65,7 @@ export const MENU_ITEMS = [
     ]
   },
   { 
-    key: 'admissions', icon: UserPlus, href: '/frontend_manager/manager_admissions', label: 'Admissions',
+    key: 'admissions', icon: UserPlus, href: MANAGER_ADMISSIONS_ROUTES.root, label: 'Admissions',
     subItems: [
       { label: 'Enquiries', href: MANAGER_ENQUIRIES_URL },
       { label: 'Applications', href: MANAGER_ADMISSIONS_APPLICATIONS_URL },

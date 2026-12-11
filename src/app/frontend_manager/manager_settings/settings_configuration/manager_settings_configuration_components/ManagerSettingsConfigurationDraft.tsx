@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import { useManagerSettingsConfiguration } from '@/app/frontend_manager/manager_settings/settings_configuration/manager_settings_configuration_hooks/useManagerSettingsConfiguration';
 import ManagerSettingsConfigurationProfileFields from '@/app/frontend_manager/manager_settings/settings_configuration/manager_settings_configuration_components/ManagerSettingsConfigurationProfileFields';

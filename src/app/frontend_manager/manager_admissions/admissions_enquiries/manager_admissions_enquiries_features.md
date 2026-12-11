@@ -17,13 +17,13 @@ Manager can view leads, search by name or phone, create leads, update statuses, 
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- manager_admissions_enquiries_manager_admissions_enquiries_components/ManagerAdmissionsEnquiriesMain.tsx — existing pipeline orchestrator
-- manager_admissions_enquiries_manager_admissions_enquiries_components/ManagerAdmissionsEnquiriesKanban.tsx — active lead columns and status/convert controls
-- manager_admissions_enquiries_manager_admissions_enquiries_components/ManagerAdmissionsEnquiriesLost.tsx — lost lead list and pagination
-- manager_admissions_enquiries_manager_admissions_enquiries_components/manager_admissions_enquiries_modals/ManagerAdmissionsEnquiriesModals.tsx — new lead and WhatsApp templates
-- manager_admissions_enquiries_manager_admissions_enquiries_hooks/useManagerAdmissionsEnquiries.ts — existing CRUD, search, tabs and navigation
-- manager_admissions_enquiries_manager_admissions_enquiries_types/ManagerAdmissionsEnquiriesTypes.ts — existing form/state declarations
-- manager_admissions_enquiries_manager_admissions_enquiries_components/manager_admissions_enquiries_views/ManagerAdmissionsEnquiriesLegacyPlaceholder.tsx — former sample-only route, retained as inactive source reference
+- manager_admissions_enquiries_components/ManagerAdmissionsEnquiriesMain.tsx — existing pipeline orchestrator
+- manager_admissions_enquiries_components/ManagerAdmissionsEnquiriesKanban.tsx — active lead columns and status/convert controls
+- manager_admissions_enquiries_components/ManagerAdmissionsEnquiriesLost.tsx — lost lead list and pagination
+- manager_admissions_enquiries_components/manager_admissions_enquiries_modals/ManagerAdmissionsEnquiriesModals.tsx — new lead and WhatsApp templates
+- manager_admissions_enquiries_hooks/useManagerAdmissionsEnquiries.ts — existing CRUD, search, tabs and navigation
+- manager_admissions_enquiries_types/ManagerAdmissionsEnquiriesTypes.ts — existing form/state declarations
+- manager_admissions_enquiries_components/manager_admissions_enquiries_views/ManagerAdmissionsEnquiriesLegacyPlaceholder.tsx — former sample-only route, retained as inactive source reference
 
 ## 3. Navigation Contract & User Flows
 
@@ -75,7 +75,7 @@ Existing reload after create/status update; no query cache migration.
 
 ## 15. Migration, Rollback & Edge Cases (AI Warnings)
 
-Source commit 9dacdae81b2b0a2502e7c605a0f6c0185668850c. Former placeholder retained under manager_admissions_enquiries_manager_admissions_enquiries_components/manager_admissions_enquiries_views, real existing pipeline connected to page. Legacy redirects preserve external routes; revert batch commit to undo.
+Source commit 9dacdae81b2b0a2502e7c605a0f6c0185668850c. Former placeholder retained under manager_admissions_enquiries_components/manager_admissions_enquiries_views, real existing pipeline connected to page. Legacy redirects preserve external routes; revert batch commit to undo.
 
 ## 16. Test Coverage Map & Quality Gates
 
@@ -109,3 +109,11 @@ Structural migration v1; portability NOT_VERIFIED; no 8/8 claim.
 ## E.02b.1 — Retained enquiry conversion boundary
 
 `manager_lib/manager_api/managerEnquiries.ts` remains in place pending explicit firewall reconciliation: Admissions Applications and Enquiries use its aggregate aliases, and Student Check-in reads by ID and directly invokes updateStatus during conversion. The latter caller now resides at `manager_students/students_check_in/students_check_in_api/managerCheckin.ts` with unchanged source. Preserve referral reward and audit mutations and both aggregate aliases. No new sibling import or duplicate implementation; role bucket remains a known architecture gap.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 11; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_components/manager_hooks/useManagerSession.ts, src/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination.ts, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/app/frontend_manager/manager_lib/manager_api/managerEnquiries.ts, src/components/ui/Pagination.tsx.
+- Remaining suppression candidates: 0; UI token candidates: 5.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

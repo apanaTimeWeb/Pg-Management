@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerInventoryItemsAlerts component.
 import { AlertTriangle, CheckCircle } from 'lucide-react';
 

@@ -97,3 +97,11 @@ The existing meal announcement writer is now at `manager_dashboard/dashboard_ove
 ## E.02c.2 — Stored broadcast service ownership
 
 `manager_manager_broadcasts_announcements_api/ManagerBroadcastsAnnouncementsApi.ts` owns the original `listBroadcasts` and `createBroadcast` arrow functions, still exposed through the unchanged aggregate object shape/order. No actual method caller was detected among aggregate consumers. Local mock publishing and hook methods remain disconnected. Preserve property/deletion filters, descending timestamp sort, audience/targetFloor fields, ID/timestamp/actor generation and insertion semantics; no new delivery or approval path. Dashboard meal broadcasts and Student/Owner storage contracts remain unchanged. No sibling feature imports or duplicate implementation. Aggregate coupling remains unresolved; full compliance NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 16; physical page entries: page.tsx.
+- Local regression files: manager_broadcasts_announcements_tests/ManagerBroadcastsAnnouncementsApi.test.ts.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/utils/id.ts.
+- Remaining suppression candidates: 1; UI token candidates: 8.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

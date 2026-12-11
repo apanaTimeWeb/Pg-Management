@@ -14,3 +14,11 @@ Status: structural migration; full compliance pending. Source commit 259c2232583
 - Expenses: original sample page and existing implementation retained; write not newly activated because owner-scoped reader and manager authorization mismatch.
 - Route/sidebar/config: only necessary integration paths changed. No actual payment/expense records altered by migration.
 - Remaining: host contracts, server authorization, idempotency, atomic writes, localization, MSW scenarios, standalone harness, host stubs, theme and runtime release gates. No final freeze or full-compliance claim.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 3; physical page entries: page.tsx.
+- Local regression files: none.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_finance/finance_expenses/manager_finance_expenses_url_config.ts, src/app/frontend_manager/manager_finance/finance_fees/manager_finance_fees_url_config.ts.
+- Remaining suppression candidates: 0; UI token candidates: 0.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.

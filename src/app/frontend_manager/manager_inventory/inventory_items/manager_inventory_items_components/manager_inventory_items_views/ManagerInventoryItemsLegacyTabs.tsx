@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerInventoryItemsLegacyTabs component.
 import { Archive, ShoppingCart, Clock, AlertTriangle } from 'lucide-react';
 

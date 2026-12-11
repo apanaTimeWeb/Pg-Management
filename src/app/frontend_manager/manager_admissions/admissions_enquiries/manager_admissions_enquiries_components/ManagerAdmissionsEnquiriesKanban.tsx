@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerEnquiriesKanban component.
 import { Phone, IndianRupee, MessageCircle, Mail, UserPlus } from 'lucide-react';
 
@@ -83,7 +82,7 @@ export function ManagerEnquiriesKanban({ activeEnquiries, columns, setWaMenuEnqu
                       </select>
                       <button 
                         onClick={() => handleConvertToCheckin(enq.id)}
-                        title="Convert to Check-in"
+                        title="Convert to Check-in" aria-label="Convert to Check-in"
                         className="p-1.5 bg-success-bg text-success rounded border border-success hover:bg-green-900 motion-safe:transition-colors shrink-0"
                       >
                         <UserPlus className="w-4 h-4" />

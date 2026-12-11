@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerStudentsAttendanceTable component.
 import { Search, BedDouble, CheckCircle, XCircle, Clock, Users } from 'lucide-react';
 

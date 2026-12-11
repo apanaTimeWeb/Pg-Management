@@ -6,12 +6,12 @@ The original routed page is a sample records screen; it stays routed. The separa
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `manager_gate_logs_register_manager_gate_logs_register_components/ManagerGateLogsRegisterMain.tsx`
-- `manager_gate_logs_register_manager_gate_logs_register_components/ManagerGateLogsRegisterForm.tsx`
-- `manager_gate_logs_register_manager_gate_logs_register_components/ManagerGateLogsRegisterTable.tsx`
-- `manager_gate_logs_register_manager_gate_logs_register_hooks/useManagerGateLogsRegister.ts`
-- `manager_gate_logs_register_manager_gate_logs_register_components/manager_gate_logs_register_views/ManagerGateLogsRegisterLegacyPage.tsx`
-- `manager_gate_logs_register_manager_gate_logs_register_types/ManagerGateLogsRegisterTypes.ts`
+- `manager_gate_logs_register_components/ManagerGateLogsRegisterMain.tsx`
+- `manager_gate_logs_register_components/ManagerGateLogsRegisterForm.tsx`
+- `manager_gate_logs_register_components/ManagerGateLogsRegisterTable.tsx`
+- `manager_gate_logs_register_hooks/useManagerGateLogsRegister.ts`
+- `manager_gate_logs_register_components/manager_gate_logs_register_views/ManagerGateLogsRegisterLegacyPage.tsx`
+- `manager_gate_logs_register_types/ManagerGateLogsRegisterTypes.ts`
 - `error.tsx`
 - `loading.tsx`
 - `page.tsx`
@@ -101,3 +101,11 @@ Structural migration v1; portability NOT_VERIFIED.
 ## E.02c.1 — Gate Logs implementation ownership
 
 `manager_manager_gate_logs_register_api/ManagerGateLogsRegisterApi.ts` now owns the original listGateLogs and addGateLog arrow functions. Existing managerOperationsApi object imports these exact implementations and exposes the same properties in the same order. No caller or inactive route activation, storage key, filter, sorting, actor, timestamp or ID generation changes. Aggregate coupling remains a documented gap; no new direct consumer, facade or duplicate implementation. Full compliance NOT_VERIFIED.
+
+## Major Batch 3 — verified source inventory at 33efd14 plus this candidate
+
+- Owned source files: 12; physical page entries: page.tsx.
+- Local regression files: manager_gate_logs_register_tests/ManagerGateLogsRegisterApi.test.ts.
+- Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_components/manager_hooks/useManagerSession.ts, src/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination.ts, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/components/ui/Pagination.tsx, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/utils/id.ts.
+- Remaining suppression candidates: 0; UI token candidates: 4.
+- Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.
