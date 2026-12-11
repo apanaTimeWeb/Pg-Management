@@ -1,0 +1,52 @@
+name: Manager Major Batch 2 final candidate
+on:
+  push:
+    branches: [gpt_manager_major2_audit_tooling]
+    paths:
+      - '.github/workflows/manager-major2-final-candidate.yml'
+      - '.github/scripts/manager-major2-final-candidate.cjs'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      CI: 'true'
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 'b13cd627d8106853601975fa4c8c8d6dfbd2f2a5'
+          path: audited
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Install locked dependencies
+        working-directory: audited
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Prepare and verify final candidate
+        run: node .github/scripts/manager-major2-final-candidate.cjs audited evidence
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manager-major2-final-audit
+          path: evidence/
+          if-no-files-found: warn
+      - name: Publish validated candidate only
+        working-directory: audited
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'b13cd627d8106853601975fa4c8c8d6dfbd2f2a5'
+          test "$(git rev-parse HEAD)" = "$(cat ../evidence/candidate.txt)"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/gpt_manager_major2_candidate_final_4983050
