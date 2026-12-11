@@ -44,6 +44,7 @@ for(const p of restore){reverted.set(p,bad.filter(d=>d.file===p));set(p,suppress
 diagnostics=check('suppression-pass-'+i);}
 if(!same(diagnostics))throw Error('diagnostic baseline changed');
 const removed=[...suppress.keys()].filter(p=>!reverted.has(p));
+for(const p of [...changed])if(now.get(p)===orig.get(p))changed.delete(p);
 const tests=[];
 function test(feature,file,imports,body){const dir=P+feature+'/',name=pos.basename(feature),p=dir+'manager_'+name+'_tests/'+file; if(now.has(p))throw Error('test collision');
 const header="import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';\nimport { STORAGE_KEYS } from '@/lib/storage/keys';\n"+imports+"\n\nconst storage = vi.hoisted(() => ({ getAll: vi.fn(), getById: vi.fn(), insert: vi.fn(), update: vi.fn() }));\nvi.mock('@/lib/storage/db', () => ({ db: storage }));\nvi.mock('@/lib/utils/id', () => ({ createId: (prefix: string) => prefix + '-test' }));\nconst timestamp = '2026-01-02T03:04:05.000Z';\nbeforeEach(() => { vi.resetAllMocks(); vi.useFakeTimers(); vi.setSystemTime(new Date(timestamp)); storage.getAll.mockReturnValue([]); });\nafterEach(() => vi.useRealTimers());\n";
