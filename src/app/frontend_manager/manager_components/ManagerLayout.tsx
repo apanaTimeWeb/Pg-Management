@@ -3,6 +3,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { MANAGER_PROFILE_ACCOUNT_ROUTES } from '@/app/frontend_manager/manager_profile/profile_account/config/manager_profile_account.url_config';
 import { usePathname } from 'next/navigation';
 import { 
   Menu, X, ShieldAlert, Building2, LogOut, ChevronDown, ChevronRight, User, FileText, ShieldCheck
@@ -93,13 +94,13 @@ export function ManagerLayout({ children }: { children: React.ReactNode }) {
                 </div>
                 
                 <div className="py-2">
-                  <Link href="/frontend_manager/manager_profile" onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-primary hover:bg-page font-semibold transition-colors">
+                  <Link href={MANAGER_PROFILE_ACCOUNT_ROUTES.page} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-primary hover:bg-page font-semibold transition-colors">
                     <User className="w-4 h-4 mr-3 text-secondary" /> My Profile
                   </Link>
-                  <Link href="/frontend_manager/manager_profile?tab=personal" onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-primary hover:bg-page font-semibold transition-colors">
+                  <Link href={MANAGER_PROFILE_ACCOUNT_ROUTES.page + '?tab=personal'} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-primary hover:bg-page font-semibold transition-colors">
                     <FileText className="w-4 h-4 mr-3 text-secondary" /> Personal Information
                   </Link>
-                  <Link href="/frontend_manager/manager_profile?tab=security" onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-primary hover:bg-page font-semibold transition-colors">
+                  <Link href={MANAGER_PROFILE_ACCOUNT_ROUTES.page + '?tab=security'} onClick={() => setIsProfileMenuOpen(false)} className="flex items-center px-4 py-2.5 text-sm text-primary hover:bg-page font-semibold transition-colors">
                     <ShieldCheck className="w-4 h-4 mr-3 text-secondary" /> Security Settings
                   </Link>
                 </div>

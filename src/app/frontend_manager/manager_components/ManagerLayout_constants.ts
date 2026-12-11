@@ -1,3 +1,4 @@
+import { MANAGER_PROFILE_ACCOUNT_ROUTES } from '@/app/frontend_manager/manager_profile/profile_account/config/manager_profile_account.url_config';
 import { MANAGER_BROADCASTS_ANNOUNCEMENTS_ROUTES } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/config/manager_broadcasts_announcements.url_config';
 import { MANAGER_NOTIFICATIONS_INBOX_ROUTES } from '@/app/frontend_manager/manager_notifications/notifications_inbox/config/manager_notifications_inbox.url_config';
 import { MANAGER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_staff/staff_directory/config/manager_staff_directory.url_config';
@@ -150,5 +151,5 @@ export const MENU_ITEMS = [
   { key: 'housekeeping', icon: ClipboardCheck, href: MANAGER_HOUSEKEEPING_TASKS_ROUTES.page, label: 'Housekeeping' },
   { key: 'daily-ops', icon: ClipboardCheck, href: MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES.page, label: 'Daily Operations' },
   { key: 'notifications', icon: Bell, href: MANAGER_NOTIFICATIONS_INBOX_ROUTES.page, label: 'Notifications' },
-  { key: 'profile', icon: ShieldAlert, href: '/frontend_manager/manager_profile', label: 'My Profile' }
+  { key: 'profile', icon: ShieldAlert, href: MANAGER_PROFILE_ACCOUNT_ROUTES.page, label: 'My Profile' }
 ];

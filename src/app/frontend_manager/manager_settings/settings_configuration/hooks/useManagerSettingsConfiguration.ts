@@ -1,8 +1,9 @@
+'use client';
 import { useState, useEffect } from 'react';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 import { useManagerSession } from '@/app/frontend_manager/manager_components/manager_hooks/useManagerSession';
 
-export function useManagerSettings() {
+export function useManagerSettingsConfiguration() {
   const { selectedPropertyId } = useManagerPropertyContext();
   const user = useManagerSession();
   const [loading, setLoading] = useState(true);

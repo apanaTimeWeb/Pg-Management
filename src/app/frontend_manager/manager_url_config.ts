@@ -1,3 +1,5 @@
+import { MANAGER_PROFILE_ACCOUNT_ROUTES } from '@/app/frontend_manager/manager_profile/profile_account/config/manager_profile_account.url_config';
+import { MANAGER_SETTINGS_CONFIGURATION_ROUTES } from '@/app/frontend_manager/manager_settings/settings_configuration/config/manager_settings_configuration.url_config';
 import { MANAGER_BROADCASTS_ANNOUNCEMENTS_ROUTES } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/config/manager_broadcasts_announcements.url_config';
 import { MANAGER_NOTIFICATIONS_INBOX_ROUTES } from '@/app/frontend_manager/manager_notifications/notifications_inbox/config/manager_notifications_inbox.url_config';
 import { MANAGER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_staff/staff_directory/config/manager_staff_directory.url_config';
@@ -51,7 +53,8 @@ export const MANAGER_URLS = {
   REPORTS: MANAGER_DASHBOARD_REPORTS_URL,
   ACTIVITY_HISTORY: MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL,
   STAFF: MANAGER_STAFF_DIRECTORY_ROUTES.page,
-  SETTINGS: '/manager/settings',
+  PROFILE: MANAGER_PROFILE_ACCOUNT_ROUTES.page,
+  SETTINGS: MANAGER_SETTINGS_CONFIGURATION_ROUTES.page,
   // API Routes (Prefixes)
   API_BASE: '/api/v1/manager',
 };
