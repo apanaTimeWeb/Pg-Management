@@ -1,3 +1,7 @@
+import { MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES } from '@/app/frontend_manager/manager_daily_operations/daily_operations_checklist/config/manager_daily_operations_checklist.url_config';
+import { MANAGER_HOUSEKEEPING_TASKS_ROUTES } from '@/app/frontend_manager/manager_housekeeping/housekeeping_tasks/config/manager_housekeeping_tasks.url_config';
+import { MANAGER_MAINTENANCE_REPAIRS_ROUTES } from '@/app/frontend_manager/manager_maintenance/maintenance_repairs/config/manager_maintenance_repairs.url_config';
+import { MANAGER_COMPLAINTS_CASES_ROUTES } from '@/app/frontend_manager/manager_complaints/complaints_cases/config/manager_complaints_cases.url_config';
 import { MANAGER_FINANCE_FEES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_fees/config/manager_finance_fees.url_config';
 import { MANAGER_FINANCE_EXPENSES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_expenses/config/manager_finance_expenses.url_config';
 import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/config/manager_rooms_management.url_config';
@@ -19,7 +23,7 @@ export const MANAGER_URLS = {
   ATTENDANCE: MANAGER_STUDENTS_ATTENDANCE_ROUTES.page,
   BROADCASTS: '/manager/broadcasts',
   CHECK_IN: MANAGER_STUDENTS_CHECK_IN_ROUTES.page,
-  COMPLAINTS: '/manager/complaints',
+  COMPLAINTS: MANAGER_COMPLAINTS_CASES_ROUTES.page,
   DOCUMENTS: MANAGER_STUDENTS_DOCUMENTS_ROUTES.page,
   ENQUIRIES: MANAGER_ENQUIRIES_URL,
   ADMISSIONS: MANAGER_ADMISSIONS_APPLICATIONS_URL,
@@ -32,9 +36,10 @@ export const MANAGER_URLS = {
   STUDENTS: MANAGER_STUDENTS_DIRECTORY_ROUTES.page,
   VISITORS: '/manager/visitors',
   LOGIN: '/manager/login',
-  DAILY_OPS: '/manager/daily-operations',
+  DAILY_OPS: MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES.page,
   LEAVES: MANAGER_STUDENTS_LEAVES_ROUTES.page,
-  HOUSEKEEPING: '/manager/housekeeping',
+  MAINTENANCE: MANAGER_MAINTENANCE_REPAIRS_ROUTES.page,
+  HOUSEKEEPING: MANAGER_HOUSEKEEPING_TASKS_ROUTES.page,
   REPORTS: MANAGER_DASHBOARD_REPORTS_URL,
   ACTIVITY_HISTORY: MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL,
   STAFF: '/manager/staff',

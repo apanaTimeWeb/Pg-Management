@@ -1,3 +1,7 @@
+import { MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES } from '@/app/frontend_manager/manager_daily_operations/daily_operations_checklist/config/manager_daily_operations_checklist.url_config';
+import { MANAGER_HOUSEKEEPING_TASKS_ROUTES } from '@/app/frontend_manager/manager_housekeeping/housekeeping_tasks/config/manager_housekeeping_tasks.url_config';
+import { MANAGER_MAINTENANCE_REPAIRS_ROUTES } from '@/app/frontend_manager/manager_maintenance/maintenance_repairs/config/manager_maintenance_repairs.url_config';
+import { MANAGER_COMPLAINTS_CASES_ROUTES } from '@/app/frontend_manager/manager_complaints/complaints_cases/config/manager_complaints_cases.url_config';
 import { MANAGER_FINANCE_FEES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_fees/config/manager_finance_fees.url_config';
 import { MANAGER_FINANCE_EXPENSES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_expenses/config/manager_finance_expenses.url_config';
 import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/config/manager_rooms_management.url_config';
@@ -88,21 +92,21 @@ export const MENU_ITEMS = [
     ]
   },
   { 
-    key: 'complaints', icon: AlertCircle, href: '/frontend_manager/manager_complaints', label: 'Complaints',
+    key: 'complaints', icon: AlertCircle, href: MANAGER_COMPLAINTS_CASES_ROUTES.page, label: 'Complaints',
     subItems: [
-      { label: 'New', href: '/frontend_manager/manager_complaints' },
-      { label: 'In Progress', href: '/frontend_manager/manager_complaints?status=progress' },
-      { label: 'Resolved', href: '/frontend_manager/manager_complaints?status=resolved' },
-      { label: 'Closed', href: '/frontend_manager/manager_complaints?status=closed' }
+      { label: 'New', href: MANAGER_COMPLAINTS_CASES_ROUTES.page },
+      { label: 'In Progress', href: MANAGER_COMPLAINTS_CASES_ROUTES.page + '?status=progress' },
+      { label: 'Resolved', href: MANAGER_COMPLAINTS_CASES_ROUTES.page + '?status=resolved' },
+      { label: 'Closed', href: MANAGER_COMPLAINTS_CASES_ROUTES.page + '?status=closed' }
     ]
   },
   { 
-    key: 'maintenance', icon: Wrench, href: '/frontend_manager/manager_maintenance', label: 'Maintenance',
+    key: 'maintenance', icon: Wrench, href: MANAGER_MAINTENANCE_REPAIRS_ROUTES.page, label: 'Maintenance',
     subItems: [
-      { label: 'Pending', href: '/frontend_manager/manager_maintenance' },
-      { label: 'Assigned', href: '/frontend_manager/manager_maintenance?status=assigned' },
-      { label: 'In Progress', href: '/frontend_manager/manager_maintenance?status=progress' },
-      { label: 'Completed', href: '/frontend_manager/manager_maintenance?status=completed' }
+      { label: 'Pending', href: MANAGER_MAINTENANCE_REPAIRS_ROUTES.page },
+      { label: 'Assigned', href: MANAGER_MAINTENANCE_REPAIRS_ROUTES.page + '?status=assigned' },
+      { label: 'In Progress', href: MANAGER_MAINTENANCE_REPAIRS_ROUTES.page + '?status=progress' },
+      { label: 'Completed', href: MANAGER_MAINTENANCE_REPAIRS_ROUTES.page + '?status=completed' }
     ]
   },
   { 
@@ -135,7 +139,8 @@ export const MENU_ITEMS = [
     ]
   },
   { key: 'broadcasts', icon: Radio, href: '/frontend_manager/manager_broadcasts', label: 'Notices' },
-  { key: 'daily-ops', icon: ClipboardCheck, href: '/frontend_manager/manager_daily_operations', label: 'Daily Operations' },
+  { key: 'housekeeping', icon: ClipboardCheck, href: MANAGER_HOUSEKEEPING_TASKS_ROUTES.page, label: 'Housekeeping' },
+  { key: 'daily-ops', icon: ClipboardCheck, href: MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES.page, label: 'Daily Operations' },
   { key: 'notifications', icon: Bell, href: '/frontend_manager/manager_notifications', label: 'Notifications' },
   { key: 'profile', icon: ShieldAlert, href: '/frontend_manager/manager_profile', label: 'My Profile' }
 ];

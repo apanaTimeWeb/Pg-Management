@@ -13,6 +13,17 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Batch 06: preserve legacy operations destinations and query parameters.
+      { source: '/manager/daily-operations', destination: '/frontend_manager/manager_daily_operations/daily_operations_checklist', permanent: false },
+      { source: '/frontend_manager/manager_daily_operations', destination: '/frontend_manager/manager_daily_operations/daily_operations_checklist', permanent: false },
+      { source: '/manager/housekeeping', destination: '/frontend_manager/manager_housekeeping/housekeeping_tasks', permanent: false },
+      { source: '/frontend_manager/manager_housekeeping', destination: '/frontend_manager/manager_housekeeping/housekeeping_tasks', permanent: false },
+      { source: '/manager/maintenance', destination: '/frontend_manager/manager_maintenance/maintenance_repairs', permanent: false },
+      { source: '/frontend_manager/manager_maintenance', destination: '/frontend_manager/manager_maintenance/maintenance_repairs', permanent: false },
+      { source: '/manager/complaints', destination: '/frontend_manager/manager_complaints/complaints_cases', permanent: false },
+      { source: '/frontend_manager/manager_complaints', destination: '/frontend_manager/manager_complaints/complaints_cases', permanent: false },
+      { source: '/manager/complaints/:id', destination: '/frontend_manager/manager_complaints/complaints_cases/:id', permanent: false },
+      { source: '/frontend_manager/manager_complaints/:id((?!complaints_cases)[^/]+)', destination: '/frontend_manager/manager_complaints/complaints_cases/:id', permanent: false },
       // Manager finance aliases; retain original query parameters.
       { source: '/manager/finance', destination: '/frontend_manager/manager_finance', permanent: false },
       { source: '/manager/expenses', destination: '/frontend_manager/manager_finance/finance_expenses', permanent: false },

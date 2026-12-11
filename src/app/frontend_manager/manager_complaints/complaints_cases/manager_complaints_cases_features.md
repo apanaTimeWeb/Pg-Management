@@ -1,0 +1,105 @@
+# Complaint Cases — Feature Map
+
+## 1. Scope and Non-Scope
+
+Owns complaint cases only; repair tasks remain independent.
+
+## 2. Screen Inventory & Component Responsibility Map
+
+- `types/ManagerComplaintsCasesView.types.ts`
+- `mocks/fixtures/manager_complaints_cases.fixtures.ts`
+- `components/ManagerComplaintsCasesList.tsx`
+- `components/ManagerComplaintsCasesDetails.tsx`
+- `components/ManagerComplaintsCasesMain.tsx`
+- `components/ManagerComplaintsCasesDetailMain.tsx`
+- `components/ManagerComplaintsCasesActive.tsx`
+- `components/ManagerComplaintsCasesLog.tsx`
+- `components/ManagerComplaintsCasesResolveModal.tsx`
+- `hooks/useManagerComplaintsCases.ts`
+- `types/ManagerComplaintsCases.types.ts`
+- `error.tsx`
+- `loading.tsx`
+- `components/ManagerComplaintsCasesKPIs.tsx`
+- `page.tsx`
+- `[id]/page.tsx`
+- `config/manager_complaints_cases.url_config.ts`
+
+## 3. Navigation Contract & User Flows
+
+/frontend_manager/manager_complaints/complaints_cases and [id] detail; legacy links retained by batch routing.
+
+## 4. API Contract & UI Data Requirements
+
+Existing synchronous listComplaints/updateComplaintStatus/resolveComplaintWithCost and detail API calls preserved. Original sample fallback moved to fixture. No invented HTTP contract.
+
+## 5. Query Key Registry & Server State
+
+Existing local React state.
+
+## 6. Mutation Inventory & Lifecycle Operations
+
+Review, assignment, start, resolution, close, reopen, priority, comments and alternate cost resolution retained. Some mutations only local.
+
+## 7. Permissions and Role Rules
+
+Existing property context/session; backend authorization not verified.
+
+## 8. State Ownership & Architecture Flow
+
+Main retains handlers and state; list/detail extracted; alternate workflow retained.
+
+## 9. Offline, Loading, Empty, and Error States
+
+Existing loading/error/empty behavior preserved; sample fallback is a gap.
+
+## 10. Security and PII Rules
+
+No new persistence or PII logs; hardcoded actor remains a gap.
+
+## 11. Accessibility Requirements
+
+Original markup; keyboard and focus audit pending.
+
+## 12. Background Tasks & Realtime Events
+
+No verified realtime.
+
+## 13. Feature Flags & Tenant Settings
+
+Existing property context only.
+
+## 14. Cache Invalidation & Consistency
+
+Existing local updates and alternate re-read unchanged.
+
+## 15. Migration, Rollback & Edge Cases
+
+Source ec7ee2f78580; revert batch; no data migration.
+
+## 16. Test Coverage Map & Quality Gates
+
+Static structural verification; runtime build/tests not run.
+
+## 17. Architecture Exceptions
+
+Legacy host API and suppressions retained; no waiver.
+
+## 18. Known Contract Gaps & Bug Log
+
+CONTRACT_MISSING: persistence, attachment handling, backend security, authoritative API, proper empty state.
+
+## 19. Rule Compliance Checklist
+
+Structural migration; full checklist NOT_VERIFIED.
+
+## 20. Standalone Run, Mock & Test Harness
+
+Original mock fallback; no invented server or standalone harness.
+
+## 21. Module Portability & Host Integration Guide
+
+Host property context, session, ManagerApi and pagination required; portability not verified.
+
+## 22. Deliverables & Version History
+
+Version 1; portability NOT_VERIFIED.
