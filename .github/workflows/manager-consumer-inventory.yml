@@ -1,0 +1,48 @@
+name: Manager pinned consumer inventory
+
+on:
+  push:
+    branches: [gpt_manager_restructure_batchwise]
+    paths:
+      - '.github/workflows/manager-consumer-inventory.yml'
+      - '.github/scripts/manager-consumer-inventory.cjs'
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    if: github.ref == 'refs/heads/gpt_manager_restructure_batchwise'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      HUSKY: '0'
+    steps:
+      - name: Checkout audit tooling
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Checkout exact audited source
+        uses: actions/checkout@v4
+        with:
+          ref: 'e2406f6b88d134d0c06522fbe0c362179c44d087'
+          path: audited
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Install pinned parser without lifecycle scripts
+        working-directory: audited
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify every tracked blob and construct static module graph
+        run: node .github/scripts/manager-consumer-inventory.cjs audited e2406f6b88d134d0c06522fbe0c362179c44d087 manager-consumer-inventory.json
+      - name: Upload graph evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: manager-consumer-inventory-e2406f6
+          path: manager-consumer-inventory.json
+          if-no-files-found: error
+          retention-days: 30
