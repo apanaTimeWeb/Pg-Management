@@ -119,3 +119,7 @@ Structural migration v1; independent ownership and portability NOT_VERIFIED.
 - Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination.ts, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/app/frontend_staff/staff_lib/staff_api/StaffStock.ts, src/app/frontend_staff/staff_lib/staff_api/StaffStockRequests.ts, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/utils/id.ts.
 - Remaining suppression candidates: 2; UI token candidates: 13.
 - Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.
+
+## Minor remediation Batch 1
+
+Removed nonexistent category assertion; typed the inactive live-view form without activating it or changing numeric parsing.

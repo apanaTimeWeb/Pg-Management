@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState } from 'react';
@@ -44,7 +43,7 @@ export default function ManagerStaffDirectoryMain() {
 
   React.useEffect(() => {
     if (uiStaff.length > 0 && !selectedStaff) {
-      setSelectedStaff(uiStaff[0]);
+      setSelectedStaff(uiStaff[0] ?? null);
     }
   }, [uiStaff, selectedStaff]);
 

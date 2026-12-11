@@ -105,3 +105,7 @@ The existing meal announcement writer is now at `manager_dashboard/dashboard_ove
 - Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/utils/id.ts.
 - Remaining suppression candidates: 1; UI token candidates: 8.
 - Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.
+
+## Minor remediation Batch 1
+
+Existing audience union includes both current wizard choices and legacy mock destinations; date remains UTC. Local publishing not activated as persistence.

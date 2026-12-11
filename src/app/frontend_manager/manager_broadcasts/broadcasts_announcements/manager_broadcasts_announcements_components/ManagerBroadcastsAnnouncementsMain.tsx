@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState } from 'react';
@@ -47,8 +46,8 @@ export default function ManagerBroadcastsAnnouncementsMain() {
       type: noticeType === 'Emergency' ? 'alert' : noticeType === 'Critical Policy' ? 'alert' : 'general',
       title,
       message: description,
-      target: selectedAudience as any,
-      date: new Date().toISOString().split('T')[0],
+      target: selectedAudience,
+      date: new Date().toISOString().split('T')[0] ?? '',
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       author: 'Manager',
       status: isPolicy ? 'scheduled' : 'active'

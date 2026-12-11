@@ -117,3 +117,7 @@ Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
 - Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx.
 - Remaining suppression candidates: 1; UI token candidates: 5.
 - Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.
+
+## Minor remediation Batch 1
+
+Null-safe row selection during initial render and empty-state transitions; original statuses and mutation callbacks unchanged.

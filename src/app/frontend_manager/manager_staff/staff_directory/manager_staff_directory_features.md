@@ -113,3 +113,7 @@ The separate EMP-* mock attendance panel, local state hook and fixture factory a
 - Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx.
 - Remaining suppression candidates: 1; UI token candidates: 6.
 - Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.
+
+## Minor remediation Batch 1
+
+Null-normalized selection; no staff or attendance storage changes.

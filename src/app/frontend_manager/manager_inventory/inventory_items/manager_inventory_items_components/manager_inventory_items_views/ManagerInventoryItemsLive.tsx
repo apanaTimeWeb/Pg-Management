@@ -1,13 +1,13 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerInventoryItemsLive component.
 import { AlertTriangle, Minus, Plus } from 'lucide-react';
 
 import type { ManagerInventoryItem } from '@/app/frontend_manager/manager_inventory/inventory_items/manager_inventory_items_types/ManagerInventoryItemsTypes';
+interface InventoryFormData { name: string; quantity: string | number; threshold: string | number; category: string }
 interface Props {
   inventory: ManagerInventoryItem[];
   handleUpdateQty: (id: string, delta: number) => void;
-  formData: unknown;
-  setFormData: (val: unknown) => void;
+  formData: InventoryFormData;
+  setFormData: (val: InventoryFormData) => void;
   handleAdd: (e: React.FormEvent) => void;
 }
 export function ManagerInventoryItemsLive({ inventory, handleUpdateQty, formData, setFormData, handleAdd }: Props) {

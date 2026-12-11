@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerComplaintsCasesDetailMain component.
 'use client';
 import { useState, useEffect } from 'react';
@@ -10,29 +9,36 @@ import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
 import { MANAGER_COMPLAINTS_CASES_ROUTES } from '@/app/frontend_manager/manager_complaints/complaints_cases/manager_complaints_cases_url_config';
 import { useManagerSession } from '@/app/frontend_manager/manager_components/manager_hooks/useManagerSession';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
+interface ComplaintDetail { title?: string; category?: string; studentId?: string; roomNumber?: string; status?: string; description?: string }
+interface TimelineItem { id: string; type: string; text: string; time: string }
+const readText = (value: unknown) => typeof value === 'string' ? value : undefined;
+
 export default function ManagerComplaintsCasesDetailMain() {
   const { id } = useParams() as { id: string };
-  const [complaint, setComplaint] = useState<unknown>(null);
-  const [timeline, setTimeline] = useState<unknown[]>([]);
+  const [complaint, setComplaint] = useState<ComplaintDetail | null>(null);
+  const [timeline, setTimeline] = useState<TimelineItem[]>([]);
   const [note, setNote] = useState('');
   const user = useManagerSession();
-  const { selectedPropertyId } = useManagerPropertyContext();
+  const { selectedPropertyId, loading } = useManagerPropertyContext();
   useEffect(() => {
-    if (id && user && selectedPropertyId) {
+    setComplaint(null);
+    setTimeline([]);
+    setNote('');
+    if (id && user && selectedPropertyId && !loading) {
       // Use API layer instead of direct localStorage
       const allComplaints = api.managerOperations.listComplaints(selectedPropertyId);
 
-      const c = allComplaints.find((x: unknown) => x.id === id);
-      setComplaint(c);
+      const c = allComplaints.find(x => x.id === id);
       // Mock timeline 
       if (c) {
+        setComplaint({ title: readText(c.title), category: readText(c.category), studentId: readText(c.studentId), roomNumber: readText(c.roomNumber), status: readText(c.status), description: readText(c.description) });
         setTimeline([
           { id: '1', type: 'status', text: `Created with status ${c.status}`, time: c.createdAt },
           ...(c.assignedTo ? [{ id: '2', type: 'assign', text: `Assigned to staff ID: ${c.assignedTo}`, time: c.updatedAt }] : [])
         ]);
       }
     }
-  }, [id]);
+  }, [id, user, selectedPropertyId, loading]);
   const handleAddNote = (e: React.FormEvent) => {
     e.preventDefault();
     if (!note) return;
@@ -43,7 +49,7 @@ export default function ManagerComplaintsCasesDetailMain() {
     api.managerOperations.assignComplaint(id, staffId, 'manager');
     setTimeline(prev => [...prev, { id: Date.now().toString(), type: 'assign', text: `Assigned to staff ID: ${staffId}`, time: new Date().toISOString() }]);
   };
-  if (!complaint) return <div className="p-6 text-secondary">Loading...</div>;
+  if (!complaint) return <div className="p-6 text-secondary">{loading || !user ? 'Loading...' : 'Complaint not found.'}</div>;
   return (
     <div className="space-y-6 pb-20 w-full">
       <Link href={MANAGER_COMPLAINTS_CASES_ROUTES.page} className="inline-flex items-center gap-2 text-secondary hover:text-primary text-sm font-medium motion-safe:transition-colors">

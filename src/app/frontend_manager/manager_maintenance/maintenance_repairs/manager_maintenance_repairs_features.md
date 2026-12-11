@@ -100,3 +100,7 @@ Version 1; portability score NOT_VERIFIED.
 - Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx.
 - Remaining suppression candidates: 1; UI token candidates: 3.
 - Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.
+
+## Minor remediation Batch 1
+
+Type-only imports and null-normalized selection; existing local mock operations unchanged.

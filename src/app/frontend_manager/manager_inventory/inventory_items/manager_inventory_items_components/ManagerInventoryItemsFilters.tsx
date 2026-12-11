@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 import React from 'react';
 import { Search } from 'lucide-react';
@@ -12,7 +11,7 @@ export default function ManagerInventoryItemsFilters({ selectedCategory, setSele
               {['All', 'Room Items', 'Cleaning', 'Kitchen', 'Food', 'Maintenance', 'Stationery'].map((cat) => (
                 <button
                   key={cat}
-                  onClick={() => setSelectedCategory(cat as InventoryCategory)}
+                  onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
                     selectedCategory === cat 
                       ? 'bg-indigo-600 text-white border-indigo-600' 

@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState } from 'react';
@@ -126,7 +125,7 @@ export default function ManagerStudentsLeavesMain({ initialStatus = 'All' }: { i
                   key={l.id}
                   onClick={() => setSelectedLeave(l)}
                   className={`p-3 rounded-xl cursor-pointer transition-all ${
-                    selectedLeave.id === l.id 
+                    selectedLeave?.id === l.id 
                       ? 'bg-indigo-50 border border-indigo-200 shadow-sm' 
                       : 'bg-transparent border border-transparent hover:bg-page/50'
                   }`}

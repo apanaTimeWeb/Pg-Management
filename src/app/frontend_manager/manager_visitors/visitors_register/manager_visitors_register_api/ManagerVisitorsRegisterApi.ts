@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
@@ -18,5 +17,5 @@ export const listVisitors = (propertyId: string) => {
           };
 
 export const updateVisitorStatus = (id: string, status: 'approved' | 'rejected' | 'checked_in' | 'checked_out', managerId: string) => {
-                                const data: unknown = { status, updatedBy: managerId as string | undefined as string | undefined, updatedAt: new Date().toISOString() };    if (status === 'checked_in') (data as Record<string, unknown>).checkInTime = new Date().toISOString();    if (status === 'checked_out') (data as Record<string, unknown>).checkOutTime = new Date().toISOString();    db.update<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.VISITORS, id, data);
+                                const data: Partial<BaseEntity> = { status, updatedBy: managerId as string | undefined as string | undefined, updatedAt: new Date().toISOString() };    if (status === 'checked_in') data.checkInTime = new Date().toISOString();    if (status === 'checked_out') data.checkOutTime = new Date().toISOString();    db.update<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.VISITORS, id, data);
                   };

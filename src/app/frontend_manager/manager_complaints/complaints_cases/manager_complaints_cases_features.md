@@ -119,3 +119,7 @@ Removed resolver and date-field assertions with identical emitted JavaScript. De
 - Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/app/frontend_manager/manager_components/manager_hooks/useManagerSession.ts, src/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination.ts, src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/utils/id.ts.
 - Remaining suppression candidates: 2; UI token candidates: 8.
 - Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.
+
+## Minor remediation Batch 1
+
+Complaint detail rechecks session/property readiness, resets stale detail/timeline/draft on context change, handles missing record, and uses typed render fields; selection normalizes absence to null. Existing mutation actor and storage contracts unchanged.

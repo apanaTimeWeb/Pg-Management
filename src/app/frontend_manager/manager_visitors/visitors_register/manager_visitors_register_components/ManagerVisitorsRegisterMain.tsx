@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState } from 'react';
@@ -7,7 +6,7 @@ import {
   X, MapPin, Phone, User, Clock, ShieldAlert, ArrowRight, FileText 
 } from 'lucide-react';
 
-import { useManagerVisitorsRegister, Visitor, VisitorStatus } from '@/app/frontend_manager/manager_visitors/visitors_register/manager_visitors_register_hooks/useManagerVisitorsRegister';
+import { useManagerVisitorsRegister, type Visitor, type VisitorStatus } from '@/app/frontend_manager/manager_visitors/visitors_register/manager_visitors_register_hooks/useManagerVisitorsRegister';
 import ManagerVisitorsRegisterHeader from '@/app/frontend_manager/manager_visitors/visitors_register/manager_visitors_register_components/ManagerVisitorsRegisterHeader';
 import ManagerVisitorsRegisterList from '@/app/frontend_manager/manager_visitors/visitors_register/manager_visitors_register_components/ManagerVisitorsRegisterList';
 import ManagerVisitorsRegisterDetails from '@/app/frontend_manager/manager_visitors/visitors_register/manager_visitors_register_components/ManagerVisitorsRegisterDetails';
@@ -25,7 +24,7 @@ export default function ManagerVisitorsRegisterMain() {
 
   React.useEffect(() => {
     if (visitors.length > 0 && !selectedVisitor) {
-      setSelectedVisitor(visitors[0]);
+      setSelectedVisitor(visitors[0] ?? null);
     }
   }, [visitors, selectedVisitor]);
 

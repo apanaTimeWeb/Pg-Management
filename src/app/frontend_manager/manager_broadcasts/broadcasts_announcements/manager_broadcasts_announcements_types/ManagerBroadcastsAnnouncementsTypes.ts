@@ -7,7 +7,7 @@ export interface BroadcastMessage {
   type: 'alert' | 'event' | 'maintenance' | 'general';
   title: string;
   message: string;
-  target: 'All Students' | 'Building A' | 'Building B' | 'Floor 1';
+  target: Audience | 'Building A' | 'Building B' | 'Floor 1';
   date: string;
   time: string;
   author: string;

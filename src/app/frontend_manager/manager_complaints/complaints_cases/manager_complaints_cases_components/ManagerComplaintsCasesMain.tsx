@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState } from 'react';
@@ -41,12 +40,12 @@ export default function ManagerComplaintsCasesMain() {
       // simulate delay
       setTimeout(() => {
         setComplaints(INITIAL_COMPLAINTS);
-        setSelectedComplaint(INITIAL_COMPLAINTS[0]);
+        setSelectedComplaint(INITIAL_COMPLAINTS[0] ?? null);
         setLoading(false);
       }, 500);
     } else {
       setComplaints(fetched);
-      setSelectedComplaint(fetched[0]);
+      setSelectedComplaint(fetched[0] ?? null);
       setLoading(false);
     }
   }, [selectedPropertyId, ctxLoading]);

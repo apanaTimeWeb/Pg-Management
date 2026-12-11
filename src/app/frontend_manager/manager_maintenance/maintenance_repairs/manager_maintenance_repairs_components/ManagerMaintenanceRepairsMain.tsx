@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState } from 'react';
@@ -8,7 +7,7 @@ import {
   User
 } from 'lucide-react';
 
-import { useManagerMaintenanceRepairs, TaskStatus, MaintenanceTask } from '@/app/frontend_manager/manager_maintenance/maintenance_repairs/manager_maintenance_repairs_hooks/useManagerMaintenanceRepairs';
+import { useManagerMaintenanceRepairs, type TaskStatus, type MaintenanceTask } from '@/app/frontend_manager/manager_maintenance/maintenance_repairs/manager_maintenance_repairs_hooks/useManagerMaintenanceRepairs';
 import ManagerMaintenanceRepairsList from '@/app/frontend_manager/manager_maintenance/maintenance_repairs/manager_maintenance_repairs_components/ManagerMaintenanceRepairsList';
 import ManagerMaintenanceRepairsDetails from '@/app/frontend_manager/manager_maintenance/maintenance_repairs/manager_maintenance_repairs_components/ManagerMaintenanceRepairsDetails';
 
@@ -21,7 +20,7 @@ export default function ManagerMaintenanceRepairsMain() {
 
   React.useEffect(() => {
     if (tasks.length > 0 && !selectedTask) {
-      setSelectedTask(tasks[0]);
+      setSelectedTask(tasks[0] ?? null);
     }
   }, [tasks, selectedTask]);
 

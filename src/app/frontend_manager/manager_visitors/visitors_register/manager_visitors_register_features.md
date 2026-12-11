@@ -113,3 +113,7 @@ Structural migration v1; portability NOT_VERIFIED.
 - Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_components/ManagerPropertyContext.tsx, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/utils/id.ts.
 - Remaining suppression candidates: 2; UI token candidates: 8.
 - Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.
+
+## Minor remediation Batch 1
+
+Type-only imports, null-normalized selection and typed visitor update patch; original timestamp and actor behavior retained.
