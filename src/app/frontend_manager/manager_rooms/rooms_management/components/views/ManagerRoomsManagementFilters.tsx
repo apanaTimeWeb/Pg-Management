@@ -1,5 +1,5 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerRoomsFilters component.
+// RESPONSIBILITY: Renders the ManagerRoomsManagementFilters component.
 import { Search, Filter } from 'lucide-react';
 interface Props {
   searchQuery: string;
@@ -11,7 +11,7 @@ interface Props {
   filterStatus: string;
   setFilterStatus: (val: string) => void;
 }
-export function ManagerRoomsFilters({ 
+export function ManagerRoomsManagementFilters({ 
   searchQuery, setSearchQuery, 
   showFilters, setShowFilters, 
   filterSharing, setFilterSharing, 

@@ -1,3 +1,4 @@
+import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/config/manager_rooms_management.url_config';
 import { MANAGER_STUDENTS_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_students/students_directory/config/manager_students_directory.url_config';
 import { MANAGER_STUDENTS_CHECK_IN_ROUTES } from '@/app/frontend_manager/manager_students/students_check_in/config/manager_students_check_in.url_config';
 import { MANAGER_STUDENTS_ATTENDANCE_ROUTES } from '@/app/frontend_manager/manager_students/students_attendance/config/manager_students_attendance.url_config';
@@ -54,13 +55,13 @@ export const MENU_ITEMS = [
     ]
   },
   { 
-    key: 'rooms', icon: BedDouble, href: '/frontend_manager/manager_rooms', label: 'Rooms & Beds',
+    key: 'rooms', icon: BedDouble, href: MANAGER_ROOMS_MANAGEMENT_ROUTES.domain, label: 'Rooms & Beds',
     subItems: [
-      { label: 'Rooms', href: '/frontend_manager/manager_rooms' },
-      { label: 'Beds', href: '/frontend_manager/manager_rooms?view=beds' },
-      { label: 'Occupancy', href: '/frontend_manager/manager_rooms?view=occupancy' },
-      { label: 'Available Beds', href: '/frontend_manager/manager_rooms?view=available' },
-      { label: 'Maintenance Beds', href: '/frontend_manager/manager_rooms?view=maintenance' }
+      { label: 'Rooms', href: MANAGER_ROOMS_MANAGEMENT_ROUTES.page },
+      { label: 'Beds', href: MANAGER_ROOMS_MANAGEMENT_ROUTES.page + '?view=beds' },
+      { label: 'Occupancy', href: MANAGER_ROOMS_MANAGEMENT_ROUTES.page + '?view=occupancy' },
+      { label: 'Available Beds', href: MANAGER_ROOMS_MANAGEMENT_ROUTES.page + '?view=available' },
+      { label: 'Maintenance Beds', href: MANAGER_ROOMS_MANAGEMENT_ROUTES.page + '?view=maintenance' }
     ]
   },
   { 

@@ -1,9 +1,10 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerRoomsTable component.
+// RESPONSIBILITY: Renders the ManagerRoomsManagementTable component.
 import { BedDouble, ChevronRight, User, Users, MapPin } from 'lucide-react';
 import Link from 'next/link';
+import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/config/manager_rooms_management.url_config';
 
-import type { ManagerRoomData } from '@/app/frontend_manager/manager_rooms/manager_rooms_types/ManagerRooms.types';
+import type { ManagerRoomData } from '@/app/frontend_manager/manager_rooms/rooms_management/types/ManagerRoomsManagement.types';
 interface Props {
   loading: boolean;
   filteredRooms: ManagerRoomData[];
@@ -12,7 +13,7 @@ interface Props {
   totalPages: number;
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
 }
-export function ManagerRoomsTable({ 
+export function ManagerRoomsManagementTable({ 
   loading, filteredRooms, currentPage, itemsPerPage, totalPages, setCurrentPage 
 }: Props) {
   if (loading) {
@@ -65,7 +66,7 @@ export function ManagerRoomsTable({
                       </div>
                     </div>
                     <Link 
-                      href={`/manager/rooms/${room.id}`}
+                      href={MANAGER_ROOMS_MANAGEMENT_ROUTES.room(room.id)}
                       className="text-secondary hover:text-theme-primary bg-input hover:bg-primary-subtle p-1.5 rounded-md transition-colors"
                     >
                       <ChevronRight className="w-4 h-4" />

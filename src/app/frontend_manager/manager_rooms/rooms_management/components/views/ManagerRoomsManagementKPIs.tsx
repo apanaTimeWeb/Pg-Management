@@ -1,12 +1,12 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerRoomsKPIs component.
+// RESPONSIBILITY: Renders the ManagerRoomsManagementKPIs component.
 import { Hash, BedDouble, CheckCircle2, AlertCircle } from 'lucide-react';
 
-import type { ManagerRoomData } from '@/app/frontend_manager/manager_rooms/manager_rooms_types/ManagerRooms.types';
+import type { ManagerRoomData } from '@/app/frontend_manager/manager_rooms/rooms_management/types/ManagerRoomsManagement.types';
 interface Props {
   rooms: ManagerRoomData[];
 }
-export function ManagerRoomsKPIs({ rooms }: Props) {
+export function ManagerRoomsManagementKPIs({ rooms }: Props) {
   const totalRooms = rooms.length;
   const totalBeds = rooms.reduce((acc, r) => acc + r.bedsCount, 0);
   const vacantBeds = rooms.reduce((acc, r) => acc + r.vacantCount, 0);

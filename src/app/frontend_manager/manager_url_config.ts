@@ -1,3 +1,4 @@
+import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/config/manager_rooms_management.url_config';
 import { MANAGER_STUDENTS_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_students/students_directory/config/manager_students_directory.url_config';
 import { MANAGER_STUDENTS_CHECK_IN_ROUTES } from '@/app/frontend_manager/manager_students/students_check_in/config/manager_students_check_in.url_config';
 import { MANAGER_STUDENTS_ATTENDANCE_ROUTES } from '@/app/frontend_manager/manager_students/students_attendance/config/manager_students_attendance.url_config';
@@ -25,7 +26,7 @@ export const MANAGER_URLS = {
   FOOD: '/manager/food',
   GATE_LOGS: '/manager/gate-logs',
   INVENTORY: '/manager/inventory',
-  ROOMS: '/manager/rooms',
+  ROOMS: MANAGER_ROOMS_MANAGEMENT_ROUTES.page,
   STUDENTS: MANAGER_STUDENTS_DIRECTORY_ROUTES.page,
   VISITORS: '/manager/visitors',
   LOGIN: '/manager/login',

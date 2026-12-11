@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Manager rooms: preserve legacy listing and previously emitted detail links.
+      { source: '/manager/rooms', destination: '/frontend_manager/manager_rooms/rooms_management', permanent: false },
+      { source: '/manager/rooms/:id', destination: '/frontend_manager/manager_rooms/rooms_management?roomId=:id', permanent: false },
       // Manager students grouping; retain legacy links and query parameters.
       { source: '/manager/students', destination: '/frontend_manager/manager_students/students_directory', permanent: false },
       { source: '/manager/students/:id', destination: '/frontend_manager/manager_students/students_directory/:id', permanent: false },

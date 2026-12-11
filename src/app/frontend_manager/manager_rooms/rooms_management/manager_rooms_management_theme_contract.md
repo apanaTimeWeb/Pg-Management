@@ -1,0 +1,3 @@
+# Rooms Management — Theme Contract
+
+Existing extracted views consume bg-card, bg-page, bg-input, border-border, text-primary, text-secondary; legacy raw green/purple/blue/orange/gray/indigo classes and opacity modifiers remain. Alternative views also use bg-primary-subtle, bg-info-bg, bg-success-bg, bg-danger-bg and text-theme-primary. New loading/error and navigation use semantic text-text-secondary, text-text-primary, border-border and bg-card. The host globals.css is the existing token source; the supplied UI/UX semantic token contract remains target. No visual redesign was approved. Exact token replacement, modal accessibility, dark/light, reduced motion and viewport verification are NOT_VERIFIED; no WCAG or UI release pass claimed.
