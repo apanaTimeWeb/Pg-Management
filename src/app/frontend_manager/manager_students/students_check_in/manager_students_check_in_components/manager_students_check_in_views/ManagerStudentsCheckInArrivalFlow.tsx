@@ -31,7 +31,7 @@ export function ManagerStudentsCheckInArrivalFlow({ selectedIn, stepIn, inChecks
                     {stepIn === 1 && (
                       <div className="space-y-4 animate-in slide-in-from-right-4 duration-300">
                         <h3 className="font-bold text-primary flex items-center gap-2 text-lg"><UserCheck className="w-5 h-5 text-indigo-600"/> 1. Student Verification</h3>
-                        <p className="text-sm text-secondary">Verify the student's identity against the approved admission documents.</p>
+                        <p className="text-sm text-secondary">Verify the student&apos;s identity against the approved admission documents.</p>
                         <label className="flex items-center gap-3 p-4 border border-border rounded-xl cursor-pointer hover:bg-gray-50 transition-colors">
                           <input type="checkbox" checked={inChecks[1] ?? false} onChange={(e) => setInChecks(p => ({...p, 1: e.target.checked}))} className="w-5 h-5 rounded border-gray-300 text-indigo-600" />
                           <span className="font-bold text-primary text-sm">I have physically verified the student and ID proofs.</span>

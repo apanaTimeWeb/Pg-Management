@@ -34,7 +34,7 @@ export function ManagerStaffDirectoryLegacyList({ staff, attendance, onMarkAtten
               <th className="px-3 py-2 rounded-l-md">Staff Details</th>
               <th className="px-3 py-2">Role & Shift</th>
               <th className="px-3 py-2">Status</th>
-              <th className="px-3 py-2 rounded-r-md text-right">Today's Attendance</th>
+              <th className="px-3 py-2 rounded-r-md text-right">Today&apos;s Attendance</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">

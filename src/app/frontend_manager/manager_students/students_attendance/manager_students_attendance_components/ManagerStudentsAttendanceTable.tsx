@@ -36,7 +36,7 @@ export function ManagerStudentsAttendanceTable({ paginatedData, attendance, sear
             <tr>
               <th className="p-4 font-semibold uppercase tracking-wider text-[11px]">Student Name</th>
               <th className="p-4 font-semibold uppercase tracking-wider text-[11px]">Room & Bed</th>
-              <th className="p-4 font-semibold uppercase tracking-wider text-[11px]">Today's Status</th>
+              <th className="p-4 font-semibold uppercase tracking-wider text-[11px]">Today&apos;s Status</th>
               <th className="p-4 font-semibold uppercase tracking-wider text-[11px] text-right">Quick Mark</th>
             </tr>
           </thead>

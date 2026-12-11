@@ -1,12 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Users, Search, Filter, ShieldAlert, UserCheck, UserX, 
-  Clock, CalendarClock, Briefcase, MapPin, ClipboardList, 
-  MessageSquarePlus, CheckCircle2, AlertTriangle, Phone, 
-  MoreVertical, CalendarDays, Lock, Wrench, Sparkles, ChefHat
-} from 'lucide-react';
+import { ShieldAlert, Wrench, Sparkles, ChefHat } from 'lucide-react';
 import type { Staff, StaffRole, AttendanceStatus, StaffTab } from '@/app/frontend_manager/manager_staff/staff_directory/manager_staff_directory_types/ManagerStaffDirectoryViewTypes';
 import { useManagerStaffDirectory } from '@/app/frontend_manager/manager_staff/staff_directory/manager_staff_directory_hooks/useManagerStaffDirectory';
 import ManagerStaffDirectoryHeader from '@/app/frontend_manager/manager_staff/staff_directory/manager_staff_directory_components/ManagerStaffDirectoryHeader';

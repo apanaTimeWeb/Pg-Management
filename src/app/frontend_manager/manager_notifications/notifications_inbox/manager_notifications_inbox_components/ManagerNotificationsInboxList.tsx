@@ -67,7 +67,7 @@ export default function ManagerNotificationsInboxList({ filteredNotifications, s
                   <Bell className="w-8 h-8 text-secondary/50" />
                 </div>
                 <h3 className="text-lg font-bold text-primary">All Caught Up!</h3>
-                <p className="text-secondary text-sm mt-1">You don't have any notifications matching the current filters.</p>
+                <p className="text-secondary text-sm mt-1">You don&apos;t have any notifications matching the current filters.</p>
               </div>
             )}
           </div>

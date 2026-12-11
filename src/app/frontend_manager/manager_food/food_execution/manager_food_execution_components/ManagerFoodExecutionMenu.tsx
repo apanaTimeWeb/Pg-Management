@@ -14,7 +14,7 @@ export default function ManagerFoodExecutionMenu({ getMealIcon }: Props) {
               
               <div className="flex items-center justify-between">
                 <div className="flex gap-2">
-                  <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-bold shadow-sm">Today's Menu</button>
+                  <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-bold shadow-sm">Today&apos;s Menu</button>
                   <button className="px-4 py-2 bg-card border border-border text-secondary hover:text-primary rounded-lg text-sm font-bold shadow-sm">Weekly View</button>
                   <button className="px-4 py-2 bg-card border border-border text-secondary hover:text-primary rounded-lg text-sm font-bold shadow-sm">Menu History</button>
                 </div>

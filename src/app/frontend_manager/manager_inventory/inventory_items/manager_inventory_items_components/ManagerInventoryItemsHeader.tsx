@@ -14,7 +14,7 @@ export default function ManagerInventoryItemsHeader({ handleOpenRequest }: Props
             </div>
             Inventory Management
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Monitor operational stock and manage purchase requests.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Monitor operational stock and manage purchase requests.</p>
         </div>
         
         <div className="flex items-center gap-3">

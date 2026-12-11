@@ -1,11 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Package, Search, Filter, Plus, ArrowDownToLine, ArrowUpFromLine, 
-  AlertTriangle, ShieldAlert, ShoppingCart, ListTodo, Wrench, 
-  Utensils, Bed, Sparkles, Box, CheckCircle2, X
-} from 'lucide-react';
+import { Package, ListTodo, Wrench, Utensils, Bed, Sparkles, Box } from 'lucide-react';
 
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 import { useManagerInventoryItems } from '@/app/frontend_manager/manager_inventory/inventory_items/manager_inventory_items_hooks/useManagerInventoryItems';

@@ -1,11 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Bell, Search, Filter, CheckCircle2, Trash2, MailOpen, AlertTriangle, 
-  UserPlus, DoorOpen, Users, MessageSquare, Wrench, IndianRupee, 
-  LogIn, LogOut, Package, Utensils, FileText, MoreVertical, X
-} from 'lucide-react';
+import { Bell, AlertTriangle, UserPlus, DoorOpen, Users, MessageSquare, Wrench, IndianRupee, LogIn, LogOut, Package, Utensils, FileText } from 'lucide-react';
 
 import type { ManagerNotification, NotificationType } from '@/app/frontend_manager/manager_notifications/notifications_inbox/manager_notifications_inbox_types/ManagerNotificationsInboxTypes';
 import { useManagerNotificationsInbox } from '@/app/frontend_manager/manager_notifications/notifications_inbox/manager_notifications_inbox_hooks/useManagerNotificationsInbox';

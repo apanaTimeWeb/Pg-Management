@@ -30,10 +30,10 @@ export function ManagerHousekeepingTasksMain() {
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
           <input 
             type="text" 
-            placeholder="Search room..." 
+            aria-label="Search room" placeholder="Search room..." 
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-input border border-border rounded-lg text-sm focus:border-primary outline-none"
+            className="w-full pl-9 pr-4 py-2 bg-input border border-border rounded-lg text-sm focus:border-primary outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
           />
         </div>
 

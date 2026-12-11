@@ -50,7 +50,7 @@ export default function ManagerProfileAccountSecurity() {
                       <h3 className="text-md font-bold text-orange-800 mb-1 flex items-center gap-2">
                         <AlertTriangle className="w-5 h-5" /> Forgot Password / Reset
                       </h3>
-                      <p className="text-orange-700/80 text-sm">If you've forgotten your password or need a reset link sent to your registered email.</p>
+                      <p className="text-orange-700/80 text-sm">If you&apos;ve forgotten your password or need a reset link sent to your registered email.</p>
                     </div>
                     <button className="bg-orange-100 hover:bg-orange-200 text-orange-800 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-all whitespace-nowrap">
                       Send Reset Link

@@ -1,9 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { 
-  Users, Search, Plus, CheckCircle2, UserPlus, LogIn, LogOut, 
-  X, MapPin, Phone, User, Clock, ShieldAlert, ArrowRight, FileText 
-} from 'lucide-react';
+import { UserPlus, X } from 'lucide-react';
 import type { Visitor, VisitorStatus } from '@/app/frontend_manager/manager_visitors/visitors_register/manager_visitors_register_hooks/useManagerVisitorsRegister';
 
 interface Props { setAddModalOpen: (value: boolean) => void; handleAddVisitor: (e: React.FormEvent) => void; }

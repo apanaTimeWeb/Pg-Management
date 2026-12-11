@@ -99,7 +99,7 @@ export default function ManagerDailyOperationsChecklistMain() {
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-black text-primary flex items-center gap-2">
-              <Clock className="w-5 h-5 text-indigo-600" /> Today's Action Items
+              <Clock className="w-5 h-5 text-indigo-600" /> Today&apos;s Action Items
             </h2>
           </div>
           

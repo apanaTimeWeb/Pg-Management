@@ -8,7 +8,7 @@ export default function ManagerStaffDirectoryTasks({}: Props) {
   return (
               <div className="space-y-6 animate-in fade-in duration-300">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-primary flex items-center gap-2"><ClipboardList className="w-5 h-5 text-indigo-600" /> Today's Assigned Tasks</h3>
+                  <h3 className="font-bold text-primary flex items-center gap-2"><ClipboardList className="w-5 h-5 text-indigo-600" /> Today&apos;s Assigned Tasks</h3>
                   <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-all flex items-center gap-1">
                     <PlusIcon size="14" /> Add Task
                   </button>

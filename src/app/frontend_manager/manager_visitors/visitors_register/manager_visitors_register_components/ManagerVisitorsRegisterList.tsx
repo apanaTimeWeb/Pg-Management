@@ -14,7 +14,7 @@ export default function ManagerVisitorsRegisterList({ loading, visitors, filtere
                 <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
                   {['All', 'Request', 'Approved', 'Inside', 'Exit'].map(status => (
                     <button 
-                      key={status}
+                      key={status} aria-pressed={filterStatus === status}
                       onClick={() => setFilterStatus(status as any)}
                       className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
                         filterStatus === status 
@@ -31,10 +31,10 @@ export default function ManagerVisitorsRegisterList({ loading, visitors, filtere
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
                   <input 
                     type="text" 
-                    placeholder="Search visitor or student..." 
+                    aria-label="Search visitor or student" placeholder="Search visitor or student..." 
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2 bg-input border border-border rounded-lg text-sm font-medium focus:outline-none focus:border-indigo-500"
+                    className="w-full pl-9 pr-4 py-2 bg-input border border-border rounded-lg text-sm font-medium focus:outline-none focus:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2"
                   />
                 </div>
               </div>

@@ -44,7 +44,7 @@ export function ManagerEnquiriesModals({
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-primary">Room Available</h4>
-                  <p className="text-xs text-secondary mt-0.5 line-clamp-2">"Hello, a bed matching your requirements is now available..."</p>
+                  <p className="text-xs text-secondary mt-0.5 line-clamp-2">&quot;Hello, a bed matching your requirements is now available...&quot;</p>
                 </div>
               </button>
               <button 
@@ -56,7 +56,7 @@ export function ManagerEnquiriesModals({
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-primary">Rent Offer</h4>
-                  <p className="text-xs text-secondary mt-0.5 line-clamp-2">"Hello, we are running a special discount offer..."</p>
+                  <p className="text-xs text-secondary mt-0.5 line-clamp-2">&quot;Hello, we are running a special discount offer...&quot;</p>
                 </div>
               </button>
             </div>

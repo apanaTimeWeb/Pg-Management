@@ -24,7 +24,7 @@ export default function ManagerFoodExecutionComplaintModal({ selectedComplaint, 
             <div className="p-6 space-y-6">
               
               <div className="bg-orange-50/50 border border-orange-100 p-4 rounded-xl">
-                <p className="text-sm text-orange-800 leading-relaxed font-medium">"{selectedComplaint.issue}"</p>
+                <p className="text-sm text-orange-800 leading-relaxed font-medium">&quot;{selectedComplaint.issue}&quot;</p>
                 <div className="flex items-center justify-between mt-3 text-xs text-orange-600/80 font-bold">
                   <span>From: {selectedComplaint.student} (Room {selectedComplaint.room})</span>
                   <span>{selectedComplaint.date}</span>
@@ -37,7 +37,7 @@ export default function ManagerFoodExecutionComplaintModal({ selectedComplaint, 
                 </div>
                 <div>
                   <h4 className="font-bold text-primary text-sm">Manager Action Flow</h4>
-                  <p className="text-xs text-secondary mt-1">Review the complaint. If it's valid regarding food quality, forward it to the Kitchen Staff/Cook for resolution.</p>
+                  <p className="text-xs text-secondary mt-1">Review the complaint. If it&apos;s valid regarding food quality, forward it to the Kitchen Staff/Cook for resolution.</p>
                 </div>
               </div>
 

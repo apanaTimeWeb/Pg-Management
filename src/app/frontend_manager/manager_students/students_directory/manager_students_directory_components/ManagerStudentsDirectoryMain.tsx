@@ -199,7 +199,7 @@ export default function ManagerStudentsDirectoryMain({ initialStatus = 'All' }: 
                 </div>
 
                 <div className="bg-card p-4 rounded-xl border border-border shadow-sm">
-                  <p className="text-xs font-bold text-secondary uppercase tracking-wider flex items-center gap-1 mb-2"><UserCheck className="w-3.5 h-3.5"/> Today's Attendance</p>
+                  <p className="text-xs font-bold text-secondary uppercase tracking-wider flex items-center gap-1 mb-2"><UserCheck className="w-3.5 h-3.5"/> Today&apos;s Attendance</p>
                   <p className={`inline-block px-3 py-1 rounded-lg text-sm font-black border ${
                     selectedStudent.attendance === 'Present' ? 'bg-green-50 text-green-700 border-green-200' : 
                     selectedStudent.attendance === 'Absent' ? 'bg-red-50 text-red-700 border-red-200' : 

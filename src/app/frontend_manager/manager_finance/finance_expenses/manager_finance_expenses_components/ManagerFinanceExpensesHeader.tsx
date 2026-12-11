@@ -30,7 +30,7 @@ export function ManagerFinanceExpensesHeader({ groceryExpenses, costPerStudent, 
           <div className="flex items-baseline gap-2">
             <h2 className="text-2xl font-black text-primary">{groceryExpenses === null ? '—' : formatINR(groceryExpenses)}</h2>
           </div>
-          <p className="text-xs text-secondary mt-2">Sum of all 'groceries' expenses.</p>
+          <p className="text-xs text-secondary mt-2">Sum of all &apos;groceries&apos; expenses.</p>
         </div>
         <div className="bg-card border border rounded-lg p-5 shadow-sm">
           <p className="text-xs uppercase font-bold text-secondary mb-1">Grocery Cost Per Student</p>

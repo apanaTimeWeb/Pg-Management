@@ -1,11 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Megaphone, AlertTriangle, Droplets, Zap, Sparkles, Utensils, 
-  Search, Users, DoorClosed, ChefHat, CheckCircle2, ChevronRight, 
-  Eye, Send, FileText, CalendarClock, ShieldAlert
-} from 'lucide-react';
+import { Megaphone, AlertTriangle, Droplets, Zap, Sparkles, Utensils, Search, ShieldAlert } from 'lucide-react';
 
 import type { Step, NoticeType, Audience, BroadcastMessage } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/manager_broadcasts_announcements_types/ManagerBroadcastsAnnouncementsTypes';
 import { useManagerBroadcastsAnnouncements } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/manager_broadcasts_announcements_hooks/useManagerBroadcastsAnnouncements';

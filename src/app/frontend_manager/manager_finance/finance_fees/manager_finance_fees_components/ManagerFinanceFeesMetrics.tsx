@@ -7,7 +7,7 @@ export function ManagerFinanceFeesMetrics({ fees }: { fees: StudentFee[] }) {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 shrink-0">
         <div className="bg-card p-4 rounded-2xl border border-border shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold text-secondary uppercase tracking-wider">Today's Collection</p>
+            <p className="text-xs font-bold text-secondary uppercase tracking-wider">Today&apos;s Collection</p>
             <h3 className="text-xl font-black text-green-600 mt-1">—</h3>
           </div>
           <div className="p-3 bg-green-50 rounded-xl text-green-600"><IndianRupee className="w-5 h-5"/></div>

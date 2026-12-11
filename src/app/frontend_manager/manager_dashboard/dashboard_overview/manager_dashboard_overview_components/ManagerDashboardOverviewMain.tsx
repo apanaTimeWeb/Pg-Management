@@ -61,7 +61,7 @@ export default function ManagerDashboardMain() {
             </div>
             Good Morning, Manager
           </h1>
-          <p className="text-disabled text-sm mt-1 font-medium">Here's your operational overview for today.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Here&apos;s your operational overview for today.</p>
         </div>
         <p className="text-sm font-bold text-secondary bg-card px-4 py-2 rounded-xl border border-border shadow-sm">
           {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
@@ -81,7 +81,7 @@ export default function ManagerDashboardMain() {
             {/* Today's Overview Box */}
             <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
               <div className="p-4 bg-page/30 border-b border-border/50 flex items-center justify-between">
-                <h3 className="font-bold text-primary flex items-center gap-2"><CalendarOff className="w-4 h-4 text-indigo-600 dark:text-indigo-400"/> Today's Log</h3>
+                <h3 className="font-bold text-primary flex items-center gap-2"><CalendarOff className="w-4 h-4 text-indigo-600 dark:text-indigo-400"/> Today&apos;s Log</h3>
                 <span className="text-xs font-bold text-secondary">Operational Data</span>
               </div>
               <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-4">

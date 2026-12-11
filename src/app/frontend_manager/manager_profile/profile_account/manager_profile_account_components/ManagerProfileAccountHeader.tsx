@@ -12,7 +12,7 @@ export default function ManagerProfileAccountHeader() {
             </div>
             My Profile & Security
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Manage your personal information, security settings, and active sessions.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Manage your personal information, security settings, and active sessions.</p>
         </div>
         
         <div className="flex items-center gap-3">

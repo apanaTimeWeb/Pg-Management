@@ -1,11 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Search, Filter, Plus, Eye, Edit3, CheckCircle2, User, Users,
-  MessageCircle, DoorOpen, IndianRupee, CreditCard, Droplet, Package, 
-  CalendarOff, BarChart3, Bed, Settings, UserCog, UserCheck, Wrench, UserPlus, ClipboardCheck, FileText, Utensils
-} from 'lucide-react';
+import { Search, Filter, Plus, Eye, CheckCircle2, IndianRupee } from 'lucide-react';
 
 // Original sample-only route preserved as inactive source.
 export default function ManagerFinanceExpensesLegacyPlaceholder() {

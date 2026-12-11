@@ -1,11 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Wrench, Search, Filter, AlertTriangle, MessageSquareWarning, 
-  CheckCircle2, Clock, UserCog, IndianRupee, FileText, ChevronRight,
-  User
-} from 'lucide-react';
+import { Wrench } from 'lucide-react';
 
 import { useManagerMaintenanceRepairs, type TaskStatus, type MaintenanceTask } from '@/app/frontend_manager/manager_maintenance/maintenance_repairs/manager_maintenance_repairs_hooks/useManagerMaintenanceRepairs';
 import ManagerMaintenanceRepairsList from '@/app/frontend_manager/manager_maintenance/maintenance_repairs/manager_maintenance_repairs_components/ManagerMaintenanceRepairsList';

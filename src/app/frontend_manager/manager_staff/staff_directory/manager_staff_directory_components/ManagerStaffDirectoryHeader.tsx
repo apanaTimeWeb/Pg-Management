@@ -14,7 +14,7 @@ export default function ManagerStaffDirectoryHeader({}: Props) {
             </div>
             Staff Operations
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Manage daily duties, tasks, and attendance for operational staff.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Manage daily duties, tasks, and attendance for operational staff.</p>
         </div>
       </div>
   );

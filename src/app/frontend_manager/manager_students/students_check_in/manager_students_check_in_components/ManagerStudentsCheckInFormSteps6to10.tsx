@@ -58,7 +58,7 @@ export function ManagerStudentsCheckInFormSteps6to10({ step, formData, setFormDa
               <h1 className="text-2xl font-bold uppercase tracking-widest">Rental Agreement</h1>
               <p className="text-sm text-gray-600 mt-1">Smart PG Management Systems</p>
             </div>
-            <div className="space-y-4 text-sm leading-relaxed text-gray-800">              <p>This Rental Agreement is made and entered into on <strong>{new Date().toLocaleDateString('en-IN')}</strong>, by and between the Property Management and <strong>{formData.personal.name || '[Student Name]'}</strong> (hereinafter referred to as the "Student").</p>
+            <div className="space-y-4 text-sm leading-relaxed text-gray-800">              <p>This Rental Agreement is made and entered into on <strong>{new Date().toLocaleDateString('en-IN')}</strong>, by and between the Property Management and <strong>{formData.personal.name || '[Student Name]'}</strong> (hereinafter referred to as the &quot;Student&quot;).</p>
               <h3 className="font-bold text-base mt-4">1. Premises</h3>
               <p>The Student agrees to lease the bed assigned in Room {vacantBeds.find(b => b.id === formData.room.bedId)?.roomNumber || '[Room Number]'} under the standard occupancy terms.</p>
               <h3 className="font-bold text-base mt-4">2. Rent & Deposit</h3>              <p>The agreed monthly rent is ₹{formData.deposit.rentAmount || '0'}. Rent must be paid on or before the agreed rent cycle date every month. {formData.deposit.type === 'zero_deposit' ? `A Zero Deposit model has been opted via ${formData.deposit.loanPartner}.` : 'A standard security deposit is required before move-in.'}</p>

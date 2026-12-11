@@ -15,7 +15,7 @@ export function ManagerDashboardTasks() {
       <div className="flex items-center justify-between border-b border-border/50 pb-4 mb-4 relative z-10">
         <h3 className="font-black text-primary text-lg flex items-center gap-2">
           <div className="p-1.5 bg-primary-subtle rounded-lg text-primary"><CheckCircle2 className="w-5 h-5" /></div>
-          Today's Tasks
+          Today&apos;s Tasks
         </h3>
         <span className="bg-primary-subtle text-primary text-xs font-black px-3 py-1.5 rounded-lg shadow-sm border border-theme-primary/20">
           {tasks.filter(t => t.status === 'pending').length} Pending

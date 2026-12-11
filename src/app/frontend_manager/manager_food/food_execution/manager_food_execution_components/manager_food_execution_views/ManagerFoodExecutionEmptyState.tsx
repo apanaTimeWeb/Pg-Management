@@ -6,7 +6,7 @@ export function ManagerFoodExecutionEmptyState() {
       <UtensilsCrossed className="w-12 h-12 text-secondary opacity-50 mb-4" />
       <h3 className="text-lg font-semibold text-primary mb-1">No Menu Available</h3>
       <p className="text-secondary text-sm max-w-sm">
-        The owner hasn't set a food menu for this property yet.
+        The owner hasn&apos;t set a food menu for this property yet.
       </p>
     </div>
   );

@@ -17,7 +17,7 @@ export default function ManagerVisitorsRegisterHeader({ setAddModalOpen }: Props
             </div>
             Visitor Management
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Approve requests and track visitor entries and exits.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Approve requests and track visitor entries and exits.</p>
         </div>
         
         <div className="flex items-center gap-3">

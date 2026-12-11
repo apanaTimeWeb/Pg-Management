@@ -1,10 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  LogOut, LogIn, Search, CheckCircle2, FileText, Key, Bed, 
-  IndianRupee, Box, UserCheck, ShieldAlert, AlertTriangle, XCircle, ArrowRight
-} from 'lucide-react';
+import { LogOut, LogIn, Search, Bed } from 'lucide-react';
 
 import type { TabType, ProcessStep, StudentData } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_types/ManagerStudentsCheckInProcessTypes';
 import { CHECKIN_LIST, CHECKOUT_LIST } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_mocks/manager_students_check_in_fixtures/manager_students_check_in.fixtures';

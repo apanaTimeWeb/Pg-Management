@@ -84,7 +84,7 @@ export default function ManagerVisitorsRegisterMain() {
             onClick={() => setActiveTab('today')}
             className={`px-4 py-2.5 rounded-lg text-sm font-bold transition-colors whitespace-nowrap ${activeTab === 'today' ? 'bg-card text-indigo-600 shadow-sm border border-border/50' : 'text-secondary hover:bg-page hover:text-primary'}`}
           >
-            Today's Visitors
+            Today&apos;s Visitors
           </button>
           <button 
             onClick={() => setActiveTab('history')}

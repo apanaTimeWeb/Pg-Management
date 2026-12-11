@@ -1,11 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  CalendarOff, Search, Filter, AlertTriangle, CheckCircle2, 
-  XCircle, LogOut, LogIn, Clock, MapPin, Phone, User, 
-  ChevronRight, ShieldAlert, FileText, Send, X
-} from 'lucide-react';
+import { CalendarOff, Search, AlertTriangle, Clock, ShieldAlert } from 'lucide-react';
 
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 import { useManagerStudentsLeaves } from '@/app/frontend_manager/manager_students/students_leaves/manager_students_leaves_hooks/useManagerStudentsLeaves';

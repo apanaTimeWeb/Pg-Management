@@ -18,7 +18,7 @@ export default function ManagerFoodExecutionHeader({}: Props) {
             </div>
             Mess & Food Operations
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Manage daily meal counts, menu schedules, and food complaints.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Manage daily meal counts, menu schedules, and food complaints.</p>
         </div>
         
         <div className="flex items-center gap-3">

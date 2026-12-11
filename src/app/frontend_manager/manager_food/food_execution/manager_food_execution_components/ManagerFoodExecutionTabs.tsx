@@ -1,10 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { 
-  Utensils, CalendarDays, ClipboardList, MessageSquareWarning, 
-  ChefHat, Coffee, Sun, Moon, Pizza, Plus, Edit3, XCircle, 
-  CheckCircle2, AlertTriangle, ArrowRight, X
-} from 'lucide-react';
+import { CalendarDays, ClipboardList, MessageSquareWarning } from 'lucide-react';
 import type { MealType, FoodComplaint, TabType } from '@/app/frontend_manager/manager_food/food_execution/manager_food_execution_types/ManagerFoodExecutionTypes';
 
 interface Props { activeTab: TabType; setActiveTab: (tab: TabType) => void; }

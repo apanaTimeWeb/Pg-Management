@@ -59,7 +59,7 @@ export function ManagerLayout({ children }: { children: React.ReactNode }) {
         style={{ background: 'linear-gradient(135deg, #1A3A5C 0%, #2D7D9A 100%)' }}
       >
         <div className="flex items-center gap-2">
-          <button aria-label="Open navigation" aria-expanded={isMobileMenuOpen} onClick={() => setIsMobileMenuOpen(true)} className="text-white p-1.5 hover:bg-white/20 rounded-lg transition-colors focus:outline-none active:bg-white/30">
+          <button aria-label="Open navigation" aria-expanded={isMobileMenuOpen} onClick={() => setIsMobileMenuOpen(true)} className="text-white p-1.5 hover:bg-white/20 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 active:bg-white/30">
             <Menu className="w-6 h-6" />
           </button>
           <div className="flex items-center gap-1.5 font-bold text-white">
@@ -72,7 +72,7 @@ export function ManagerLayout({ children }: { children: React.ReactNode }) {
           
           <button 
             aria-label="Profile menu" aria-expanded={isProfileMenuOpen} onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
-            className="flex items-center justify-center w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-sm shadow-md focus:outline-none ring-2 ring-transparent focus:ring-white/50 active:scale-95 transition-transform"
+            className="flex items-center justify-center w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-sm shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 ring-2 ring-transparent focus:ring-white/50 active:scale-95 transition-transform"
           >
             {user?.name?.[0]?.toUpperCase() || 'M'}
           </button>
@@ -228,7 +228,7 @@ export function ManagerLayout({ children }: { children: React.ReactNode }) {
                 </div>
               ) : (
                 <select aria-label="Select property" 
-                  className="bg-transparent text-sm font-semibold text-white outline-none cursor-pointer w-full max-w-[130px] truncate"
+                  className="bg-transparent text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer w-full max-w-[130px] truncate"
                   value={selectedPropertyId}
                   onChange={(e) => setSelectedPropertyId(e.target.value)}
                 >

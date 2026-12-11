@@ -22,7 +22,7 @@ export default function ManagerHousekeepingTasksStatusPage() {
             </div>
             Housekeeping Status
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Manage housekeeping status and daily PG operations.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Manage housekeeping status and daily PG operations.</p>
         </div>
         
         <div className="flex items-center gap-3">
@@ -41,10 +41,10 @@ export default function ManagerHousekeepingTasksStatusPage() {
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary" />
             <input 
               type="text" 
-              placeholder="Search records..." 
+              aria-label="Search records" placeholder="Search records..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-indigo-500 text-primary transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 text-primary transition-colors"
             />
           </div>
           <div className="flex items-center gap-2">

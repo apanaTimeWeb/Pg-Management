@@ -21,7 +21,7 @@ export default function ManagerNotificationsInboxHeader({ unreadCount, notificat
               </span>
             )}
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Important operational alerts and updates.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Important operational alerts and updates.</p>
         </div>
         
         <div className="flex items-center gap-3">

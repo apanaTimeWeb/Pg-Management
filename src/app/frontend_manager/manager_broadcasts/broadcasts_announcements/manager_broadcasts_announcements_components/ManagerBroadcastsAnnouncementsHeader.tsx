@@ -13,7 +13,7 @@ export default function ManagerBroadcastsAnnouncementsHeader({}: Props) {
             </div>
             Notices & Broadcasts
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Create and publish operational notices to students and staff.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Create and publish operational notices to students and staff.</p>
         </div>
       </div>
   );

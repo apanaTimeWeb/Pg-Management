@@ -43,7 +43,7 @@ export default function ManagerFinanceFeesMain({ initialFilter = 'all' }: { init
       </div>
 
 
-  <p className="text-sm text-text-secondary">Existing browser-backed invoice records, not a verified server ledger. Today's collection and upcoming dues are unavailable without a verified transaction source.</p>
+  <p className="text-sm text-text-secondary">Existing browser-backed invoice records, not a verified server ledger. Today&apos;s collection and upcoming dues are unavailable without a verified transaction source.</p>
   <ManagerFinanceFeesMetrics fees={fees} />
   <div className="bg-card border border-border rounded-2xl flex flex-col lg:flex-row min-h-96 overflow-hidden">
     <ManagerFinanceFeesList filteredFees={filteredFees} selectedFee={selectedFee} setSelectedFee={(f: StudentFee) => { setSelectedId(f.id); setPaymentModalOpen(false); }} filterStatus={data.filter} setFilterStatus={data.setFilter} searchTerm={searchTerm} setSearchTerm={setSearchTerm} />

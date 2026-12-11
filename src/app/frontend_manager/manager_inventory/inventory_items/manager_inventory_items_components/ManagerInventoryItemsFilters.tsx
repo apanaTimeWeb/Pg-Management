@@ -10,7 +10,7 @@ export default function ManagerInventoryItemsFilters({ selectedCategory, setSele
             <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 hide-scrollbar flex-1">
               {['All', 'Room Items', 'Cleaning', 'Kitchen', 'Food', 'Maintenance', 'Stationery'].map((cat) => (
                 <button
-                  key={cat}
+                  key={cat} aria-pressed={selectedCategory === cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
                     selectedCategory === cat 
@@ -26,10 +26,10 @@ export default function ManagerInventoryItemsFilters({ selectedCategory, setSele
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
               <input 
                 type="text" 
-                placeholder="Search items..." 
+                aria-label="Search items" placeholder="Search items..." 
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-input border border-border rounded-lg text-sm font-medium focus:outline-none focus:border-indigo-500"
+                className="w-full pl-9 pr-4 py-2 bg-input border border-border rounded-lg text-sm font-medium focus:outline-none focus:border-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2"
               />
             </div>
           </div>

@@ -7,7 +7,7 @@ export function ManagerInventoryItemsBatches({ batches }: Props) {
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm">
       <div className="p-6 border-b border bg-[rgba(99,102,241,0.02)] flex justify-between items-center">
-        <h2 className="text-base font-semibold text-primary">Cook's Usage Logs & Batches</h2>
+        <h2 className="text-base font-semibold text-primary">Cook&apos;s Usage Logs & Batches</h2>
         <p className="text-sm text-secondary">Track exact dates when items were ordered, opened, and expired.</p>
       </div>
       <div className="overflow-x-auto">
