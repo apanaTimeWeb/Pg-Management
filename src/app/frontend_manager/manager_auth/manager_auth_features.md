@@ -1,0 +1,3 @@
+# Manager Authentication — domain source ownership
+
+Login and first-login are one authentication lifecycle, with separate local submodules `auth_login` and `auth_first_login`. Legacy route entry pages, error/loading boundaries and URL exports remain at manager_login and manager_first_login. Do not register new route paths: ManagerRequireManager checks literal `/manager/login` and `/manager/first-login`; proxy publicPaths includes `/manager/login`; no manager login or first-login rewrite/redirect was present in baseline next.config.ts. Existing pathname mismatch is not repaired. Shared services and role host composition remain in place pending exhaustive consumer closure. See manager_auth_retained_dependencies.md. Full rule compliance NOT_VERIFIED.

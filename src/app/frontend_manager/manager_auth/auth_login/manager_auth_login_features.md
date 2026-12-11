@@ -1,0 +1,89 @@
+# ManagerAuthLogin — Feature Map
+
+## 1. Scope and Non-Scope (Module Purpose, System Context & Dependencies)
+
+Existing Manager sign-in screen only. Same account authentication lifecycle as first login; no new authentication domain or service.
+
+## 2. Screen Inventory & Component Responsibility Map
+
+Main retains all local state, router and submission logic; Form and Hero exact JSX extracted. Existing role route mounts Main directly.
+
+## 3. Navigation Contract & User Flows
+
+Existing /frontend_manager/manager_login page and /manager/login references retained. No new redirect, rewrite or page under manager_auth. Existing guard pathname predicates and proxy preserved exactly.
+
+## 4. API Contract & UI Data Requirements
+
+ManagerApi.login with email, password, expectedRole manager; then ManagerSession.setSession; existing storage writes and returned identity unchanged.
+
+## 5. Query Key Registry & Server State
+
+Local React state; no server query/cache introduced.
+
+## 6. Mutation Inventory & Lifecycle Operations
+
+Original preventDefault, error/loading reset, login, session write and conditional router push. No credential or error expression changed.
+
+## 7. Permissions and Role Rules
+
+Existing role check, shared guard, role root layout and public-path predicates unchanged.
+
+## 8. State Ownership & Architecture Flow
+
+Original state initializers and show-password control retained; no new state or effect. Form receives exact handlers and values.
+
+## 9. Offline, Loading, Empty, and Error States
+
+Existing error text, loading button and route error/loading files unchanged.
+
+## 10. Security and PII Rules (Data Masking & Guards)
+
+No new credentials, authentication behavior, storage writes, logs or authorization. Existing demo behavior retained as requested; no production-readiness claim.
+
+## 11. Accessibility Requirements (A11y)
+
+Original markup and theme retained; keyboard, accessibility and contrast unverified.
+
+## 12. Background Tasks & Realtime Events
+
+No new background task.
+
+## 13. Feature Flags & Tenant Settings
+
+No flags added.
+
+## 14. Cache Invalidation & Consistency
+
+No cache change.
+
+## 15. Migration, Rollback & Edge Cases (AI Warnings)
+
+Baseline 9cd990efddd8; revert batch, no storage migration.
+
+## 16. Test Coverage Map & Quality Gates
+
+Static source reconstruction and import/tree checks only; no runtime/typecheck/build.
+
+## 17. Architecture Exceptions (ADRs)
+
+Source ownership canonical; old route entries remain because guard/proxy path checks are not reconciled. No approved waiver. Shared-service and route closure NOT_VERIFIED.
+
+## 18. Known Contract Gaps & Bug Log
+
+Existing prefilled demo credentials and rendered password, optional password comparison in service, repeated session write and legacy path mismatch risk retained. Existing ManagerApi OwnerFood unresolved dependency retained.
+
+## 19. Rule Compliance Checklist (35+ Verification Items)
+
+Component ceilings and source ownership achieved; full route and rule compliance NOT_VERIFIED.
+
+## 20. Standalone Run, Mock & Test Harness
+
+No new fixtures, identities, MSW or test harness.
+
+## 21. Module Portability & Host Integration Guide
+
+Existing ManagerApi, ManagerSession, role shell, homepage CSS, ThemeToggle; portability NOT_VERIFIED.
+
+## 22. Deliverables & Version History (8/8 Portability Score)
+
+Batch 13 structural migration; 8/8 portability NOT_VERIFIED.

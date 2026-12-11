@@ -1,4 +1,4 @@
-import { ManagerFirstLoginMain } from '@/app/frontend_manager/manager_first_login/manager_first_login_components/ManagerFirstLoginMain';
+import { ManagerAuthFirstLoginMain } from '@/app/frontend_manager/manager_auth/auth_first_login/components/ManagerAuthFirstLoginMain';
 export default function ManagerFirstLogin() {
-  return <ManagerFirstLoginMain />;
+  return <ManagerAuthFirstLoginMain />;
 }
