@@ -1,5 +1,6 @@
-// DATA FLOW: [AI_TODO: Document data flow direction for useManagerFood.ts]
-// [DATA HOOK] useManagerFood
+'use client';
+// DATA FLOW: [AI_TODO: Document data flow direction for useManagerFoodExecutionMenu.ts]
+// [DATA HOOK] useManagerFoodExecutionMenu
 // Responsibility: Fetches the weekly food menu for the selected property.
 // Data Flow: ManagerPropertyContext â†’ api.food â†’ local state â†’ ManagerFoodPage
 import { useState, useEffect } from 'react';
@@ -9,8 +10,8 @@ import { useManagerPropertyContext } from '@/app/frontend_manager/manager_compon
 
 import type { FoodMenu } from '@/app/frontend_staff/staff_lib/staff_api/StaffFood';
 
-import type { UseManagerFoodReturn } from '@/app/frontend_manager/manager_food/manager_food_types/ManagerFood.types';
-export function useManagerFood(): UseManagerFoodReturn {
+import type { UseManagerFoodExecutionMenuReturn } from '@/app/frontend_manager/manager_food/food_execution/types/ManagerFoodExecutionMenu.types';
+export function useManagerFoodExecutionMenu(): UseManagerFoodExecutionMenuReturn {
   const { selectedPropertyId, loading: ctxLoading } = useManagerPropertyContext();
   const [loading, setLoading] = useState(true);
   const [menu, setMenu] = useState<FoodMenu | null>(null);

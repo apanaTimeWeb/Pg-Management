@@ -1,12 +1,12 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerFoodWeeklySchedule component.
+// RESPONSIBILITY: Renders the ManagerFoodExecutionWeeklySchedule component.
 import { Calendar, UtensilsCrossed } from 'lucide-react';
 
 import type { FoodMenu } from '@/app/frontend_staff/staff_lib/staff_api/StaffFood';
-interface ManagerFoodWeeklyScheduleProps {
+interface ManagerFoodExecutionWeeklyScheduleProps {
   menu: FoodMenu;
 }
-export function ManagerFoodWeeklySchedule({ menu }: ManagerFoodWeeklyScheduleProps) {
+export function ManagerFoodExecutionWeeklySchedule({ menu }: ManagerFoodExecutionWeeklyScheduleProps) {
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm">
       <div className="p-6 border-b border bg-[rgba(99,102,241,0.02)] flex justify-between items-center">

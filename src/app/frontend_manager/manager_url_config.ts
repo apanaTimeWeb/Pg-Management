@@ -1,3 +1,4 @@
+import { MANAGER_FOOD_EXECUTION_ROUTES } from '@/app/frontend_manager/manager_food/food_execution/config/manager_food_execution.url_config';
 import { MANAGER_VISITORS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_visitors/visitors_register/config/manager_visitors_register.url_config';
 import { MANAGER_GATE_LOGS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/config/manager_gate_logs_register.url_config';
 import { MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES } from '@/app/frontend_manager/manager_daily_operations/daily_operations_checklist/config/manager_daily_operations_checklist.url_config';
@@ -31,7 +32,7 @@ export const MANAGER_URLS = {
   ADMISSIONS: MANAGER_ADMISSIONS_APPLICATIONS_URL,
   EXPENSES: MANAGER_FINANCE_EXPENSES_ROUTES.page,
   FINANCE: MANAGER_FINANCE_FEES_ROUTES.page,
-  FOOD: '/manager/food',
+  FOOD: MANAGER_FOOD_EXECUTION_ROUTES.page,
   GATE_LOGS: MANAGER_GATE_LOGS_REGISTER_ROUTES.page,
   INVENTORY: '/manager/inventory',
   ROOMS: MANAGER_ROOMS_MANAGEMENT_ROUTES.page,

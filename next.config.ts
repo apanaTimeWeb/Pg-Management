@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Batch 08: retain the existing mixed food screen and legacy query parameters.
+      { source: '/manager/food', destination: '/frontend_manager/manager_food/food_execution', permanent: false },
+      { source: '/frontend_manager/manager_food', destination: '/frontend_manager/manager_food/food_execution', permanent: false },
       // Batch 07: independent visitor and student gate-log destinations; retain query parameters.
       { source: '/manager/visitors', destination: '/frontend_manager/manager_visitors/visitors_register', permanent: false },
       { source: '/frontend_manager/manager_visitors', destination: '/frontend_manager/manager_visitors/visitors_register', permanent: false },

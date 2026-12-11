@@ -1,7 +1,7 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerFoodEmptyState component.
+// RESPONSIBILITY: Renders the ManagerFoodExecutionEmptyState component.
 import { UtensilsCrossed } from 'lucide-react';
-export function ManagerFoodEmptyState() {
+export function ManagerFoodExecutionEmptyState() {
   return (
     <div className="flex flex-col items-center justify-center py-16 bg-card border border rounded-[var(--radius-lg,12px)] text-center">
       <UtensilsCrossed className="w-12 h-12 text-secondary opacity-50 mb-4" />
