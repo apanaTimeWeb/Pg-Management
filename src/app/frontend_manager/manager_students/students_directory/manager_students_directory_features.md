@@ -112,3 +112,7 @@ After isolating dependencies: copy submodule, register route, align verified hos
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
+
+## E.02a — Retained student account creation component
+
+`components/modals/ManagerAddStudentModal.tsx` is the unchanged legacy account-onboarding modal, previously in the role-wide components folder. Its responsibility is creating a student account (including room/bed assignment, stay and parent details), not the distinct existing five-step arrival/check-in transaction. The pinned E.01 graph found zero direct or transitive consumers and zero raw-only source matches. This is source ownership only: no new entry point, route, activation, data or duplicate implementation. Existing ManagerApi room/bed/student and session dependencies, form state, dates, calculations, callbacks and styles remain unchanged. Full dependency firewall and UI/UX compliance NOT_VERIFIED. Historical evidence reports retain their original pinned paths.

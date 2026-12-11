@@ -15,7 +15,7 @@ import { clearSession } from '@/app/frontend_manager/manager_lib/manager_auth/Ma
 import { useManagerSession } from '@/app/frontend_manager/manager_components/manager_hooks/useManagerSession';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 import { useManagerI18n } from '@/app/frontend_manager/ManagerI18n';
-import { ManagerForcePasswordChangeModal } from '@/app/frontend_manager/manager_components/ManagerForcePasswordChangeModal';
+import { ManagerForcePasswordChangeModal } from '@/app/frontend_manager/manager_auth/manager_auth_components/ManagerForcePasswordChangeModal';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { LogoutModal } from '@/components/ui/LogoutModal';
 
