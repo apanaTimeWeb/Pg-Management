@@ -7,7 +7,8 @@ import {
   CalendarOff, BarChart3, Bed, Settings, UserCog, UserCheck, Wrench, UserPlus, ClipboardCheck, FileText, Utensils
 } from 'lucide-react';
 
-export default function ManagerAdmissionsEnquiriesPage() {
+// Historical sample-only screen; retained for source preservation, not a canonical route.
+export default function ManagerAdmissionsEnquiriesLegacyPlaceholder() {
   const [searchTerm, setSearchTerm] = useState('');
 
   return (

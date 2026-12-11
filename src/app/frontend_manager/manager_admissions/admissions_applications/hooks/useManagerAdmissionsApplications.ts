@@ -1,22 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
-import type { EnquiryStatus, Enquiry } from '@/app/frontend_manager/manager_lib/manager_api/managerEnquiries';
 
-export type AdmissionStage = 'Enquiry' | 'Application' | 'Verification' | 'Approved' | 'Waiting List' | 'Rejected';
-
-export interface AdmissionCandidate {
-  id: string;
-  name: string;
-  mobile: string;
-  email: string;
-  date: string;
-  preferredRoomType: string;
-  stage: AdmissionStage;
-  documentsStatus: 'Pending' | 'Uploaded' | 'Verified';
-  assignedRoom?: string;
-  assignedBed?: string;
-  ownerApprovalRequired?: boolean;
-}
+import type { AdmissionCandidate, AdmissionStage } from '@/app/frontend_manager/manager_admissions/admissions_applications/types/ManagerAdmissionsApplications.types';
 
 export function useManagerAdmissions(selectedPropertyId: string | null, ctxLoading: boolean) {
   const [candidates, setCandidates] = useState<AdmissionCandidate[]>([]);

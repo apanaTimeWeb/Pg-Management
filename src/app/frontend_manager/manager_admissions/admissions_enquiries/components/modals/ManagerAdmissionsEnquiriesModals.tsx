@@ -3,7 +3,7 @@
 import { MessageCircle, Home, Tag } from 'lucide-react';
 
 import type { Enquiry } from '@/app/frontend_manager/manager_lib/manager_api/managerEnquiries';
-import type { EnquiryFormData } from '@/app/frontend_manager/manager_enquiries/manager_enquiries_types/ManagerEnquiries.types';
+import type { EnquiryFormData } from '@/app/frontend_manager/manager_admissions/admissions_enquiries/types/ManagerAdmissionsEnquiries.types';
 interface Props {
   waMenuEnquiry: Enquiry | null;
   setWaMenuEnquiry: (enq: Enquiry | null) => void;

@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Manager admissions migration aliases.
+      { source: '/frontend_manager/manager_enquiries', destination: '/frontend_manager/manager_admissions/admissions_enquiries', permanent: false },
+      { source: '/manager/enquiries', destination: '/frontend_manager/manager_admissions/admissions_enquiries', permanent: false },
+      { source: '/manager/admissions', destination: '/frontend_manager/manager_admissions', permanent: false },
       // Manager dashboard grouping: preserve existing URLs without duplicate route trees.
       { source: '/manager/dashboard', destination: '/frontend_manager/manager_dashboard/dashboard_overview', permanent: false },
       { source: '/frontend_manager/manager_reports', destination: '/frontend_manager/manager_dashboard/dashboard_reports', permanent: false },

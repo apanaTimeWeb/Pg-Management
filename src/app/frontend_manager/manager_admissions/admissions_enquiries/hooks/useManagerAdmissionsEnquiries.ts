@@ -4,12 +4,13 @@
 // Responsibility: Manages enquiry Kanban board state, form state, and status transitions.
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import { MANAGER_ENQUIRIES_CHECK_IN_URL } from '@/app/frontend_manager/manager_admissions/admissions_enquiries/config/manager_admissions_enquiries.url_config';
 
 import { useManagerUrlPagination } from '@/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination';
 import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
 
 import type { Enquiry, EnquiryStatus } from '@/app/frontend_manager/manager_lib/manager_api/managerEnquiries';
-import type { EnquiryFormData, EnquiriesTab } from '@/app/frontend_manager/manager_enquiries/manager_enquiries_types/ManagerEnquiries.types';
+import type { EnquiryFormData, EnquiriesTab } from '@/app/frontend_manager/manager_admissions/admissions_enquiries/types/ManagerAdmissionsEnquiries.types';
 
 export function useManagerEnquiries(selectedPropertyId: string | null, ctxLoading: boolean, userId: string | undefined) {
   const router = useRouter();
@@ -25,7 +26,8 @@ export function useManagerEnquiries(selectedPropertyId: string | null, ctxLoadin
 
   // Fetches enquiry list for the selected property.
   const loadData = useCallback(() => {
-    if (ctxLoading || !selectedPropertyId) return;
+    if (ctxLoading) return;
+    if (!selectedPropertyId) { setEnquiries([]); setLoading(false); return; }
     setLoading(true);
     const data = api.managerEnquiries.listByProperty(selectedPropertyId);
     setEnquiries(data);
@@ -64,14 +66,14 @@ export function useManagerEnquiries(selectedPropertyId: string | null, ctxLoadin
   };
 
   const handleConvertToCheckin = (enquiryId: string) => {
-    router.push(`/frontend_manager/manager_check_in?enquiryId=${enquiryId}`);
+    router.push(`${MANAGER_ENQUIRIES_CHECK_IN_URL}?enquiryId=${enquiryId}`);
   };
 
   const openWhatsAppMsg = (phone: string, text: string) => {
     const encoded = encodeURIComponent(text);
     const formattedPhone = phone.replace(/\D/g, '');
     const finalPhone = formattedPhone.length === 10 ? `91${formattedPhone}` : formattedPhone;
-    window.open(`https://wa.me/${finalPhone}?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/${finalPhone}?text=${encoded}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleRoomAvailable = () => {

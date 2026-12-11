@@ -1,3 +1,5 @@
+import { MANAGER_ENQUIRIES_URL } from '@/app/frontend_manager/manager_admissions/admissions_enquiries/config/manager_admissions_enquiries.url_config';
+import { MANAGER_ADMISSIONS_APPLICATIONS_URL, MANAGER_ADMISSIONS_STAGES } from '@/app/frontend_manager/manager_admissions/admissions_applications/config/manager_admissions_applications.url_config';
 import { MANAGER_DASHBOARD_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/config/manager_dashboard_overview.url_config';
 import { MANAGER_DASHBOARD_REPORTS_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_reports/config/manager_dashboard_reports.url_config';
 import { MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_activity_history/config/manager_dashboard_activity_history.url_config';
@@ -29,11 +31,9 @@ export const MENU_ITEMS = [
   { 
     key: 'admissions', icon: UserPlus, href: '/frontend_manager/manager_admissions', label: 'Admissions',
     subItems: [
-      { label: 'Enquiries', href: '/frontend_manager/manager_admissions?tab=enquiries' },
-      { label: 'Applications', href: '/frontend_manager/manager_admissions?tab=applications' },
-      { label: 'Verification', href: '/frontend_manager/manager_admissions?tab=verification' },
-      { label: 'Approved', href: '/frontend_manager/manager_admissions?tab=approved' },
-      { label: 'Rejected', href: '/frontend_manager/manager_admissions?tab=rejected' }
+      { label: 'Enquiries', href: MANAGER_ENQUIRIES_URL },
+      { label: 'Applications', href: MANAGER_ADMISSIONS_APPLICATIONS_URL },
+      ...MANAGER_ADMISSIONS_STAGES.map(stage => ({ label: stage.label === 'Applications' ? 'Application Stage' : stage.label, href: `${MANAGER_ADMISSIONS_APPLICATIONS_URL}?tab=${stage.tab}` }))
     ]
   },
   { 
