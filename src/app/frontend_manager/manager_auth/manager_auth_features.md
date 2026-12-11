@@ -9,4 +9,4 @@ Login and first-login are one authentication lifecycle, with separate local subm
 
 ## E.02b — Authentication service ownership
 
-`manager_auth_api/ManagerAuth.ts` is the unchanged existing auth service. `ManagerApi` imports this canonical file and still spreads the same `authApi` methods. Login and first-login callers, storage keys, credentials, errors and session writes are unchanged. `ManagerSession` remains role-level session plumbing; shared LoginAuth/LoginSession and forced-change behavior remain separate. Aggregate coupling and full portability NOT_VERIFIED.
+`manager_auth_api/ManagerAuthApi.ts` is the unchanged existing auth service. `ManagerApi` imports this canonical file and still spreads the same `authApi` methods. Login and first-login callers, storage keys, credentials, errors and session writes are unchanged. `ManagerSession` remains role-level session plumbing; shared LoginAuth/LoginSession and forced-change behavior remain separate. Aggregate coupling and full portability NOT_VERIFIED.

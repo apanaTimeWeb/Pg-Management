@@ -7,10 +7,10 @@ import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
 import { getSession } from '@/app/frontend_manager/manager_lib/manager_auth/ManagerSession';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 import { attendanceApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerAttendance';
-import { mealsApi } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/manager_dashboard_overview_api/ManagerMeals';
+import { mealsApi } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/manager_dashboard_overview_api/ManagerDashboardOverviewMealsApi';
 
 import type { SessionUser } from '@/lib/types';
-import type { MealStatus } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/manager_dashboard_overview_api/ManagerMeals';
+import type { MealStatus } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/manager_dashboard_overview_api/ManagerDashboardOverviewMealsApi';
 import type { StockRequest } from '@/app/frontend_staff/staff_lib/staff_api/StaffStockRequests';
 import type { ManagerDashboardStats, UseManagerDashboardReturn } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/manager_dashboard_overview_types/ManagerDashboardOverviewTypes';
 

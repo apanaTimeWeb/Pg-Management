@@ -1,5 +1,5 @@
 import type { StockRequest } from '@/app/frontend_staff/staff_lib/staff_api/StaffStockRequests';
-import type { MealStatus } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/manager_dashboard_overview_api/ManagerMeals';
+import type { MealStatus } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/manager_dashboard_overview_api/ManagerDashboardOverviewMealsApi';
 export interface ManagerDashboardStats {
   // Row 1
   todayCheckins: number;

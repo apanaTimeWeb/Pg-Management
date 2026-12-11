@@ -112,3 +112,6 @@ ManagerApi.ts imports `@/app/frontend_owner/owner_lib/owner_api/OwnerFood`, but 
 ## E.02b.1 current service location
 
 ManagerMeals now resides at `manager_dashboard/dashboard_overview/api/ManagerMeals.ts`, because the pinned source graph and method review identify Dashboard Overview as its only direct method caller. Existing Food hook still uses `api.food.getByProperty`; no Food source import or activation changed. StaffMeals remains separate. The shared storage contract is not a new feature import or certification of global business logic.
+
+## Major Batch 2 — historical service import repair
+ManagerApi imports the renamed Owner menu service as foodApi, preserving the food aggregate property and single service object. Historical migration b1ac8dd141564d096ffbefa1dfb25db0a8646fed; exact runtime method bodies verified against original blob c966876b440174e3af0790482ffabac9c0b533ee. No Owner file changed; cross-role dependency remains.

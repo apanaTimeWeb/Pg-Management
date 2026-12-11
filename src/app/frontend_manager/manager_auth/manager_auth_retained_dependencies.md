@@ -20,4 +20,4 @@ ManagerAuth and LoginAuth have closely overlapping behavior; ManagerSession and 
 
 ## E.02b current-state note
 
-The table above is historical Batch 13 evidence. `ManagerAuth.ts` now lives at `manager_auth/manager_auth_api/ManagerAuth.ts`; only its import in ManagerApi changed. The original service blob and spread contract are unchanged. The forced password modal was relocated in E.02a. ManagerSession remains role-scoped plumbing, and aggregate and cross-role coupling remain open.
+The table above is historical Batch 13 evidence. `ManagerAuth.ts` now lives at `manager_auth/manager_auth_api/ManagerAuthApi.ts`; only its import in ManagerApi changed. The original service blob and spread contract are unchanged. The forced password modal was relocated in E.02a. ManagerSession remains role-scoped plumbing, and aggregate and cross-role coupling remain open.

@@ -1,47 +1,12 @@
 import type { BaseEntity } from '@/lib/storage/db';
-
 import { db } from '@/lib/storage/db';
 import { STORAGE_KEYS } from '@/lib/storage/keys';
 import { createId } from '@/lib/utils/id';
-
 import type { User } from '@/lib/types/models';
-
-;
 import { managerEnquiriesApi } from '@/app/frontend_manager/manager_lib/manager_api/managerEnquiries';
+import type { CheckinData } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_types/ManagerStudentsCheckInDataTypes';
 
-type CheckinData = {
-  propertyId: string;
-  managerId?: string;
-  personal: { name: string; phone: string; email: string };
-  parent: { name: string; phone: string; email?: string };
-  credentials: { password?: string };
-  room: { roomId: string; bedId: string };
-  deposit: { stayDuration?: number; rentAmount?: string; type?: string; loanPartner?: string };
-  agreement: { accepted: boolean };
-  documents?: { aadharNumber?: string; panNumber?: string; files?: { name: string }[] };
-  enquiryId?: string;
-};
-
-export const managerCheckinApi = {
-  getVacantBeds: (propertyId: string) => {
-    if (!propertyId) return [];
-    const rooms = db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.ROOMS).filter(r => r.propertyId === propertyId && !r.isDeleted);
-    const roomIds = rooms.map(r => r.id);
-    const beds = db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.BEDS).filter(b => roomIds.includes(b.roomId as string) && (b.status === 'vacant' || b.status === 'available' || b.status === 'Vacant') && !b.isDeleted);
-    return beds.map(b => {
-      const room = rooms.find(r => r.id === b.roomId);
-      return {
-        ...b,
-        roomNumber: room?.number || room?.roomNumber
-      };
-    });
-  },
-  getCompatibilityScore: (roomId: string, currentStudentAnswers: unknown, newStudentAnswers: unknown) => {
-    // Mock simple compatibility score
-    // In real app, we would fetch existing occupying student answers in this room
-    return Math.floor(Math.random() * 40) + 60; // 60-100 score
-  },
-  commitCheckin: (dataRaw: unknown) => {
+export const commitCheckin = (dataRaw: unknown) => {
     const data = dataRaw as CheckinData;
     const now = new Date().toISOString();
     const actorId = data.managerId || 'system';
@@ -229,5 +194,4 @@ export const managerCheckinApi = {
       createdAt: now, updatedAt: now, createdBy: actorId, updatedBy: actorId, isDeleted: false
     });
     return { success: true, studentUserId: tUser.id };
-  }
-};
+  };

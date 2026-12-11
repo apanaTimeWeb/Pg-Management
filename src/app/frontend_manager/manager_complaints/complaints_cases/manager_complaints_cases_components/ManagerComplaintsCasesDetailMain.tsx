@@ -7,6 +7,7 @@ import { ArrowLeft, Clock, CheckCircle, AlertCircle, UserPlus, MessageSquare } f
 import Link from 'next/link';
 
 import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
+import { MANAGER_COMPLAINTS_CASES_ROUTES } from '@/app/frontend_manager/manager_complaints/complaints_cases/manager_complaints_cases_url_config';
 import { useManagerSession } from '@/app/frontend_manager/manager_components/manager_hooks/useManagerSession';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 export default function ManagerComplaintsCasesDetailMain() {
@@ -45,7 +46,7 @@ export default function ManagerComplaintsCasesDetailMain() {
   if (!complaint) return <div className="p-6 text-secondary">Loading...</div>;
   return (
     <div className="space-y-6 pb-20 w-full">
-      <Link href="/frontend_manager/manager_complaints/complaints_cases" className="inline-flex items-center gap-2 text-secondary hover:text-primary text-sm font-medium motion-safe:transition-colors">
+      <Link href={MANAGER_COMPLAINTS_CASES_ROUTES.page} className="inline-flex items-center gap-2 text-secondary hover:text-primary text-sm font-medium motion-safe:transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back to Complaints
       </Link>
       <div className="bg-card border border rounded-[var(--radius-xl,16px)] overflow-hidden shadow-sm flex flex-col md:flex-row">

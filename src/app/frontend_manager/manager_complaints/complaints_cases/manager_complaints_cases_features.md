@@ -108,3 +108,6 @@ Version 1; portability NOT_VERIFIED.
 ## Consolidated E.02c.4/E.03 ownership
 
 `manager_manager_complaints_cases_api/ManagerComplaintsCasesApi.ts` owns the original listComplaints, updateComplaintStatus and assignComplaint implementations; all aggregate properties and callers remain unchanged. `resolveComplaintWithCost` stays in the legacy aggregate because it writes complaint resolution before invoking OwnerFinance.createExpense for positive cost; moving it would introduce a direct cross-role feature dependency. Keep original property, actor, cost, category and description, no new authorization or financial behavior. URL config now resides at feature root, exact source blob. Full firewall/runtime compliance NOT_VERIFIED.
+
+## Major Batch 2 — type and route reconciliation
+Removed resolver and date-field assertions with identical emitted JavaScript. Detail navigation uses the existing feature route constant. No financial or mutation behavior changed.

@@ -17,3 +17,11 @@ export const MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS = {
   students: '/frontend_manager/manager_students',
   notifications: '/frontend_manager/manager_notifications',
 } as const;
+
+// Existing destinations; values unchanged.
+export const MANAGER_DASHBOARD_OVERVIEW_INVENTORY_DOMAIN_URL = '/frontend_manager/manager_inventory' as const;
+export const MANAGER_DASHBOARD_OVERVIEW_INVENTORY_ITEMS_URL = '/frontend_manager/manager_inventory/inventory_items' as const;
+
+export const MANAGER_DASHBOARD_OVERVIEW_ROUTES = { root: MANAGER_DASHBOARD_URL, link1: MANAGER_DASHBOARD_OVERVIEW_INVENTORY_DOMAIN_URL, link2: MANAGER_DASHBOARD_OVERVIEW_INVENTORY_ITEMS_URL } as const;
+// No verified module-owned HTTP endpoints; existing synchronous/mock services unchanged.
+export const MANAGER_DASHBOARD_OVERVIEW_API = {} as const;

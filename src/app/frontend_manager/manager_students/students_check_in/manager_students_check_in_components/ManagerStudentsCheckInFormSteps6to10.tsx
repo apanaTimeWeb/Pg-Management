@@ -1,6 +1,7 @@
 // @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerStudentsCheckInFormSteps6to10 component.
 import { Wallet, FileCheck, Key, Utensils, CheckCircle, Lock } from 'lucide-react';
+import { MANAGER_STUDENTS_CHECK_IN_DIRECTORY_URL } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_url_config';
 
 import type { ManagerCheckinFormData } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_types/ManagerStudentsCheckInTypes';
 import type { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime';
@@ -127,7 +128,7 @@ export function ManagerStudentsCheckInFormSteps6to10({ step, formData, setFormDa
             Parent link created and mess wallet initialized.
           </p>
           <div className="flex gap-4">
-            <button onClick={() => router.push('/frontend_manager/manager_students')} className="px-6 py-2.5 bg-input border border text-primary font-medium rounded-lg hover:bg-primary-subtle motion-safe:transition-colors">
+            <button onClick={() => router.push(MANAGER_STUDENTS_CHECK_IN_DIRECTORY_URL)} className="px-6 py-2.5 bg-input border border text-primary font-medium rounded-lg hover:bg-primary-subtle motion-safe:transition-colors">
               Go to Students
             </button>
             <button onClick={() => window.location.reload()} className="px-6 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary-hover motion-safe:transition-colors">
