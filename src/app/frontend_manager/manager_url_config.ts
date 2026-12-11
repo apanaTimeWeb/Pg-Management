@@ -1,3 +1,5 @@
+import { MANAGER_FINANCE_FEES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_fees/config/manager_finance_fees.url_config';
+import { MANAGER_FINANCE_EXPENSES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_expenses/config/manager_finance_expenses.url_config';
 import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/config/manager_rooms_management.url_config';
 import { MANAGER_STUDENTS_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_students/students_directory/config/manager_students_directory.url_config';
 import { MANAGER_STUDENTS_CHECK_IN_ROUTES } from '@/app/frontend_manager/manager_students/students_check_in/config/manager_students_check_in.url_config';
@@ -21,8 +23,8 @@ export const MANAGER_URLS = {
   DOCUMENTS: MANAGER_STUDENTS_DOCUMENTS_ROUTES.page,
   ENQUIRIES: MANAGER_ENQUIRIES_URL,
   ADMISSIONS: MANAGER_ADMISSIONS_APPLICATIONS_URL,
-  EXPENSES: '/manager/expenses',
-  FINANCE: '/manager/finance',
+  EXPENSES: MANAGER_FINANCE_EXPENSES_ROUTES.page,
+  FINANCE: MANAGER_FINANCE_FEES_ROUTES.page,
   FOOD: '/manager/food',
   GATE_LOGS: '/manager/gate-logs',
   INVENTORY: '/manager/inventory',

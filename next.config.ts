@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Manager finance aliases; retain original query parameters.
+      { source: '/manager/finance', destination: '/frontend_manager/manager_finance', permanent: false },
+      { source: '/manager/expenses', destination: '/frontend_manager/manager_finance/finance_expenses', permanent: false },
+      { source: '/frontend_manager/manager_expenses', destination: '/frontend_manager/manager_finance/finance_expenses', permanent: false },
       // Manager rooms: preserve legacy listing and previously emitted detail links.
       { source: '/manager/rooms', destination: '/frontend_manager/manager_rooms/rooms_management', permanent: false },
       { source: '/manager/rooms/:id', destination: '/frontend_manager/manager_rooms/rooms_management?roomId=:id', permanent: false },

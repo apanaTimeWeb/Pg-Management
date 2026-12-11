@@ -1,3 +1,5 @@
+import { MANAGER_FINANCE_FEES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_fees/config/manager_finance_fees.url_config';
+import { MANAGER_FINANCE_EXPENSES_ROUTES } from '@/app/frontend_manager/manager_finance/finance_expenses/config/manager_finance_expenses.url_config';
 import { MANAGER_ROOMS_MANAGEMENT_ROUTES } from '@/app/frontend_manager/manager_rooms/rooms_management/config/manager_rooms_management.url_config';
 import { MANAGER_STUDENTS_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_students/students_directory/config/manager_students_directory.url_config';
 import { MANAGER_STUDENTS_CHECK_IN_ROUTES } from '@/app/frontend_manager/manager_students/students_check_in/config/manager_students_check_in.url_config';
@@ -65,12 +67,14 @@ export const MENU_ITEMS = [
     ]
   },
   { 
-    key: 'finance', icon: IndianRupee, href: '/frontend_manager/manager_finance', label: 'Fees & Dues',
+    key: 'finance', icon: IndianRupee, href: MANAGER_FINANCE_FEES_ROUTES.domain, label: 'Finance',
     subItems: [
-      { label: "Today's Collection", href: '/frontend_manager/manager_finance?view=today' },
-      { label: 'Pending Dues', href: '/frontend_manager/manager_finance?view=pending' },
-      { label: 'Overdue', href: '/frontend_manager/manager_finance?view=overdue' },
-      { label: 'Payment History', href: '/frontend_manager/manager_finance?view=history' }
+      { label: 'Fees & Dues', href: MANAGER_FINANCE_FEES_ROUTES.page },
+      { label: "Today's Collection", href: MANAGER_FINANCE_FEES_ROUTES.page + '?view=today' },
+      { label: 'Pending Dues', href: MANAGER_FINANCE_FEES_ROUTES.page + '?view=pending' },
+      { label: 'Overdue', href: MANAGER_FINANCE_FEES_ROUTES.page + '?view=overdue' },
+      { label: 'Payment History', href: MANAGER_FINANCE_FEES_ROUTES.page + '?view=history' },
+      { label: 'Expenses', href: MANAGER_FINANCE_EXPENSES_ROUTES.page }
     ]
   },
   { 
