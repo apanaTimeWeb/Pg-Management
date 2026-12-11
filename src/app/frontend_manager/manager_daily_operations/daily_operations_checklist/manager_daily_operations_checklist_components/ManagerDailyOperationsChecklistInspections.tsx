@@ -8,10 +8,10 @@ interface Props {
 
 export function ManagerDailyOperationsChecklistInspections({ inspections, onUpdateStatus }: Props) {
   return (
-    <div className="bg-card border border-border rounded-[var(--radius-lg)] p-5 h-full">
+    <div className="bg-card border border-border rounded-lg p-5 h-full">
       <div className="flex items-center justify-between mb-4 border-b border-border pb-3">
         <h2 className="text-lg font-black text-primary">Room Inspections</h2>
-        <button className="text-xs font-bold text-theme-primary hover:text-theme-primary-hover bg-primary-subtle px-3 py-1.5 rounded-[var(--radius-sm)] motion-safe:transition-colors">
+        <button className="text-xs font-bold text-primary hover:text-primary-hover bg-primary-subtle px-3 py-1.5 rounded-sm motion-safe:transition-colors">
           Start Inspection
         </button>
       </div>

@@ -18,7 +18,7 @@ export function ManagerHousekeepingTasksMain() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-[24px] font-bold text-primary flex items-center gap-2 tracking-tight">
-            <ClipboardCheck className="w-6 h-6 text-theme-primary" />
+            <ClipboardCheck className="w-6 h-6 text-primary" />
             Housekeeping
           </h1>
           <p className="text-sm text-secondary">Track daily room cleaning and maintenance.</p>

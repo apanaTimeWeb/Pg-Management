@@ -23,12 +23,12 @@ export function ManagerGateLogsRegisterForm({ handleAdd }: ManagerGateLogsFormPr
     reset({ studentId: '', type: 'entry', isLate: false });
   };
   return (
-    <div className="bg-card border border p-5 rounded-[var(--radius-lg,12px)] sticky top-6">
+    <div className="bg-card border border p-5 rounded-lg sticky top-6">
       <h2 className="font-bold text-lg text-primary mb-4">Manual Entry</h2>
       <form onSubmit={handleSubmit(onSubmit as any)} className="space-y-4">
         <div>
           <label className="block text-sm text-secondary mb-1">Student ID</label>
-          <input
+          <input aria-label="Student ID"
             type="text"
             {...register('studentId')}
             placeholder="e.g. ten_123"
@@ -38,7 +38,7 @@ export function ManagerGateLogsRegisterForm({ handleAdd }: ManagerGateLogsFormPr
         </div>
         <div>
           <label className="block text-sm text-secondary mb-1">Type</label>
-          <select
+          <select aria-label="Type"
             {...register('type')}
             className="w-full bg-input border border px-3 py-2 rounded text-primary focus:outline-none focus:border-primary"
           >
@@ -51,7 +51,7 @@ export function ManagerGateLogsRegisterForm({ handleAdd }: ManagerGateLogsFormPr
             <input
               type="checkbox"
               {...register('isLate')}
-              className="accent-[var(--danger)] w-4 h-4"
+              className="accent-danger w-4 h-4"
             />
             Flag as Late Entry
           </label>

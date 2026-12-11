@@ -8,7 +8,7 @@ export default function ManagerSettingsConfigurationSave({ handleSave }: Props) 
       <div className="flex justify-end pt-4">
         <button 
           onClick={handleSave}
-          className="bg-primary hover:bg-primary-hover text-white px-6 py-2.5 rounded-[var(--radius-md)] font-bold text-sm flex items-center gap-2 motion-safe:transition-colors shadow-sm"
+          className="bg-primary hover:bg-primary-hover text-white px-6 py-2.5 rounded-md font-bold text-sm flex items-center gap-2 motion-safe:transition-colors shadow-sm"
         >
           <Save className="w-4 h-4" /> Save Changes
         </button>

@@ -8,10 +8,10 @@ interface Props {
 
 export function ManagerDailyOperationsChecklistMaintenance({ tasks, onMarkResolved }: Props) {
   return (
-    <div className="bg-card border border-border rounded-[var(--radius-lg)] p-5 h-full">
+    <div className="bg-card border border-border rounded-lg p-5 h-full">
       <div className="flex items-center justify-between mb-4 border-b border-border pb-3">
         <h2 className="text-lg font-black text-primary">Maintenance Tasks</h2>
-        <button className="text-xs font-bold text-white bg-primary hover:bg-primary-hover px-3 py-1.5 rounded-[var(--radius-sm)] motion-safe:transition-colors">
+        <button className="text-xs font-bold text-white bg-primary hover:bg-primary-hover px-3 py-1.5 rounded-sm motion-safe:transition-colors">
           + Add Task
         </button>
       </div>
@@ -34,7 +34,7 @@ export function ManagerDailyOperationsChecklistMaintenance({ tasks, onMarkResolv
                 <td className="px-3 py-3 text-secondary">{task.location}</td>
                 <td className="px-3 py-3">
                   <span className={`px-2 py-1 rounded text-xs font-bold ${
-                    task.priority === 'Urgent' ? 'bg-danger-bg text-danger' : 'bg-primary-subtle text-theme-primary'
+                    task.priority === 'Urgent' ? 'bg-danger-bg text-danger' : 'bg-primary-subtle text-primary'
                   }`}>
                     {task.priority}
                   </span>

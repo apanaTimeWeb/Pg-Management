@@ -58,7 +58,7 @@ export function ManagerAuthLoginMain() {
 
 <ManagerAuthLoginForm {...{ email, setEmail, password, setPassword, showPassword, setShowPassword, error, loading, handleLogin }} />
 
-          <div className="mt-8 p-4 bg-[var(--bg-medium)] rounded-[var(--radius-sm)] border border-gray-200 text-xs text-[var(--text-dark)]">
+          <div className="mt-8 p-4 bg-[var(--bg-medium)] rounded-sm border border-gray-200 text-xs text-[var(--text-dark)]">
             <strong>Demo Credentials:</strong><br/>
             Email: {email}<br/>
             Password: {password}

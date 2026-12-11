@@ -48,7 +48,7 @@ export function ManagerForcePasswordChangeModal({ user, onSuccess }: ManagerForc
   };
   return (
     <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-card border border rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in motion-safe:duration-300">
+      <div role="dialog" aria-label="Security Requirement" className="bg-card border border rounded-2xl w-full max-w-md max-h-[calc(100dvh-2rem)] shadow-2xl overflow-y-auto animate-in fade-in zoom-in motion-safe:duration-300">
         <div className="p-6 bg-gradient-to-br from-orange-500/10 to-red-500/5 border-b border text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/20 rounded-full blur-3xl"></div>
           <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm border border-orange-500/30">
@@ -72,7 +72,7 @@ export function ManagerForcePasswordChangeModal({ user, onSuccess }: ManagerForc
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <Key className="h-4 w-4 text-secondary" />
               </div>
-              <input
+              <input aria-label="New Password"
                 type="password"
                 required
                 className="w-full pl-10 pr-3 py-2.5 bg-input border border rounded-lg focus:outline-none focus:border-primary text-primary"
@@ -88,7 +88,7 @@ export function ManagerForcePasswordChangeModal({ user, onSuccess }: ManagerForc
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <Key className="h-4 w-4 text-secondary" />
               </div>
-              <input
+              <input aria-label="Confirm Password"
                 type="password"
                 required
                 className="w-full pl-10 pr-3 py-2.5 bg-input border border rounded-lg focus:outline-none focus:border-primary text-primary"

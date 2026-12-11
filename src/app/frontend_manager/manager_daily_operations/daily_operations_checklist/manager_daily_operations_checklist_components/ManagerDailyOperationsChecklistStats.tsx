@@ -44,7 +44,7 @@ export function ManagerDailyOperationsChecklistStats({ stats }: { stats: DailyOp
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
       {cards.map((card) => (
-        <div key={card.title} className={`bg-card border ${card.border} rounded-[var(--radius-lg)] p-4 flex flex-col hover:shadow-md motion-safe:transition-shadow`}>
+        <div key={card.title} className={`bg-card border ${card.border} rounded-lg p-4 flex flex-col hover:shadow-md motion-safe:transition-shadow`}>
           <div className="flex justify-between items-start mb-2">
             <div className={`p-2 rounded-lg ${card.bg}`}>
               <card.icon className={`w-5 h-5 ${card.color}`} />

@@ -12,17 +12,17 @@ export function ManagerStaffDirectoryLegacyList({ staff, attendance, onMarkAtten
     switch (role) {
       case 'Security': return <ShieldAlert className="w-4 h-4 text-info" />;
       case 'Kitchen': return <Utensils className="w-4 h-4 text-warning" />;
-      case 'Maintenance': return <Wrench className="w-4 h-4 text-theme-primary" />;
+      case 'Maintenance': return <Wrench className="w-4 h-4 text-primary" />;
       case 'Housekeeping': return <Broom className="w-4 h-4 text-success" />;
       default: return null;
     }
   };
 
   return (
-    <div className="bg-card border border-border rounded-[var(--radius-lg)] p-5">
+    <div className="bg-card border border-border rounded-lg p-5">
       <div className="flex items-center justify-between mb-4 border-b border-border pb-3">
         <h2 className="text-lg font-black text-primary">Property Staff</h2>
-        <button className="text-xs font-bold text-white bg-primary hover:bg-primary-hover px-3 py-1.5 rounded-[var(--radius-sm)] motion-safe:transition-colors">
+        <button className="text-xs font-bold text-white bg-primary hover:bg-primary-hover px-3 py-1.5 rounded-sm motion-safe:transition-colors">
           + Add Staff
         </button>
       </div>

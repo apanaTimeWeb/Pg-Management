@@ -11,12 +11,12 @@ interface Props { selectedComplaint: FoodComplaint; setComplaintModalOpen: (open
 export default function ManagerFoodExecutionComplaintModal({ selectedComplaint, setComplaintModalOpen, handleForwardToCook, handleMarkResolved }: Props) {
   return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 p-4">
-          <div className="bg-card w-full max-w-lg rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+          <div role="dialog" aria-label="Review Food Complaint" className="bg-card w-full max-w-lg max-h-[calc(100dvh-2rem)] rounded-2xl shadow-2xl flex flex-col overflow-y-auto animate-in zoom-in-95 duration-200">
             <div className="p-4 border-b border-border/50 bg-page/80 flex items-center justify-between">
               <h3 className="font-black text-primary flex items-center gap-2">
                 <MessageSquareWarning className="w-5 h-5 text-orange-500" /> Review Food Complaint
               </h3>
-              <button onClick={() => setComplaintModalOpen(false)} className="text-secondary hover:text-red-500">
+              <button type="button" aria-label="Close food complaint" onClick={() => setComplaintModalOpen(false)} className="text-secondary hover:text-red-500">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -41,14 +41,14 @@ export default function ManagerFoodExecutionComplaintModal({ selectedComplaint, 
                 </div>
               </div>
 
-              <textarea 
+              <textarea aria-label="Add manager's internal note (optional)" 
                 placeholder="Add manager's internal note (optional)..." 
                 rows={2}
                 className="w-full px-4 py-3 bg-input border border-border rounded-xl text-sm font-medium focus:outline-none focus:border-indigo-500 transition-colors resize-none"
               ></textarea>
             </div>
 
-            <div className="p-4 border-t border-border/50 bg-gray-50 flex items-center justify-end gap-3 shrink-0">
+            <div className="p-4 border-t border-border/50 bg-page flex flex-wrap items-center justify-end gap-3 shrink-0">
               {selectedComplaint.status !== 'Resolved' && (
                 <button 
                   onClick={handleForwardToCook}

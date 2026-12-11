@@ -11,7 +11,7 @@ export function ManagerVisitorsKPIs({ pendingCount, activeCount, totalToday }: P
     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
       <div className="bg-card border border rounded-[var(--radius-lg,12px)] p-5 shadow-sm">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-8 h-8 rounded-full bg-primary-subtle flex items-center justify-center text-theme-primary">
+          <div className="w-8 h-8 rounded-full bg-primary-subtle flex items-center justify-center text-primary">
             <Users className="w-4 h-4" />
           </div>
           <span className="text-xs font-bold text-secondary uppercase tracking-wider">Total Today</span>

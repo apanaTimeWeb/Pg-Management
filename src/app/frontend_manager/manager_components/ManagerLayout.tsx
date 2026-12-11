@@ -59,7 +59,7 @@ export function ManagerLayout({ children }: { children: React.ReactNode }) {
         style={{ background: 'linear-gradient(135deg, #1A3A5C 0%, #2D7D9A 100%)' }}
       >
         <div className="flex items-center gap-2">
-          <button onClick={() => setIsMobileMenuOpen(true)} className="text-white p-1.5 hover:bg-white/20 rounded-lg transition-colors focus:outline-none active:bg-white/30">
+          <button aria-label="Open navigation" aria-expanded={isMobileMenuOpen} onClick={() => setIsMobileMenuOpen(true)} className="text-white p-1.5 hover:bg-white/20 rounded-lg transition-colors focus:outline-none active:bg-white/30">
             <Menu className="w-6 h-6" />
           </button>
           <div className="flex items-center gap-1.5 font-bold text-white">
@@ -71,7 +71,7 @@ export function ManagerLayout({ children }: { children: React.ReactNode }) {
           <ThemeToggle />
           
           <button 
-            onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
+            aria-label="Profile menu" aria-expanded={isProfileMenuOpen} onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
             className="flex items-center justify-center w-8 h-8 rounded-full bg-[#F5A623] text-white font-bold text-sm shadow-md focus:outline-none ring-2 ring-transparent focus:ring-white/50 active:scale-95 transition-transform"
           >
             {user?.name?.[0]?.toUpperCase() || 'M'}
@@ -137,7 +137,7 @@ export function ManagerLayout({ children }: { children: React.ReactNode }) {
             </div>
             <span className="font-bold text-white text-base">Smart<span style={{ color: '#F5A623' }}>PG</span> <span className="font-normal text-white/60 text-sm">Manager</span></span>
           </div>
-          <button className="md:hidden text-white/70 hover:text-white" onClick={() => setIsMobileMenuOpen(false)}>
+          <button aria-label="Close navigation" className="md:hidden text-white/70 hover:text-white" onClick={() => setIsMobileMenuOpen(false)}>
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -211,11 +211,11 @@ export function ManagerLayout({ children }: { children: React.ReactNode }) {
             {/* Language Switcher */}
             <div className="flex items-center bg-white/10 border border-white/20 rounded-lg overflow-hidden text-xs font-bold">
               <button 
-                onClick={() => setLang('en')}
+                aria-label="English" aria-pressed={lang === 'en'} onClick={() => setLang('en')}
                 className={`px-3 py-1.5 transition-colors ${lang === 'en' ? 'bg-white/25 text-white' : 'text-white/60 hover:text-white'}`}
               >EN</button>
               <button 
-                onClick={() => setLang('hi')}
+                aria-label="Hindi" aria-pressed={lang === 'hi'} onClick={() => setLang('hi')}
                 className={`px-3 py-1.5 transition-colors ${lang === 'hi' ? 'bg-white/25 text-white' : 'text-white/60 hover:text-white'}`}
               >हिं</button>
             </div>
@@ -227,7 +227,7 @@ export function ManagerLayout({ children }: { children: React.ReactNode }) {
                   {properties.length === 1 ? (properties[0] as { name: string }).name : 'No Property'}
                 </div>
               ) : (
-                <select 
+                <select aria-label="Select property" 
                   className="bg-transparent text-sm font-semibold text-white outline-none cursor-pointer w-full max-w-[130px] truncate"
                   value={selectedPropertyId}
                   onChange={(e) => setSelectedPropertyId(e.target.value)}

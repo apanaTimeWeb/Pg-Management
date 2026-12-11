@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { AlertCircle } from 'lucide-react';
 export default function ManagerNotFound() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
+    <div className="flex flex-col items-center justify-center min-h-[60vh] p-4 text-center">
       <div className="w-20 h-20 bg-warning-bg rounded-full flex items-center justify-center mb-6 border border-warning">
         <AlertCircle className="w-10 h-10 text-warning" />
       </div>
@@ -14,7 +14,7 @@ export default function ManagerNotFound() {
       </p>
       <Link 
         href={MANAGER_DASHBOARD_ROUTES.root} 
-        className="bg-primary text-white px-6 py-2.5 rounded-[var(--radius-md,8px)] font-medium hover:bg-primary-hover motion-safe:transition-colors"
+        className="bg-primary text-white px-6 py-2.5 rounded-md font-medium hover:bg-primary-hover motion-safe:transition-colors"
       >
         Return to Dashboard
       </Link>

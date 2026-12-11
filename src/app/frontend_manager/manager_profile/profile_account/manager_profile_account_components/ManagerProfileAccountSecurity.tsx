@@ -15,7 +15,7 @@ export default function ManagerProfileAccountSecurity() {
                   <div className="space-y-5 max-w-md">
                     <div className="space-y-1.5">
                       <label className="text-sm font-bold text-secondary">Current Password</label>
-                      <input 
+                      <input aria-label="Current Password" 
                         type="password" 
                         placeholder="••••••••" 
                         className="w-full px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium text-primary focus:outline-none focus:border-indigo-500 transition-colors"
@@ -23,7 +23,7 @@ export default function ManagerProfileAccountSecurity() {
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-sm font-bold text-secondary">New Password</label>
-                      <input 
+                      <input aria-label="New Password" 
                         type="password" 
                         placeholder="••••••••" 
                         className="w-full px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium text-primary focus:outline-none focus:border-indigo-500 transition-colors"
@@ -31,7 +31,7 @@ export default function ManagerProfileAccountSecurity() {
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-sm font-bold text-secondary">Confirm New Password</label>
-                      <input 
+                      <input aria-label="Confirm New Password" 
                         type="password" 
                         placeholder="••••••••" 
                         className="w-full px-4 py-2.5 bg-input border border-border rounded-xl text-sm font-medium text-primary focus:outline-none focus:border-indigo-500 transition-colors"

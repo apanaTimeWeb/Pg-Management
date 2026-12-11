@@ -28,7 +28,7 @@ export default function ManagerProfileAccountPersonalInformation() {
                     <label className="text-sm font-bold text-secondary flex items-center gap-2">
                       <Smartphone className="w-4 h-4" /> Mobile Number
                     </label>
-                    <input 
+                    <input aria-label="Mobile Number" 
                       type="text" 
                       defaultValue="+91 9876543210" 
                       readOnly 
@@ -39,7 +39,7 @@ export default function ManagerProfileAccountPersonalInformation() {
                     <label className="text-sm font-bold text-secondary flex items-center gap-2">
                       <Mail className="w-4 h-4" /> Email Address
                     </label>
-                    <input 
+                    <input aria-label="Email Address" 
                       type="text" 
                       defaultValue="rohan.manager@smartpg.com" 
                       readOnly 
@@ -50,7 +50,7 @@ export default function ManagerProfileAccountPersonalInformation() {
                     <label className="text-sm font-bold text-secondary flex items-center gap-2">
                       <Building className="w-4 h-4" /> Assigned PG
                     </label>
-                    <input 
+                    <input aria-label="Assigned PG" 
                       type="text" 
                       defaultValue="Sunrise PG" 
                       readOnly 
@@ -61,7 +61,7 @@ export default function ManagerProfileAccountPersonalInformation() {
                     <label className="text-sm font-bold text-secondary flex items-center gap-2">
                       <MapPin className="w-4 h-4" /> Assigned Building
                     </label>
-                    <input 
+                    <input aria-label="Assigned Building" 
                       type="text" 
                       defaultValue="Block A (Boys)" 
                       readOnly 
