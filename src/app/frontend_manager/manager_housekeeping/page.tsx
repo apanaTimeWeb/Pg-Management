@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { MANAGER_HOUSEKEEPING_TASKS_ROUTES } from './housekeeping_tasks/config/manager_housekeeping_tasks.url_config';
+import { MANAGER_HOUSEKEEPING_TASKS_ROUTES } from '@/app/frontend_manager/manager_housekeeping/housekeeping_tasks/config/manager_housekeeping_tasks.url_config';
 
 export default async function ManagerDomainPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = new URLSearchParams();

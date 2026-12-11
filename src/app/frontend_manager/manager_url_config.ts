@@ -1,3 +1,4 @@
+import { MANAGER_AUTH_LOGIN_ROUTES } from '@/app/frontend_manager/manager_auth/auth_login/config/manager_auth_login.url_config';
 import { MANAGER_PROFILE_ACCOUNT_ROUTES } from '@/app/frontend_manager/manager_profile/profile_account/config/manager_profile_account.url_config';
 import { MANAGER_SETTINGS_CONFIGURATION_ROUTES } from '@/app/frontend_manager/manager_settings/settings_configuration/config/manager_settings_configuration.url_config';
 import { MANAGER_BROADCASTS_ANNOUNCEMENTS_ROUTES } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/config/manager_broadcasts_announcements.url_config';
@@ -45,7 +46,7 @@ export const MANAGER_URLS = {
   ROOMS: MANAGER_ROOMS_MANAGEMENT_ROUTES.page,
   STUDENTS: MANAGER_STUDENTS_DIRECTORY_ROUTES.page,
   VISITORS: MANAGER_VISITORS_REGISTER_ROUTES.page,
-  LOGIN: '/manager/login',
+  LOGIN: MANAGER_AUTH_LOGIN_ROUTES.legacy,
   DAILY_OPS: MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES.page,
   LEAVES: MANAGER_STUDENTS_LEAVES_ROUTES.page,
   MAINTENANCE: MANAGER_MAINTENANCE_REPAIRS_ROUTES.page,

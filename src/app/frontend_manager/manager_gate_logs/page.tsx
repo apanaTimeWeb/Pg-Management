@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { MANAGER_GATE_LOGS_REGISTER_ROUTES } from './gate_logs_register/config/manager_gate_logs_register.url_config';
+import { MANAGER_GATE_LOGS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/config/manager_gate_logs_register.url_config';
 export default async function ManagerDomainPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(await searchParams)) {

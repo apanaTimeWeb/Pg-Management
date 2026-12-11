@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 
+import { MANAGER_AUTH_LOGIN_ROUTES } from '@/app/frontend_manager/manager_auth/auth_login/config/manager_auth_login.url_config';
 import { getSession } from '@/app/frontend_manager/manager_lib/manager_auth/ManagerSession';
 export function ManagerRequireManager({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -12,21 +13,21 @@ export function ManagerRequireManager({ children }: { children: React.ReactNode 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const session = getSession();
-    const isLoginPage = pathname?.includes('/manager/login');
+    const isLoginPage = pathname?.includes(MANAGER_AUTH_LOGIN_ROUTES.legacy);
     if (!session || session.role !== 'manager') {
       if (!isLoginPage) {
-        router.replace('/manager/login');
+        router.replace(MANAGER_AUTH_LOGIN_ROUTES.legacy);
       } else {
         setAuthorized(true);
       }
       return;
     }
     if (isLoginPage) {
-      router.replace(session.mustChangePassword ? '/manager/first-login' : '/manager/dashboard');
+      router.replace(session.mustChangePassword ? MANAGER_AUTH_LOGIN_ROUTES.firstLogin : MANAGER_AUTH_LOGIN_ROUTES.dashboard);
       return;
     }
-    if (session.mustChangePassword && !pathname?.includes('/manager/first-login')) {
-      router.replace('/manager/first-login');
+    if (session.mustChangePassword && !pathname?.includes(MANAGER_AUTH_LOGIN_ROUTES.firstLogin)) {
+      router.replace(MANAGER_AUTH_LOGIN_ROUTES.firstLogin);
       return;
     }
     setAuthorized(true);

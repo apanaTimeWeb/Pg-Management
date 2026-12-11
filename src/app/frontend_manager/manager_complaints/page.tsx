@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { MANAGER_COMPLAINTS_CASES_ROUTES } from './complaints_cases/config/manager_complaints_cases.url_config';
+import { MANAGER_COMPLAINTS_CASES_ROUTES } from '@/app/frontend_manager/manager_complaints/complaints_cases/config/manager_complaints_cases.url_config';
 
 export default async function ManagerDomainPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = new URLSearchParams();

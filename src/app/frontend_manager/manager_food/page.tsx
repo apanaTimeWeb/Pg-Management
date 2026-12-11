@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { MANAGER_FOOD_EXECUTION_ROUTES } from './food_execution/config/manager_food_execution.url_config';
+import { MANAGER_FOOD_EXECUTION_ROUTES } from '@/app/frontend_manager/manager_food/food_execution/config/manager_food_execution.url_config';
 export default async function ManagerFoodDomainPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(await searchParams)) {

@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { MANAGER_NOTIFICATIONS_INBOX_ROUTES } from './notifications_inbox/config/manager_notifications_inbox.url_config';
+import { MANAGER_NOTIFICATIONS_INBOX_ROUTES } from '@/app/frontend_manager/manager_notifications/notifications_inbox/config/manager_notifications_inbox.url_config';
 export default async function ManagerNotificationsDomainPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(await searchParams)) {
