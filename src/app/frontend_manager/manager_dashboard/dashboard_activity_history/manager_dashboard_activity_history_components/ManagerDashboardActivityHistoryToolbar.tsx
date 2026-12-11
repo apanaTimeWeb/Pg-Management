@@ -14,7 +14,7 @@ export function ManagerDashboardActivityHistoryToolbar({ searchTerm, setSearchTe
         <div className="p-4 border-b border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-page/30">
           <div className="relative max-w-md w-full">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary" />
-            <input 
+            <input aria-label="Search by action, target or details..." 
               type="text" 
               placeholder="Search by action, target or details..." 
               value={searchTerm}

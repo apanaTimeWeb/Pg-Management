@@ -20,7 +20,7 @@ export function ManagerRoomsManagementFilters({
     <div className="flex flex-col sm:flex-row gap-4 bg-card p-4 border border rounded-md relative">
       <div className="flex-1 relative">
         <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
-        <input 
+        <input aria-label="Search room number or floor..." 
           type="text" 
           placeholder="Search room number or floor..." 
           value={searchQuery}

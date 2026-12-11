@@ -75,7 +75,7 @@ export function ManagerRoomsManagementTable({
                   <div className="mt-4 pt-4 border-t border-dashed">
                     <div className="flex justify-between items-center mb-2">
                       <span className="text-xs font-bold text-secondary">Occupancy</span>
-                      <span className={`text-xs font-bold px-2 py-0.5 rounded ${isMaintenance ? 'bg-danger-bg text-danger' : room.vacantCount > 0 ? 'bg-success-bg text-success' : 'bg-danger-bg text-danger'}`}>
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded ${isMaintenance ? 'bg-danger-bg text-primary-text' : room.vacantCount > 0 ? 'bg-success-bg text-primary-text' : 'bg-danger-bg text-primary-text'}`}>
                         {occupiedBeds}/{safeSharing} Beds
                       </span>
                     </div>

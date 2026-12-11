@@ -39,7 +39,7 @@ export function ManagerFinanceExpensesList({
                   <th className="p-4 font-semibold uppercase tracking-wider text-[11px] text-right">Amount</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border)]">
+              <tbody className="divide-y divide-border">
                 {paginatedData.map((exp) => (                  <tr key={exp.id} className="hover:bg-page motion-safe:transition-colors">
 
                     <td className="p-4 whitespace-nowrap text-secondary">                      {formatDateOnly(exp.date)}

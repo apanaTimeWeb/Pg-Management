@@ -48,7 +48,7 @@ export function ManagerStudentsDirectoryDrawer({ student, isOpen, onClose }: Pro
               <p className="text-xs text-secondary font-medium">ID: {student.profile.id.slice(-6)} | {student.user?.phone}</p>
             </div>
           </div>
-          <button 
+          <button aria-label="Close" 
             onClick={onClose}
             className="p-2 hover:bg-input rounded-full text-secondary hover:text-primary transition-colors"
           >

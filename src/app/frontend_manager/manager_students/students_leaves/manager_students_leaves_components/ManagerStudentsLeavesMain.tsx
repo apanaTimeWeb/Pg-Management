@@ -109,7 +109,7 @@ export default function ManagerStudentsLeavesMain({ initialStatus = 'All' }: { i
               
               <div className="relative">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
-                <input 
+                <input aria-label="Search student or room..." 
                   type="text" 
                   placeholder="Search student or room..." 
                   value={searchTerm}

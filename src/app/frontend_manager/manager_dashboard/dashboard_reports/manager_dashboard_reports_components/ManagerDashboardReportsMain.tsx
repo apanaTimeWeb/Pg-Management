@@ -58,13 +58,13 @@ export default function ManagerReportsMain() {
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
-                  <input 
+                  <input aria-label="Search in report..." 
                     type="text" 
                     placeholder="Search in report..." 
                     className="pl-9 pr-4 py-2 bg-input border border-border rounded-lg text-sm font-medium focus:outline-none focus:border-indigo-500 w-full sm:w-auto"
                   />
                 </div>
-                <button className="p-2 border border-border rounded-lg text-secondary hover:text-primary hover:bg-page transition-colors">
+                <button aria-label="Filter options" className="p-2 border border-border rounded-lg text-secondary hover:text-primary hover:bg-page transition-colors">
                   <Filter className="w-4 h-4" />
                 </button>
               </div>

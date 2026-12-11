@@ -138,7 +138,7 @@ const t = (api.students.getById ? api.students.getById(id) : null) as unknown as
               </div>
               <div className="flex justify-between items-center border-b border-dashed pb-2">
                 <span className="text-secondary">Current Dues</span>
-                <span className={`font-black ${(student.profile.duesAmount || 0) > 0 ? 'text-danger bg-danger-bg px-2 py-0.5 rounded' : 'text-success bg-success-bg px-2 py-0.5 rounded'}`}>
+                <span className={`font-black ${(student.profile.duesAmount || 0) > 0 ? 'text-primary-text bg-danger-bg px-2 py-0.5 rounded' : 'text-primary-text bg-success-bg px-2 py-0.5 rounded'}`}>
                   ₹{student.profile.duesAmount || 0}
                 </span>
               </div>

@@ -25,7 +25,7 @@ export function ManagerDashboardKitchenAlerts({ kitchenRequests }: ManagerDashbo
                   Requested: {req.quantityRequested} {req.unit}
                 </p>
               </div>
-              <span className="text-xs font-bold px-2 py-1 rounded bg-[rgba(239,68,68,0.1)] text-danger uppercase">
+              <span className="text-xs font-bold px-2 py-1 rounded bg-danger-bg text-primary-text uppercase">
                 NEW REQUEST
               </span>
             </div>

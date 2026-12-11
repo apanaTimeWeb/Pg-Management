@@ -97,12 +97,12 @@ export default function ManagerStudentsDirectoryMain({ initialStatus = 'All' }: 
           </div>
           
           <div className="flex items-center gap-2">
-            <button className="p-2 bg-card border border-border rounded-lg text-secondary hover:text-indigo-600 transition-colors">
+            <button aria-label="Filter options" className="p-2 bg-card border border-border rounded-lg text-secondary hover:text-indigo-600 transition-colors">
               <Filter className="w-4 h-4" />
             </button>
             <div className="relative w-full sm:w-64">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
-              <input 
+              <input aria-label="Search name, phone, room..." 
                 type="text" 
                 placeholder="Search name, phone, room..." 
                 value={searchTerm}

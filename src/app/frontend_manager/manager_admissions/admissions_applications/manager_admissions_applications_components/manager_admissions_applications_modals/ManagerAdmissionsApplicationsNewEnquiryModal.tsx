@@ -14,7 +14,7 @@ export function ManagerAdmissionsApplicationsNewEnquiryModal({ enquiryModalOpen,
               <h3 className="font-black text-primary flex items-center gap-2">
                 <UserPlus className="w-5 h-5 text-indigo-600" /> Record New Enquiry
               </h3>
-              <button onClick={() => setEnquiryModalOpen(false)} className="text-secondary hover:text-red-500">
+              <button aria-label="Close" onClick={() => setEnquiryModalOpen(false)} className="text-secondary hover:text-red-500">
                 <XCircle className="w-5 h-5" />
               </button>
             </div>

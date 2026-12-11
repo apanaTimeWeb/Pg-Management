@@ -105,7 +105,7 @@ export default function ManagerStudentsCheckInMain({ initialTab = 'checkin' }: {
                   <div className="flex items-center justify-between mb-1">
                     <h4 className="font-bold text-primary truncate">{item.name}</h4>
                     <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border ${
-                      activeTab === 'checkin' ? 'bg-blue-100 text-blue-700 border-blue-200' : 'bg-orange-100 text-orange-700 border-orange-200'
+                      activeTab === 'checkin' ? 'bg-info-bg text-primary-text border-info' : 'bg-warning-bg text-primary-text border-warning'
                     }`}>
                       {item.status}
                     </span>

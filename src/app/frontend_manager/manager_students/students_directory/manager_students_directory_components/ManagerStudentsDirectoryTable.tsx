@@ -37,7 +37,7 @@ export function ManagerStudentsDirectoryTable({ students, onRowClick }: Props) {
               <td className="p-4">
                 {t.profile.duesAmount > 0 ? (
                   <div className="inline-flex flex-col gap-1">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-danger-bg text-danger border border-danger/20 uppercase tracking-wider w-fit">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-danger-bg text-primary-text border border-danger/20 uppercase tracking-wider w-fit">
                       Pending Dues
                     </span>
                     <span className="text-danger font-bold flex items-center text-sm">
@@ -45,13 +45,13 @@ export function ManagerStudentsDirectoryTable({ students, onRowClick }: Props) {
                     </span>
                   </div>
                 ) : (
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-success-bg text-success border border-success/20 uppercase tracking-wider flex items-center w-fit">
+                  <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-success-bg text-primary-text border border-success/20 uppercase tracking-wider flex items-center w-fit">
                     Rent Cleared
                   </span>
                 )}
               </td>
               <td className="p-4">
-                <span className={`px-2 py-1 rounded-sm text-xs font-bold ${t.profile.pgScore >= 80 ? 'bg-success-bg text-success' : 'bg-warning-bg text-warning'}`}>
+                <span className={`px-2 py-1 rounded-sm text-xs font-bold ${t.profile.pgScore >= 80 ? 'bg-success-bg text-primary-text' : 'bg-warning-bg text-primary-text'}`}>
                   {t.profile.pgScore}/100
                 </span>
               </td>

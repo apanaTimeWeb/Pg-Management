@@ -11,7 +11,7 @@ export function ManagerStudentsDirectoryEditProfileModal({ editModalOpen, setEdi
               <h3 className="font-black text-primary flex items-center gap-2">
                 Edit Student Profile
               </h3>
-              <button onClick={() => setEditModalOpen(false)} className="text-secondary hover:text-red-500">
+              <button aria-label="Close" onClick={() => setEditModalOpen(false)} className="text-secondary hover:text-red-500">
                 <LogOut className="w-5 h-5 rotate-180" />
               </button>
             </div>

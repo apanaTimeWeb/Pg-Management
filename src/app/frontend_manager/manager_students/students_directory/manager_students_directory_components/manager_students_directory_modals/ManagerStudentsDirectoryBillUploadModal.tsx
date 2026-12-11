@@ -32,7 +32,7 @@ export function ManagerStudentsDirectoryBillUploadModal({ isOpen, onClose, onSub
             <h2 className="text-lg font-black text-primary">Add Electricity Bill</h2>
             <p className="text-xs text-secondary mt-1">For {invoiceTitle}</p>
           </div>
-          <button onClick={onClose} className="text-secondary hover:text-primary motion-safe:transition-colors">
+          <button aria-label="Close" onClick={onClose} className="text-secondary hover:text-primary motion-safe:transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>

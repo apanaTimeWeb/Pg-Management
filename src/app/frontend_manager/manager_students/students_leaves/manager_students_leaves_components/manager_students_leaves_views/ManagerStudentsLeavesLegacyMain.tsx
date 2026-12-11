@@ -42,7 +42,7 @@ export function ManagerStudentsLeavesLegacyMain() {
       <div className="bg-card border border-border rounded-xl p-4">
         <div className="relative max-w-md mb-6">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
-          <input 
+          <input aria-label="Search by student or room..." 
             type="text" 
             placeholder="Search by student or room..." 
             value={search}
@@ -75,9 +75,9 @@ export function ManagerStudentsLeavesLegacyMain() {
                   <td className="py-4 px-4 text-secondary max-w-[200px] truncate">{leave.reason}</td>
                   <td className="py-4 px-4">
                     <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold 
-                      ${leave.status === 'approved' ? 'bg-success-bg text-success' : 
-                        leave.status === 'rejected' ? 'bg-danger-bg text-danger' : 
-                        'bg-warning-bg text-warning'}`}>
+                      ${leave.status === 'approved' ? 'bg-success-bg text-primary-text' : 
+                        leave.status === 'rejected' ? 'bg-danger-bg text-primary-text' : 
+                        'bg-warning-bg text-primary-text'}`}>
                       {leave.status.charAt(0).toUpperCase() + leave.status.slice(1)}
                     </span>
                   </td>

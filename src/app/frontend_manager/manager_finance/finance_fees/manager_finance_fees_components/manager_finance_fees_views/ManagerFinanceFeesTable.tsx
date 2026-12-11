@@ -52,7 +52,7 @@ export function ManagerFinanceFeesTable({
               <th className="p-4 font-semibold uppercase tracking-wider text-[11px] text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+          <tbody className="divide-y divide-border">
             {paginatedData.map(inv => (
               <tr key={inv.id} className="hover:bg-page motion-safe:transition-colors">
                 <td className="p-4">
@@ -81,7 +81,7 @@ export function ManagerFinanceFeesTable({
                   </div>
                 </td>
                 <td className="p-4">
-                  <span className={`px-2 py-1 rounded text-xs font-bold uppercase ${inv.status.toLowerCase() === 'paid' ? 'bg-[rgba(16,185,129,0.1)] text-success' : 'bg-[rgba(239,68,68,0.1)] text-danger'}`}>
+                  <span className={`px-2 py-1 rounded text-xs font-bold uppercase ${inv.status.toLowerCase() === 'paid' ? 'bg-success-bg text-primary-text' : 'bg-danger-bg text-primary-text'}`}>
                     {inv.status}
                   </span>
                 </td>

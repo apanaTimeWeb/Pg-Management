@@ -40,7 +40,7 @@ export default function ManagerAdmissionsEnquiriesLegacyPlaceholder() {
         <div className="p-4 border-b border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-page/30">
           <div className="relative max-w-md w-full">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary" />
-            <input 
+            <input aria-label="Search records..." 
               type="text" 
               placeholder="Search records..." 
               value={searchTerm}
@@ -80,7 +80,7 @@ export default function ManagerAdmissionsEnquiriesLegacyPlaceholder() {
                   </td>
                   <td className="p-4 text-sm font-medium text-secondary">0{item} Oct 2026</td>
                   <td className="p-4">
-                    <span className="px-2.5 py-1 bg-blue-100 text-blue-700 border border-blue-200 rounded-md text-[10px] font-bold uppercase tracking-wide">
+                    <span className="px-2.5 py-1 bg-info-bg text-primary-text border border-info rounded-md text-[10px] font-bold uppercase tracking-wide">
                       Active
                     </span>
                   </td>

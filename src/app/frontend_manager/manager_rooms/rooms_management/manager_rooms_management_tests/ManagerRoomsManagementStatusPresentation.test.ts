@@ -1,0 +1,3 @@
+import { describe, expect, it } from 'vitest';
+import { getStatusColor } from '../manager_rooms_management_utils/ManagerRoomsManagementUtils';
+describe('bed status presentation',()=>{it('keeps each existing status visually distinct with named surfaces',()=>{expect(getStatusColor('Available')).toBe('bg-success-bg text-primary-text border-success');expect(getStatusColor('Reserved')).toBe('bg-info-bg text-primary-text border-info');expect(getStatusColor('Occupied')).toBe('bg-purple-bg text-primary-text border-purple');expect(getStatusColor('Maintenance')).toBe('bg-warning-bg text-primary-text border-warning');expect(getStatusColor('Blocked')).toBe('bg-input text-primary-text border-border');});});

@@ -43,7 +43,7 @@ export function ManagerEnquiriesLost({
             <div>
               <div className="flex items-center justify-between mb-1">
                 <h3 className="font-bold text-primary">{enq.name}</h3>
-                <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-danger-bg text-danger">Lost</span>
+                <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-danger-bg text-primary-text">Lost</span>
               </div>
               <p className="text-sm text-secondary">{enq.phone}</p>
               {enq.notes && (

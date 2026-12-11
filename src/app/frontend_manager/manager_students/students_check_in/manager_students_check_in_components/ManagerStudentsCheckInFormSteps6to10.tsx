@@ -84,7 +84,7 @@ export function ManagerStudentsCheckInFormSteps6to10({ step, formData, setFormDa
               </div>
             </div>
           </div>
-          <label className="flex items-center gap-3 cursor-pointer mt-4 p-3 border border-primary rounded-lg bg-primary-subtle motion-safe:transition-colors">            <input type="checkbox" checked={formData.agreement.accepted} onChange={e => setFormData({...formData, agreement: { accepted: e.target.checked }})} className="w-5 h-5 accent-[var(--primary)] cursor-pointer" />
+          <label className="flex items-center gap-3 cursor-pointer mt-4 p-3 border border-primary rounded-lg bg-primary-subtle motion-safe:transition-colors">            <input type="checkbox" checked={formData.agreement.accepted} onChange={e => setFormData({...formData, agreement: { accepted: e.target.checked }})} className="w-5 h-5 accent-primary cursor-pointer" />
             <span className="text-sm font-medium text-primary">I verify the student has read and accepts all legal terms and conditions.</span>
           </label>
         </div>
