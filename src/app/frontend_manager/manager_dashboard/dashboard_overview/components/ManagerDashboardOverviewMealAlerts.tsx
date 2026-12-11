@@ -2,7 +2,7 @@
 // RESPONSIBILITY: Renders the ManagerDashboardMealAlerts component.
 import { Utensils } from 'lucide-react';
 
-import type { MealStatus } from '@/app/frontend_manager/manager_lib/manager_api/ManagerMeals';
+import type { MealStatus } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/api/ManagerMeals';
 interface ManagerDashboardMealAlertsProps {
   readyMeals: MealStatus[];
   handleAnnounceMeal: (mealType: 'Breakfast'|'Lunch'|'Dinner') => void;

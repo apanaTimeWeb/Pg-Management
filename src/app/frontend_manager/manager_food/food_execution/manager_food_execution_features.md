@@ -107,3 +107,8 @@ Structural migration v1; 8/8 portability NOT_VERIFIED.
 ## Retained dependency blocker — verified against both Git trees
 
 ManagerApi.ts imports `@/app/frontend_owner/owner_lib/owner_api/OwnerFood`, but `OwnerFood.ts` is absent in both baseline and candidate trees. The Owner menu service now exists at `src/app/frontend_owner/owner_food/food_menu/owner_food_menu_api/OwnerFoodMenuApi.ts`. This is a pre-existing unresolved transitive import; no alias, replacement contract, or cross-role service repair is introduced. The active sample screen has no service call. The inactive weekly menu reader and shared ManagerApi dependency are retained unchanged in behavior. Full repository consumer closure and typecheck/build remain unverified.
+
+
+## E.02b.1 current service location
+
+ManagerMeals now resides at `manager_dashboard/dashboard_overview/api/ManagerMeals.ts`, because the pinned source graph and method review identify Dashboard Overview as its only direct method caller. Existing Food hook still uses `api.food.getByProperty`; no Food source import or activation changed. StaffMeals remains separate. The shared storage contract is not a new feature import or certification of global business logic.

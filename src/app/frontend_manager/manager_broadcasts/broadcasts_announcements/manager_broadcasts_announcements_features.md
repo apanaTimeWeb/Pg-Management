@@ -87,3 +87,8 @@ Existing property context and manager shell; portability not verified.
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Batch 11 structural migration; 8/8 portability NOT_VERIFIED.
+
+
+## E.02b.1 current service location
+
+The existing meal announcement writer is now at `manager_dashboard/dashboard_overview/api/ManagerMeals.ts`, byte-identical, still writing BROADCASTS in the same way. This screen has no new dependency on Dashboard or new activation; shared storage behavior unchanged.

@@ -104,3 +104,8 @@ Copy after isolating legacy API and host contracts. Register route, align permis
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1; portability NOT_VERIFIED; no 8/8 claim.
+
+
+## E.02b.1 — Retained enquiry conversion boundary
+
+`manager_lib/manager_api/managerEnquiries.ts` remains in place pending explicit firewall reconciliation: Admissions Applications and Enquiries use its aggregate aliases, and Student Check-in reads by ID and directly invokes updateStatus during conversion. The latter caller now resides at `manager_students/students_check_in/students_check_in_api/managerCheckin.ts` with unchanged source. Preserve referral reward and audit mutations and both aggregate aliases. No new sibling import or duplicate implementation; role bucket remains a known architecture gap.

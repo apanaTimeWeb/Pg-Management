@@ -7,8 +7,8 @@ import { financeApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerFinanc
 import { stockRequestsApi } from '@/app/frontend_staff/staff_lib/staff_api/StaffStockRequests';
 
 import { managerEnquiriesApi } from '@/app/frontend_manager/manager_lib/manager_api/managerEnquiries';
-import { managerCheckinApi } from '@/app/frontend_manager/manager_lib/manager_api/managerCheckin';
-import { mealsApi } from '@/app/frontend_manager/manager_lib/manager_api/ManagerMeals';
+import { managerCheckinApi } from '@/app/frontend_manager/manager_students/students_check_in/students_check_in_api/managerCheckin';
+import { mealsApi } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/api/ManagerMeals';
 import { managerOperationsApi } from '@/app/frontend_manager/manager_lib/manager_api/managerOperations';
 import { managerDashboardApi } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/api/managerDashboard';
 import { authApi } from '@/app/frontend_manager/manager_auth/manager_auth_api/ManagerAuth';

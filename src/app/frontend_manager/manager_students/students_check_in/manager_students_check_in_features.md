@@ -117,3 +117,8 @@ After isolating dependencies: copy submodule, register route, align verified hos
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
+
+
+## E.02b.1 — Check-in transaction ownership
+
+`students_check_in_api/managerCheckin.ts` is the byte-identical existing check-in service, with its original enquiry-conversion import still pointing to the retained role service. The aggregate continues exposing `checkin` (not `managerCheckin`); the existing separate wizard's `api.managerCheckin` mismatch is unchanged. All parent/student, invoice, bed, document, agreement, wallet, conversion and audit mutations remain in their original order. No activation or security repair. The existing 234-line API exceeds the 200-line ceiling and requires separately verified decomposition; role-wide enquiry dependency remains a firewall gap. Full compliance NOT_VERIFIED.

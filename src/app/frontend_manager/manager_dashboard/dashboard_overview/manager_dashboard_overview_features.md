@@ -119,3 +119,8 @@ Structural migration only. Portability score NOT_VERIFIED; 8/8 not claimed. Exis
 ## E.02b — Dashboard data service ownership
 
 `api/managerDashboard.ts` is the unchanged existing dashboard statistics and demo-seeding service. The role aggregate still exposes the same `managerDashboard` object. Existing dashboard call sites, seeded data, financial calculations and `OwnerFinance` dependency are unchanged. The latter is a pre-existing cross-role firewall gap, not an approved infrastructure dependency. Full portability NOT_VERIFIED.
+
+
+## E.02b.1 — Dashboard meal-alert service ownership
+
+`api/ManagerMeals.ts` now owns the unchanged meal-alert service because this overview contains its only observed direct method callers (`getAllTodayStatuses` and `announceMeal`) and direct type consumers. The aggregate retains identical `meals` and `managerMeals` object aliases. `getTodayMealStatus` and `markMealReady` remain exported even with no detected method callers. MEAL_STATUS and BROADCASTS writes, UTC date selection, status transitions, notification creation, and UI remain unchanged. Food and Broadcasts have no new source dependency. Shared data and aggregate coupling remain documented gaps; full portability NOT_VERIFIED.
