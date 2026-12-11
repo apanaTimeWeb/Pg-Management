@@ -108,3 +108,8 @@ After isolating dependencies: copy submodule, register route, align verified hos
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
+
+
+## E.02c.2 — Stored document reader ownership
+
+`students_documents_api/ManagerStudentsDocumentsApi.ts` owns the original `listDocuments` reader, still exposed through the existing aggregate object. No actual method caller was detected among aggregate consumers. Preserve its exact property/deletion filtering, descending timestamp ordering and read-only behavior. The routed mock document review hook, preview and upload limitations remain unchanged; Student Check-in's existing storage writes remain separate. No new access, persistence, permission, upload, route or preview behavior. Aggregate coupling remains unresolved; full compliance NOT_VERIFIED.

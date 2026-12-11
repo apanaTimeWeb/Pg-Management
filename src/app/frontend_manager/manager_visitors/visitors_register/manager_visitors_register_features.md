@@ -100,3 +100,8 @@ Existing manager host/property/session/API dependencies; portability unverified.
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1; portability NOT_VERIFIED.
+
+
+## E.02c.2 — Stored visitor service ownership
+
+`visitors_register_api/ManagerVisitorsRegisterApi.ts` now owns the original `listVisitors` and `updateVisitorStatus` arrow functions. The existing `managerOperationsApi` object imports them without wrappers and preserves the same keys/order. No direct method caller was detected among the current aggregate consumers. The routed mock hook and its separate same-named local status updater remain unchanged and disconnected. Preserve empty-property return, seed condition and both original seeds, storage fallback/read versus write key distinction, deletion filtering, descending timestamp order, lowercase statuses, actor and conditional check-in/out timestamp updates. No route or API activation, no new persistence or visitor/gate merging. Aggregate coupling remains unresolved; full compliance NOT_VERIFIED.

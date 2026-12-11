@@ -7,23 +7,13 @@ import { financeApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerFinanc
 import type { BaseEntity } from '@/lib/storage/db';
 import { listGateLogs, addGateLog } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/gate_logs_register_api/ManagerGateLogsRegisterApi';
 import { listInventory, updateInventory, addInventoryItem } from '@/app/frontend_manager/manager_inventory/inventory_items/inventory_items_api/ManagerInventoryItemsApi';
+import { listVisitors, updateVisitorStatus } from '@/app/frontend_manager/manager_visitors/visitors_register/visitors_register_api/ManagerVisitorsRegisterApi';
+import { listBroadcasts, createBroadcast } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/broadcasts_announcements_api/ManagerBroadcastsAnnouncementsApi';
+import { listDocuments } from '@/app/frontend_manager/manager_students/students_documents/students_documents_api/ManagerStudentsDocumentsApi';
 export const managerOperationsApi = {
   // Visitors
-  listVisitors: (propertyId: string) => {
-    if (!propertyId) return [];
-    // Auto-seed visitors
-                        const existing = db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.VISITORS || 'spg_visitors').filter(v => v.propertyId === propertyId);
-    if (existing.length === 0) {
-                                    db.insert<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.VISITORS || 'spg_visitors', {        id: createId('req'), propertyId, studentName: 'Rahul Sharma', name: 'Suresh', phone: '9988776655', relation: 'Father', status: 'pending', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), isDeleted: false
-                                                                              });
-      db.insert<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.VISITORS || 'spg_visitors', {        id: createId('req'), propertyId, studentName: 'Amit Kumar', name: 'Delivery', phone: '9123456789', relation: 'Swiggy', status: 'checked_in', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), isDeleted: false
-                                                      });
-                                                    }
-                        return db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.VISITORS || 'spg_visitors').filter(v => v.propertyId === propertyId && !v.isDeleted).sort((a,b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-          },
-                  updateVisitorStatus: (id: string, status: 'approved' | 'rejected' | 'checked_in' | 'checked_out', managerId: string) => {
-                                const data: unknown = { status, updatedBy: managerId as string | undefined as string | undefined, updatedAt: new Date().toISOString() };    if (status === 'checked_in') (data as Record<string, unknown>).checkInTime = new Date().toISOString();    if (status === 'checked_out') (data as Record<string, unknown>).checkOutTime = new Date().toISOString();    db.update<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.VISITORS, id, data);
-                  },
+  listVisitors,
+  updateVisitorStatus,
             // Attendance (Students)
                           listStudents: (propertyId: string) => {
                                 if (!propertyId) return [];
@@ -57,20 +47,10 @@ export const managerOperationsApi = {
   listGateLogs,
   addGateLog,
             // Broadcasts
-              listBroadcasts: (propertyId: string) => {
-                        return db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.BROADCASTS).filter(b => b.propertyId === propertyId && !b.isDeleted).sort((a,b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-              },
-                  createBroadcast: (data: { propertyId: string, title: string, message: string, audience: 'all' | 'floor' | 'defaulters', targetFloor?: string, managerId: string }) => {
-                            db.insert(STORAGE_KEYS.BROADCASTS, {
-                              id: createId('brd'),
-                                                      ...data,
-                              createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: ((data as Record<string, unknown>).managerId as string | undefined) as string | undefined as string | undefined, updatedBy: ((data as Record<string, unknown>).managerId as string | undefined) as string | undefined as string | undefined, isDeleted: false
-                            });
-                  },
+  listBroadcasts,
+  createBroadcast,
         // Documents
-                listDocuments: (propertyId: string) => {
-                            return db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.DOCUMENTS).filter(d => d.propertyId === propertyId && !d.isDeleted).sort((a,b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-                },
+  listDocuments,
                 // Inventory
   listInventory,
   updateInventory,
