@@ -32,7 +32,7 @@ export default function ManagerRoomsManagementMain({ view, roomId }: { view: Roo
             </div>
             Rooms & Beds Management
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Room occupancy and bed allocation preview.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Room occupancy and bed allocation preview.</p>
         </div>
       </div>
 

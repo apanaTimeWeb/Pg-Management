@@ -34,7 +34,7 @@ export function ManagerEnquiriesKanban({ activeEnquiries, columns, setWaMenuEnqu
         {columns.map(col => {
           const columnEnquiries = activeEnquiries.filter(e => e.status === col.id);
           return (
-            <div key={col.id} className="w-80 flex flex-col bg-card border border rounded-[var(--radius-lg,12px)] shrink-0 max-h-full">
+            <div key={col.id} className="w-80 flex flex-col bg-card border border rounded-lg shrink-0 max-h-full">
               <div className="p-4 border-b border bg-[rgba(99,102,241,0.02)] flex items-center justify-between shrink-0">
                 <h3 className="font-semibold text-primary">{col.label}</h3>
                 <span className="bg-input text-secondary text-xs font-bold px-2 py-0.5 rounded-full">

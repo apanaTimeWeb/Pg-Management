@@ -16,11 +16,11 @@ export function ManagerRoomsManagementTable({
   loading, filteredRooms, currentPage, itemsPerPage, totalPages, setCurrentPage 
 }: Props) {
   if (loading) {
-    return <div className="motion-safe:animate-pulse h-64 bg-card border border rounded-[var(--radius-lg,12px)]"></div>;
+    return <div className="motion-safe:animate-pulse h-64 bg-card border border rounded-lg"></div>;
   }
   if (filteredRooms.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 bg-card border border rounded-[var(--radius-lg,12px)] text-center">
+      <div className="flex flex-col items-center justify-center py-16 bg-card border border rounded-lg text-center">
         <BedDouble className="w-12 h-12 text-secondary opacity-50 mb-4" />
         <h3 className="text-lg font-semibold text-primary mb-1">No Rooms Found</h3>
         <p className="text-secondary text-sm max-w-sm">
@@ -34,7 +34,7 @@ export function ManagerRoomsManagementTable({
     <>
       <div className="space-y-8">
         {Array.from(new Set(paginatedRooms.map(r => r.floor || 'Unknown'))).sort().map(floor => (
-        <div key={floor} className="bg-card border border rounded-[var(--radius-xl,16px)] overflow-hidden shadow-sm">
+        <div key={floor} className="bg-card border border rounded-xl overflow-hidden shadow-sm">
           <div className="bg-input/50 px-6 py-3 border-b border flex items-center gap-2">
             <MapPin className="w-4 h-4 text-theme-primary" />
             <h3 className="text-sm font-bold text-primary uppercase tracking-wider">Floor {floor}</h3>
@@ -47,13 +47,13 @@ export function ManagerRoomsManagementTable({
               const isMaintenance = room.status === 'maintenance';
               
               return (
-                <div key={room.id} className={`border rounded-[var(--radius-lg,12px)] p-4 relative group hover:shadow-md transition-all ${isMaintenance ? 'bg-danger-bg border-danger/20' : 'bg-page hover:border-theme-primary'}`}>
+                <div key={room.id} className={`border rounded-lg p-4 relative group hover:shadow-md transition-all ${isMaintenance ? 'bg-danger-bg border-danger/20' : 'bg-page hover:border-theme-primary'}`}>
                   {isMaintenance && (
                     <div className="absolute -top-2 -right-2 bg-danger text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm">Maintenance</div>
                   )}
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-[var(--radius-md,8px)] flex items-center justify-center font-bold text-lg shadow-sm border ${isMaintenance ? 'bg-danger-bg text-danger border-danger/20' : 'bg-card text-theme-primary border-border'}`}>
+                      <div className={`w-10 h-10 rounded-md flex items-center justify-center font-bold text-lg shadow-sm border ${isMaintenance ? 'bg-danger-bg text-danger border-danger/20' : 'bg-card text-theme-primary border-border'}`}>
                         {room.number}
                       </div>
                       <div>

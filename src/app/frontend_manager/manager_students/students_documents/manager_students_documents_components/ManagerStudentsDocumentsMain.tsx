@@ -62,7 +62,7 @@ export default function ManagerStudentsDocumentsMain() {
             </div>
             Document Verification
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Verify and manage operational documents for students.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Verify and manage operational documents for students.</p>
         </div>
       </div>
 
@@ -73,7 +73,7 @@ export default function ManagerStudentsDocumentsMain() {
           <div className="p-4 border-b border-border/50 bg-page/30 shrink-0">
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
-              <input 
+              <input aria-label="Search student..." 
                 type="text" 
                 placeholder="Search student..." 
                 value={searchTerm}

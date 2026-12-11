@@ -21,7 +21,7 @@ export function ManagerFinanceExpensesModal({
   const { register, formState: { errors } } = form;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in">
-      <div className="bg-card rounded-[var(--radius-lg,12px)] w-full max-w-md shadow-2xl border border overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-card rounded-lg w-full max-w-md shadow-2xl border border overflow-hidden flex flex-col max-h-[90vh]">
         <div className="p-6 border-b border flex justify-between items-center bg-input">
           <h2 className="text-xl font-bold text-primary">Log New Expense</h2>
           <button aria-label="Close expense form" onClick={onModalClose} className="text-secondary hover:text-primary">
@@ -34,7 +34,7 @@ export function ManagerFinanceExpensesModal({
               <label className="block text-sm font-medium text-secondary mb-1" htmlFor="expense-category">Category</label>
               <select
                 id="expense-category" {...register('category')}
-                className="w-full bg-input border border rounded-[var(--radius-md,8px)] px-4 py-2.5 text-primary focus:outline-none focus:border-primary"
+                className="w-full bg-input border border rounded-md px-4 py-2.5 text-primary focus:outline-none focus:border-primary"
               >
                 {Object.entries(categoryLabels).filter(([k]) => k !== 'staff_salary').map(([val, label]) => (
                   <option key={val} value={val}>{label}</option>
@@ -49,7 +49,7 @@ export function ManagerFinanceExpensesModal({
                 <input
                   type="number"
                   id="expense-amount" {...register('amount')}
-                  className="w-full bg-input border border rounded-[var(--radius-md,8px)] pl-10 pr-4 py-2.5 text-primary focus:outline-none focus:border-primary"
+                  className="w-full bg-input border border rounded-md pl-10 pr-4 py-2.5 text-primary focus:outline-none focus:border-primary"
                   placeholder="e.g. 500"
                   min="1"
                 />
@@ -60,7 +60,7 @@ export function ManagerFinanceExpensesModal({
               <label className="block text-sm font-medium text-secondary mb-1" htmlFor="expense-description">Description</label>
               <textarea
                 id="expense-description" {...register('description')}
-                className="w-full bg-input border border rounded-[var(--radius-md,8px)] px-4 py-2.5 text-primary focus:outline-none focus:border-primary"
+                className="w-full bg-input border border rounded-md px-4 py-2.5 text-primary focus:outline-none focus:border-primary"
                 placeholder="What was this expense for?"
                 rows={3}
               />
@@ -71,14 +71,14 @@ export function ManagerFinanceExpensesModal({
             <button
               type="button"
               onClick={onModalClose}
-              className="flex-1 px-4 py-2.5 bg-input text-primary rounded-[var(--radius-md,8px)] font-bold hover:bg-border motion-safe:transition-colors"
+              className="flex-1 px-4 py-2.5 bg-input text-primary rounded-md font-bold hover:bg-border motion-safe:transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={true}
-              className="flex-1 px-4 py-2.5 bg-primary text-white rounded-[var(--radius-md,8px)] font-bold hover:bg-primary-hover motion-safe:transition-colors shadow-md disabled:opacity-70 flex items-center justify-center gap-2"
+              className="flex-1 px-4 py-2.5 bg-primary text-white rounded-md font-bold hover:bg-primary-hover motion-safe:transition-colors shadow-md disabled:opacity-70 flex items-center justify-center gap-2"
             >
               {isSubmitting ? <Loader2 className="w-5 h-5 motion-safe:animate-spin" /> : 'Save unavailable'}
             </button>

@@ -23,7 +23,7 @@ export function ManagerEnquiriesModals({
       {/* WhatsApp Action Menu Modal */}
       {waMenuEnquiry && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-card border border rounded-[var(--radius-lg,12px)] w-full max-w-sm overflow-hidden shadow-2xl animate-in fade-in zoom-in-95">
+          <div className="bg-card border border rounded-lg w-full max-w-sm overflow-hidden shadow-2xl animate-in fade-in zoom-in-95">
             <div className="p-4 border-b border flex justify-between items-center bg-[rgba(99,102,241,0.02)]">
               <h2 className="text-lg font-bold text-primary flex items-center gap-2">
                 <MessageCircle className="w-5 h-5 text-emerald-500" />
@@ -61,7 +61,7 @@ export function ManagerEnquiriesModals({
               </button>
             </div>
             <div className="p-4 border-t border bg-input">
-              <button onClick={() => setWaMenuEnquiry(null)} className="w-full px-4 py-2 bg-card border border text-primary rounded-[var(--radius-md,8px)] text-sm font-medium hover:bg-border motion-safe:transition-colors">
+              <button onClick={() => setWaMenuEnquiry(null)} className="w-full px-4 py-2 bg-card border border text-primary rounded-md text-sm font-medium hover:bg-border motion-safe:transition-colors">
                 Cancel
               </button>
             </div>
@@ -71,7 +71,7 @@ export function ManagerEnquiriesModals({
       {/* Add New Lead Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
-          <div className="bg-card border border rounded-[var(--radius-lg,12px)] w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in-95">
+          <div className="bg-card border border rounded-lg w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in-95">
             <div className="p-4 border-b border flex justify-between items-center bg-[rgba(99,102,241,0.02)]">
               <h2 className="text-lg font-bold text-primary">Add New Enquiry</h2>
               <button onClick={() => setShowAddModal(false)} className="text-secondary hover:text-primary">
@@ -81,26 +81,26 @@ export function ManagerEnquiriesModals({
             <form onSubmit={handleAdd} className="p-6 space-y-4 max-h-[70vh] overflow-y-auto scrollbar-thin">
               <div>
                 <label className="block text-sm font-medium text-secondary mb-1">Full Name *</label>
-                <input required type="text" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full bg-input border border rounded-[var(--radius-md,8px)] px-3 py-2 text-sm text-primary focus:border-primary outline-none" />
+                <input required type="text" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full bg-input border border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-secondary mb-1">WhatsApp / Phone *</label>
-                  <input required type="tel" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} className="w-full bg-input border border rounded-[var(--radius-md,8px)] px-3 py-2 text-sm text-primary focus:border-primary outline-none" placeholder="10 digit number" />
+                  <input required type="tel" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} className="w-full bg-input border border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none" placeholder="10 digit number" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-secondary mb-1">Email Address</label>
-                  <input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full bg-input border border rounded-[var(--radius-md,8px)] px-3 py-2 text-sm text-primary focus:border-primary outline-none" placeholder="optional" />
+                  <input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full bg-input border border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none" placeholder="optional" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-secondary mb-1">Move-in Date</label>
-                  <input type="date" value={formData.expectedMoveIn} onChange={e => setFormData({...formData, expectedMoveIn: e.target.value})} className="w-full bg-input border border rounded-[var(--radius-md,8px)] px-3 py-2 text-sm text-primary focus:border-primary outline-none" />
+                  <input type="date" value={formData.expectedMoveIn} onChange={e => setFormData({...formData, expectedMoveIn: e.target.value})} className="w-full bg-input border border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-secondary mb-1">Budget (₹)</label>
-                  <input type="number" value={formData.budget} onChange={e => setFormData({...formData, budget: e.target.value})} className="w-full bg-input border border rounded-[var(--radius-md,8px)] px-3 py-2 text-sm text-primary focus:border-primary outline-none" />
+                  <input type="number" value={formData.budget} onChange={e => setFormData({...formData, budget: e.target.value})} className="w-full bg-input border border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none" />
                 </div>
               </div>
               <div>
@@ -108,13 +108,13 @@ export function ManagerEnquiriesModals({
                 <textarea 
                   value={formData.notes} 
                   onChange={e => setFormData({...formData, notes: e.target.value})} 
-                  className="w-full bg-input border border rounded-[var(--radius-md,8px)] px-3 py-2 text-sm text-primary focus:border-primary outline-none resize-none h-24"
+                  className="w-full bg-input border border rounded-md px-3 py-2 text-sm text-primary focus:border-primary outline-none resize-none h-24"
                   placeholder="e.g. Single room needed, location too far, budget issue..."
                 ></textarea>
               </div>
               <div className="pt-4 flex gap-3">
-                <button type="button" onClick={() => setShowAddModal(false)} className="flex-1 px-4 py-2 bg-input text-primary rounded-[var(--radius-md,8px)] text-sm font-medium hover:bg-border motion-safe:transition-colors">Cancel</button>
-                <button type="submit" className="flex-1 px-4 py-2 bg-primary text-white rounded-[var(--radius-md,8px)] text-sm font-medium hover:bg-primary-hover motion-safe:transition-colors">Save Lead</button>
+                <button type="button" onClick={() => setShowAddModal(false)} className="flex-1 px-4 py-2 bg-input text-primary rounded-md text-sm font-medium hover:bg-border motion-safe:transition-colors">Cancel</button>
+                <button type="submit" className="flex-1 px-4 py-2 bg-primary text-white rounded-md text-sm font-medium hover:bg-primary-hover motion-safe:transition-colors">Save Lead</button>
               </div>
             </form>
           </div>

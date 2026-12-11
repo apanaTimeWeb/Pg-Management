@@ -27,7 +27,7 @@ export default function ManagerActivityHistoryMain() {
             </div>
             Activity History (Audit Log)
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Immutable record of all actions performed by you.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Immutable record of all actions performed by you.</p>
         </div>
         
         <div className="flex items-center gap-3">

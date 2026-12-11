@@ -9,7 +9,7 @@ interface ManagerDashboardMealAlertsProps {
 export function ManagerDashboardMealAlerts({ readyMeals, handleAnnounceMeal }: ManagerDashboardMealAlertsProps) {
   if (readyMeals.length === 0) return null;
   return (
-    <div className="mb-6 bg-theme-primary/5 border border-primary border-opacity-30 rounded-[var(--radius-lg)] p-6 shadow-sm">
+    <div className="mb-6 bg-theme-primary/5 border border-primary border-opacity-30 rounded-lg p-6 shadow-sm">
       <h2 className="font-black text-primary text-lg border-b border-primary/20 pb-3 mb-4 flex items-center gap-2">
         <Utensils className="w-5 h-5" />
         Meals Ready for Announcement

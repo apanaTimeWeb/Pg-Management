@@ -19,7 +19,7 @@ export function ManagerFinanceFeesTable({
   handleMarkPaid 
 }: ManagerFinanceFeesTableProps) {
   return (
-    <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm">
+    <div className="bg-card border border rounded-lg overflow-hidden shadow-sm">
       <div className="p-4 border-b border flex gap-2 overflow-x-auto">
         <button 
           onClick={() => setFilter('all')}
@@ -52,7 +52,7 @@ export function ManagerFinanceFeesTable({
               <th className="p-4 font-semibold uppercase tracking-wider text-[11px] text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+          <tbody className="divide-y divide-border">
             {paginatedData.map(inv => (
               <tr key={inv.id} className="hover:bg-page motion-safe:transition-colors">
                 <td className="p-4">

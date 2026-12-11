@@ -11,7 +11,7 @@ return <>
               <h3 className="font-black text-red-700 flex items-center gap-2">
                 <ShieldAlert className="w-5 h-5" /> Log Emergency Leave
               </h3>
-              <button onClick={() => setEmergencyModalOpen(false)} className="text-red-700 hover:text-red-900">
+              <button aria-label="Close" onClick={() => setEmergencyModalOpen(false)} className="text-red-700 hover:text-red-900">
                 <X className="w-5 h-5" />
               </button>
             </div>

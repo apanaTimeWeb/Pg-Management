@@ -21,12 +21,12 @@ export function ManagerStudentsAttendanceTable({ paginatedData, attendance, sear
       <div className="p-4 border-b border bg-card">
         <div className="relative max-w-md">
           <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
-          <input 
+          <input aria-label="Search student by name or room..." 
             type="text" 
             placeholder="Search student by name or room..." 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-input border border rounded-[var(--radius-md,8px)] text-sm focus:outline-none focus:border-primary text-primary motion-safe:transition-colors"
+            className="w-full pl-9 pr-4 py-2 bg-input border border rounded-md text-sm focus:outline-none focus:border-primary text-primary motion-safe:transition-colors"
           />
         </div>
       </div>
@@ -40,7 +40,7 @@ export function ManagerStudentsAttendanceTable({ paginatedData, attendance, sear
               <th className="p-4 font-semibold uppercase tracking-wider text-[11px] text-right">Quick Mark</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+          <tbody className="divide-y divide-border">
             {paginatedData.map(s => {
               const record = attendance.find(a => a.studentId === s.userId || a.studentId === s.id);
               const currentStatus = record?.status || 'Pending';

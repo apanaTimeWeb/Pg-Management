@@ -1,10 +1,10 @@
 import type { FeeStatus, FeeDetail, StudentFee, EnrichedInvoice, ManagerFinanceFilter } from '@/app/frontend_manager/manager_finance/finance_fees/manager_finance_fees_types/ManagerFinanceFeesTypes';
 export const getStatusColor = (status: FeeStatus) => {
     switch (status) {
-      case 'Overdue': return 'bg-red-100 text-red-700 border-red-200';
-      case 'Pending': return 'bg-orange-100 text-orange-700 border-orange-200';
-      case 'Upcoming': return 'bg-blue-100 text-blue-700 border-blue-200';
-      case 'Paid': return 'bg-green-100 text-green-700 border-green-200';
+      case 'Overdue': return 'bg-danger-bg text-primary-text border-danger';
+      case 'Pending': return 'bg-warning-bg text-primary-text border-warning';
+      case 'Upcoming': return 'bg-info-bg text-primary-text border-info';
+      case 'Paid': return 'bg-success-bg text-primary-text border-success';
     }
   };
 

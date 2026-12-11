@@ -51,17 +51,17 @@ export function ManagerEnquiriesMain() {
         <div className="flex items-center gap-3">
           <div className="relative">
             <Search className="w-4 h-4 text-secondary absolute left-3 top-1/2 -translate-y-1/2" />
-            <input 
+            <input aria-label="Search leads..." 
               type="text" 
               placeholder="Search leads..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-64 pl-9 pr-4 py-2 bg-card border border rounded-[var(--radius-md,8px)] text-sm text-primary focus:outline-none focus:border-primary"
+              className="w-full sm:w-64 pl-9 pr-4 py-2 bg-card border border rounded-md text-sm text-primary focus:outline-none focus:border-primary"
             />
           </div>
           <button 
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2 bg-primary text-white rounded-[var(--radius-md,8px)] text-sm font-medium hover:bg-primary-hover motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap"
+            className="px-4 py-2 bg-primary text-white rounded-md text-sm font-medium hover:bg-primary-hover motion-safe:transition-colors flex items-center gap-2 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             New Lead

@@ -17,7 +17,7 @@ export function ManagerFinanceExpensesList({
 }: Props) {
   return (
     <>
-      <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm">
+      <div className="bg-card border border rounded-lg overflow-hidden shadow-sm">
         <div className="p-4 border-b border bg-input">
           <h2 className="font-bold text-primary flex items-center gap-2">
             <Receipt className="w-5 h-5 text-primary" /> Recent Expenses
@@ -39,7 +39,7 @@ export function ManagerFinanceExpensesList({
                   <th className="p-4 font-semibold uppercase tracking-wider text-[11px] text-right">Amount</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border)]">
+              <tbody className="divide-y divide-border">
                 {paginatedData.map((exp) => (                  <tr key={exp.id} className="hover:bg-page motion-safe:transition-colors">
 
                     <td className="p-4 whitespace-nowrap text-secondary">                      {formatDateOnly(exp.date)}

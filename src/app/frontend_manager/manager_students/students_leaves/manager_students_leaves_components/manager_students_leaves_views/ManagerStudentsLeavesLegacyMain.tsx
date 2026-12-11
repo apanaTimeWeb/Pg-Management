@@ -42,7 +42,7 @@ export function ManagerStudentsLeavesLegacyMain() {
       <div className="bg-card border border-border rounded-xl p-4">
         <div className="relative max-w-md mb-6">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
-          <input 
+          <input aria-label="Search by student or room..." 
             type="text" 
             placeholder="Search by student or room..." 
             value={search}

@@ -22,7 +22,7 @@ return <>
                   <ManagerStudentsDocumentsStatusBadge status={selectedDocToView.status} />
                 </div>
               </div>
-              <button 
+              <button aria-label="Close" 
                 onClick={() => setViewModalOpen(false)}
                 className="p-2 text-secondary hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
               >

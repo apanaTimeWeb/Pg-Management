@@ -26,7 +26,7 @@ export function ManagerDashboardNoProperty() {
       </p>
       <button 
         onClick={() => setIsLogoutModalOpen(true)}
-        className="px-6 py-2.5 bg-primary hover:bg-primary-hover text-white font-medium rounded-[var(--radius-md,8px)] motion-safe:transition-colors"
+        className="px-6 py-2.5 bg-primary hover:bg-primary-hover text-white font-medium rounded-md motion-safe:transition-colors"
       >
         Logout for now
       </button>

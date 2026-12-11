@@ -78,7 +78,7 @@ const t = (api.students.getById ? api.students.getById(id) : null) as unknown as
       <Link href={MANAGER_STUDENTS_DIRECTORY_ROUTES.page} className="inline-flex items-center gap-2 text-secondary hover:text-primary text-sm font-medium motion-safe:transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back to Students
       </Link>
-      <div className="bg-card border border rounded-[var(--radius-xl,16px)] overflow-hidden shadow-sm">
+      <div className="bg-card border border rounded-xl overflow-hidden shadow-sm">
         {/* Header Profile Section */}
         <div className="p-8 bg-gradient-to-r from-theme-primary/10 to-transparent border-b border flex flex-col md:flex-row md:items-center gap-6 relative">
           <div className="absolute top-4 right-4 bg-success-bg text-success px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-sm border border-success/20">
@@ -90,15 +90,15 @@ const t = (api.students.getById ? api.students.getById(id) : null) as unknown as
           <div className="flex-1">
             <h1 className="text-2xl font-bold text-primary">{student.user?.name || 'Unknown'}</h1>
             <div className="flex flex-wrap items-center gap-4 mt-3 text-sm text-secondary">
-              <span className="flex items-center gap-1.5 bg-input/50 px-3 py-1.5 rounded-[var(--radius-md,8px)]"><User className="w-4 h-4 text-theme-primary"/> ID: {student.profile?.userId?.slice(0,6)}</span>
-              <span className="flex items-center gap-1.5 bg-input/50 px-3 py-1.5 rounded-[var(--radius-md,8px)]"><MapPin className="w-4 h-4 text-warning"/> Bed: {student.profile?.bedId || '-'}</span>
-              <span className="flex items-center gap-1.5 bg-input/50 px-3 py-1.5 rounded-[var(--radius-md,8px)]"><Calendar className="w-4 h-4 text-info"/> Joined: {new Date(student.profile?.createdAt).toLocaleDateString()}</span>
+              <span className="flex items-center gap-1.5 bg-input/50 px-3 py-1.5 rounded-md"><User className="w-4 h-4 text-theme-primary"/> ID: {student.profile?.userId?.slice(0,6)}</span>
+              <span className="flex items-center gap-1.5 bg-input/50 px-3 py-1.5 rounded-md"><MapPin className="w-4 h-4 text-warning"/> Bed: {student.profile?.bedId || '-'}</span>
+              <span className="flex items-center gap-1.5 bg-input/50 px-3 py-1.5 rounded-md"><Calendar className="w-4 h-4 text-info"/> Joined: {new Date(student.profile?.createdAt).toLocaleDateString()}</span>
             </div>
           </div>
           {student.profile?.status !== 'checked_out' && (
             <button 
               onClick={handleCheckout}
-              className="mt-4 md:mt-0 flex items-center justify-center gap-2 bg-danger-bg text-danger px-5 py-2.5 rounded-[var(--radius-md,8px)] font-bold hover:bg-danger-bg motion-safe:transition-colors border border-danger/20"
+              className="mt-4 md:mt-0 flex items-center justify-center gap-2 bg-danger-bg text-danger px-5 py-2.5 rounded-md font-bold hover:bg-danger-bg motion-safe:transition-colors border border-danger/20"
             >
               <LogOut className="w-4 h-4" /> Checkout Student
             </button>
@@ -107,7 +107,7 @@ const t = (api.students.getById ? api.students.getById(id) : null) as unknown as
 
         {/* 360 View Grid */}
         <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-input/30 p-5 rounded-[var(--radius-lg,12px)] border border-transparent hover:border-border transition-colors">
+          <div className="bg-input/30 p-5 rounded-lg border border-transparent hover:border-border transition-colors">
             <h3 className="font-bold text-primary mb-4 flex items-center gap-2">
               <Smartphone className="w-4 h-4 text-theme-primary" /> Contact Information
             </h3>
@@ -127,7 +127,7 @@ const t = (api.students.getById ? api.students.getById(id) : null) as unknown as
             </div>
           </div>
 
-          <div className="bg-input/30 p-5 rounded-[var(--radius-lg,12px)] border border-transparent hover:border-border transition-colors">
+          <div className="bg-input/30 p-5 rounded-lg border border-transparent hover:border-border transition-colors">
             <h3 className="font-bold text-primary mb-4 flex items-center gap-2">
               <IndianRupee className="w-4 h-4 text-success" /> Financials & Facilities
             </h3>
@@ -153,7 +153,7 @@ const t = (api.students.getById ? api.students.getById(id) : null) as unknown as
             </div>
           </div>
           
-          <div className="bg-input/30 p-5 rounded-[var(--radius-lg,12px)] border border-transparent hover:border-border transition-colors md:col-span-2 flex items-center justify-between">
+          <div className="bg-input/30 p-5 rounded-lg border border-transparent hover:border-border transition-colors md:col-span-2 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className={`w-14 h-14 rounded-full flex items-center justify-center border-4 ${(student.profile.pgScore || 0) >= 80 ? 'border-success text-success bg-success-bg' : 'border-warning text-warning bg-warning-bg'}`}>
                 <span className="font-bold">{student.profile.pgScore || 0}</span>
@@ -163,7 +163,7 @@ const t = (api.students.getById ? api.students.getById(id) : null) as unknown as
                 <p className="text-xs text-secondary mt-1">Based on behavior, payment history, and rule adherence.</p>
               </div>
             </div>
-            <button className="text-sm font-bold text-theme-primary hover:text-theme-primary-hover px-4 py-2 bg-primary-subtle rounded-[var(--radius-md,8px)] transition-colors">
+            <button className="text-sm font-bold text-theme-primary hover:text-theme-primary-hover px-4 py-2 bg-primary-subtle rounded-md transition-colors">
               View Detailed Report
             </button>
           </div>

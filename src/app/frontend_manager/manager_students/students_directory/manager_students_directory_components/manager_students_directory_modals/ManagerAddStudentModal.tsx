@@ -87,7 +87,7 @@ export function ManagerAddStudentModal({ propertyId, onClose, onSuccess }: AddSt
             <h2 className="text-xl font-bold text-primary">Onboard New Student</h2>
             <p className="text-sm text-secondary mt-1">Fill in the details to create a student account.</p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-input rounded-full text-secondary motion-safe:transition-colors">
+          <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-input rounded-full text-secondary motion-safe:transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -165,7 +165,7 @@ export function ManagerAddStudentModal({ propertyId, onClose, onSuccess }: AddSt
                     name="hasMessFacility" 
                     checked={Boolean(formData.hasMessFacility)} 
                     onChange={handleChange} 
-                    className="w-5 h-5 accent-[var(--primary)]"
+                    className="w-5 h-5 accent-primary"
                   />
                   <div>
                     <div className="font-bold text-primary">Enable Mess Facility</div>

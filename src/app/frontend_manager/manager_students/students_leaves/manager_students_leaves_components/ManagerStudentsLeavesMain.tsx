@@ -71,7 +71,7 @@ export default function ManagerStudentsLeavesMain({ initialStatus = 'All' }: { i
             </div>
             Leave & Outing Management
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Review requests and track student exits/returns.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Review requests and track student exits/returns.</p>
         </div>
         
         <div className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export default function ManagerStudentsLeavesMain({ initialStatus = 'All' }: { i
               
               <div className="relative">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
-                <input 
+                <input aria-label="Search student or room..." 
                   type="text" 
                   placeholder="Search student or room..." 
                   value={searchTerm}

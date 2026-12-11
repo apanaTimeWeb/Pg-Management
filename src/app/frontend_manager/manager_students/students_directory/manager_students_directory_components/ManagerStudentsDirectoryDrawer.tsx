@@ -48,7 +48,7 @@ export function ManagerStudentsDirectoryDrawer({ student, isOpen, onClose }: Pro
               <p className="text-xs text-secondary font-medium">ID: {student.profile.id.slice(-6)} | {student.user?.phone}</p>
             </div>
           </div>
-          <button 
+          <button aria-label="Close" 
             onClick={onClose}
             className="p-2 hover:bg-input rounded-full text-secondary hover:text-primary transition-colors"
           >
@@ -152,7 +152,7 @@ export function ManagerStudentsDirectoryDrawer({ student, isOpen, onClose }: Pro
           <button className="px-4 py-2 text-xs font-bold text-secondary hover:text-primary transition-colors">
             Disable Account
           </button>
-          <button className="px-4 py-2 text-xs font-bold bg-theme-primary text-white rounded-[var(--radius-md)] hover:bg-theme-primary-hover shadow-sm transition-colors">
+          <button className="px-4 py-2 text-xs font-bold bg-theme-primary text-white rounded-md hover:bg-theme-primary-hover shadow-sm transition-colors">
             Edit Student
           </button>
         </div>

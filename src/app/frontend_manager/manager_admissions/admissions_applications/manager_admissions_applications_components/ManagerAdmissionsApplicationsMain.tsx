@@ -76,7 +76,7 @@ export default function ManagerAdmissionsMain({ initialStage = 'All' }: { initia
             </div>
             Admission Pipeline
           </h1>
-          <p className="text-[var(--text-disabled)] text-sm mt-1 font-medium">Process enquiries to final admissions operationally.</p>
+          <p className="text-disabled text-sm mt-1 font-medium">Process enquiries to final admissions operationally.</p>
         </div>
         
         <div className="flex items-center gap-3">
@@ -111,7 +111,7 @@ export default function ManagerAdmissionsMain({ initialStage = 'All' }: { initia
           
           <div className="relative w-full sm:w-64">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
-            <input 
+            <input aria-label="Search candidate..." 
               type="text" 
               placeholder="Search candidate..." 
               value={searchTerm}
