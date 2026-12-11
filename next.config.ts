@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Batch 11: independent outbound notices and inbound inbox aliases.
+      { source: '/manager/broadcasts', destination: '/frontend_manager/manager_broadcasts/broadcasts_announcements', permanent: false },
+      { source: '/frontend_manager/manager_broadcasts', destination: '/frontend_manager/manager_broadcasts/broadcasts_announcements', permanent: false },
+      { source: '/manager/notifications', destination: '/frontend_manager/manager_notifications/notifications_inbox', permanent: false },
+      { source: '/frontend_manager/manager_notifications', destination: '/frontend_manager/manager_notifications/notifications_inbox', permanent: false },
       // Batch 10: preserve staff directory aliases and query parameters.
       { source: '/manager/staff', destination: '/frontend_manager/manager_staff/staff_directory', permanent: false },
       { source: '/frontend_manager/manager_staff', destination: '/frontend_manager/manager_staff/staff_directory', permanent: false },

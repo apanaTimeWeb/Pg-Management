@@ -1,19 +1,11 @@
+'use client';
 import { useState, useEffect } from 'react';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 
-export type NotificationType = 'Emergency' | 'Admission' | 'Leave' | 'Visitor' | 'Complaint' | 'Maintenance' | 'Payment' | 'CheckIn' | 'CheckOut' | 'Inventory' | 'Food' | 'Notice';
+import type { ManagerNotification } from '@/app/frontend_manager/manager_notifications/notifications_inbox/types/ManagerNotificationsInbox.types';
+export type { ManagerNotification, NotificationType } from '@/app/frontend_manager/manager_notifications/notifications_inbox/types/ManagerNotificationsInbox.types';
 
-export interface ManagerNotification {
-  id: string;
-  type: NotificationType;
-  title: string;
-  description: string;
-  timestamp: string;
-  isRead: boolean;
-  priority: 'low' | 'medium' | 'high' | 'critical';
-}
-
-export function useManagerNotifications() {
+export function useManagerNotificationsInbox() {
   const { selectedPropertyId } = useManagerPropertyContext();
   const [loading, setLoading] = useState(true);
   const [notifications, setNotifications] = useState<ManagerNotification[]>([]);

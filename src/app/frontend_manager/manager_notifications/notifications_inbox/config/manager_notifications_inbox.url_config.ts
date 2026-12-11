@@ -1,0 +1,1 @@
+export const MANAGER_NOTIFICATIONS_INBOX_ROUTES = { domain: '/frontend_manager/manager_notifications', page: '/frontend_manager/manager_notifications/notifications_inbox', legacy: '/manager/notifications' } as const;

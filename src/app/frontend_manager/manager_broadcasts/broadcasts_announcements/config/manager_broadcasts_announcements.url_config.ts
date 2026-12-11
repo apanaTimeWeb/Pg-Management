@@ -1,0 +1,1 @@
+export const MANAGER_BROADCASTS_ANNOUNCEMENTS_ROUTES = { domain: '/frontend_manager/manager_broadcasts', page: '/frontend_manager/manager_broadcasts/broadcasts_announcements', legacy: '/manager/broadcasts' } as const;

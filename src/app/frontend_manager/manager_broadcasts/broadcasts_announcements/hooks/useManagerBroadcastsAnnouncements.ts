@@ -1,19 +1,11 @@
+'use client';
 import { useState, useEffect } from 'react';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 
-export interface BroadcastMessage {
-  id: string;
-  type: 'alert' | 'event' | 'maintenance' | 'general';
-  title: string;
-  message: string;
-  target: 'All Students' | 'Building A' | 'Building B' | 'Floor 1';
-  date: string;
-  time: string;
-  author: string;
-  status: 'active' | 'scheduled' | 'completed';
-}
+import type { BroadcastMessage } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/types/ManagerBroadcastsAnnouncements.types';
+export type { BroadcastMessage } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/types/ManagerBroadcastsAnnouncements.types';
 
-export function useManagerBroadcasts() {
+export function useManagerBroadcastsAnnouncements() {
   const { selectedPropertyId } = useManagerPropertyContext();
   const [broadcasts, setBroadcasts] = useState<BroadcastMessage[]>([]);
   const [loading, setLoading] = useState(true);

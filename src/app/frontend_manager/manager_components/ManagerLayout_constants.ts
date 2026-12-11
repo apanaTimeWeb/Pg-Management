@@ -1,3 +1,5 @@
+import { MANAGER_BROADCASTS_ANNOUNCEMENTS_ROUTES } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/config/manager_broadcasts_announcements.url_config';
+import { MANAGER_NOTIFICATIONS_INBOX_ROUTES } from '@/app/frontend_manager/manager_notifications/notifications_inbox/config/manager_notifications_inbox.url_config';
 import { MANAGER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_staff/staff_directory/config/manager_staff_directory.url_config';
 import { MANAGER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_manager/manager_inventory/inventory_items/config/manager_inventory_items.url_config';
 import { MANAGER_FOOD_EXECUTION_ROUTES } from '@/app/frontend_manager/manager_food/food_execution/config/manager_food_execution.url_config';
@@ -144,9 +146,9 @@ export const MENU_ITEMS = [
       { label: 'Tasks', href: MANAGER_STAFF_DIRECTORY_ROUTES.page + '?view=tasks' }
     ]
   },
-  { key: 'broadcasts', icon: Radio, href: '/frontend_manager/manager_broadcasts', label: 'Notices' },
+  { key: 'broadcasts', icon: Radio, href: MANAGER_BROADCASTS_ANNOUNCEMENTS_ROUTES.page, label: 'Notices' },
   { key: 'housekeeping', icon: ClipboardCheck, href: MANAGER_HOUSEKEEPING_TASKS_ROUTES.page, label: 'Housekeeping' },
   { key: 'daily-ops', icon: ClipboardCheck, href: MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES.page, label: 'Daily Operations' },
-  { key: 'notifications', icon: Bell, href: '/frontend_manager/manager_notifications', label: 'Notifications' },
+  { key: 'notifications', icon: Bell, href: MANAGER_NOTIFICATIONS_INBOX_ROUTES.page, label: 'Notifications' },
   { key: 'profile', icon: ShieldAlert, href: '/frontend_manager/manager_profile', label: 'My Profile' }
 ];

@@ -1,3 +1,5 @@
+import { MANAGER_BROADCASTS_ANNOUNCEMENTS_ROUTES } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/config/manager_broadcasts_announcements.url_config';
+import { MANAGER_NOTIFICATIONS_INBOX_ROUTES } from '@/app/frontend_manager/manager_notifications/notifications_inbox/config/manager_notifications_inbox.url_config';
 import { MANAGER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_staff/staff_directory/config/manager_staff_directory.url_config';
 import { MANAGER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_manager/manager_inventory/inventory_items/config/manager_inventory_items.url_config';
 import { MANAGER_FOOD_EXECUTION_ROUTES } from '@/app/frontend_manager/manager_food/food_execution/config/manager_food_execution.url_config';
@@ -26,7 +28,8 @@ export const MANAGER_URLS = {
   // Routes
   DASHBOARD: MANAGER_DASHBOARD_URL,
   ATTENDANCE: MANAGER_STUDENTS_ATTENDANCE_ROUTES.page,
-  BROADCASTS: '/manager/broadcasts',
+  BROADCASTS: MANAGER_BROADCASTS_ANNOUNCEMENTS_ROUTES.page,
+  NOTIFICATIONS: MANAGER_NOTIFICATIONS_INBOX_ROUTES.page,
   CHECK_IN: MANAGER_STUDENTS_CHECK_IN_ROUTES.page,
   COMPLAINTS: MANAGER_COMPLAINTS_CASES_ROUTES.page,
   DOCUMENTS: MANAGER_STUDENTS_DOCUMENTS_ROUTES.page,
