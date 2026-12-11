@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: '4c8d63da143431f1ae9edd360b585fc5702d6506'
+          ref: '6c0dfb0668fbad4b276a90e11eecfdf03598e469'
           path: audited
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -47,6 +47,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '4c8d63da143431f1ae9edd360b585fc5702d6506'
+          test "$(git rev-parse HEAD^)" = '6c0dfb0668fbad4b276a90e11eecfdf03598e469'
           test "$(git rev-parse HEAD)" = "$(cat ../evidence/candidate.txt)"
-          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/gpt_manager_minor_batch3_candidate_4c8d63d
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/gpt_manager_minor_batch3_candidate_6c0dfb0
