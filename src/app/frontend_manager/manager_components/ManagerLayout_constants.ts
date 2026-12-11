@@ -1,13 +1,21 @@
+import { MANAGER_DASHBOARD_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/config/manager_dashboard_overview.url_config';
+import { MANAGER_DASHBOARD_REPORTS_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_reports/config/manager_dashboard_reports.url_config';
+import { MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_activity_history/config/manager_dashboard_activity_history.url_config';
+
 import { 
   LayoutDashboard, Users, UserPlus, BedDouble, LogIn, 
   Clock, IndianRupee, CalendarOff, UserCheck, AlertCircle, 
   Wrench, Utensils, Archive, FileText, Radio, 
-  ClipboardCheck, BarChart3, Bell, History, ShieldAlert,
+  ClipboardCheck, Bell, ShieldAlert,
   ChevronDown, ChevronRight
 } from 'lucide-react';
 
 export const MENU_ITEMS = [
-  { key: 'dashboard', icon: LayoutDashboard, href: '/frontend_manager/manager_dashboard', label: 'Dashboard' },
+  { key: 'dashboard', icon: LayoutDashboard, href: '/frontend_manager/manager_dashboard', label: 'Dashboard & Analytics', subItems: [
+    { label: 'Overview', href: MANAGER_DASHBOARD_URL },
+    { label: 'Reports', href: MANAGER_DASHBOARD_REPORTS_URL },
+    { label: 'Activity History', href: MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL },
+  ] },
   { 
     key: 'students', icon: Users, href: '/frontend_manager/manager_students', label: 'Students',
     subItems: [
@@ -133,8 +141,6 @@ export const MENU_ITEMS = [
   { key: 'broadcasts', icon: Radio, href: '/frontend_manager/manager_broadcasts', label: 'Notices' },
   { key: 'documents', icon: FileText, href: '/frontend_manager/manager_documents', label: 'Documents' },
   { key: 'daily-ops', icon: ClipboardCheck, href: '/frontend_manager/manager_daily_operations', label: 'Daily Operations' },
-  { key: 'reports', icon: BarChart3, href: '/frontend_manager/manager_reports', label: 'Reports' },
   { key: 'notifications', icon: Bell, href: '/frontend_manager/manager_notifications', label: 'Notifications' },
-  { key: 'history', icon: History, href: '/frontend_manager/manager_activity_history', label: 'Activity History' },
   { key: 'profile', icon: ShieldAlert, href: '/frontend_manager/manager_profile', label: 'My Profile' }
 ];

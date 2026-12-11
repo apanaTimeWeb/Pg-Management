@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Manager dashboard grouping: preserve existing URLs without duplicate route trees.
+      { source: '/manager/dashboard', destination: '/frontend_manager/manager_dashboard/dashboard_overview', permanent: false },
+      { source: '/frontend_manager/manager_reports', destination: '/frontend_manager/manager_dashboard/dashboard_reports', permanent: false },
+      { source: '/manager/reports', destination: '/frontend_manager/manager_dashboard/dashboard_reports', permanent: false },
+      { source: '/frontend_manager/manager_activity_history', destination: '/frontend_manager/manager_dashboard/dashboard_activity_history', permanent: false },
       { source: OWNER_NOTICES_ROUTES.legacyRole, destination: OWNER_NOTICES_ROUTES.stored, permanent: false },
       { source: OWNER_FOOD_MENU_ROUTES.legacyRolePlanner, destination: OWNER_FOOD_MENU_ROUTES.page, permanent: false },
       { source: '/owner/maintenance', destination: '/frontend_owner/owner_maintenance/management', permanent: false },

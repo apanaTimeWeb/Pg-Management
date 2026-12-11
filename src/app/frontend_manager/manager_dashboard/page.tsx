@@ -1,6 +1,6 @@
-import React from 'react';
-import ManagerDashboardMain from './manager_dashboard_components/ManagerDashboardMain';
+import { redirect } from 'next/navigation';
+import { MANAGER_DASHBOARD_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/config/manager_dashboard_overview.url_config';
 
 export default function ManagerDashboardPage() {
-  return <ManagerDashboardMain />;
+  redirect(MANAGER_DASHBOARD_URL);
 }

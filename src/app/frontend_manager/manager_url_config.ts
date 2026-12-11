@@ -1,7 +1,11 @@
+import { MANAGER_DASHBOARD_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/config/manager_dashboard_overview.url_config';
+import { MANAGER_DASHBOARD_REPORTS_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_reports/config/manager_dashboard_reports.url_config';
+import { MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_activity_history/config/manager_dashboard_activity_history.url_config';
+
 // RESPONSIBILITY: Centralized URL configuration for the Manager module.
 export const MANAGER_URLS = {
   // Routes
-  DASHBOARD: '/manager/dashboard',
+  DASHBOARD: MANAGER_DASHBOARD_URL,
   ATTENDANCE: '/manager/attendance',
   BROADCASTS: '/manager/broadcasts',
   CHECK_IN: '/manager/check-in',
@@ -20,7 +24,8 @@ export const MANAGER_URLS = {
   DAILY_OPS: '/manager/daily-operations',
   LEAVES: '/manager/leaves',
   HOUSEKEEPING: '/manager/housekeeping',
-  REPORTS: '/manager/reports',
+  REPORTS: MANAGER_DASHBOARD_REPORTS_URL,
+  ACTIVITY_HISTORY: MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL,
   STAFF: '/manager/staff',
   SETTINGS: '/manager/settings',
   // API Routes (Prefixes)
