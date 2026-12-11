@@ -1,0 +1,58 @@
+name: Manager verification
+
+on:
+  push:
+    branches: [gpt_manager_restructure_batchwise]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/gpt_manager_restructure_batchwise'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CI: 'true'
+      HUSKY: '0'
+    steps:
+      - name: Checkout audited revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+      - name: Install locked dependencies
+        id: install
+        run: npm ci
+      - name: Type check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ./node_modules/.bin/tsc --noEmit
+      - name: Lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint
+      - name: Manager regression tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test -- src/app/frontend_manager
+      - name: Full Vitest suite
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test
+      - name: Production build
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+      - name: Check public production source maps
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          test -d .next/static
+          if find .next/static -type f -name '*.map' -print -quit | grep -q .; then
+            echo 'Public production source maps found.'
+            exit 1
+          fi
+      - name: Dependency vulnerability scan
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm audit --audit-level=high
