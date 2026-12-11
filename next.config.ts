@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Batch 07: independent visitor and student gate-log destinations; retain query parameters.
+      { source: '/manager/visitors', destination: '/frontend_manager/manager_visitors/visitors_register', permanent: false },
+      { source: '/frontend_manager/manager_visitors', destination: '/frontend_manager/manager_visitors/visitors_register', permanent: false },
+      { source: '/manager/gate-logs', destination: '/frontend_manager/manager_gate_logs/gate_logs_register', permanent: false },
+      { source: '/frontend_manager/manager_gate_logs', destination: '/frontend_manager/manager_gate_logs/gate_logs_register', permanent: false },
       // Batch 06: preserve legacy operations destinations and query parameters.
       { source: '/manager/daily-operations', destination: '/frontend_manager/manager_daily_operations/daily_operations_checklist', permanent: false },
       { source: '/frontend_manager/manager_daily_operations', destination: '/frontend_manager/manager_daily_operations/daily_operations_checklist', permanent: false },

@@ -1,12 +1,12 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerGateLogsTable component.
+// RESPONSIBILITY: Renders the ManagerGateLogsRegisterTable component.
 import { LogIn, LogOut, AlertTriangle } from 'lucide-react';
 
-import type { GateLog } from '@/app/frontend_manager/manager_gate_logs/manager_gate_logs_types/ManagerGateLogs.types';
+import type { GateLog } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/types/ManagerGateLogsRegister.types';
 interface ManagerGateLogsTableProps {
   paginatedData: GateLog[];
 }
-export function ManagerGateLogsTable({ paginatedData }: ManagerGateLogsTableProps) {
+export function ManagerGateLogsRegisterTable({ paginatedData }: ManagerGateLogsTableProps) {
   return (
     <div className="bg-card border border rounded-[var(--radius-lg,12px)] overflow-hidden shadow-sm">
       <table className="w-full text-left text-sm">

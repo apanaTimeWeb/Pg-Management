@@ -1,16 +1,17 @@
-// DATA FLOW: [AI_TODO: Document data flow direction for useManagerGateLogs.ts]
+'use client';
+// DATA FLOW: [AI_TODO: Document data flow direction for useManagerGateLogsRegister.ts]
 import { useState, useEffect } from 'react';
 
 import { useManagerUrlPagination } from '@/app/frontend_manager/manager_components/manager_hooks/useManagerUrlPagination';
-// [DATA HOOK] useManagerGateLogs
+// [DATA HOOK] useManagerGateLogsRegister
 // Responsibility: Fetches gate log entries and manages the add-log form state for the selected property.
 // Data Flow: ManagerPropertyContext â†’ api.managerOperations.listGateLogs â†’ local state â†’ ManagerGateLogsPage
 import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 import { useManagerSession } from '@/app/frontend_manager/manager_components/manager_hooks/useManagerSession';
 
-import type { GateLog, UseManagerGateLogsReturn } from '@/app/frontend_manager/manager_gate_logs/manager_gate_logs_types/ManagerGateLogs.types';
-export function useManagerGateLogs(): UseManagerGateLogsReturn {
+import type { GateLog, UseManagerGateLogsReturn } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/types/ManagerGateLogsRegister.types';
+export function useManagerGateLogsRegister(): UseManagerGateLogsReturn {
   const { selectedPropertyId, loading: ctxLoading } = useManagerPropertyContext();
   const [logs, setLogs] = useState<GateLog[]>([]);
   const { currentPage, setCurrentPage } = useManagerUrlPagination(1);

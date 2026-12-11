@@ -1,6 +1,11 @@
-import React from 'react';
-import ManagerVisitorsMain from './manager_visitors_components/ManagerVisitorsMain';
-
-export default function ManagerVisitorsPage() {
-  return <ManagerVisitorsMain />;
+import { redirect } from 'next/navigation';
+import { MANAGER_VISITORS_REGISTER_ROUTES } from './visitors_register/config/manager_visitors_register.url_config';
+export default async function ManagerDomainPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(await searchParams)) {
+    if (Array.isArray(value)) value.forEach(item => query.append(key, item));
+    else if (value !== undefined) query.set(key, value);
+  }
+  const suffix = query.toString();
+  redirect(MANAGER_VISITORS_REGISTER_ROUTES.page + (suffix ? '?' + suffix : ''));
 }

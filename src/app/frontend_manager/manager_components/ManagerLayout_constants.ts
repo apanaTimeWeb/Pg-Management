@@ -1,3 +1,5 @@
+import { MANAGER_VISITORS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_visitors/visitors_register/config/manager_visitors_register.url_config';
+import { MANAGER_GATE_LOGS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/config/manager_gate_logs_register.url_config';
 import { MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES } from '@/app/frontend_manager/manager_daily_operations/daily_operations_checklist/config/manager_daily_operations_checklist.url_config';
 import { MANAGER_HOUSEKEEPING_TASKS_ROUTES } from '@/app/frontend_manager/manager_housekeeping/housekeeping_tasks/config/manager_housekeeping_tasks.url_config';
 import { MANAGER_MAINTENANCE_REPAIRS_ROUTES } from '@/app/frontend_manager/manager_maintenance/maintenance_repairs/config/manager_maintenance_repairs.url_config';
@@ -82,15 +84,16 @@ export const MENU_ITEMS = [
     ]
   },
   { 
-    key: 'visitors', icon: UserCheck, href: '/frontend_manager/manager_visitors', label: 'Visitors',
+    key: 'visitors', icon: UserCheck, href: MANAGER_VISITORS_REGISTER_ROUTES.page, label: 'Visitors',
     subItems: [
-      { label: "Today's Visitors", href: '/frontend_manager/manager_visitors' },
-      { label: 'Pending', href: '/frontend_manager/manager_visitors?status=pending' },
-      { label: 'Entry', href: '/frontend_manager/manager_visitors?view=entry' },
-      { label: 'Exit', href: '/frontend_manager/manager_visitors?view=exit' },
-      { label: 'History', href: '/frontend_manager/manager_visitors?view=history' }
+      { label: "Today's Visitors", href: MANAGER_VISITORS_REGISTER_ROUTES.page },
+      { label: 'Pending', href: MANAGER_VISITORS_REGISTER_ROUTES.page + '?status=pending' },
+      { label: 'Entry', href: MANAGER_VISITORS_REGISTER_ROUTES.page + '?view=entry' },
+      { label: 'Exit', href: MANAGER_VISITORS_REGISTER_ROUTES.page + '?view=exit' },
+      { label: 'History', href: MANAGER_VISITORS_REGISTER_ROUTES.page + '?view=history' }
     ]
   },
+  { key: 'gate-logs', icon: LogIn, href: MANAGER_GATE_LOGS_REGISTER_ROUTES.page, label: 'Gate Logs' },
   { 
     key: 'complaints', icon: AlertCircle, href: MANAGER_COMPLAINTS_CASES_ROUTES.page, label: 'Complaints',
     subItems: [

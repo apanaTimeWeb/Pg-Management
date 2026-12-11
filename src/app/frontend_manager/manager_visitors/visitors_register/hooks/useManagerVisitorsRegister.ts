@@ -1,3 +1,4 @@
+'use client';
 import { useState, useEffect } from 'react';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
 
@@ -18,7 +19,7 @@ export interface Visitor {
   status: VisitorStatus;
 }
 
-export function useManagerVisitors() {
+export function useManagerVisitorsRegister() {
   const { selectedPropertyId } = useManagerPropertyContext();
   const [visitors, setVisitors] = useState<Visitor[]>([]);
   const [loading, setLoading] = useState(true);

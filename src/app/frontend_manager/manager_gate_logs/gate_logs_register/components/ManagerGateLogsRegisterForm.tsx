@@ -1,18 +1,19 @@
+'use client';
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerGateLogsForm component.
-// [COMPONENT] ManagerGateLogsForm
+// RESPONSIBILITY: Renders the ManagerGateLogsRegisterForm component.
+// [COMPONENT] ManagerGateLogsRegisterForm
 // Responsibility: Standalone form for manually logging student entry/exit events.
 // Uses React Hook Form + Zod (GateLogFormSchema) for validation and reset.
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-import { GateLogFormSchema } from '@/app/frontend_manager/manager_gate_logs/manager_gate_logs_types/ManagerGateLogs.types';
+import { GateLogFormSchema } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/types/ManagerGateLogsRegister.types';
 
-import type { GateLogFormData } from '@/app/frontend_manager/manager_gate_logs/manager_gate_logs_types/ManagerGateLogs.types';
+import type { GateLogFormData } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/types/ManagerGateLogsRegister.types';
 interface ManagerGateLogsFormProps {
   handleAdd: (studentId: string, type: 'entry' | 'exit', isLate: boolean) => void;
 }
-export function ManagerGateLogsForm({ handleAdd }: ManagerGateLogsFormProps) {
+export function ManagerGateLogsRegisterForm({ handleAdd }: ManagerGateLogsFormProps) {
   const { register, handleSubmit, watch, reset, formState: { errors } } = useForm<GateLogFormData>({
     resolver: zodResolver(GateLogFormSchema) as any,
     defaultValues: { studentId: '', type: 'entry', isLate: false },

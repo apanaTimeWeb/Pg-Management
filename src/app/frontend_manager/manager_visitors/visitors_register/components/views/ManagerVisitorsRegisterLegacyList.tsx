@@ -1,13 +1,13 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerVisitorsList component.
+// RESPONSIBILITY: Renders the ManagerVisitorsRegisterLegacyList component.
 import { Check, X, LogIn, LogOut } from 'lucide-react';
 
-import type { Visitor } from '@/app/frontend_manager/manager_visitors/manager_visitors_types/ManagerVisitors.types';
+import type { Visitor } from '@/app/frontend_manager/manager_visitors/visitors_register/types/ManagerVisitorsRegisterLegacy.types';
 interface ManagerVisitorsListProps {
   visitors: Visitor[];
   handleStatus: (id: string, status: string) => void;
 }
-export function ManagerVisitorsList({ visitors, handleStatus }: ManagerVisitorsListProps) {
+export function ManagerVisitorsRegisterLegacyList({ visitors, handleStatus }: ManagerVisitorsListProps) {
   return (
     <div className="space-y-4">
       {visitors.map(v => (

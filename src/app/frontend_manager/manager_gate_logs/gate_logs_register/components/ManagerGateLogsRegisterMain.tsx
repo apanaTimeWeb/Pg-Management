@@ -1,11 +1,11 @@
 // @ts-nocheck
-// RESPONSIBILITY: Renders the ManagerGateLogsMain component.
+// RESPONSIBILITY: Renders the ManagerGateLogsRegisterMain component.
 'use client';
 import { Pagination } from '@/components/ui/Pagination';
-import { useManagerGateLogs } from '@/app/frontend_manager/manager_gate_logs/manager_gate_logs_hooks/useManagerGateLogs';
-import { ManagerGateLogsTable } from '@/app/frontend_manager/manager_gate_logs/manager_gate_logs_components/ManagerGateLogsTable';
-import { ManagerGateLogsForm } from '@/app/frontend_manager/manager_gate_logs/manager_gate_logs_components/ManagerGateLogsForm';
-export function ManagerGateLogsMain() {
+import { useManagerGateLogsRegister } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/hooks/useManagerGateLogsRegister';
+import { ManagerGateLogsRegisterTable } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/components/ManagerGateLogsRegisterTable';
+import { ManagerGateLogsRegisterForm } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/components/ManagerGateLogsRegisterForm';
+export function ManagerGateLogsRegisterMain() {
   const {
     loading,
     currentPage,
@@ -15,7 +15,7 @@ export function ManagerGateLogsMain() {
     handleAdd,
     selectedPropertyId,
     ctxLoading
-  } = useManagerGateLogs();
+  } = useManagerGateLogsRegister();
   if (ctxLoading || loading) return <div className="p-6 text-secondary">Loading...</div>;
   if (!selectedPropertyId) return <div className="p-6 text-center text-secondary">Property Required</div>;
   return (
@@ -25,13 +25,13 @@ export function ManagerGateLogsMain() {
           <h1 className="text-[24px] font-bold text-primary">Gate Logs</h1>
           <p className="text-sm text-secondary">Monitor student entries and exits.</p>
         </div>
-        <ManagerGateLogsTable paginatedData={paginatedData} />
+        <ManagerGateLogsRegisterTable paginatedData={paginatedData} />
         {totalPages > 1 && (
           <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
         )}
       </div>
       <div className="w-full lg:w-80 shrink-0">
-        <ManagerGateLogsForm handleAdd={handleAdd} />
+        <ManagerGateLogsRegisterForm handleAdd={handleAdd} />
       </div>
     </div>
   );

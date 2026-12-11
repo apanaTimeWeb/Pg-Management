@@ -1,0 +1,98 @@
+# gate_logs_register — Feature Map
+
+## 1. Scope and Non-Scope (Module Purpose, System Context & Dependencies)
+
+The original routed page is a sample records screen; it stays routed. The separate service-backed Gate Logs Main, form, table, hook and schema remain unmounted, preserving pagination, student ID, entry/exit and late flag, form reset, existing API calls and all timestamps. No new write path, device integration or visitor-service coupling.
+
+## 2. Screen Inventory & Component Responsibility Map
+
+- `components/ManagerGateLogsRegisterMain.tsx`
+- `components/ManagerGateLogsRegisterForm.tsx`
+- `components/ManagerGateLogsRegisterTable.tsx`
+- `hooks/useManagerGateLogsRegister.ts`
+- `components/views/ManagerGateLogsRegisterLegacyPage.tsx`
+- `types/ManagerGateLogsRegister.types.ts`
+- `error.tsx`
+- `loading.tsx`
+- `page.tsx`
+- `config/manager_gate_logs_register.url_config.ts`
+
+## 3. Navigation Contract & User Flows
+
+Canonical /frontend_manager/manager_gate_logs/gate_logs_register. Legacy /manager/gate-logs and previous domain root preserved by redirects; existing query values forwarded.
+
+## 4. API Contract & UI Data Requirements
+
+The original routed page is a sample records screen; it stays routed. The separate service-backed Gate Logs Main, form, table, hook and schema remain unmounted, preserving pagination, student ID, entry/exit and late flag, form reset, existing API calls and all timestamps. No new write path, device integration or visitor-service coupling.
+
+## 5. Query Key Registry & Server State
+
+Local React state; no verified server-query registry.
+
+## 6. Mutation Inventory & Lifecycle Operations
+
+The original routed page is a sample records screen; it stays routed. The separate service-backed Gate Logs Main, form, table, hook and schema remain unmounted, preserving pagination, student ID, entry/exit and late flag, form reset, existing API calls and all timestamps. No new write path, device integration or visitor-service coupling.
+
+## 7. Permissions and Role Rules
+
+Existing manager role shell and property context; no verified server authorization.
+
+## 8. State Ownership & Architecture Flow
+
+Original state, record expressions and handlers preserved; presentational JSX extracted where required.
+
+## 9. Offline, Loading, Empty, and Error States
+
+Original loading, empty, error and sample behavior retained; runtime audit pending.
+
+## 10. Security and PII Rules (Data Masking & Guards)
+
+No new storage, disclosure or logging. Existing names, phones and identity fields are sensitive; backend scope unverified.
+
+## 11. Accessibility Requirements (A11y)
+
+Original markup preserved; focus, keyboard, contrast, reduced motion and responsive testing not performed.
+
+## 12. Background Tasks & Realtime Events
+
+No verified realtime, device or background contract.
+
+## 13. Feature Flags & Tenant Settings
+
+No new flags or settings.
+
+## 14. Cache Invalidation & Consistency
+
+Original local updates and gate re-read retained; no new server cache.
+
+## 15. Migration, Rollback & Edge Cases (AI Warnings)
+
+Baseline c3aa1d6c3329. Revert batch to roll back; no data migration.
+
+## 16. Test Coverage Map & Quality Gates
+
+Static relocation verification planned; runtime, typecheck, lint and build not executed.
+
+## 17. Architecture Exceptions (ADRs)
+
+Existing host dependencies are retained gaps, not approved waivers.
+
+## 18. Known Contract Gaps & Bug Log
+
+The original routed page is a sample records screen; it stays routed. The separate service-backed Gate Logs Main, form, table, hook and schema remain unmounted, preserving pagination, student ID, entry/exit and late flag, form reset, existing API calls and all timestamps. No new write path, device integration or visitor-service coupling.
+
+## 19. Rule Compliance Checklist (35+ Verification Items)
+
+Canonical submodule folders and documentation; full compliance NOT_VERIFIED.
+
+## 20. Standalone Run, Mock & Test Harness
+
+Existing fixture/service paths preserved; no fabricated MSW or harness.
+
+## 21. Module Portability & Host Integration Guide
+
+Existing manager host/property/session/API dependencies; portability unverified.
+
+## 22. Deliverables & Version History (8/8 Portability Score)
+
+Structural migration v1; portability NOT_VERIFIED.

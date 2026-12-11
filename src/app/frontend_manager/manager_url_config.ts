@@ -1,3 +1,5 @@
+import { MANAGER_VISITORS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_visitors/visitors_register/config/manager_visitors_register.url_config';
+import { MANAGER_GATE_LOGS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/config/manager_gate_logs_register.url_config';
 import { MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES } from '@/app/frontend_manager/manager_daily_operations/daily_operations_checklist/config/manager_daily_operations_checklist.url_config';
 import { MANAGER_HOUSEKEEPING_TASKS_ROUTES } from '@/app/frontend_manager/manager_housekeeping/housekeeping_tasks/config/manager_housekeeping_tasks.url_config';
 import { MANAGER_MAINTENANCE_REPAIRS_ROUTES } from '@/app/frontend_manager/manager_maintenance/maintenance_repairs/config/manager_maintenance_repairs.url_config';
@@ -30,11 +32,11 @@ export const MANAGER_URLS = {
   EXPENSES: MANAGER_FINANCE_EXPENSES_ROUTES.page,
   FINANCE: MANAGER_FINANCE_FEES_ROUTES.page,
   FOOD: '/manager/food',
-  GATE_LOGS: '/manager/gate-logs',
+  GATE_LOGS: MANAGER_GATE_LOGS_REGISTER_ROUTES.page,
   INVENTORY: '/manager/inventory',
   ROOMS: MANAGER_ROOMS_MANAGEMENT_ROUTES.page,
   STUDENTS: MANAGER_STUDENTS_DIRECTORY_ROUTES.page,
-  VISITORS: '/manager/visitors',
+  VISITORS: MANAGER_VISITORS_REGISTER_ROUTES.page,
   LOGIN: '/manager/login',
   DAILY_OPS: MANAGER_DAILY_OPERATIONS_CHECKLIST_ROUTES.page,
   LEAVES: MANAGER_STUDENTS_LEAVES_ROUTES.page,
