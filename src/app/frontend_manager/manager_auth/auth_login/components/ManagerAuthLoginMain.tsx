@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Shield } from 'lucide-react';
 import Link from 'next/link';
+import { MANAGER_AUTH_LOGIN_ROUTES } from '@/app/frontend_manager/manager_auth/auth_login/config/manager_auth_login.url_config';
 
 import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
 import { setSession } from '@/app/frontend_manager/manager_lib/manager_auth/ManagerSession';
@@ -28,7 +29,7 @@ export function ManagerAuthLoginMain() {
     try {
       const user = api.login({ email, password, expectedRole: 'manager' });
       setSession(user);
-      router.push(user.mustChangePassword ? '/manager/first-login' : '/manager/dashboard');
+      router.push(user.mustChangePassword ? MANAGER_AUTH_LOGIN_ROUTES.firstLogin : MANAGER_AUTH_LOGIN_ROUTES.dashboard);
     } catch (err: any) {
       setError(err.message || 'Login failed');
       setLoading(false);
@@ -40,7 +41,7 @@ export function ManagerAuthLoginMain() {
       <div className="w-full lg:w-1/2 flex flex-col justify-center px-8 sm:px-16 lg:px-24 xl:px-32 relative z-10">
         <div className="absolute top-8 right-8 lg:hidden"><ThemeToggle /></div>
         <div className="absolute top-8 left-8 lg:left-16">
-          <Link href="/" className="font-bold text-2xl tracking-tight text-[var(--primary-navy)]">
+          <Link href={MANAGER_AUTH_LOGIN_ROUTES.home} className="font-bold text-2xl tracking-tight text-[var(--primary-navy)]">
             <span style={{ color: 'var(--primary-teal)' }}>Smart</span>PG
           </Link>
         </div>

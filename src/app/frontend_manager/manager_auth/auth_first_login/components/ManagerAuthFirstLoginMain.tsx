@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Shield } from 'lucide-react';
 import Link from 'next/link';
+import { MANAGER_AUTH_FIRST_LOGIN_ROUTES } from '@/app/frontend_manager/manager_auth/auth_first_login/config/manager_auth_first_login.url_config';
 
 import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
 import { getSession, setSession } from '@/app/frontend_manager/manager_lib/manager_auth/ManagerSession';
@@ -30,7 +31,7 @@ export function ManagerAuthFirstLoginMain() {
       api.changePassword(session.id, newPassword);
       session.mustChangePassword = false;
       setSession(session);
-      router.push('/frontend_manager/manager_dashboard');
+      router.push(MANAGER_AUTH_FIRST_LOGIN_ROUTES.dashboard);
     } catch (err: any) {
       setError(err.message || 'Action failed');
       setLoading(false);
@@ -42,7 +43,7 @@ export function ManagerAuthFirstLoginMain() {
       <div className="w-full lg:w-1/2 flex flex-col justify-center px-8 sm:px-16 lg:px-24 xl:px-32 relative z-10">
         <div className="absolute top-8 right-8 lg:hidden"><ThemeToggle /></div>
         <div className="absolute top-8 left-8 lg:left-16">
-          <Link href="/" className="font-bold text-2xl tracking-tight text-[var(--primary-navy)]">
+          <Link href={MANAGER_AUTH_FIRST_LOGIN_ROUTES.home} className="font-bold text-2xl tracking-tight text-[var(--primary-navy)]">
             <span style={{ color: 'var(--primary-teal)' }}>Smart</span>PG
           </Link>
         </div>

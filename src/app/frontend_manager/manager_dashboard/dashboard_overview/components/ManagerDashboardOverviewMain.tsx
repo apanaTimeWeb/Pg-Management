@@ -7,6 +7,7 @@ import {
   ShieldAlert, Bell, Plus, FileText, ArrowRight, UserPlus
 } from 'lucide-react';
 import Link from 'next/link';
+import { MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/config/manager_dashboard_overview.url_config';
 import { useManagerDashboard } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/hooks/useManagerDashboardOverview';
 
 import { ManagerDashboardOverviewPrimaryMetrics } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/components/ManagerDashboardOverviewPrimaryMetrics';
@@ -140,62 +141,62 @@ export default function ManagerDashboardMain() {
             
             <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-[1px] bg-border/50">
               
-              <Link href="/frontend_manager/manager_admissions" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.admissions} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-indigo-100 dark:group-hover:bg-indigo-950/40 group-hover:text-indigo-600 transition-colors"><UserPlus className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">New Admission</span>
               </Link>
               
-              <Link href="/frontend_manager/manager_check_in" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.checkIn} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-green-100 dark:group-hover:bg-green-950/40 group-hover:text-green-600 transition-colors"><LogIn className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">Check-In</span>
               </Link>
 
-              <Link href="/frontend_manager/manager_check_in?mode=checkout" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.checkOut} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-orange-100 dark:group-hover:bg-orange-950/40 group-hover:text-orange-600 transition-colors"><LogOut className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">Check-Out</span>
               </Link>
 
-              <Link href="/frontend_manager/manager_rooms" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.rooms} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-indigo-100 dark:group-hover:bg-indigo-950/40 group-hover:text-indigo-600 transition-colors"><Bed className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">Allocate Bed</span>
               </Link>
 
-              <Link href="/frontend_manager/manager_attendance" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.attendance} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-indigo-100 dark:group-hover:bg-indigo-950/40 group-hover:text-indigo-600 transition-colors"><UserCheck className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">Mark Attendance</span>
               </Link>
 
-              <Link href="/frontend_manager/manager_finance" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.finance} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-green-100 dark:group-hover:bg-green-950/40 group-hover:text-green-600 transition-colors"><IndianRupee className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">Collect Payment</span>
               </Link>
 
-              <Link href="/frontend_manager/manager_leaves" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.leaves} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-indigo-100 dark:group-hover:bg-indigo-950/40 group-hover:text-indigo-600 transition-colors"><CalendarOff className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">Approve Leave</span>
               </Link>
 
-              <Link href="/frontend_manager/manager_visitors" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.visitors} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-indigo-100 dark:group-hover:bg-indigo-950/40 group-hover:text-indigo-600 transition-colors"><Users className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">Add Visitor</span>
               </Link>
 
-              <Link href="/frontend_manager/manager_complaints" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.complaints} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-red-100 dark:group-hover:bg-red-950/40 group-hover:text-red-600 transition-colors"><MessageSquare className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">Log Complaint</span>
               </Link>
 
-              <Link href="/frontend_manager/manager_maintenance" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.maintenance} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-orange-100 dark:group-hover:bg-orange-950/40 group-hover:text-orange-600 transition-colors"><Wrench className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">Maintenance</span>
               </Link>
 
-              <Link href="/frontend_manager/manager_broadcasts" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.broadcasts} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-indigo-100 dark:group-hover:bg-indigo-950/40 group-hover:text-indigo-600 transition-colors"><Bell className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">Add Notice</span>
               </Link>
 
-              <Link href="/frontend_manager/manager_students" className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.students} className="bg-card p-4 flex flex-col items-center justify-center gap-2 hover:bg-page transition-colors group">
                 <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center group-hover:bg-indigo-100 dark:group-hover:bg-indigo-950/40 group-hover:text-indigo-600 transition-colors"><Users className="w-5 h-5"/></div>
                 <span className="text-[11px] font-bold text-center text-secondary group-hover:text-primary">All Students</span>
               </Link>
@@ -242,7 +243,7 @@ export default function ManagerDashboardMain() {
             </div>
 
             <div className="p-4 border-t border-border/50 bg-page/30">
-              <Link href="/frontend_manager/manager_notifications" className="w-full block text-center py-2 bg-card hover:bg-page border border-border text-xs font-bold text-secondary hover:text-primary rounded-lg transition-colors">
+              <Link href={MANAGER_DASHBOARD_OVERVIEW_QUICK_LINKS.notifications} className="w-full block text-center py-2 bg-card hover:bg-page border border-border text-xs font-bold text-secondary hover:text-primary rounded-lg transition-colors">
                 View All Notifications
               </Link>
             </div>
