@@ -1,8 +1,9 @@
+'use client';
 import { useState, useEffect } from 'react';
 import { useManagerPropertyContext } from '@/app/frontend_manager/manager_components/ManagerPropertyContext';
-import type { StaffMember, StaffAttendance } from '../manager_staff_types/Staff.types';
+import type { StaffMember, StaffAttendance } from '@/app/frontend_manager/manager_staff/staff_directory/types/ManagerStaffDirectory.types';
 
-export function useManagerStaff() {
+export function useManagerStaffDirectory() {
   const { selectedPropertyId } = useManagerPropertyContext();
   const [loading, setLoading] = useState(true);
   const [staff, setStaff] = useState<StaffMember[]>([]);

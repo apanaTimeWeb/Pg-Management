@@ -110,3 +110,7 @@ After isolating dependencies: copy submodule, register route, align verified hos
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
+
+## Batch 10 attendance ownership reconciliation
+
+The separate EMP-* mock attendance panel, local state hook and fixture factory are now owned by `manager_staff_attendance/staff_attendance_records`. The existing mixed Student/Staff Attendance remains the sole route and retains the original tab, search, property-reset and fetch sequence; no new route or permissions. Mixed host composition imports the extracted staff panel, hook and fixture; this dependency is explicitly retained pending independent route/composition closure. No change to directory stf-* identities or persistent OwnerAttendance. Exact reverse reconstruction of the original mixed hook and JSX host passed. Full isolation and runtime/build remain NOT_VERIFIED.

@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useManagerStaffAttendanceRecords } from '@/app/frontend_manager/manager_staff_attendance/staff_attendance_records/hooks/useManagerStaffAttendanceRecords';
+import { createManagerStaffAttendanceRecords } from '@/app/frontend_manager/manager_staff_attendance/staff_attendance_records/mocks/fixtures/manager_staff_attendance_records.fixtures';
 import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
 
 export type AttendanceStatus = 'Present' | 'Absent' | 'Leave' | 'Late' | 'Unmarked';
@@ -16,7 +18,7 @@ export interface AttendanceRecord {
 
 export function useManagerStudentsAttendance(selectedPropertyId: string | null, ctxLoading: boolean, managerId: string = 'manager-1') {
   const [students, setStudents] = useState<AttendanceRecord[]>([]);
-  const [staff, setStaff] = useState<AttendanceRecord[]>([]);
+  const { staff, setStaff, markStaffAttendance } = useManagerStaffAttendanceRecords();
   const [loading, setLoading] = useState(true);
 
   const fetchAttendance = useCallback(() => {
@@ -60,12 +62,7 @@ export function useManagerStudentsAttendance(selectedPropertyId: string | null, 
 
       // 2. Fetch Staff (Currently mocked as they are usually tied to OwnerStaff API)
       // Since managerOperations doesn't have listStaff, we'll use a dynamic mock for now
-      setStaff([
-        { id: 'EMP-01', name: 'Ramesh (Electrician)', role: 'Maintenance', status: 'Unmarked' },
-        { id: 'EMP-02', name: 'Sita Devi', role: 'Cook', status: 'Unmarked' },
-        { id: 'EMP-03', name: 'Mohan Singh', role: 'Guard', status: 'Unmarked' },
-        { id: 'EMP-04', name: 'Sunita', role: 'Cleaner', status: 'Unmarked' },
-      ]);
+      setStaff(createManagerStaffAttendanceRecords());
       
     } catch (error) {
       console.error(error);
@@ -85,11 +82,6 @@ export function useManagerStudentsAttendance(selectedPropertyId: string | null, 
     } catch (error) {
       console.error("Failed to mark attendance", error);
     }
-  };
-
-  const markStaffAttendance = (id: string, status: AttendanceStatus) => {
-    // Currently only local state update as there's no staff attendance API yet
-    setStaff(prev => prev.map(s => s.id === id ? { ...s, status, time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) } : s));
   };
 
   const markAllStudentsPresent = () => {

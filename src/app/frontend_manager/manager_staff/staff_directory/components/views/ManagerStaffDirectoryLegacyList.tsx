@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { ShieldAlert, Utensils, Wrench, Broom, CheckCircle2, XCircle, Clock } from 'lucide-react';
-import type { StaffMember, StaffAttendance } from '../manager_staff_types/Staff.types';
+import type { StaffMember, StaffAttendance } from '@/app/frontend_manager/manager_staff/staff_directory/types/ManagerStaffDirectory.types';
 
 interface Props {
   staff: StaffMember[];
@@ -8,7 +8,7 @@ interface Props {
   onMarkAttendance: (id: string, status: 'Present' | 'Absent' | 'On Leave') => void;
 }
 
-export function ManagerStaffList({ staff, attendance, onMarkAttendance }: Props) {
+export function ManagerStaffDirectoryLegacyList({ staff, attendance, onMarkAttendance }: Props) {
   const getRoleIcon = (role: string) => {
     switch (role) {
       case 'Security': return <ShieldAlert className="w-4 h-4 text-info" />;

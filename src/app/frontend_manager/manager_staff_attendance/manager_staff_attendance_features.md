@@ -1,0 +1,3 @@
+# Manager Staff Attendance features
+
+This source-only bounded context owns the existing EMP-* staff attendance sample panel, mock records and local update. It is not newly routed: the existing mixed student/staff attendance composition remains the sole route, including ?type=staff and in-page tab toggles. The existing mixed host calls the local state hook, clears/seeds it in exactly the original student fetch sequence, and passes filtered rows and handler to the panel. This is a documented composition dependency, not fully autonomous routing or an approved isolation waiver. Directory stf-* fixtures, OwnerAttendance persistent records and OwnerPayroll contracts are distinct and unchanged. No new persistent records, role rights, identity mapping, route or workflows.

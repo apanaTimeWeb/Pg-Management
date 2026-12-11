@@ -1,3 +1,4 @@
+import { MANAGER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_staff/staff_directory/config/manager_staff_directory.url_config';
 import { MANAGER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_manager/manager_inventory/inventory_items/config/manager_inventory_items.url_config';
 import { MANAGER_FOOD_EXECUTION_ROUTES } from '@/app/frontend_manager/manager_food/food_execution/config/manager_food_execution.url_config';
 import { MANAGER_VISITORS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_visitors/visitors_register/config/manager_visitors_register.url_config';
@@ -135,12 +136,12 @@ export const MENU_ITEMS = [
     ]
   },
   { 
-    key: 'staff', icon: Users, href: '/frontend_manager/manager_staff', label: 'Staff',
+    key: 'staff', icon: Users, href: MANAGER_STAFF_DIRECTORY_ROUTES.page, label: 'Staff',
     subItems: [
-      { label: 'Staff List', href: '/frontend_manager/manager_staff' },
-      { label: 'Duty', href: '/frontend_manager/manager_staff?view=duty' },
-      { label: 'Attendance', href: '/frontend_manager/manager_staff?view=attendance' },
-      { label: 'Tasks', href: '/frontend_manager/manager_staff?view=tasks' }
+      { label: 'Staff List', href: MANAGER_STAFF_DIRECTORY_ROUTES.page },
+      { label: 'Duty', href: MANAGER_STAFF_DIRECTORY_ROUTES.page + '?view=duty' },
+      { label: 'Attendance', href: MANAGER_STAFF_DIRECTORY_ROUTES.page + '?view=attendance' },
+      { label: 'Tasks', href: MANAGER_STAFF_DIRECTORY_ROUTES.page + '?view=tasks' }
     ]
   },
   { key: 'broadcasts', icon: Radio, href: '/frontend_manager/manager_broadcasts', label: 'Notices' },

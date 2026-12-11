@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Batch 10: preserve staff directory aliases and query parameters.
+      { source: '/manager/staff', destination: '/frontend_manager/manager_staff/staff_directory', permanent: false },
+      { source: '/frontend_manager/manager_staff', destination: '/frontend_manager/manager_staff/staff_directory', permanent: false },
       // Batch 09: preserve existing inventory destination and query values.
       { source: '/manager/inventory', destination: '/frontend_manager/manager_inventory/inventory_items', permanent: false },
       { source: '/frontend_manager/manager_inventory', destination: '/frontend_manager/manager_inventory/inventory_items', permanent: false },

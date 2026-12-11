@@ -1,3 +1,4 @@
+import { MANAGER_STAFF_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_staff/staff_directory/config/manager_staff_directory.url_config';
 import { MANAGER_INVENTORY_ITEMS_ROUTES } from '@/app/frontend_manager/manager_inventory/inventory_items/config/manager_inventory_items.url_config';
 import { MANAGER_FOOD_EXECUTION_ROUTES } from '@/app/frontend_manager/manager_food/food_execution/config/manager_food_execution.url_config';
 import { MANAGER_VISITORS_REGISTER_ROUTES } from '@/app/frontend_manager/manager_visitors/visitors_register/config/manager_visitors_register.url_config';
@@ -46,7 +47,7 @@ export const MANAGER_URLS = {
   HOUSEKEEPING: MANAGER_HOUSEKEEPING_TASKS_ROUTES.page,
   REPORTS: MANAGER_DASHBOARD_REPORTS_URL,
   ACTIVITY_HISTORY: MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL,
-  STAFF: '/manager/staff',
+  STAFF: MANAGER_STAFF_DIRECTORY_ROUTES.page,
   SETTINGS: '/manager/settings',
   // API Routes (Prefixes)
   API_BASE: '/api/v1/manager',
