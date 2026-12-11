@@ -6,12 +6,12 @@ import { foodApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerFood';
 import { financeApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerFinance';
 import { stockRequestsApi } from '@/app/frontend_staff/staff_lib/staff_api/StaffStockRequests';
 
-import { managerEnquiriesApi } from './managerEnquiries';
-import { managerCheckinApi } from './managerCheckin';
-import { mealsApi } from './ManagerMeals';
-import { managerOperationsApi } from './managerOperations';
-import { managerDashboardApi } from './managerDashboard';
-import { authApi } from './ManagerAuth';
+import { managerEnquiriesApi } from '@/app/frontend_manager/manager_lib/manager_api/managerEnquiries';
+import { managerCheckinApi } from '@/app/frontend_manager/manager_lib/manager_api/managerCheckin';
+import { mealsApi } from '@/app/frontend_manager/manager_lib/manager_api/ManagerMeals';
+import { managerOperationsApi } from '@/app/frontend_manager/manager_lib/manager_api/managerOperations';
+import { managerDashboardApi } from '@/app/frontend_manager/manager_lib/manager_api/managerDashboard';
+import { authApi } from '@/app/frontend_manager/manager_lib/manager_api/ManagerAuth';
 export const api = {
   ...authApi,
   managerDashboard: managerDashboardApi,
