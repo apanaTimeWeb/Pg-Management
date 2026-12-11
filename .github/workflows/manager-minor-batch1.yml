@@ -1,0 +1,52 @@
+name: Manager minor defect remediation Batch 1
+on:
+  push:
+    branches: [gpt_manager_major2_audit_tooling]
+    paths:
+      - '.github/workflows/manager-minor-batch1.yml'
+      - '.github/scripts/manager-minor-batch1.cjs'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      CI: 'true'
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '87af3856fb13205b194aa7c5c2bd9a02fe674be5'
+          path: audited
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Install locked dependencies
+        working-directory: audited
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Prepare and test candidate
+        run: node .github/scripts/manager-minor-batch1.cjs audited evidence
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manager-minor-batch1-audit
+          path: evidence/
+          if-no-files-found: warn
+      - name: Publish validated candidate only
+        working-directory: audited
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '87af3856fb13205b194aa7c5c2bd9a02fe674be5'
+          test "$(git rev-parse HEAD)" = "$(cat ../evidence/candidate.txt)"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/gpt_manager_minor_batch1_candidate_87af385
