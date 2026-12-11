@@ -1,3 +1,8 @@
+import { MANAGER_STUDENTS_DIRECTORY_ROUTES } from '@/app/frontend_manager/manager_students/students_directory/config/manager_students_directory.url_config';
+import { MANAGER_STUDENTS_CHECK_IN_ROUTES } from '@/app/frontend_manager/manager_students/students_check_in/config/manager_students_check_in.url_config';
+import { MANAGER_STUDENTS_ATTENDANCE_ROUTES } from '@/app/frontend_manager/manager_students/students_attendance/config/manager_students_attendance.url_config';
+import { MANAGER_STUDENTS_LEAVES_ROUTES } from '@/app/frontend_manager/manager_students/students_leaves/config/manager_students_leaves.url_config';
+import { MANAGER_STUDENTS_DOCUMENTS_ROUTES } from '@/app/frontend_manager/manager_students/students_documents/config/manager_students_documents.url_config';
 import { MANAGER_ENQUIRIES_URL } from '@/app/frontend_manager/manager_admissions/admissions_enquiries/config/manager_admissions_enquiries.url_config';
 import { MANAGER_ADMISSIONS_APPLICATIONS_URL, MANAGER_ADMISSIONS_STAGES } from '@/app/frontend_manager/manager_admissions/admissions_applications/config/manager_admissions_applications.url_config';
 import { MANAGER_DASHBOARD_URL } from '@/app/frontend_manager/manager_dashboard/dashboard_overview/config/manager_dashboard_overview.url_config';
@@ -18,14 +23,26 @@ export const MENU_ITEMS = [
     { label: 'Reports', href: MANAGER_DASHBOARD_REPORTS_URL },
     { label: 'Activity History', href: MANAGER_DASHBOARD_ACTIVITY_HISTORY_URL },
   ] },
-  { 
+  {
     key: 'students', icon: Users, href: '/frontend_manager/manager_students', label: 'Students',
     subItems: [
-      { label: 'All Students', href: '/frontend_manager/manager_students' },
-      { label: 'Active Students', href: '/frontend_manager/manager_students?status=active' },
-      { label: 'Notice Period', href: '/frontend_manager/manager_students?status=notice' },
-      { label: 'On Leave', href: '/frontend_manager/manager_students?status=leave' },
-      { label: 'Checked Out', href: '/frontend_manager/manager_students?status=checkedout' }
+      { label: 'All Students', href: MANAGER_STUDENTS_DIRECTORY_ROUTES.page },
+      { label: 'Active Students', href: MANAGER_STUDENTS_DIRECTORY_ROUTES.page + '?status=active' },
+      { label: 'Notice Period', href: MANAGER_STUDENTS_DIRECTORY_ROUTES.page + '?status=notice' },
+      { label: 'Students On Leave', href: MANAGER_STUDENTS_DIRECTORY_ROUTES.page + '?status=leave' },
+      { label: 'Checked Out', href: MANAGER_STUDENTS_DIRECTORY_ROUTES.page + '?status=checkedout' },
+      { label: 'Check-in', href: MANAGER_STUDENTS_CHECK_IN_ROUTES.page },
+      { label: 'Check-out', href: MANAGER_STUDENTS_CHECK_IN_ROUTES.page + '?mode=checkout' },
+      { label: 'Transfers', href: MANAGER_STUDENTS_CHECK_IN_ROUTES.page + '?mode=transfers' },
+      { label: 'Movement History', href: MANAGER_STUDENTS_CHECK_IN_ROUTES.page + '?mode=history' },
+      { label: 'Student Attendance', href: MANAGER_STUDENTS_ATTENDANCE_ROUTES.page },
+      { label: 'Staff Attendance', href: MANAGER_STUDENTS_ATTENDANCE_ROUTES.page + '?type=staff' },
+      { label: 'Attendance Reports', href: MANAGER_STUDENTS_ATTENDANCE_ROUTES.page + '?view=reports' },
+      { label: 'Pending Leave Requests', href: MANAGER_STUDENTS_LEAVES_ROUTES.page + '?status=pending' },
+      { label: 'Approved Leave', href: MANAGER_STUDENTS_LEAVES_ROUTES.page + '?status=approved' },
+      { label: 'Active Outing', href: MANAGER_STUDENTS_LEAVES_ROUTES.page + '?status=active' },
+      { label: 'Leave History', href: MANAGER_STUDENTS_LEAVES_ROUTES.page + '?status=history' },
+      { label: 'Documents', href: MANAGER_STUDENTS_DOCUMENTS_ROUTES.page },
     ]
   },
   { 
@@ -47,38 +64,12 @@ export const MENU_ITEMS = [
     ]
   },
   { 
-    key: 'checkin', icon: LogIn, href: '/frontend_manager/manager_check_in', label: 'Check-in / Check-out',
-    subItems: [
-      { label: 'Check-in', href: '/frontend_manager/manager_check_in' },
-      { label: 'Check-out', href: '/frontend_manager/manager_check_in?mode=checkout' },
-      { label: 'Transfers', href: '/frontend_manager/manager_check_in?mode=transfers' },
-      { label: 'History', href: '/frontend_manager/manager_check_in?mode=history' }
-    ]
-  },
-  { 
-    key: 'attendance', icon: Clock, href: '/frontend_manager/manager_attendance', label: 'Attendance',
-    subItems: [
-      { label: 'Student Attendance', href: '/frontend_manager/manager_attendance' },
-      { label: 'Staff Attendance', href: '/frontend_manager/manager_attendance?type=staff' },
-      { label: 'Reports', href: '/frontend_manager/manager_attendance?view=reports' }
-    ]
-  },
-  { 
     key: 'finance', icon: IndianRupee, href: '/frontend_manager/manager_finance', label: 'Fees & Dues',
     subItems: [
       { label: "Today's Collection", href: '/frontend_manager/manager_finance?view=today' },
       { label: 'Pending Dues', href: '/frontend_manager/manager_finance?view=pending' },
       { label: 'Overdue', href: '/frontend_manager/manager_finance?view=overdue' },
       { label: 'Payment History', href: '/frontend_manager/manager_finance?view=history' }
-    ]
-  },
-  { 
-    key: 'leaves', icon: CalendarOff, href: '/frontend_manager/manager_leaves', label: 'Leave / Outing',
-    subItems: [
-      { label: 'Pending Requests', href: '/frontend_manager/manager_leaves' },
-      { label: 'Approved', href: '/frontend_manager/manager_leaves?status=approved' },
-      { label: 'Active Outing', href: '/frontend_manager/manager_leaves?status=active' },
-      { label: 'History', href: '/frontend_manager/manager_leaves?status=history' }
     ]
   },
   { 
@@ -139,7 +130,6 @@ export const MENU_ITEMS = [
     ]
   },
   { key: 'broadcasts', icon: Radio, href: '/frontend_manager/manager_broadcasts', label: 'Notices' },
-  { key: 'documents', icon: FileText, href: '/frontend_manager/manager_documents', label: 'Documents' },
   { key: 'daily-ops', icon: ClipboardCheck, href: '/frontend_manager/manager_daily_operations', label: 'Daily Operations' },
   { key: 'notifications', icon: Bell, href: '/frontend_manager/manager_notifications', label: 'Notifications' },
   { key: 'profile', icon: ShieldAlert, href: '/frontend_manager/manager_profile', label: 'My Profile' }

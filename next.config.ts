@@ -13,6 +13,18 @@ const nextConfig: NextConfig = {
   // Legacy migration aliases for Superadmin and the relocated Owner screens.
   async redirects() {
     return [
+      // Manager students grouping; retain legacy links and query parameters.
+      { source: '/manager/students', destination: '/frontend_manager/manager_students/students_directory', permanent: false },
+      { source: '/manager/students/:id', destination: '/frontend_manager/manager_students/students_directory/:id', permanent: false },
+      { source: '/frontend_manager/manager_students/:id((?!students_directory|students_check_in|students_attendance|students_leaves|students_documents)[^/]+)', destination: '/frontend_manager/manager_students/students_directory/:id', permanent: false },
+      { source: '/frontend_manager/manager_check_in', destination: '/frontend_manager/manager_students/students_check_in', permanent: false },
+      { source: '/manager/check-in', destination: '/frontend_manager/manager_students/students_check_in', permanent: false },
+      { source: '/frontend_manager/manager_attendance', destination: '/frontend_manager/manager_students/students_attendance', permanent: false },
+      { source: '/manager/attendance', destination: '/frontend_manager/manager_students/students_attendance', permanent: false },
+      { source: '/frontend_manager/manager_leaves', destination: '/frontend_manager/manager_students/students_leaves', permanent: false },
+      { source: '/manager/leaves', destination: '/frontend_manager/manager_students/students_leaves', permanent: false },
+      { source: '/frontend_manager/manager_documents', destination: '/frontend_manager/manager_students/students_documents', permanent: false },
+      { source: '/manager/documents', destination: '/frontend_manager/manager_students/students_documents', permanent: false },
       // Manager admissions migration aliases.
       { source: '/frontend_manager/manager_enquiries', destination: '/frontend_manager/manager_admissions/admissions_enquiries', permanent: false },
       { source: '/manager/enquiries', destination: '/frontend_manager/manager_admissions/admissions_enquiries', permanent: false },

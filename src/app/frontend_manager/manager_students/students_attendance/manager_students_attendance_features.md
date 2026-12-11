@@ -1,0 +1,112 @@
+---
+feature: "manager_students_attendance"
+owner_role: "manager"
+module_version: 1
+api_contract_source: "existing-source; live contract not verified"
+last_verified_date: "2026-12-11"
+last_verified_commit: "94fbcac2ba0a437c1616005c2fc432c4f0c5079e"
+documentation_status: "partial-structural-migration"
+portability_score: "NOT_VERIFIED"
+---
+
+# Attendance — Feature Map
+
+## 1. Scope and Non-Scope (Module Purpose, System Context & Dependencies)
+
+Manager views student and staff attendance, searches records, selects date labels, marks student status and marks all unmarked students present. Staff tab retains original owner-restricted warning and local mock behavior. Scope is the existing Manager frontend; backend entity and service ownership is not supplied.
+
+## 2. Screen Inventory & Component Responsibility Map
+
+- `components/ManagerStudentsAttendanceMain.tsx`
+- `components/ManagerStudentsAttendanceSummary.tsx`
+- `components/ManagerStudentsAttendanceTable.tsx`
+- `config/manager_students_attendance.url_config.ts`
+- `error.tsx`
+- `hooks/useManagerStudentsAttendance.ts`
+- `hooks/useManagerStudentsAttendanceActions.ts`
+- `hooks/useManagerStudentsAttendanceData.ts`
+- `loading.tsx`
+- `page.tsx`
+- `types/ManagerStudentsAttendance.types.ts`
+
+Main owns tab, date filter and search; hook owns student/staff arrays and loading. Original helper hooks and types retained; no new cache semantics.
+
+## 3. Navigation Contract & User Flows
+
+Open Attendance → Students or Staff; `?type=staff` selects staff tab. Existing date/search controls and bulk marking preserved; `?view=reports` remains a legacy link without a separate verified report screen.
+
+## 4. API Contract & UI Data Requirements
+
+Existing main hook reads api.managerOperations.listStudents/listStudentAttendanceToday and calls markStudentAttendance. Existing alternative data/action hooks retained. Staff records are mock/local.
+
+## 5. Query Key Registry & Server State
+
+Existing React local state; no verified TanStack Query registry. Do not invent query keys or backend contracts.
+
+## 6. Mutation Inventory & Lifecycle Operations
+
+Existing student mark and bulk mark present calls retained; staff marking is local only. Date labels do not establish backend historical attendance contract.
+
+## 7. Permissions and Role Rules
+
+Existing Manager role shell and selected-property context where used; backend permission enforcement NOT_VERIFIED.
+
+## 8. State Ownership & Architecture Flow
+
+Main owns tab, date filter and search; hook owns student/staff arrays and loading. Original helper hooks and types retained; no new cache semantics.
+
+## 9. Offline, Loading, Empty, and Error States
+
+Existing route loading/error and main spinner/empty UI preserved. Live asynchronous states not verified.
+
+## 10. Security and PII Rules (Data Masking & Guards)
+
+Original managerId fallback literal and permission assumptions remain migration debt; production actor identity and tenant enforcement require verified host contract.
+
+## 11. Accessibility Requirements (A11y)
+
+Existing UI preserved; keyboard, focus, labels, WCAG contrast, reduced motion and 200% zoom NOT_VERIFIED.
+
+## 12. Background Tasks & Realtime Events
+
+No verified background job, socket or realtime contract supplied.
+
+## 13. Feature Flags & Tenant Settings
+
+Existing selected property context where used; no verified feature flags.
+
+## 14. Cache Invalidation & Consistency
+
+Existing local managerOperations attendance service; staff records and staff actions remain local. No new cache invalidation mechanism.
+
+## 15. Migration, Rollback & Edge Cases (AI Warnings)
+
+Source commit 94fbcac2ba0a437c1616005c2fc432c4f0c5079e. Files moved into canonical category directories, imports adjusted and existing UI extracted where needed. Legacy redirects preserve old addresses; revert batch commit to roll back.
+
+## 16. Test Coverage Map & Quality Gates
+
+Static import-path and line-count verification tracked separately. Build, typecheck, lint, unit tests, E2E and browser verification not executed.
+
+## 17. Architecture Exceptions (ADRs)
+
+No approved rule exception. Existing legacy dependencies retained for structural migration; do not waive them for release.
+
+## 18. Known Contract Gaps & Bug Log
+
+Hardcoded manager actor and mock staff records; any/@ts-nocheck; raw dialogs/legacy styling; no live attendance report, historical-date contract, idempotency or standalone harness.
+
+## 19. Rule Compliance Checklist (35+ Verification Items)
+
+Canonical folders and route config created; full rule-by-rule and UI/UX checklist NOT_VERIFIED.
+
+## 20. Standalone Run, Mock & Test Harness
+
+Host route /frontend_manager/manager_students/students_attendance; run npm run dev in original repository. Standalone MSW scenarios, host-stubs and test harness not established.
+
+## 21. Module Portability & Host Integration Guide
+
+After isolating dependencies: copy submodule, register route, align verified host contracts, run local mocks and live tests. Standalone portability not established.
+
+## 22. Deliverables & Version History (8/8 Portability Score)
+
+Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
