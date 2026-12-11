@@ -2,7 +2,7 @@
 feature: "manager_finance_expenses"
 owner_role: "manager"
 module_version: 1
-api_contract_source: "existing browser-backed source; live contract unverified"
+manager_finance_expenses_api_contract_source: "existing browser-backed source; live contract unverified"
 last_verified_date: "2026-12-11"
 last_verified_commit: "259c2232583b5aeb5d49b4dceaff7e8c1a2217ba"
 documentation_status: "partial-structural-migration"
@@ -19,27 +19,27 @@ Manager reviews the existing expense list and expense form, category labels, gro
 
 Existing Main composes Header, List, Modal. Old sample page preserved as inactive view. Existing hook owns read/form/pagination; adapter preserves original service functions; utility holds grocery metrics/sort; extracted schema validates form.
 
-- `api/manager_finance_expenses.api.ts`
-- `components/ManagerFinanceExpensesHeader.tsx`
-- `components/ManagerFinanceExpensesList.tsx`
-- `components/ManagerFinanceExpensesMain.tsx`
-- `components/modals/ManagerFinanceExpensesModal.tsx`
-- `components/views/ManagerFinanceExpensesLegacyPlaceholder.tsx`
+- `manager_finance_expenses_manager_finance_expenses_api/ManagerFinanceExpensesApi.ts`
+- `manager_finance_expenses_manager_finance_expenses_components/ManagerFinanceExpensesHeader.tsx`
+- `manager_finance_expenses_manager_finance_expenses_components/ManagerFinanceExpensesList.tsx`
+- `manager_finance_expenses_manager_finance_expenses_components/ManagerFinanceExpensesMain.tsx`
+- `manager_finance_expenses_manager_finance_expenses_components/manager_finance_expenses_modals/ManagerFinanceExpensesModal.tsx`
+- `manager_finance_expenses_manager_finance_expenses_components/manager_finance_expenses_views/ManagerFinanceExpensesLegacyPlaceholder.tsx`
 - `manager_finance_expenses_url_config.ts`
-- `constants/manager_finance_expenses.constants.ts`
+- `manager_finance_expenses_manager_finance_expenses_constants/ManagerFinanceExpensesConstants.ts`
 - `error.tsx`
-- `hooks/useManagerFinanceExpenses.ts`
+- `manager_finance_expenses_manager_finance_expenses_hooks/useManagerFinanceExpenses.ts`
 - `loading.tsx`
-- `mocks/fixtures/manager_finance_expenses.fixtures.ts`
+- `manager_finance_expenses_manager_finance_expenses_mocks/manager_finance_expenses_fixtures/manager_finance_expenses.fixtures.ts`
 - `page.tsx`
-- `schemas/manager_finance_expenses.schemas.ts`
-- `tests/manager_finance_expenses.utils.test.ts`
-- `types/ManagerFinanceExpenses.types.ts`
-- `utils/manager_finance_expenses.utils.ts`
+- `manager_finance_expenses_manager_finance_expenses_schemas/ManagerFinanceExpensesSchemas.ts`
+- `manager_finance_expenses_manager_finance_expenses_tests/manager_finance_expenses.manager_finance_expenses_utils.test.ts`
+- `manager_finance_expenses_manager_finance_expenses_types/ManagerFinanceExpensesTypes.ts`
+- `manager_finance_expenses_manager_finance_expenses_utils/ManagerFinanceExpensesUtils.ts`
 
 ## 3. Navigation Contract & User Flows
 
-Open Finance → Expenses at /frontend_manager/manager_finance/finance_expenses. /manager/expenses and /frontend_manager/manager_expenses redirect here. Original sample page retained inactive in components/views. Review Expense Form opens the original RHF/Zod form, but submit is disabled and handler explicitly blocks writes. Existing pagination controls and category options retained.
+Open Finance → Expenses at /frontend_manager/manager_finance/finance_expenses. /manager/expenses and /frontend_manager/manager_expenses redirect here. Original sample page retained inactive in manager_finance_expenses_manager_finance_expenses_components/manager_finance_expenses_views. Review Expense Form opens the original RHF/Zod form, but submit is disabled and handler explicitly blocks writes. Existing pagination controls and category options retained.
 
 ## 4. API Contract & UI Data Requirements
 
@@ -71,7 +71,7 @@ Expense records and actor/property identifiers are sensitive. No new PII logging
 
 ## 11. Accessibility Requirements (A11y)
 
-Existing form labels associated with controls, close button labeled, save restriction explicit. Runtime keyboard/focus, contrast, modal trap, zoom, reduced motion and seven viewport tests remain unverified.
+Existing form labels associated with controls, close button labeled, save restriction explicit. Runtime keyboard/focus, contrast, modal trap, zoom, reduced motion and seven viewport manager_finance_expenses_tests remain unverified.
 
 ## 12. Background Tasks & Realtime Events
 
@@ -107,11 +107,11 @@ Structural checks documented; full canonical checklist and UI/UX release gate NO
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Host route /frontend_manager/manager_finance/finance_expenses. Targeted command: npm run test -- src/app/frontend_manager/manager_finance/finance_expenses/tests/manager_finance_expenses.utils.test.ts. Fixture and utility tests exist. Standalone MSW handlers/scenarios, host-stubs and harness not established; do not fabricate HTTP endpoints.
+Host route /frontend_manager/manager_finance/finance_expenses. Targeted command: npm run test -- src/app/frontend_manager/manager_finance/finance_expenses/manager_finance_expenses_manager_finance_expenses_manager_finance_expenses_tests/manager_finance_expenses.manager_finance_expenses_utils.test.ts. Fixture and utility manager_finance_expenses_tests exist. Standalone MSW handlers/scenarios, host-stubs and harness not established; do not fabricate HTTP endpoints.
 
 ## 21. Module Portability & Host Integration Guide
 
-Copy only after approved manager read/write contract and host auth/tenant isolation. Validate existing categories, amount units and actor scope, then run mocks and integration tests. Do not activate retained create adapter without authorization.
+Copy only after approved manager read/write contract and host auth/tenant isolation. Validate existing categories, amount units and actor scope, then run manager_finance_expenses_mocks and integration manager_finance_expenses_tests. Do not activate retained create adapter without authorization.
 
 ## 22. Deliverables & Version History (8/8 Portability Score)
 

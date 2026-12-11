@@ -6,17 +6,17 @@ Routed visitor register uses property-selected delayed mock records and local Re
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `components/ManagerVisitorsRegisterHeader.tsx`
-- `components/ManagerVisitorsRegisterList.tsx`
-- `components/ManagerVisitorsRegisterDetails.tsx`
-- `components/ManagerVisitorsRegisterHistory.tsx`
-- `components/ManagerVisitorsRegisterAddModal.tsx`
-- `components/ManagerVisitorsRegisterMain.tsx`
-- `components/views/ManagerVisitorsRegisterLegacyList.tsx`
-- `hooks/useManagerVisitorsRegister.ts`
+- `manager_visitors_register_manager_visitors_register_components/ManagerVisitorsRegisterHeader.tsx`
+- `manager_visitors_register_manager_visitors_register_components/ManagerVisitorsRegisterList.tsx`
+- `manager_visitors_register_manager_visitors_register_components/ManagerVisitorsRegisterDetails.tsx`
+- `manager_visitors_register_manager_visitors_register_components/ManagerVisitorsRegisterHistory.tsx`
+- `manager_visitors_register_manager_visitors_register_components/ManagerVisitorsRegisterAddModal.tsx`
+- `manager_visitors_register_manager_visitors_register_components/ManagerVisitorsRegisterMain.tsx`
+- `manager_visitors_register_manager_visitors_register_components/manager_visitors_register_views/ManagerVisitorsRegisterLegacyList.tsx`
+- `manager_visitors_register_manager_visitors_register_hooks/useManagerVisitorsRegister.ts`
 - `page.tsx`
-- `components/views/ManagerVisitorsRegisterKPIs.tsx`
-- `types/ManagerVisitorsRegisterLegacy.types.ts`
+- `manager_visitors_register_manager_visitors_register_components/manager_visitors_register_views/ManagerVisitorsRegisterKPIs.tsx`
+- `manager_visitors_register_manager_visitors_register_types/ManagerVisitorsRegisterLegacyTypes.ts`
 - `error.tsx`
 - `loading.tsx`
 - `manager_visitors_register_url_config.ts`
@@ -104,4 +104,4 @@ Structural migration v1; portability NOT_VERIFIED.
 
 ## E.02c.2 — Stored visitor service ownership
 
-`visitors_register_api/ManagerVisitorsRegisterApi.ts` now owns the original `listVisitors` and `updateVisitorStatus` arrow functions. The existing `managerOperationsApi` object imports them without wrappers and preserves the same keys/order. No direct method caller was detected among the current aggregate consumers. The routed mock hook and its separate same-named local status updater remain unchanged and disconnected. Preserve empty-property return, seed condition and both original seeds, storage fallback/read versus write key distinction, deletion filtering, descending timestamp order, lowercase statuses, actor and conditional check-in/out timestamp updates. No route or API activation, no new persistence or visitor/gate merging. Aggregate coupling remains unresolved; full compliance NOT_VERIFIED.
+`manager_manager_visitors_register_api/ManagerVisitorsRegisterApi.ts` now owns the original `listVisitors` and `updateVisitorStatus` arrow functions. The existing `managerOperationsApi` object imports them without wrappers and preserves the same keys/order. No direct method caller was detected among the current aggregate consumers. The routed mock hook and its separate same-named local status updater remain unchanged and disconnected. Preserve empty-property return, seed condition and both original seeds, storage fallback/read versus write key distinction, deletion filtering, descending timestamp order, lowercase statuses, actor and conditional check-in/out timestamp updates. No route or API activation, no new persistence or visitor/gate merging. Aggregate coupling remains unresolved; full compliance NOT_VERIFIED.

@@ -74,7 +74,7 @@ CONTRACT_MISSING: recipient selection, push/in-app delivery, actual approval, pe
 
 ## 19. Rule Compliance Checklist (35+ Verification Items)
 
-Canonical hierarchy, separate domains, local types, component ceiling; full compliance NOT_VERIFIED.
+Canonical hierarchy, separate domains, local manager_broadcasts_announcements_types, component ceiling; full compliance NOT_VERIFIED.
 
 ## 20. Standalone Run, Mock & Test Harness
 
@@ -96,4 +96,4 @@ The existing meal announcement writer is now at `manager_dashboard/dashboard_ove
 
 ## E.02c.2 — Stored broadcast service ownership
 
-`broadcasts_announcements_api/ManagerBroadcastsAnnouncementsApi.ts` owns the original `listBroadcasts` and `createBroadcast` arrow functions, still exposed through the unchanged aggregate object shape/order. No actual method caller was detected among aggregate consumers. Local mock publishing and hook methods remain disconnected. Preserve property/deletion filters, descending timestamp sort, audience/targetFloor fields, ID/timestamp/actor generation and insertion semantics; no new delivery or approval path. Dashboard meal broadcasts and Student/Owner storage contracts remain unchanged. No sibling feature imports or duplicate implementation. Aggregate coupling remains unresolved; full compliance NOT_VERIFIED.
+`manager_manager_broadcasts_announcements_api/ManagerBroadcastsAnnouncementsApi.ts` owns the original `listBroadcasts` and `createBroadcast` arrow functions, still exposed through the unchanged aggregate object shape/order. No actual method caller was detected among aggregate consumers. Local mock publishing and hook methods remain disconnected. Preserve property/deletion filters, descending timestamp sort, audience/targetFloor fields, ID/timestamp/actor generation and insertion semantics; no new delivery or approval path. Dashboard meal broadcasts and Student/Owner storage contracts remain unchanged. No sibling feature imports or duplicate implementation. Aggregate coupling remains unresolved; full compliance NOT_VERIFIED.

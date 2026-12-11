@@ -6,12 +6,12 @@ The original routed page is a sample records screen; it stays routed. The separa
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `components/ManagerGateLogsRegisterMain.tsx`
-- `components/ManagerGateLogsRegisterForm.tsx`
-- `components/ManagerGateLogsRegisterTable.tsx`
-- `hooks/useManagerGateLogsRegister.ts`
-- `components/views/ManagerGateLogsRegisterLegacyPage.tsx`
-- `types/ManagerGateLogsRegister.types.ts`
+- `manager_gate_logs_register_manager_gate_logs_register_components/ManagerGateLogsRegisterMain.tsx`
+- `manager_gate_logs_register_manager_gate_logs_register_components/ManagerGateLogsRegisterForm.tsx`
+- `manager_gate_logs_register_manager_gate_logs_register_components/ManagerGateLogsRegisterTable.tsx`
+- `manager_gate_logs_register_manager_gate_logs_register_hooks/useManagerGateLogsRegister.ts`
+- `manager_gate_logs_register_manager_gate_logs_register_components/manager_gate_logs_register_views/ManagerGateLogsRegisterLegacyPage.tsx`
+- `manager_gate_logs_register_manager_gate_logs_register_types/ManagerGateLogsRegisterTypes.ts`
 - `error.tsx`
 - `loading.tsx`
 - `page.tsx`
@@ -100,4 +100,4 @@ Structural migration v1; portability NOT_VERIFIED.
 
 ## E.02c.1 — Gate Logs implementation ownership
 
-`gate_logs_register_api/ManagerGateLogsRegisterApi.ts` now owns the original listGateLogs and addGateLog arrow functions. Existing managerOperationsApi object imports these exact implementations and exposes the same properties in the same order. No caller or inactive route activation, storage key, filter, sorting, actor, timestamp or ID generation changes. Aggregate coupling remains a documented gap; no new direct consumer, facade or duplicate implementation. Full compliance NOT_VERIFIED.
+`manager_manager_gate_logs_register_api/ManagerGateLogsRegisterApi.ts` now owns the original listGateLogs and addGateLog arrow functions. Existing managerOperationsApi object imports these exact implementations and exposes the same properties in the same order. No caller or inactive route activation, storage key, filter, sorting, actor, timestamp or ID generation changes. Aggregate coupling remains a documented gap; no new direct consumer, facade or duplicate implementation. Full compliance NOT_VERIFIED.

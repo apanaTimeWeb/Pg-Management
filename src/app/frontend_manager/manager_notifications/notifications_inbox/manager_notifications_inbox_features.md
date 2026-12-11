@@ -70,7 +70,7 @@ Original local demo, legacy raw colors and duplicate-shape interface retained; n
 
 ## 18. Known Contract Gaps & Bug Log
 
-CONTRACT_MISSING: live delivery, persistence, take action and extra filter button. Type dropdown omits some supported types; list direct markAsRead receives event but hook ignores it, propagation behavior retained. Unused handleMarkAsRead remains. Selected object is snapshot. No timer cleanup.
+CONTRACT_MISSING: live delivery, persistence, take action and extra filter button. Type dropdown omits some supported manager_notifications_inbox_types; list direct markAsRead receives event but hook ignores it, propagation behavior retained. Unused handleMarkAsRead remains. Selected object is snapshot. No timer cleanup.
 
 ## 19. Rule Compliance Checklist (35+ Verification Items)
 

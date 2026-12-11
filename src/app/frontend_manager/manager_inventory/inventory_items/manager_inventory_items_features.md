@@ -6,22 +6,22 @@ Existing active stored inventory item screen only; original Current Stock, Stock
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `components/ManagerInventoryItemsHeader.tsx`
-- `components/ManagerInventoryItemsNavigation.tsx`
-- `components/ManagerInventoryItemsFilters.tsx`
-- `components/ManagerInventoryItemsStockTable.tsx`
-- `components/ManagerInventoryItemsPlaceholder.tsx`
-- `components/ManagerInventoryItemsStockOutModal.tsx`
-- `components/ManagerInventoryItemsPurchaseRequestModal.tsx`
-- `components/ManagerInventoryItemsMain.tsx`
-- `components/views/ManagerInventoryItemsAlerts.tsx`
-- `components/views/ManagerInventoryItemsBatches.tsx`
-- `components/views/ManagerInventoryItemsKPIs.tsx`
-- `components/views/ManagerInventoryItemsLive.tsx`
-- `components/views/ManagerInventoryItemsRequests.tsx`
-- `components/views/ManagerInventoryItemsLegacyTabs.tsx`
-- `hooks/useManagerInventoryItems.ts`
-- `types/ManagerInventoryItems.types.ts`
+- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsHeader.tsx`
+- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsNavigation.tsx`
+- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsFilters.tsx`
+- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsStockTable.tsx`
+- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsPlaceholder.tsx`
+- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsStockOutModal.tsx`
+- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsPurchaseRequestModal.tsx`
+- `manager_inventory_items_manager_inventory_items_components/ManagerInventoryItemsMain.tsx`
+- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsAlerts.tsx`
+- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsBatches.tsx`
+- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsKPIs.tsx`
+- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsLive.tsx`
+- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsRequests.tsx`
+- `manager_inventory_items_manager_inventory_items_components/manager_inventory_items_views/ManagerInventoryItemsLegacyTabs.tsx`
+- `manager_inventory_items_manager_inventory_items_hooks/useManagerInventoryItems.ts`
+- `manager_inventory_items_manager_inventory_items_types/ManagerInventoryItemsTypes.ts`
 - `page.tsx`
 - `error.tsx`
 - `loading.tsx`
@@ -110,4 +110,4 @@ Structural migration v1; independent ownership and portability NOT_VERIFIED.
 
 ## E.02c.1 — Inventory implementation ownership
 
-`inventory_items_api/ManagerInventoryItemsApi.ts` owns the original listInventory, updateInventory and addInventoryItem arrow functions. Existing managerOperationsApi object imports the same bodies and exposes the same property names/order. Existing quantity floor, threshold fields, IDs, timestamps, actor and deletion filtering unchanged; no Staff service merge, hook/route activation or new direct consumer. Aggregate and cross-role dependencies remain documented gaps. Full compliance NOT_VERIFIED.
+`manager_manager_inventory_items_api/ManagerInventoryItemsApi.ts` owns the original listInventory, updateInventory and addInventoryItem arrow functions. Existing managerOperationsApi object imports the same bodies and exposes the same property names/order. Existing quantity floor, threshold fields, IDs, timestamps, actor and deletion filtering unchanged; no Staff service merge, hook/route activation or new direct consumer. Aggregate and cross-role dependencies remain documented gaps. Full compliance NOT_VERIFIED.

@@ -6,20 +6,20 @@ Owns complaint cases only; repair tasks remain independent.
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `types/ManagerComplaintsCasesView.types.ts`
-- `mocks/fixtures/manager_complaints_cases.fixtures.ts`
-- `components/ManagerComplaintsCasesList.tsx`
-- `components/ManagerComplaintsCasesDetails.tsx`
-- `components/ManagerComplaintsCasesMain.tsx`
-- `components/ManagerComplaintsCasesDetailMain.tsx`
-- `components/ManagerComplaintsCasesActive.tsx`
-- `components/ManagerComplaintsCasesLog.tsx`
-- `components/ManagerComplaintsCasesResolveModal.tsx`
-- `hooks/useManagerComplaintsCases.ts`
-- `types/ManagerComplaintsCases.types.ts`
+- `manager_complaints_cases_manager_complaints_cases_types/ManagerComplaintsCasesViewTypes.ts`
+- `manager_complaints_cases_manager_complaints_cases_mocks/manager_complaints_cases_fixtures/manager_complaints_cases.fixtures.ts`
+- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesList.tsx`
+- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesDetails.tsx`
+- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesMain.tsx`
+- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesDetailMain.tsx`
+- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesActive.tsx`
+- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesLog.tsx`
+- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesResolveModal.tsx`
+- `manager_complaints_cases_manager_complaints_cases_hooks/useManagerComplaintsCases.ts`
+- `manager_complaints_cases_manager_complaints_cases_types/ManagerComplaintsCasesTypes.ts`
 - `error.tsx`
 - `loading.tsx`
-- `components/ManagerComplaintsCasesKPIs.tsx`
+- `manager_complaints_cases_manager_complaints_cases_components/ManagerComplaintsCasesKPIs.tsx`
 - `page.tsx`
 - `[id]/page.tsx`
 - `manager_complaints_cases_url_config.ts`
@@ -107,4 +107,4 @@ Version 1; portability NOT_VERIFIED.
 
 ## Consolidated E.02c.4/E.03 ownership
 
-`complaints_cases_api/ManagerComplaintsCasesApi.ts` owns the original listComplaints, updateComplaintStatus and assignComplaint implementations; all aggregate properties and callers remain unchanged. `resolveComplaintWithCost` stays in the legacy aggregate because it writes complaint resolution before invoking OwnerFinance.createExpense for positive cost; moving it would introduce a direct cross-role feature dependency. Keep original property, actor, cost, category and description, no new authorization or financial behavior. URL config now resides at feature root, exact source blob. Full firewall/runtime compliance NOT_VERIFIED.
+`manager_manager_complaints_cases_api/ManagerComplaintsCasesApi.ts` owns the original listComplaints, updateComplaintStatus and assignComplaint implementations; all aggregate properties and callers remain unchanged. `resolveComplaintWithCost` stays in the legacy aggregate because it writes complaint resolution before invoking OwnerFinance.createExpense for positive cost; moving it would introduce a direct cross-role feature dependency. Keep original property, actor, cost, category and description, no new authorization or financial behavior. URL config now resides at feature root, exact source blob. Full firewall/runtime compliance NOT_VERIFIED.

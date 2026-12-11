@@ -1,6 +1,6 @@
-import ManagerAdmissionsMain from '@/app/frontend_manager/manager_admissions/admissions_applications/components/ManagerAdmissionsApplicationsMain';
+import ManagerAdmissionsMain from '@/app/frontend_manager/manager_admissions/admissions_applications/manager_admissions_applications_components/ManagerAdmissionsApplicationsMain';
 import { MANAGER_ADMISSIONS_STAGES } from '@/app/frontend_manager/manager_admissions/admissions_applications/manager_admissions_applications_url_config';
-import type { AdmissionStage } from '@/app/frontend_manager/manager_admissions/admissions_applications/types/ManagerAdmissionsApplications.types';
+import type { AdmissionStage } from '@/app/frontend_manager/manager_admissions/admissions_applications/manager_admissions_applications_types/ManagerAdmissionsApplicationsTypes';
 
 export default async function ManagerAdmissionsApplicationsPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const { tab } = await searchParams;

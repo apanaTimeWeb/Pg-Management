@@ -6,9 +6,9 @@ Original routed sample status screen preserved; alternate functional local task 
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `components/ManagerHousekeepingTasksStatusPage.tsx`
-- `components/ManagerHousekeepingTasksMain.tsx`
-- `hooks/useManagerHousekeepingTasks.ts`
+- `manager_housekeeping_tasks_manager_housekeeping_tasks_components/ManagerHousekeepingTasksStatusPage.tsx`
+- `manager_housekeeping_tasks_manager_housekeeping_tasks_components/ManagerHousekeepingTasksMain.tsx`
+- `manager_housekeeping_tasks_manager_housekeeping_tasks_hooks/useManagerHousekeepingTasks.ts`
 - `page.tsx`
 - `manager_housekeeping_tasks_url_config.ts`
 
@@ -30,7 +30,7 @@ Original routed sample status screen preserved; alternate functional local task 
 
 ## 7. Permissions and Role Rules
 
-Host property context for existing mock hooks; backend authorization not verified.
+Host property context for existing mock manager_housekeeping_tasks_hooks; backend authorization not verified.
 
 ## 8. State Ownership & Architecture Flow
 

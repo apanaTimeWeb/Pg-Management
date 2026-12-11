@@ -13,30 +13,30 @@ portability_score: "NOT_VERIFIED"
 
 ## 1. Scope and Non-Scope (Module Purpose, System Context & Dependencies)
 
-Manager views the original five-step arrival and departure checklist screens. Arrival covers verification, allocation, payment/deposit, inventory and final handover; departure covers dues, inspection, collection, settlement and final approval. Existing separate ten-step check-in form, data/form hooks, progress and constants remain in this submodule, but are not wired to the current route. Scope is the existing Manager frontend; backend entity and service ownership is not supplied.
+Manager views the original five-step arrival and departure checklist screens. Arrival covers verification, allocation, payment/deposit, inventory and final handover; departure covers dues, inspection, collection, settlement and final approval. Existing separate ten-step check-in form, data/form manager_students_check_in_hooks, progress and manager_students_check_in_constants remain in this submodule, but are not wired to the current route. Scope is the existing Manager frontend; backend entity and service ownership is not supplied.
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `components/ManagerStudentsCheckInForm.tsx`
-- `components/ManagerStudentsCheckInFormSteps1to5.tsx`
-- `components/ManagerStudentsCheckInFormSteps6to10.tsx`
-- `components/ManagerStudentsCheckInMain.tsx`
-- `components/ManagerStudentsCheckInProgress.tsx`
-- `components/views/ManagerStudentsCheckInArrivalFlow.tsx`
-- `components/views/ManagerStudentsCheckInDepartureFlow.tsx`
+- `manager_students_check_in_manager_students_check_in_components/ManagerStudentsCheckInForm.tsx`
+- `manager_students_check_in_manager_students_check_in_components/ManagerStudentsCheckInFormSteps1to5.tsx`
+- `manager_students_check_in_manager_students_check_in_components/ManagerStudentsCheckInFormSteps6to10.tsx`
+- `manager_students_check_in_manager_students_check_in_components/ManagerStudentsCheckInMain.tsx`
+- `manager_students_check_in_manager_students_check_in_components/ManagerStudentsCheckInProgress.tsx`
+- `manager_students_check_in_manager_students_check_in_components/manager_students_check_in_views/ManagerStudentsCheckInArrivalFlow.tsx`
+- `manager_students_check_in_manager_students_check_in_components/manager_students_check_in_views/ManagerStudentsCheckInDepartureFlow.tsx`
 - `manager_students_check_in_url_config.ts`
-- `constants/ManagerStudentsCheckIn.constants.ts`
+- `manager_students_check_in_manager_students_check_in_constants/ManagerStudentsCheckInConstants.ts`
 - `error.tsx`
-- `hooks/useManagerStudentsCheckInData.ts`
-- `hooks/useManagerStudentsCheckInForm.ts`
+- `manager_students_check_in_manager_students_check_in_hooks/useManagerStudentsCheckInData.ts`
+- `manager_students_check_in_manager_students_check_in_hooks/useManagerStudentsCheckInForm.ts`
 - `loading.tsx`
-- `mocks/fixtures/manager_students_check_in.fixtures.ts`
+- `manager_students_check_in_manager_students_check_in_mocks/manager_students_check_in_fixtures/manager_students_check_in.fixtures.ts`
 - `page.tsx`
-- `types/ManagerStudentsCheckIn.types.ts`
-- `types/ManagerStudentsCheckInProcess.types.ts`
+- `manager_students_check_in_manager_students_check_in_types/ManagerStudentsCheckInTypes.ts`
+- `manager_students_check_in_manager_students_check_in_types/ManagerStudentsCheckInProcessTypes.ts`
 
 Main owns independent arrival/departure selections, steps and checkboxes; extracted views consume those props. Ten-step form hook owns separate form state and Zod per-step validation.
-- `schemas/manager_students_check_in.schemas.ts` — original per-step Zod validation extracted unchanged from the type file.
+- `manager_students_check_in_manager_students_check_in_schemas/ManagerStudentsCheckInSchemas.ts` — original per-step Zod validation extracted unchanged from the type file.
 
 ## 3. Navigation Contract & User Flows
 
@@ -112,7 +112,7 @@ Host route /frontend_manager/manager_students/students_check_in; run npm run dev
 
 ## 21. Module Portability & Host Integration Guide
 
-After isolating dependencies: copy submodule, register route, align verified host contracts, run local mocks and live tests. Standalone portability not established.
+After isolating dependencies: copy submodule, register route, align verified host contracts, run local manager_students_check_in_mocks and live tests. Standalone portability not established.
 
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
@@ -121,4 +121,4 @@ Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
 
 ## E.02b.1 — Check-in transaction ownership
 
-`students_check_in_api/managerCheckin.ts` is the byte-identical existing check-in service, with its original enquiry-conversion import still pointing to the retained role service. The aggregate continues exposing `checkin` (not `managerCheckin`); the existing separate wizard's `api.managerCheckin` mismatch is unchanged. All parent/student, invoice, bed, document, agreement, wallet, conversion and audit mutations remain in their original order. No activation or security repair. The existing 234-line API exceeds the 200-line ceiling and requires separately verified decomposition; role-wide enquiry dependency remains a firewall gap. Full compliance NOT_VERIFIED.
+`manager_manager_students_check_in_api/managerCheckin.ts` is the byte-identical existing check-in service, with its original enquiry-conversion import still pointing to the retained role service. The aggregate continues exposing `checkin` (not `managerCheckin`); the existing separate wizard's `api.managerCheckin` mismatch is unchanged. All parent/student, invoice, bed, document, agreement, wallet, conversion and audit mutations remain in their original order. No activation or security repair. The existing 234-line API exceeds the 200-line ceiling and requires separately verified decomposition; role-wide enquiry dependency remains a firewall gap. Full compliance NOT_VERIFIED.

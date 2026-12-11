@@ -17,19 +17,19 @@ Manager views student and staff attendance, searches records, selects date label
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `components/ManagerStudentsAttendanceMain.tsx`
-- `components/ManagerStudentsAttendanceSummary.tsx`
-- `components/ManagerStudentsAttendanceTable.tsx`
+- `manager_students_attendance_manager_students_attendance_components/ManagerStudentsAttendanceMain.tsx`
+- `manager_students_attendance_manager_students_attendance_components/ManagerStudentsAttendanceSummary.tsx`
+- `manager_students_attendance_manager_students_attendance_components/ManagerStudentsAttendanceTable.tsx`
 - `manager_students_attendance_url_config.ts`
 - `error.tsx`
-- `hooks/useManagerStudentsAttendance.ts`
-- `hooks/useManagerStudentsAttendanceActions.ts`
-- `hooks/useManagerStudentsAttendanceData.ts`
+- `manager_students_attendance_manager_students_attendance_hooks/useManagerStudentsAttendance.ts`
+- `manager_students_attendance_manager_students_attendance_hooks/useManagerStudentsAttendanceActions.ts`
+- `manager_students_attendance_manager_students_attendance_hooks/useManagerStudentsAttendanceData.ts`
 - `loading.tsx`
 - `page.tsx`
-- `types/ManagerStudentsAttendance.types.ts`
+- `manager_students_attendance_manager_students_attendance_types/ManagerStudentsAttendanceTypes.ts`
 
-Main owns tab, date filter and search; hook owns student/staff arrays and loading. Original helper hooks and types retained; no new cache semantics.
+Main owns tab, date filter and search; hook owns student/staff arrays and loading. Original helper manager_students_attendance_hooks and manager_students_attendance_types retained; no new cache semantics.
 
 ## 3. Navigation Contract & User Flows
 
@@ -37,7 +37,7 @@ Open Attendance → Students or Staff; `?type=staff` selects staff tab. Existing
 
 ## 4. API Contract & UI Data Requirements
 
-Existing main hook reads api.managerOperations.listStudents/listStudentAttendanceToday and calls markStudentAttendance. Existing alternative data/action hooks retained. Staff records are mock/local.
+Existing main hook reads api.managerOperations.listStudents/listStudentAttendanceToday and calls markStudentAttendance. Existing alternative data/action manager_students_attendance_hooks retained. Staff records are mock/local.
 
 ## 5. Query Key Registry & Server State
 
@@ -53,7 +53,7 @@ Existing Manager role shell and selected-property context where used; backend pe
 
 ## 8. State Ownership & Architecture Flow
 
-Main owns tab, date filter and search; hook owns student/staff arrays and loading. Original helper hooks and types retained; no new cache semantics.
+Main owns tab, date filter and search; hook owns student/staff arrays and loading. Original helper manager_students_attendance_hooks and manager_students_attendance_types retained; no new cache semantics.
 
 ## 9. Offline, Loading, Empty, and Error States
 
@@ -118,4 +118,4 @@ The separate EMP-* mock attendance panel, local state hook and fixture factory a
 
 ## E.02c.3 — Stored attendance service ownership
 
-`students_attendance_api/ManagerStudentsAttendanceApi.ts` owns the original `listStudentAttendanceToday` and `markStudentAttendance` arrow functions, still referenced by the existing managerOperationsApi object in original property order. Attendance main/data and Directory read consumers, main/action write consumers, UTC day, literal storage key, first-match update without property predicate, original statuses, profile IDs, actor values and insert/update semantics remain unchanged. Existing main hook manager-1 and alternate userId behavior retained; no new authorization, alternate-hook activation or historical-date functionality. `listStudents` remains shared migration debt across Attendance, Directory, Fees, Expenses and Rooms. No new sibling import or duplicate implementation. Full compliance NOT_VERIFIED.
+`manager_manager_students_attendance_api/ManagerStudentsAttendanceApi.ts` owns the original `listStudentAttendanceToday` and `markStudentAttendance` arrow functions, still referenced by the existing managerOperationsApi object in original property order. Attendance main/data and Directory read consumers, main/action write consumers, UTC day, literal storage key, first-match update without property predicate, original statuses, profile IDs, actor values and insert/update semantics remain unchanged. Existing main hook manager-1 and alternate userId behavior retained; no new authorization, alternate-hook activation or historical-date functionality. `listStudents` remains shared migration debt across Attendance, Directory, Fees, Expenses and Rooms. No new sibling import or duplicate implementation. Full compliance NOT_VERIFIED.

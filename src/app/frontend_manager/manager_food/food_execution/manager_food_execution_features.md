@@ -6,19 +6,19 @@ Existing mixed sample screen only: daily count/meal selection, menu preview and 
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `types/ManagerFoodExecution.types.ts`
-- `mocks/fixtures/manager_food_execution.fixtures.ts`
-- `components/ManagerFoodExecutionHeader.tsx`
-- `components/ManagerFoodExecutionTabs.tsx`
-- `components/ManagerFoodExecutionDailyCounts.tsx`
-- `components/ManagerFoodExecutionMenu.tsx`
-- `components/ManagerFoodExecutionComplaints.tsx`
-- `components/ManagerFoodExecutionComplaintModal.tsx`
-- `components/ManagerFoodExecutionMain.tsx`
-- `components/views/ManagerFoodExecutionWeeklySchedule.tsx`
-- `components/views/ManagerFoodExecutionEmptyState.tsx`
-- `hooks/useManagerFoodExecutionMenu.ts`
-- `types/ManagerFoodExecutionMenu.types.ts`
+- `manager_food_execution_manager_food_execution_types/ManagerFoodExecutionTypes.ts`
+- `manager_food_execution_manager_food_execution_mocks/manager_food_execution_fixtures/manager_food_execution.fixtures.ts`
+- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionHeader.tsx`
+- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionTabs.tsx`
+- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionDailyCounts.tsx`
+- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionMenu.tsx`
+- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionComplaints.tsx`
+- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionComplaintModal.tsx`
+- `manager_food_execution_manager_food_execution_components/ManagerFoodExecutionMain.tsx`
+- `manager_food_execution_manager_food_execution_components/manager_food_execution_views/ManagerFoodExecutionWeeklySchedule.tsx`
+- `manager_food_execution_manager_food_execution_components/manager_food_execution_views/ManagerFoodExecutionEmptyState.tsx`
+- `manager_food_execution_manager_food_execution_hooks/useManagerFoodExecutionMenu.ts`
+- `manager_food_execution_manager_food_execution_types/ManagerFoodExecutionMenuTypes.ts`
 - `page.tsx`
 - `error.tsx`
 - `loading.tsx`

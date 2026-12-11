@@ -17,13 +17,13 @@ Manager can view leads, search by name or phone, create leads, update statuses, 
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- components/ManagerAdmissionsEnquiriesMain.tsx — existing pipeline orchestrator
-- components/ManagerAdmissionsEnquiriesKanban.tsx — active lead columns and status/convert controls
-- components/ManagerAdmissionsEnquiriesLost.tsx — lost lead list and pagination
-- components/modals/ManagerAdmissionsEnquiriesModals.tsx — new lead and WhatsApp templates
-- hooks/useManagerAdmissionsEnquiries.ts — existing CRUD, search, tabs and navigation
-- types/ManagerAdmissionsEnquiries.types.ts — existing form/state declarations
-- components/views/ManagerAdmissionsEnquiriesLegacyPlaceholder.tsx — former sample-only route, retained as inactive source reference
+- manager_admissions_enquiries_manager_admissions_enquiries_components/ManagerAdmissionsEnquiriesMain.tsx — existing pipeline orchestrator
+- manager_admissions_enquiries_manager_admissions_enquiries_components/ManagerAdmissionsEnquiriesKanban.tsx — active lead columns and status/convert controls
+- manager_admissions_enquiries_manager_admissions_enquiries_components/ManagerAdmissionsEnquiriesLost.tsx — lost lead list and pagination
+- manager_admissions_enquiries_manager_admissions_enquiries_components/manager_admissions_enquiries_modals/ManagerAdmissionsEnquiriesModals.tsx — new lead and WhatsApp templates
+- manager_admissions_enquiries_manager_admissions_enquiries_hooks/useManagerAdmissionsEnquiries.ts — existing CRUD, search, tabs and navigation
+- manager_admissions_enquiries_manager_admissions_enquiries_types/ManagerAdmissionsEnquiriesTypes.ts — existing form/state declarations
+- manager_admissions_enquiries_manager_admissions_enquiries_components/manager_admissions_enquiries_views/ManagerAdmissionsEnquiriesLegacyPlaceholder.tsx — former sample-only route, retained as inactive source reference
 
 ## 3. Navigation Contract & User Flows
 
@@ -75,7 +75,7 @@ Existing reload after create/status update; no query cache migration.
 
 ## 15. Migration, Rollback & Edge Cases (AI Warnings)
 
-Source commit 9dacdae81b2b0a2502e7c605a0f6c0185668850c. Former placeholder retained under components/views, real existing pipeline connected to page. Legacy redirects preserve external routes; revert batch commit to undo.
+Source commit 9dacdae81b2b0a2502e7c605a0f6c0185668850c. Former placeholder retained under manager_admissions_enquiries_manager_admissions_enquiries_components/manager_admissions_enquiries_views, real existing pipeline connected to page. Legacy redirects preserve external routes; revert batch commit to undo.
 
 ## 16. Test Coverage Map & Quality Gates
 

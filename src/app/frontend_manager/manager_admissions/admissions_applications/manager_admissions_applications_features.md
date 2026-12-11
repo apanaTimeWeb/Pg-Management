@@ -17,12 +17,12 @@ Manager uses the application pipeline to inspect candidates, filter by stage, ve
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- components/ManagerAdmissionsApplicationsMain.tsx — candidate list, filters, selection and local stage actions
-- components/ManagerAdmissionsApplicationsDetails.tsx — extracted original candidate detail, operational pipeline and action controls
-- components/modals/ManagerAdmissionsApplicationsNewEnquiryModal.tsx — original local enquiry form
-- hooks/useManagerAdmissionsApplications.ts — reads enquiries and maps stages
-- types/ManagerAdmissionsApplications.types.ts — original candidate and stage declarations
-- utils/manager_admissions_applications.utils.ts — original stage color mapping
+- manager_admissions_applications_manager_admissions_applications_components/ManagerAdmissionsApplicationsMain.tsx — candidate list, filters, selection and local stage actions
+- manager_admissions_applications_manager_admissions_applications_components/ManagerAdmissionsApplicationsDetails.tsx — extracted original candidate detail, operational pipeline and action controls
+- manager_admissions_applications_manager_admissions_applications_components/manager_admissions_applications_modals/ManagerAdmissionsApplicationsNewEnquiryModal.tsx — original local enquiry form
+- manager_admissions_applications_manager_admissions_applications_hooks/useManagerAdmissionsApplications.ts — reads enquiries and maps stages
+- manager_admissions_applications_manager_admissions_applications_types/ManagerAdmissionsApplicationsTypes.ts — original candidate and stage declarations
+- manager_admissions_applications_manager_admissions_applications_utils/ManagerAdmissionsApplicationsUtils.ts — original stage color mapping
 
 ## 3. Navigation Contract & User Flows
 
@@ -74,7 +74,7 @@ Local state only; no query invalidation or persistent reconciliation contract es
 
 ## 15. Migration, Rollback & Edge Cases (AI Warnings)
 
-Source commit 9dacdae81b2b0a2502e7c605a0f6c0185668850c. Extracted existing details/modal/types/formatter, moved source files and repaired obvious invalid setter/null paths. Revert batch commit to undo. Do not treat local status changes as backend approval.
+Source commit 9dacdae81b2b0a2502e7c605a0f6c0185668850c. Extracted existing details/modal/manager_admissions_applications_types/formatter, moved source files and repaired obvious invalid setter/null paths. Revert batch commit to undo. Do not treat local status changes as backend approval.
 
 ## 16. Test Coverage Map & Quality Gates
 

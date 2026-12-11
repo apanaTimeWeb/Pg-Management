@@ -6,7 +6,7 @@ This source-only bounded context owns the existing EMP-* staff attendance sample
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-ManagerStaffAttendanceRecordsPanel, local state hook, source fixture factory, local structural types.
+ManagerStaffAttendanceRecordsPanel, local state hook, source fixture factory, local structural manager_staff_attendance_records_types.
 
 ## 3. Navigation Contract & User Flows
 
@@ -30,7 +30,7 @@ Original Owner restricted area notice. No server permission claims.
 
 ## 8. State Ownership & Architecture Flow
 
-Staff state and mutation owned here; host retains exact clearing/seeding order, date filter and search. No sharing with directory mocks.
+Staff state and mutation owned here; host retains exact clearing/seeding order, date filter and search. No sharing with directory manager_staff_attendance_records_mocks.
 
 ## 9. Offline, Loading, Empty, and Error States
 

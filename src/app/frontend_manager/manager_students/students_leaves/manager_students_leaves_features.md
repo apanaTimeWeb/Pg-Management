@@ -17,16 +17,16 @@ Manager views leave requests, filters/searches students, reviews reasons and tim
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `components/ManagerStudentsLeavesDetails.tsx`
-- `components/ManagerStudentsLeavesMain.tsx`
-- `components/modals/ManagerStudentsLeavesEmergencyModal.tsx`
-- `components/views/ManagerStudentsLeavesLegacyMain.tsx`
+- `manager_students_leaves_manager_students_leaves_components/ManagerStudentsLeavesDetails.tsx`
+- `manager_students_leaves_manager_students_leaves_components/ManagerStudentsLeavesMain.tsx`
+- `manager_students_leaves_manager_students_leaves_components/manager_students_leaves_modals/ManagerStudentsLeavesEmergencyModal.tsx`
+- `manager_students_leaves_manager_students_leaves_components/manager_students_leaves_views/ManagerStudentsLeavesLegacyMain.tsx`
 - `manager_students_leaves_url_config.ts`
-- `hooks/useManagerStudentsLeaves.ts`
-- `mocks/fixtures/manager_students_leaves.fixtures.ts`
+- `manager_students_leaves_manager_students_leaves_hooks/useManagerStudentsLeaves.ts`
+- `manager_students_leaves_manager_students_leaves_mocks/manager_students_leaves_fixtures/manager_students_leaves.fixtures.ts`
 - `page.tsx`
-- `types/ManagerStudentsLeaves.types.ts`
-- `utils/manager_students_leaves.utils.ts`
+- `manager_students_leaves_manager_students_leaves_types/ManagerStudentsLeavesTypes.ts`
+- `manager_students_leaves_manager_students_leaves_utils/ManagerStudentsLeavesUtils.ts`
 
 Hook owns demo records/loading; main owns filter, selected leave and emergency modal. Existing detail and emergency JSX extracted; selected request re-syncs on list refresh.
 
@@ -76,7 +76,7 @@ Existing selected property context where used; no verified feature flags.
 
 ## 14. Cache Invalidation & Consistency
 
-Original sample leave list extracted to local mocks; no new business data. No new cache invalidation mechanism.
+Original sample leave list extracted to local manager_students_leaves_mocks; no new business data. No new cache invalidation mechanism.
 
 ## 15. Migration, Rollback & Edge Cases (AI Warnings)
 
@@ -104,7 +104,7 @@ Host route /frontend_manager/manager_students/students_leaves; run npm run dev i
 
 ## 21. Module Portability & Host Integration Guide
 
-After isolating dependencies: copy submodule, register route, align verified host contracts, run local mocks and live tests. Standalone portability not established.
+After isolating dependencies: copy submodule, register route, align verified host contracts, run local manager_students_leaves_mocks and live tests. Standalone portability not established.
 
 ## 22. Deliverables & Version History (8/8 Portability Score)
 

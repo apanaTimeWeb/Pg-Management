@@ -5,13 +5,13 @@ import { createId } from '@/lib/utils/id';
 import { financeApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerFinance';
 
 import type { BaseEntity } from '@/lib/storage/db';
-import { listGateLogs, addGateLog } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/gate_logs_register_api/ManagerGateLogsRegisterApi';
-import { listInventory, updateInventory, addInventoryItem } from '@/app/frontend_manager/manager_inventory/inventory_items/inventory_items_api/ManagerInventoryItemsApi';
-import { listVisitors, updateVisitorStatus } from '@/app/frontend_manager/manager_visitors/visitors_register/visitors_register_api/ManagerVisitorsRegisterApi';
-import { listBroadcasts, createBroadcast } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/broadcasts_announcements_api/ManagerBroadcastsAnnouncementsApi';
-import { listDocuments } from '@/app/frontend_manager/manager_students/students_documents/students_documents_api/ManagerStudentsDocumentsApi';
-import { listStudentAttendanceToday, markStudentAttendance } from '@/app/frontend_manager/manager_students/students_attendance/students_attendance_api/ManagerStudentsAttendanceApi';
-import { listComplaints, updateComplaintStatus, assignComplaint } from '@/app/frontend_manager/manager_complaints/complaints_cases/complaints_cases_api/ManagerComplaintsCasesApi';
+import { listGateLogs, addGateLog } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/manager_gate_logs_register_api/ManagerGateLogsRegisterApi';
+import { listInventory, updateInventory, addInventoryItem } from '@/app/frontend_manager/manager_inventory/inventory_items/manager_inventory_items_api/ManagerInventoryItemsApi';
+import { listVisitors, updateVisitorStatus } from '@/app/frontend_manager/manager_visitors/visitors_register/manager_visitors_register_api/ManagerVisitorsRegisterApi';
+import { listBroadcasts, createBroadcast } from '@/app/frontend_manager/manager_broadcasts/broadcasts_announcements/manager_broadcasts_announcements_api/ManagerBroadcastsAnnouncementsApi';
+import { listDocuments } from '@/app/frontend_manager/manager_students/students_documents/manager_students_documents_api/ManagerStudentsDocumentsApi';
+import { listStudentAttendanceToday, markStudentAttendance } from '@/app/frontend_manager/manager_students/students_attendance/manager_students_attendance_api/ManagerStudentsAttendanceApi';
+import { listComplaints, updateComplaintStatus, assignComplaint } from '@/app/frontend_manager/manager_complaints/complaints_cases/manager_complaints_cases_api/ManagerComplaintsCasesApi';
 export const managerOperationsApi = {
   // Visitors
   listVisitors,

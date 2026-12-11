@@ -7,13 +7,13 @@ Daily checklist and summary only; independent housekeeping, maintenance and comp
 ## 2. Screen Inventory & Component Responsibility Map
 
 - `page.tsx`
-- `components/ManagerDailyOperationsChecklistHousekeeping.tsx`
-- `components/ManagerDailyOperationsChecklistInspections.tsx`
-- `components/ManagerDailyOperationsChecklistMain.tsx`
-- `components/ManagerDailyOperationsChecklistMaintenance.tsx`
-- `components/ManagerDailyOperationsChecklistStats.tsx`
-- `hooks/useManagerDailyOperationsChecklist.ts`
-- `types/ManagerDailyOperationsChecklist.types.ts`
+- `manager_daily_operations_checklist_manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistHousekeeping.tsx`
+- `manager_daily_operations_checklist_manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistInspections.tsx`
+- `manager_daily_operations_checklist_manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistMain.tsx`
+- `manager_daily_operations_checklist_manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistMaintenance.tsx`
+- `manager_daily_operations_checklist_manager_daily_operations_checklist_components/ManagerDailyOperationsChecklistStats.tsx`
+- `manager_daily_operations_checklist_manager_daily_operations_checklist_hooks/useManagerDailyOperationsChecklist.ts`
+- `manager_daily_operations_checklist_manager_daily_operations_checklist_types/ManagerDailyOperationsChecklistTypes.ts`
 
 ## 3. Navigation Contract & User Flows
 

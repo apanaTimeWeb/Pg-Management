@@ -17,14 +17,14 @@ View existing report categories: Students, Occupancy, Attendance, Fees, Leave, C
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-Main renders the report header and detailed-data placeholder, Categories renders existing category selection, Metrics renders original mock metrics; hook retains mock report data; types retain OccupancyStats, FinancialStats and Defaulter.
+Main renders the report header and detailed-data placeholder, Categories renders existing category selection, Metrics renders original mock metrics; hook retains mock report data; manager_dashboard_reports_types retain OccupancyStats, FinancialStats and Defaulter.
 
 Existing executable files:
-- `components/ManagerDashboardReportsMain.tsx`
-- `hooks/useManagerDashboardReports.ts`
-- `types/ManagerDashboardReports.types.ts`
-- `components/ManagerDashboardReportsCategories.tsx`
-- `components/ManagerDashboardReportsMetrics.tsx`
+- `manager_dashboard_reports_manager_dashboard_reports_components/ManagerDashboardReportsMain.tsx`
+- `manager_dashboard_reports_manager_dashboard_reports_hooks/useManagerDashboardReports.ts`
+- `manager_dashboard_reports_manager_dashboard_reports_types/ManagerDashboardReportsTypes.ts`
+- `manager_dashboard_reports_manager_dashboard_reports_components/ManagerDashboardReportsCategories.tsx`
+- `manager_dashboard_reports_manager_dashboard_reports_components/ManagerDashboardReportsMetrics.tsx`
 
 ## 3. Navigation Contract & User Flows
 

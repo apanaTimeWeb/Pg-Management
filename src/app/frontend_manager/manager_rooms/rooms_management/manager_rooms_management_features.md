@@ -2,7 +2,7 @@
 feature: "manager_rooms_management"
 owner_role: "manager"
 module_version: 1
-api_contract_source: "existing synchronous source; live contract not verified"
+manager_rooms_management_api_contract_source: "existing synchronous source; live contract not verified"
 last_verified_date: "2026-12-11"
 last_verified_commit: "040e177c8e43c0f1febafff47be688e754024230"
 documentation_status: "partial-structural-migration"
@@ -17,30 +17,30 @@ Manager reviews rooms, beds, room capacity, occupancy, vacant/reserved/maintenan
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-Main composes original header, Metrics (five capacity/status counts), Toolbar (floor and search), Grid (room and bed cards), BedActions drawer (maintenance, block, availability, transfer, check-out guidance), TransferModal (destination and reason). Original alternative Filters, KPIs and Table are preserved in components/views and remain inactive; their old detail link now selects the room by ID on the canonical screen. The read hook owns source snapshot and filters, actions hook owns preview controls; API adapter retains original mapping; local types, schema, constants and utilities isolate implementation.
+Main composes original header, Metrics (five capacity/status counts), Toolbar (floor and search), Grid (room and bed cards), BedActions drawer (maintenance, block, availability, transfer, check-out guidance), TransferModal (destination and reason). Original alternative Filters, KPIs and Table are preserved in manager_rooms_management_manager_rooms_management_components/manager_rooms_management_views and remain inactive; their old detail link now selects the room by ID on the canonical screen. The read hook owns source snapshot and filters, actions hook owns preview controls; API adapter retains original mapping; local manager_rooms_management_types, schema, manager_rooms_management_constants and utilities isolate implementation.
 
-- `api/manager_rooms_management.api.ts`
-- `components/ManagerRoomsManagementGrid.tsx`
-- `components/ManagerRoomsManagementMain.tsx`
-- `components/ManagerRoomsManagementMetrics.tsx`
-- `components/ManagerRoomsManagementToolbar.tsx`
-- `components/modals/ManagerRoomsManagementBedActions.tsx`
-- `components/modals/ManagerRoomsManagementTransferModal.tsx`
-- `components/views/ManagerRoomsManagementFilters.tsx`
-- `components/views/ManagerRoomsManagementKPIs.tsx`
-- `components/views/ManagerRoomsManagementTable.tsx`
+- `manager_rooms_management_manager_rooms_management_api/ManagerRoomsManagementApi.ts`
+- `manager_rooms_management_manager_rooms_management_components/ManagerRoomsManagementGrid.tsx`
+- `manager_rooms_management_manager_rooms_management_components/ManagerRoomsManagementMain.tsx`
+- `manager_rooms_management_manager_rooms_management_components/ManagerRoomsManagementMetrics.tsx`
+- `manager_rooms_management_manager_rooms_management_components/ManagerRoomsManagementToolbar.tsx`
+- `manager_rooms_management_manager_rooms_management_components/manager_rooms_management_modals/ManagerRoomsManagementBedActions.tsx`
+- `manager_rooms_management_manager_rooms_management_components/manager_rooms_management_modals/ManagerRoomsManagementTransferModal.tsx`
+- `manager_rooms_management_manager_rooms_management_components/manager_rooms_management_views/ManagerRoomsManagementFilters.tsx`
+- `manager_rooms_management_manager_rooms_management_components/manager_rooms_management_views/ManagerRoomsManagementKPIs.tsx`
+- `manager_rooms_management_manager_rooms_management_components/manager_rooms_management_views/ManagerRoomsManagementTable.tsx`
 - `manager_rooms_management_url_config.ts`
-- `constants/manager_rooms_management.constants.ts`
+- `manager_rooms_management_manager_rooms_management_constants/ManagerRoomsManagementConstants.ts`
 - `error.tsx`
-- `hooks/useManagerRoomsManagement.ts`
-- `hooks/useManagerRoomsManagementActions.ts`
+- `manager_rooms_management_manager_rooms_management_hooks/useManagerRoomsManagement.ts`
+- `manager_rooms_management_manager_rooms_management_hooks/useManagerRoomsManagementActions.ts`
 - `loading.tsx`
-- `mocks/fixtures/manager_rooms_management.fixtures.ts`
+- `manager_rooms_management_manager_rooms_management_mocks/manager_rooms_management_fixtures/manager_rooms_management.fixtures.ts`
 - `page.tsx`
-- `schemas/manager_rooms_management.schemas.ts`
-- `tests/manager_rooms_management.utils.test.ts`
-- `types/ManagerRoomsManagement.types.ts`
-- `utils/manager_rooms_management.utils.ts`
+- `manager_rooms_management_manager_rooms_management_schemas/ManagerRoomsManagementSchemas.ts`
+- `manager_rooms_management_manager_rooms_management_tests/manager_rooms_management.manager_rooms_management_utils.test.ts`
+- `manager_rooms_management_manager_rooms_management_types/ManagerRoomsManagementTypes.ts`
+- `manager_rooms_management_manager_rooms_management_utils/ManagerRoomsManagementUtils.ts`
 
 ## 3. Navigation Contract & User Flows
 
@@ -48,7 +48,7 @@ Domain root redirects to /frontend_manager/manager_rooms/rooms_management preser
 
 ## 4. API Contract & UI Data Requirements
 
-Existing synchronous host reads: api.rooms.listByProperty(propertyId) → rooms; api.beds.listByRoom(room.id) → beds; api.managerOperations.listStudents(propertyId) → profile.id and user.name for occupancy. Existing fields: number, floor, sharing, rentPerBed, status, bed code/id/studentId. Maps to RoomData/BedData and validates the mapped view using the installed Zod. No verified network response envelope, endpoint or write contract; config API object intentionally empty.
+Existing synchronous host reads: manager_rooms_management_api.rooms.listByProperty(propertyId) → rooms; manager_rooms_management_api.beds.listByRoom(room.id) → beds; manager_rooms_management_api.managerOperations.listStudents(propertyId) → profile.id and user.name for occupancy. Existing fields: number, floor, sharing, rentPerBed, status, bed code/id/studentId. Maps to RoomData/BedData and validates the mapped view using the installed Zod. No verified network response envelope, endpoint or write contract; config API object intentionally empty.
 
 ## 5. Query Key Registry & Server State
 
@@ -96,7 +96,7 @@ Source commit 040e177c8e43c0f1febafff47be688e754024230. Existing room files move
 
 ## 16. Test Coverage Map & Quality Gates
 
-Added Vitest tests covering room/student/floor filtering, available/maintenance filters, local status update, transfer and rejection of stale targets. Synthetic fixtures used only in tests. Static path and line-count checks recorded separately. Host Vitest/build/typecheck/browser/E2E execution NOT_VERIFIED.
+Added Vitest manager_rooms_management_tests covering room/student/floor filtering, available/maintenance filters, local status update, transfer and rejection of stale targets. Synthetic fixtures used only in manager_rooms_management_tests. Static path and line-count checks recorded separately. Host Vitest/build/typecheck/browser/E2E execution NOT_VERIFIED.
 
 ## 17. Architecture Exceptions (ADRs)
 
@@ -112,11 +112,11 @@ Root quarantine, named submodule, file-size ceiling, route configuration, docs a
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Host: npm run dev then open /frontend_manager/manager_rooms/rooms_management. Targeted test: npm run test -- src/app/frontend_manager/manager_rooms/rooms_management/tests/manager_rooms_management.utils.test.ts. Synthetic local fixtures available. Standalone host-stubs/MSW/RTL harness absent; no isolated run claimed. Do not invent endpoints merely to simulate network errors.
+Host: npm run dev then open /frontend_manager/manager_rooms/rooms_management. Targeted test: npm run test -- src/app/frontend_manager/manager_rooms/rooms_management/manager_rooms_management_manager_rooms_management_manager_rooms_management_tests/manager_rooms_management.manager_rooms_management_utils.test.ts. Synthetic local fixtures available. Standalone host-stubs/MSW/RTL harness absent; no isolated run claimed. Do not invent endpoints merely to simulate network errors.
 
 ## 21. Module Portability & Host Integration Guide
 
-Submodule copy requires actual host ManagerPropertyContext and ManagerApi reads or approved equivalent adapter. Configure canonical routes, verify authorization and tenant data scope, run tests and browser checks. Pure local utility tests do not prove full portability.
+Submodule copy requires actual host ManagerPropertyContext and ManagerApi reads or approved equivalent adapter. Configure canonical routes, verify authorization and tenant data scope, run manager_rooms_management_tests and browser checks. Pure local utility manager_rooms_management_tests do not prove full portability.
 
 ## 22. Deliverables & Version History (8/8 Portability Score)
 

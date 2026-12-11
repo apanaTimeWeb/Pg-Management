@@ -2,7 +2,7 @@
 feature: "manager_dashboard_overview"
 owner_role: "manager"
 module_version: 1
-api_contract_source: "existing-source; live contract not verified"
+manager_dashboard_overview_api_contract_source: "existing-source; live contract not verified"
 last_verified_date: "2026-12-11"
 last_verified_commit: "ed9eccfcf4159bf83b29f5b180ddd9584b899ef7"
 documentation_status: "partial-structural-migration"
@@ -17,23 +17,23 @@ View property dashboard KPIs, operational alerts, quick actions, tasks, and atte
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-Main renders current dashboard; PrimaryMetrics contains the original four KPI cards extracted without changing calculations; Header, Activity, KitchenAlerts, MealAlerts, NoProperty, Performance, QuickActions, StatsGrid, SummaryCards and Tasks are retained existing components. Hook aggregates selected-property data; type file defines dashboard return shape.
+Main renders current dashboard; PrimaryMetrics contains the original four KPI cards extracted without changing calculations; Header, Activity, KitchenAlerts, MealAlerts, NoProperty, Performance, QuickActions, StatsGrid, SummaryCards and Tasks are retained existing manager_dashboard_overview_components. Hook aggregates selected-property data; type file defines dashboard return shape.
 
 Existing executable files:
-- `components/ManagerDashboardOverviewActivity.tsx`
-- `components/ManagerDashboardOverviewHeader.tsx`
-- `components/ManagerDashboardOverviewKitchenAlerts.tsx`
-- `components/ManagerDashboardOverviewMain.tsx`
-- `components/ManagerDashboardOverviewMealAlerts.tsx`
-- `components/ManagerDashboardOverviewNoProperty.tsx`
-- `components/ManagerDashboardOverviewPerformance.tsx`
-- `components/ManagerDashboardOverviewQuickActions.tsx`
-- `components/ManagerDashboardOverviewStatsGrid.tsx`
-- `components/ManagerDashboardOverviewSummaryCards.tsx`
-- `components/ManagerDashboardOverviewTasks.tsx`
-- `hooks/useManagerDashboardOverview.ts`
-- `types/ManagerDashboardOverview.types.ts`
-- `components/ManagerDashboardOverviewPrimaryMetrics.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewActivity.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewHeader.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewKitchenAlerts.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewMain.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewMealAlerts.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewNoProperty.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewPerformance.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewQuickActions.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewStatsGrid.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewSummaryCards.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewTasks.tsx`
+- `manager_dashboard_overview_manager_dashboard_overview_hooks/useManagerDashboardOverview.ts`
+- `manager_dashboard_overview_manager_dashboard_overview_types/ManagerDashboardOverviewTypes.ts`
+- `manager_dashboard_overview_manager_dashboard_overview_components/ManagerDashboardOverviewPrimaryMetrics.tsx`
 
 ## 3. Navigation Contract & User Flows
 
@@ -118,9 +118,9 @@ Structural migration only. Portability score NOT_VERIFIED; 8/8 not claimed. Exis
 
 ## E.02b — Dashboard data service ownership
 
-`api/managerDashboard.ts` is the unchanged existing dashboard statistics and demo-seeding service. The role aggregate still exposes the same `managerDashboard` object. Existing dashboard call sites, seeded data, financial calculations and `OwnerFinance` dependency are unchanged. The latter is a pre-existing cross-role firewall gap, not an approved infrastructure dependency. Full portability NOT_VERIFIED.
+`manager_dashboard_overview_manager_dashboard_overview_api/managerDashboard.ts` is the unchanged existing dashboard statistics and demo-seeding service. The role aggregate still exposes the same `managerDashboard` object. Existing dashboard call sites, seeded data, financial calculations and `OwnerFinance` dependency are unchanged. The latter is a pre-existing cross-role firewall gap, not an approved infrastructure dependency. Full portability NOT_VERIFIED.
 
 
 ## E.02b.1 — Dashboard meal-alert service ownership
 
-`api/ManagerMeals.ts` now owns the unchanged meal-alert service because this overview contains its only observed direct method callers (`getAllTodayStatuses` and `announceMeal`) and direct type consumers. The aggregate retains identical `meals` and `managerMeals` object aliases. `getTodayMealStatus` and `markMealReady` remain exported even with no detected method callers. MEAL_STATUS and BROADCASTS writes, UTC date selection, status transitions, notification creation, and UI remain unchanged. Food and Broadcasts have no new source dependency. Shared data and aggregate coupling remain documented gaps; full portability NOT_VERIFIED.
+`manager_dashboard_overview_manager_dashboard_overview_api/ManagerMeals.ts` now owns the unchanged meal-alert service because this overview contains its only observed direct method callers (`getAllTodayStatuses` and `announceMeal`) and direct type consumers. The aggregate retains identical `meals` and `managerMeals` object aliases. `getTodayMealStatus` and `markMealReady` remain exported even with no detected method callers. MEAL_STATUS and BROADCASTS writes, UTC date selection, status transitions, notification creation, and UI remain unchanged. Food and Broadcasts have no new source dependency. Shared data and aggregate coupling remain documented gaps; full portability NOT_VERIFIED.

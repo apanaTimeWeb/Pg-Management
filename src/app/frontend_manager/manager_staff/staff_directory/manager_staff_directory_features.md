@@ -6,19 +6,19 @@ Staff directory and existing selected-profile operational views. No independent 
 
 ## 2. Screen Inventory & Component Responsibility Map
 
-- `types/ManagerStaffDirectoryView.types.ts`
-- `components/ManagerStaffDirectoryPlusIcon.tsx`
-- `components/ManagerStaffDirectoryHeader.tsx`
-- `components/ManagerStaffDirectoryRoster.tsx`
-- `components/ManagerStaffDirectoryProfileHeader.tsx`
-- `components/ManagerStaffDirectoryTabs.tsx`
-- `components/ManagerStaffDirectoryOverview.tsx`
-- `components/ManagerStaffDirectoryDuties.tsx`
-- `components/ManagerStaffDirectoryTasks.tsx`
-- `components/ManagerStaffDirectoryMain.tsx`
-- `components/views/ManagerStaffDirectoryLegacyList.tsx`
-- `hooks/useManagerStaffDirectory.ts`
-- `types/ManagerStaffDirectory.types.ts`
+- `manager_staff_directory_manager_staff_directory_types/ManagerStaffDirectoryViewTypes.ts`
+- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryPlusIcon.tsx`
+- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryHeader.tsx`
+- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryRoster.tsx`
+- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryProfileHeader.tsx`
+- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryTabs.tsx`
+- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryOverview.tsx`
+- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryDuties.tsx`
+- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryTasks.tsx`
+- `manager_staff_directory_manager_staff_directory_components/ManagerStaffDirectoryMain.tsx`
+- `manager_staff_directory_manager_staff_directory_components/manager_staff_directory_views/ManagerStaffDirectoryLegacyList.tsx`
+- `manager_staff_directory_manager_staff_directory_hooks/useManagerStaffDirectory.ts`
+- `manager_staff_directory_manager_staff_directory_types/ManagerStaffDirectoryTypes.ts`
 - `page.tsx`
 - `manager_staff_directory_url_config.ts`
 

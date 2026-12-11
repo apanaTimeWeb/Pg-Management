@@ -2,7 +2,7 @@
 feature: "manager_finance_fees"
 owner_role: "manager"
 module_version: 1
-api_contract_source: "existing browser-backed source; live contract unverified"
+manager_finance_fees_api_contract_source: "existing browser-backed source; live contract unverified"
 last_verified_date: "2026-12-11"
 last_verified_commit: "259c2232583b5aeb5d49b4dceaff7e8c1a2217ba"
 documentation_status: "partial-structural-migration"
@@ -19,25 +19,25 @@ Manager views property invoice records, searches by student/room, filters status
 
 Main composes extracted original Metrics, List, Details and PaymentModal. Alternative Stats/Table retained as inactive views. Hook owns read/filter/settlement, adapter owns existing service calls, utility holds arithmetic and checks, schema validates mapped invoice.
 
-- `api/manager_finance_fees.api.ts`
-- `components/ManagerFinanceFeesDetails.tsx`
-- `components/ManagerFinanceFeesList.tsx`
-- `components/ManagerFinanceFeesMain.tsx`
-- `components/ManagerFinanceFeesMetrics.tsx`
-- `components/modals/ManagerFinanceFeesPaymentModal.tsx`
-- `components/views/ManagerFinanceFeesStats.tsx`
-- `components/views/ManagerFinanceFeesTable.tsx`
+- `manager_finance_fees_manager_finance_fees_api/ManagerFinanceFeesApi.ts`
+- `manager_finance_fees_manager_finance_fees_components/ManagerFinanceFeesDetails.tsx`
+- `manager_finance_fees_manager_finance_fees_components/ManagerFinanceFeesList.tsx`
+- `manager_finance_fees_manager_finance_fees_components/ManagerFinanceFeesMain.tsx`
+- `manager_finance_fees_manager_finance_fees_components/ManagerFinanceFeesMetrics.tsx`
+- `manager_finance_fees_manager_finance_fees_components/manager_finance_fees_modals/ManagerFinanceFeesPaymentModal.tsx`
+- `manager_finance_fees_manager_finance_fees_components/manager_finance_fees_views/ManagerFinanceFeesStats.tsx`
+- `manager_finance_fees_manager_finance_fees_components/manager_finance_fees_views/ManagerFinanceFeesTable.tsx`
 - `manager_finance_fees_url_config.ts`
-- `constants/manager_finance_fees.constants.ts`
+- `manager_finance_fees_manager_finance_fees_constants/ManagerFinanceFeesConstants.ts`
 - `error.tsx`
-- `hooks/useManagerFinanceFees.ts`
+- `manager_finance_fees_manager_finance_fees_hooks/useManagerFinanceFees.ts`
 - `loading.tsx`
-- `mocks/fixtures/manager_finance_fees.fixtures.ts`
+- `manager_finance_fees_manager_finance_fees_mocks/manager_finance_fees_fixtures/manager_finance_fees.fixtures.ts`
 - `page.tsx`
-- `schemas/manager_finance_fees.schemas.ts`
-- `tests/manager_finance_fees.utils.test.ts`
-- `types/ManagerFinanceFees.types.ts`
-- `utils/manager_finance_fees.utils.ts`
+- `manager_finance_fees_manager_finance_fees_schemas/ManagerFinanceFeesSchemas.ts`
+- `manager_finance_fees_manager_finance_fees_tests/manager_finance_fees.manager_finance_fees_utils.test.ts`
+- `manager_finance_fees_manager_finance_fees_types/ManagerFinanceFeesTypes.ts`
+- `manager_finance_fees_manager_finance_fees_utils/ManagerFinanceFeesUtils.ts`
 
 ## 3. Navigation Contract & User Flows
 
@@ -93,7 +93,7 @@ Source commit 259c2232583b5aeb5d49b4dceaff7e8c1a2217ba. Existing main JSX extrac
 
 ## 16. Test Coverage Map & Quality Gates
 
-Four Vitest regression cases written: formula/balance, paid mapping, filter and full-cash eligibility rejection. Original fixture retained for reference; tests use synthetic invoice. Static path/line-count and blob checks separately recorded; Vitest, typecheck, build, RTL, browser/E2E not executed.
+Four Vitest regression cases written: formula/balance, paid mapping, filter and full-cash eligibility rejection. Original fixture retained for reference; manager_finance_fees_tests use synthetic invoice. Static path/line-count and blob checks separately recorded; Vitest, typecheck, build, RTL, browser/E2E not executed.
 
 ## 17. Architecture Exceptions (ADRs)
 
@@ -109,11 +109,11 @@ Structural checks: route hierarchy, canonical category directories, configured U
 
 ## 20. Standalone Run, Mock & Test Harness
 
-Host route /frontend_manager/manager_finance/finance_fees. Targeted command: npm run test -- src/app/frontend_manager/manager_finance/finance_fees/tests/manager_finance_fees.utils.test.ts. Pure local regression tests and fixture present. Standalone runtime, contracts/host-stubs.d.ts, MSW scenarios and harness not established; no endpoints invented to fake them.
+Host route /frontend_manager/manager_finance/finance_fees. Targeted command: npm run test -- src/app/frontend_manager/manager_finance/finance_fees/manager_finance_fees_manager_finance_fees_manager_finance_fees_tests/manager_finance_fees.manager_finance_fees_utils.test.ts. Pure local regression manager_finance_fees_tests and fixture present. Standalone runtime, contracts/host-stubs.d.ts, MSW scenarios and harness not established; no endpoints invented to fake them.
 
 ## 21. Module Portability & Host Integration Guide
 
-Standalone copy requires approved host read/write contract, auth/tenant guard, local adapter, mocks and tests. Host build/lint/TS and runtime integration not verified.
+Standalone copy requires approved host read/write contract, auth/tenant guard, local adapter, manager_finance_fees_mocks and manager_finance_fees_tests. Host build/lint/TS and runtime integration not verified.
 
 ## 22. Deliverables & Version History (8/8 Portability Score)
 

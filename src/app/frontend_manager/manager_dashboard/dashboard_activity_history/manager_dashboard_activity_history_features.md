@@ -20,12 +20,12 @@ View, search and filter the existing activity history log. Manager role only; no
 Main owns the search/filter state and composes the existing header, toolbar, table and footer. Toolbar handles search and module selection; Table renders the existing log rows and empty state; utility preserves existing date formatting and filter logic; typed mock fixture preserves the six original sample logs.
 
 Existing executable files:
-- `components/ManagerDashboardActivityHistoryMain.tsx`
-- `components/ManagerDashboardActivityHistoryToolbar.tsx`
-- `components/ManagerDashboardActivityHistoryTable.tsx`
-- `types/ManagerDashboardActivityHistory.types.ts`
-- `utils/manager_dashboard_activity_history.utils.ts`
-- `mocks/fixtures/manager_dashboard_activity_history.fixtures.tsx`
+- `manager_dashboard_activity_history_manager_dashboard_activity_history_components/ManagerDashboardActivityHistoryMain.tsx`
+- `manager_dashboard_activity_history_manager_dashboard_activity_history_components/ManagerDashboardActivityHistoryToolbar.tsx`
+- `manager_dashboard_activity_history_manager_dashboard_activity_history_components/ManagerDashboardActivityHistoryTable.tsx`
+- `manager_dashboard_activity_history_manager_dashboard_activity_history_types/ManagerDashboardActivityHistoryTypes.ts`
+- `manager_dashboard_activity_history_manager_dashboard_activity_history_utils/ManagerDashboardActivityHistoryUtils.ts`
+- `manager_dashboard_activity_history_manager_dashboard_activity_history_mocks/manager_dashboard_activity_history_fixtures/manager_dashboard_activity_history.fixtures.tsx`
 
 ## 3. Navigation Contract & User Flows
 
@@ -101,7 +101,7 @@ Host route: `/frontend_manager/manager_dashboard/dashboard_activity_history`. `n
 
 ## 21. Module Portability & Host Integration Guide
 
-Copy only after host dependencies are isolated and contracts/harness are verified. Register canonical route, align verified host contracts, run mocks and live checks; current source is not yet independently portable.
+Copy only after host dependencies are isolated and contracts/harness are verified. Register canonical route, align verified host contracts, run manager_dashboard_activity_history_mocks and live checks; current source is not yet independently portable.
 
 ## 22. Deliverables & Version History (8/8 Portability Score)
 

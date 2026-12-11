@@ -7,10 +7,10 @@ Original local delayed repair fixtures, selected task, filters, workflow status 
 ## 2. Screen Inventory & Component Responsibility Map
 
 - `page.tsx`
-- `components/ManagerMaintenanceRepairsList.tsx`
-- `components/ManagerMaintenanceRepairsDetails.tsx`
-- `components/ManagerMaintenanceRepairsMain.tsx`
-- `hooks/useManagerMaintenanceRepairs.ts`
+- `manager_maintenance_repairs_manager_maintenance_repairs_components/ManagerMaintenanceRepairsList.tsx`
+- `manager_maintenance_repairs_manager_maintenance_repairs_components/ManagerMaintenanceRepairsDetails.tsx`
+- `manager_maintenance_repairs_manager_maintenance_repairs_components/ManagerMaintenanceRepairsMain.tsx`
+- `manager_maintenance_repairs_manager_maintenance_repairs_hooks/useManagerMaintenanceRepairs.ts`
 - `manager_maintenance_repairs_url_config.ts`
 
 ## 3. Navigation Contract & User Flows
@@ -31,7 +31,7 @@ Original local delayed repair fixtures, selected task, filters, workflow status 
 
 ## 7. Permissions and Role Rules
 
-Host property context for existing mock hooks; backend authorization not verified.
+Host property context for existing mock manager_maintenance_repairs_hooks; backend authorization not verified.
 
 ## 8. State Ownership & Architecture Flow
 

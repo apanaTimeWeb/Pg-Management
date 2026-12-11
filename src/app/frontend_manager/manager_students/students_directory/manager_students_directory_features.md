@@ -18,18 +18,18 @@ Manager lists students, searches name/phone/room, filters status, selects a stud
 ## 2. Screen Inventory & Component Responsibility Map
 
 - `[id]/page.tsx`
-- `components/ManagerStudentsDirectoryDetailMain.tsx`
-- `components/ManagerStudentsDirectoryDrawer.tsx`
-- `components/ManagerStudentsDirectoryMain.tsx`
-- `components/ManagerStudentsDirectoryTable.tsx`
-- `components/modals/ManagerStudentsDirectoryBillUploadModal.tsx`
-- `components/modals/ManagerStudentsDirectoryEditProfileModal.tsx`
+- `manager_students_directory_manager_students_directory_components/ManagerStudentsDirectoryDetailMain.tsx`
+- `manager_students_directory_manager_students_directory_components/ManagerStudentsDirectoryDrawer.tsx`
+- `manager_students_directory_manager_students_directory_components/ManagerStudentsDirectoryMain.tsx`
+- `manager_students_directory_manager_students_directory_components/ManagerStudentsDirectoryTable.tsx`
+- `manager_students_directory_manager_students_directory_components/manager_students_directory_modals/ManagerStudentsDirectoryBillUploadModal.tsx`
+- `manager_students_directory_manager_students_directory_components/manager_students_directory_modals/ManagerStudentsDirectoryEditProfileModal.tsx`
 - `manager_students_directory_url_config.ts`
 - `error.tsx`
-- `hooks/useManagerStudentsDirectory.ts`
+- `manager_students_directory_manager_students_directory_hooks/useManagerStudentsDirectory.ts`
 - `loading.tsx`
 - `page.tsx`
-- `types/ManagerStudentsDirectory.types.ts`
+- `manager_students_directory_manager_students_directory_types/ManagerStudentsDirectoryTypes.ts`
 
 Existing hook reads selected property and owns list/loading state; screen owns search, status filter, selected student and modal state. Selected student now re-syncs to refreshed list; no-selection fallback prevents dereference. Detail owns invoice and bill-modal state.
 
@@ -115,7 +115,7 @@ Structural migration v1. Portability NOT_VERIFIED; no 8/8 or release claim.
 
 ## E.02a — Retained student account creation component
 
-`components/modals/ManagerAddStudentModal.tsx` is the unchanged legacy account-onboarding modal, previously in the role-wide components folder. Its responsibility is creating a student account (including room/bed assignment, stay and parent details), not the distinct existing five-step arrival/check-in transaction. The pinned E.01 graph found zero direct or transitive consumers and zero raw-only source matches. This is source ownership only: no new entry point, route, activation, data or duplicate implementation. Existing ManagerApi room/bed/student and session dependencies, form state, dates, calculations, callbacks and styles remain unchanged. Full dependency firewall and UI/UX compliance NOT_VERIFIED. Historical evidence reports retain their original pinned paths.
+`manager_students_directory_manager_students_directory_components/manager_students_directory_modals/ManagerAddStudentModal.tsx` is the unchanged legacy account-onboarding modal, previously in the role-wide manager_students_directory_components folder. Its responsibility is creating a student account (including room/bed assignment, stay and parent details), not the distinct existing five-step arrival/check-in transaction. The pinned E.01 graph found zero direct or transitive consumers and zero raw-only source matches. This is source ownership only: no new entry point, route, activation, data or duplicate implementation. Existing ManagerApi room/bed/student and session dependencies, form state, dates, calculations, callbacks and styles remain unchanged. Full dependency firewall and UI/UX compliance NOT_VERIFIED. Historical evidence reports retain their original pinned paths.
 
 
 ## E.02c.3 — Attendance read dependency and shared roster
