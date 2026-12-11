@@ -5,6 +5,8 @@ import { createId } from '@/lib/utils/id';
 import { financeApi } from '@/app/frontend_owner/owner_lib/owner_api/OwnerFinance';
 
 import type { BaseEntity } from '@/lib/storage/db';
+import { listGateLogs, addGateLog } from '@/app/frontend_manager/manager_gate_logs/gate_logs_register/gate_logs_register_api/ManagerGateLogsRegisterApi';
+import { listInventory, updateInventory, addInventoryItem } from '@/app/frontend_manager/manager_inventory/inventory_items/inventory_items_api/ManagerInventoryItemsApi';
 export const managerOperationsApi = {
   // Visitors
   listVisitors: (propertyId: string) => {
@@ -52,17 +54,8 @@ export const managerOperationsApi = {
                                             }
                       },
                 // Gate Logs
-                    listGateLogs: (propertyId: string) => {
-                                        return db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.GATE_LOGS).filter(g => g.propertyId === propertyId && !g.isDeleted).sort((a,b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-          },
-              addGateLog: (data: { propertyId: string, studentId: string, type: 'entry' | 'exit', isLate: boolean, managerId: string }) => {
-                        db.insert(STORAGE_KEYS.GATE_LOGS, {
-                              id: createId('gat'),
-                                                      ...data,
-                                                timestamp: new Date().toISOString(),
-                        createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: ((data as Record<string, unknown>).managerId as string | undefined) as string | undefined as string | undefined, updatedBy: ((data as Record<string, unknown>).managerId as string | undefined) as string | undefined as string | undefined, isDeleted: false
-                            });
-                  },
+  listGateLogs,
+  addGateLog,
             // Broadcasts
               listBroadcasts: (propertyId: string) => {
                         return db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.BROADCASTS).filter(b => b.propertyId === propertyId && !b.isDeleted).sort((a,b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
@@ -79,26 +72,9 @@ export const managerOperationsApi = {
                             return db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.DOCUMENTS).filter(d => d.propertyId === propertyId && !d.isDeleted).sort((a,b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
                 },
                 // Inventory
-        listInventory: (propertyId: string) => {
-                return db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.INVENTORY).filter(i => i.propertyId === propertyId && !i.isDeleted);
-              },
-                updateInventory: (id: string, qtyDelta: number, managerId: string) => {
-                            const item = db.getById<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.INVENTORY, id);
-                if (item) {
-                                                      db.update<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.INVENTORY, id, { 
-                                quantity: Math.max(0, (item.quantity as number) + qtyDelta),
-                                                                updatedAt: new Date().toISOString(),
-                                                                        updatedBy: managerId
-                                          });
-                }
-                    },
-                  addInventoryItem: (data: { propertyId: string, name: string, quantity: number, threshold: number, category: string, managerId: string }) => {
-                    db.insert(STORAGE_KEYS.INVENTORY, {
-                                          id: createId('inv'),
-                        ...data,
-                                                createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: ((data as Record<string, unknown>).managerId as string | undefined) as string | undefined as string | undefined, updatedBy: ((data as Record<string, unknown>).managerId as string | undefined) as string | undefined as string | undefined, isDeleted: false
-            });
-                    },
+  listInventory,
+  updateInventory,
+  addInventoryItem,
               // Complaints
                 listComplaints: (propertyId: string) => {
                                     return db.getAll<BaseEntity & { propertyId?: string; isDeleted?: boolean; [key: string]: unknown }>(STORAGE_KEYS.COMPLAINTS).filter(c => c.propertyId === propertyId && !c.isDeleted).sort((a,b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());

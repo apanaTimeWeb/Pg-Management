@@ -106,3 +106,8 @@ ManagerApi, selected property, pagination, StaffStockRequests/StaffStock, shared
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1; independent ownership and portability NOT_VERIFIED.
+
+
+## E.02c.1 — Inventory implementation ownership
+
+`inventory_items_api/ManagerInventoryItemsApi.ts` owns the original listInventory, updateInventory and addInventoryItem arrow functions. Existing managerOperationsApi object imports the same bodies and exposes the same property names/order. Existing quantity floor, threshold fields, IDs, timestamps, actor and deletion filtering unchanged; no Staff service merge, hook/route activation or new direct consumer. Aggregate and cross-role dependencies remain documented gaps. Full compliance NOT_VERIFIED.

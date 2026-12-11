@@ -96,3 +96,8 @@ Existing manager host/property/session/API dependencies; portability unverified.
 ## 22. Deliverables & Version History (8/8 Portability Score)
 
 Structural migration v1; portability NOT_VERIFIED.
+
+
+## E.02c.1 — Gate Logs implementation ownership
+
+`gate_logs_register_api/ManagerGateLogsRegisterApi.ts` now owns the original listGateLogs and addGateLog arrow functions. Existing managerOperationsApi object imports these exact implementations and exposes the same properties in the same order. No caller or inactive route activation, storage key, filter, sorting, actor, timestamp or ID generation changes. Aggregate coupling remains a documented gap; no new direct consumer, facade or duplicate implementation. Full compliance NOT_VERIFIED.
