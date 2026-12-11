@@ -1,0 +1,20 @@
+import { act, renderHook, render, screen, fireEvent } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { useManagerStudentsCheckInForm } from '../manager_students_check_in_hooks/useManagerStudentsCheckInForm';
+import { ManagerStudentsCheckInFormSteps1to5 } from '../manager_students_check_in_components/ManagerStudentsCheckInFormSteps1to5';
+import { ManagerStudentsCheckInProgress } from '../manager_students_check_in_components/ManagerStudentsCheckInProgress';
+const mock=vi.hoisted(()=>({beds:vi.fn(),commit:vi.fn(),enquiry:vi.fn(),toast:vi.fn()}));
+vi.mock('next/navigation',()=>({useRouter:()=>({})}));vi.mock('sonner',()=>({toast:{success:mock.toast}}));
+vi.mock('../manager_students_check_in_api/ManagerStudentsCheckInApi',()=>({managerCheckinApi:{getVacantBeds:mock.beds,commitCheckin:mock.commit}}));
+vi.mock('@/app/frontend_manager/manager_lib/manager_api/managerEnquiries',()=>({managerEnquiriesApi:{getById:mock.enquiry}}));
+const bed={id:'b',roomId:'r',roomNumber:'101',code:'A'};
+beforeEach(()=>{vi.resetAllMocks();mock.beds.mockReturnValue([bed]);mock.commit.mockReturnValue({success:true});});
+function ready(){const h=renderHook(()=>useManagerStudentsCheckInForm('',null,'p','m'));act(()=>{h.result.current.setFormData(prev=>({...prev,personal:{...prev.personal,name:'Student',phone:'1234567890'},parent:{...prev.parent,name:'Parent',phone:'1234567891'},room:{bedId:'b',roomId:'r'},deposit:{...prev.deposit,rentAmount:'1000'},agreement:{accepted:true},credentials:{password:'test-only'}}));h.result.current.setStep(9);});return h;}
+describe('check-in wizard',()=>{
+ it('requires existing personal fields before advancing',()=>{const h=renderHook(()=>useManagerStudentsCheckInForm('',null,'p','m'));act(()=>h.result.current.handleNext());expect(h.result.current.step).toBe(1);expect(h.result.current.errors.name).toBeTruthy();});
+ it('renders bed selection and all progress icons',()=>{const h=renderHook(()=>useManagerStudentsCheckInForm('',null,'p','m'));const set=vi.fn();render(<ManagerStudentsCheckInFormSteps1to5 step={4} formData={h.result.current.formData} setFormData={set} errors={{}} setErrors={vi.fn()} vacantBeds={[bed]} compatibilityScore={null}/>);fireEvent.click(screen.getByRole('button',{name:/Room 101/}));expect(set).toHaveBeenCalledWith(expect.objectContaining({room:{bedId:'b',roomId:'r'}}));render(<ManagerStudentsCheckInProgress step={4}/>);expect(screen.getByText('Room/Bed')).toBeTruthy();});
+ it('submits selected room and bed with actual actor once',async()=>{const h=ready();await act(async()=>{await h.result.current.handleCommit();await h.result.current.handleCommit();});expect(mock.commit).toHaveBeenCalledTimes(1);expect(mock.commit).toHaveBeenCalledWith(expect.objectContaining({propertyId:'p',managerId:'m',room:{roomId:'r',bedId:'b'},deposit:expect.objectContaining({stayDuration:3,rentAmount:'1000'})}));expect(h.result.current.step).toBe(10);});
+ it('blocks an unavailable bed before any write',async()=>{const h=ready();mock.beds.mockReturnValue([]);await act(async()=>h.result.current.handleCommit());expect(mock.commit).not.toHaveBeenCalled();expect(h.result.current.step).toBe(4);});
+ it('does not report success or retry uncertain writes',async()=>{const h=ready();mock.commit.mockImplementation(()=>{throw Error('storage failed');});await act(async()=>h.result.current.handleCommit());expect(h.result.current.step).toBe(9);expect(h.result.current.errors.form).toBeTruthy();expect(h.result.current.isSubmitting).toBe(false);expect(mock.toast).not.toHaveBeenCalled();await act(async()=>h.result.current.handleCommit());expect(mock.commit).toHaveBeenCalledTimes(1);});
+ it('blocks invalid rent and missing agreement before mutation',async()=>{const h=ready();act(()=>h.result.current.setFormData(prev=>({...prev,deposit:{...prev.deposit,rentAmount:'-1'},agreement:{accepted:false}})));await act(async()=>h.result.current.handleCommit());expect(mock.commit).not.toHaveBeenCalled();expect(h.result.current.step).toBe(6);});
+});

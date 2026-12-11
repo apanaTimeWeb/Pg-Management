@@ -1,4 +1,3 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerStudentsCheckInProgress component.
 import { MANAGER_CHECKIN_WIZARD_STEPS } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_constants/ManagerStudentsCheckInConstants';
 interface Props {

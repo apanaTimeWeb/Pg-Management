@@ -1,104 +1,70 @@
-// @ts-nocheck
-// DATA FLOW: [AI_TODO: Document data flow direction for useManagerStudentsCheckInForm.ts]
-// [FORM HOOK] useManagerStudentsCheckInForm
-// Responsibility: Manages the 10-step check-in wizard state, per-step Zod validation, and final commit.
-// Data Flow: step + formData state â†’ Zod safeParse per-step â†’ api.managerCheckin.commitCheckin â†’ success/error toast
-import { useState, useEffect } from 'react';
+'use client';
+import { useState, useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-
-import { CheckinStep1Schema, CheckinStep3Schema } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_schemas/ManagerStudentsCheckInSchemas';
-import { api } from '@/app/frontend_manager/manager_lib/manager_api/ManagerApi';
-
-import type { ManagerCheckinFormData } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_types/ManagerStudentsCheckInTypes';
-export function useManagerStudentsCheckInForm(enquiryId: string, initialEnquiryData: unknown, selectedPropertyId: string | null, userId: string | undefined) {
+import { managerCheckinApi } from '../manager_students_check_in_api/ManagerStudentsCheckInApi';
+import { managerEnquiriesApi } from '@/app/frontend_manager/manager_lib/manager_api/managerEnquiries';
+import { validateCheckinStep } from '../manager_students_check_in_utils/ManagerStudentsCheckInValidation';
+import type { ManagerCheckinFormData, ManagerCheckinEnquiry } from '../manager_students_check_in_types/ManagerStudentsCheckInTypes';
+import type { CheckinData } from '../manager_students_check_in_types/ManagerStudentsCheckInDataTypes';
+export function useManagerStudentsCheckInForm(enquiryId: string, initialEnquiryData: ManagerCheckinEnquiry | null, selectedPropertyId: string | null, userId: string | undefined) {
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Record<string,string>>({});
+  const submitted = useRef(false);
+  const inFlight = useRef(false);
   const router = useRouter();
   const [formData, setFormData] = useState<ManagerCheckinFormData>({
     enquiryId,
     personal: { name: '', email: '', phone: '', gender: 'Male', college: '', dob: '' },
     documents: { files: [], aadharNumber: '', panNumber: '' },
     parent: { name: '', phone: '', email: '' },
-    room: { bedId: '' },
+    room: { bedId: '', roomId: '' },
     compatibility: { sleepSchedule: 'normal', studyHabits: 'quiet' },
     deposit: { type: 'normal', rentAmount: '', loanPartner: '', stayDuration: '3' },
     agreement: { accepted: false },
     credentials: { password: 'Student@123' }
   });
   useEffect(() => {
-    if (initialEnquiryData) {
-      setFormData(prev => ({
-        ...prev,
-
-        personal: { ...prev.personal, name: initialEnquiryData.name, phone: initialEnquiryData.phone, email: initialEnquiryData.email || '' },
-
-        deposit: { ...prev.deposit, rentAmount: initialEnquiryData.budget ? initialEnquiryData.budget.toString() : '' }
-      }));
+    setFormData(prev => ({...prev, enquiryId, room:{bedId:'',roomId:''}}));
+  }, [selectedPropertyId, enquiryId]);
+  useEffect(() => {
+    if (initialEnquiryData && initialEnquiryData.id === enquiryId && initialEnquiryData.propertyId === selectedPropertyId) {
+      setFormData(prev => ({...prev, personal:{...prev.personal,name:initialEnquiryData.name,phone:initialEnquiryData.phone,email:initialEnquiryData.email || ''},deposit:{...prev.deposit,rentAmount:initialEnquiryData.budget ? initialEnquiryData.budget.toString() : ''}}));
     }
-  }, [initialEnquiryData]);
+  }, [initialEnquiryData, enquiryId, selectedPropertyId]);
   const handleNext = () => {
-    // Per-step Zod validation â€” replaces manual if-else field checks
-    if (step === 1) {
-      const result = CheckinStep1Schema.safeParse({        name: formData.personal.name.trim(),        phone: formData.personal.phone.trim(),
-
-      });
-      if (!result.success) {
-        const fieldErrors: Record<string, string> = {};
-        result.error.issues.forEach((e: { path: (string | number)[]; message: string }) => {
-          if (e.path[0]) fieldErrors[String(e.path[0])] = e.message;
-
-        });
-        setErrors(fieldErrors);
-        return;
-      }
-    }
-    if (step === 3) {
-      const result = CheckinStep3Schema.safeParse({        parentName: formData.parent.name.trim(),        parentPhone: formData.parent.phone.trim(),
-      });
-      if (!result.success) {
-        const fieldErrors: Record<string, string> = {};
-        result.error.issues.forEach((e: { path: (string | number)[]; message: string }) => {
-          if (e.path[0]) fieldErrors[String(e.path[0])] = e.message;
-        });
-
-        setErrors(fieldErrors);
-
-        return;
-
-      }
-
-    }
-    setErrors({});
-    setStep(s => Math.min(s + 1, 10));
+    if (inFlight.current || submitted.current || step >= 9) return;
+    const nextErrors = validateCheckinStep(step, formData);
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length === 0) setStep(s => Math.min(s + 1, 9));
   };
-  const handlePrev = () => setStep(s => Math.max(s - 1, 1));
+  const handlePrev = () => { if (!inFlight.current && !submitted.current) {setErrors({});setStep(s => Math.max(s - 1, 1));} };
   const handleCommit = async () => {
-    if (!userId || !selectedPropertyId) return;
+    if (step !== 9 || inFlight.current || submitted.current) return;
+    if (!userId || !selectedPropertyId) {setErrors({form:'Select a property and sign in before check-in.'});return;}
+    for (const target of [1,3,4,6,7,8]) {
+      const fieldErrors = validateCheckinStep(target, formData);
+      if (Object.keys(fieldErrors).length) {setErrors(fieldErrors);setStep(target);return;}
+    }
+    const bed = managerCheckinApi.getVacantBeds(selectedPropertyId).find(b => b.id === formData.room.bedId && b.roomId === formData.room.roomId);
+    if (!bed) {setErrors({bedId:'Selected bed is no longer available.'});setStep(4);return;}
+    if (enquiryId) {const enquiry = managerEnquiriesApi.getById(enquiryId);if (!enquiry || enquiry.isDeleted || enquiry.propertyId !== selectedPropertyId || enquiry.status === 'converted') {setErrors({form:'Enquiry is no longer available for this property.'});return;}}
+    const data: CheckinData = {...formData, enquiryId, room:{bedId:bed.id,roomId:bed.roomId},deposit:{...formData.deposit,stayDuration:Number(formData.deposit.stayDuration)},managerId:userId,propertyId:selectedPropertyId};
+    inFlight.current = true;
     setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 500));
-    api.managerCheckin.commitCheckin({      ...formData,
-      managerId: userId,
-      propertyId: selectedPropertyId
-    });
-
-    toast.success('Check-in completed successfully');
-
-    setIsSubmitting(false);
-    handleNext(); 
+    setErrors({});
+    try {
+      const result = managerCheckinApi.commitCheckin(data);
+      if (!result.success) throw new Error('Check-in failed');
+      submitted.current = true;
+      toast.success('Check-in completed successfully');
+      setStep(10);
+    } catch {
+      // Legacy local writes are non-atomic; do not allow automatic retry after an uncertain outcome.
+      submitted.current = true;
+      setErrors({form:'Check-in could not be confirmed. Review existing records before restarting.'});
+    } finally {inFlight.current=false;setIsSubmitting(false);}
   };
-  return {
-    step,
-    setStep,
-    formData,
-    setFormData,
-    errors,
-    setErrors,
-    isSubmitting,
-    handleNext,
-    handlePrev,
-    handleCommit,
-    router
-  };
+  return {step,setStep,formData,setFormData,errors,setErrors,isSubmitting,handleNext,handlePrev,handleCommit,router};
 }

@@ -133,3 +133,7 @@ ManagerStudentsCheckInApi.ts retains the three-property object. ManagerStudentsC
 - Direct tracked external module targets (observed, not automatically approved): src/app/frontend_manager/manager_lib/manager_api/ManagerApi.ts, src/app/frontend_manager/manager_lib/manager_api/managerEnquiries.ts, src/components/ui/InputError.tsx, src/lib/storage/db.ts, src/lib/storage/keys.ts, src/lib/types/models.ts, src/lib/utils/id.ts.
 - Remaining suppression candidates: 6; UI token candidates: 7.
 - Current evidence supersedes earlier historical verification status only where explicitly tested. Standalone runtime, backend authorization and browser accessibility are NOT_VERIFIED. No API endpoint or workflow invented.
+
+## Minor remediation Batch 2
+
+All six remaining suppressions removed. Local wizard uses the feature API directly; bed selection supplies both roomId and bedId, and vacancy/property/enquiry validity rechecked before commit. Typed form, progress icons, null-safe demo selections, existing per-step validation plus room/deposit/agreement/credential checks, single-submit guard and truthful failure state. No routed activation; page and five-step demo remain as before. Transaction implementation unchanged (inclusive rent schedule, user-vs-profile identities, default credentials, mock verified documents, random compatibility, referral conversion and non-atomic writes remain legacy release blockers). Two isolated regression suites cover actual storage contract and wizard behavior. No backend/auth or payment contract invented.

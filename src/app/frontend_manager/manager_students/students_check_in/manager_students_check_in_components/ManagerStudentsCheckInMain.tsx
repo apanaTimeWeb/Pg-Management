@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use client';
 
 import React, { useState } from 'react';
@@ -16,12 +15,12 @@ export default function ManagerStudentsCheckInMain({ initialTab = 'checkin' }: {
   
   React.useEffect(() => { setActiveTab(initialTab); }, [initialTab]);
   // Check-in State
-  const [selectedIn, setSelectedIn] = useState<StudentData>(CHECKIN_LIST[0]);
+  const [selectedIn, setSelectedIn] = useState<StudentData | null>(CHECKIN_LIST[0] ?? null);
   const [stepIn, setStepIn] = useState<ProcessStep>(1);
   const [inChecks, setInChecks] = useState<Record<number, boolean>>({});
 
   // Check-out State
-  const [selectedOut, setSelectedOut] = useState<StudentData>(CHECKOUT_LIST[0]);
+  const [selectedOut, setSelectedOut] = useState<StudentData | null>(CHECKOUT_LIST[0] ?? null);
   const [stepOut, setStepOut] = useState<ProcessStep>(1);
   const [outChecks, setOutChecks] = useState<Record<number, boolean>>({});
 
@@ -98,7 +97,7 @@ export default function ManagerStudentsCheckInMain({ initialTab = 'checkin' }: {
                     else { setSelectedOut(item); setStepOut(1); setOutChecks({}); }
                   }}
                   className={`p-3 rounded-xl cursor-pointer transition-all ${
-                    (activeTab === 'checkin' ? selectedIn.id : selectedOut.id) === item.id 
+                    (activeTab === 'checkin' ? selectedIn?.id : selectedOut?.id) === item.id 
                       ? 'bg-indigo-50 border border-indigo-200 shadow-sm' 
                       : 'bg-transparent border border-transparent hover:bg-page/50'
                   }`}
@@ -120,8 +119,9 @@ export default function ManagerStudentsCheckInMain({ initialTab = 'checkin' }: {
           {/* Right Side: Process Flow */}
           <div className="flex-1 flex flex-col min-h-0 bg-gray-50/30 overflow-y-auto">
             
-            {activeTab === 'checkin' && <ManagerStudentsCheckInArrivalFlow selectedIn={selectedIn} stepIn={stepIn} inChecks={inChecks} setInChecks={setInChecks} handlePrevIn={handlePrevIn} handleNextIn={handleNextIn} handleCompleteCheckIn={handleCompleteCheckIn} />}
-            {activeTab === 'checkout' && <ManagerStudentsCheckInDepartureFlow selectedOut={selectedOut} stepOut={stepOut} outChecks={outChecks} setOutChecks={setOutChecks} handlePrevOut={handlePrevOut} handleNextOut={handleNextOut} handleCompleteCheckOut={handleCompleteCheckOut} />}
+            {(activeTab === 'checkin' ? !selectedIn : !selectedOut) && <p className="p-6 text-secondary">No student selected.</p>}
+            {activeTab === 'checkin' && selectedIn && <ManagerStudentsCheckInArrivalFlow selectedIn={selectedIn} stepIn={stepIn} inChecks={inChecks} setInChecks={setInChecks} handlePrevIn={handlePrevIn} handleNextIn={handleNextIn} handleCompleteCheckIn={handleCompleteCheckIn} />}
+            {activeTab === 'checkout' && selectedOut && <ManagerStudentsCheckInDepartureFlow selectedOut={selectedOut} stepOut={stepOut} outChecks={outChecks} setOutChecks={setOutChecks} handlePrevOut={handlePrevOut} handleNextOut={handleNextOut} handleCompleteCheckOut={handleCompleteCheckOut} />}
             
           </div>
         </div>

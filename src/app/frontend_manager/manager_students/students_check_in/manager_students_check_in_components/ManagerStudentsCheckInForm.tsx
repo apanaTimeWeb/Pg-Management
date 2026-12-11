@@ -4,7 +4,7 @@ import { ArrowRight, ArrowLeft, CheckCircle } from 'lucide-react';
 import { ManagerStudentsCheckInFormSteps1to5 } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_components/ManagerStudentsCheckInFormSteps1to5';
 import { ManagerStudentsCheckInFormSteps6to10 } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_components/ManagerStudentsCheckInFormSteps6to10';
 
-import type { ManagerCheckinFormData } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_types/ManagerStudentsCheckInTypes';
+import type { ManagerCheckinFormData, ManagerCheckinVacantBed } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_types/ManagerStudentsCheckInTypes';
 import type { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime';
 interface Props {
   step: number;
@@ -12,7 +12,7 @@ interface Props {
   setFormData: React.Dispatch<React.SetStateAction<ManagerCheckinFormData>>;
   errors: Record<string, string>;
   setErrors: React.Dispatch<React.SetStateAction<Record<string, string>>>;
-  vacantBeds: unknown[];
+  vacantBeds: ManagerCheckinVacantBed[];
   compatibilityScore: number | null;
   router: AppRouterInstance;
   isSubmitting: boolean;
@@ -44,11 +44,12 @@ export function ManagerStudentsCheckInForm({
           router={router} 
         />
       </div>
+      {Object.entries(errors).filter(([key, message]) => message && !['name','phone','parentName','parentPhone'].includes(key)).map(([key,message]) => <p key={key} role="alert" className="text-sm text-danger">{message}</p>)}
       {step < 10 && (
         <div className="flex justify-between items-center pt-4 border-t border mt-6">
           <button 
             onClick={handlePrev}
-            disabled={step === 1}
+            disabled={step === 1 || isSubmitting}
             className={`px-4 py-2 rounded-lg font-medium flex items-center gap-2 motion-safe:transition-colors ${
               step === 1 ? 'opacity-50 cursor-not-allowed text-secondary' : 'bg-input text-primary hover:bg-border'
             }`}
@@ -57,7 +58,7 @@ export function ManagerStudentsCheckInForm({
           </button>
           {step < 9 ? (
             <button 
-              onClick={handleNext}              disabled={(step === 4 && !formData.room.bedId) || (step === 7 && !formData.agreement.accepted)}
+              onClick={handleNext}              disabled={isSubmitting || (step === 4 && !formData.room.bedId) || (step === 7 && !formData.agreement.accepted)}
               className="px-6 py-2 bg-primary text-white rounded-lg font-medium hover:bg-primary-hover motion-safe:transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Next <ArrowRight className="w-4 h-4" />
@@ -66,7 +67,7 @@ export function ManagerStudentsCheckInForm({
             <button 
               onClick={handleCommit}
               disabled={isSubmitting}
-              className="px-8 py-2 bg-success text-white rounded-lg font-bold hover:bg-success-hover,green motion-safe:transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-8 py-2 bg-success text-white rounded-lg font-bold hover:bg-success-hover motion-safe:transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? 'Committing...' : 'Complete Check-in'} <CheckCircle className="w-4 h-4" />
             </button>

@@ -1,17 +1,16 @@
-// @ts-nocheck
 // RESPONSIBILITY: Renders the ManagerStudentsCheckInFormSteps1to5 component.
 import { User, FileText, Users, BedDouble, HeartHandshake } from 'lucide-react';
 
 import { InputError } from '@/components/ui/InputError';
 
-import type { ManagerCheckinFormData } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_types/ManagerStudentsCheckInTypes';
+import type { ManagerCheckinFormData, ManagerCheckinVacantBed } from '@/app/frontend_manager/manager_students/students_check_in/manager_students_check_in_types/ManagerStudentsCheckInTypes';
 interface Props {
   step: number;
   formData: ManagerCheckinFormData;
   setFormData: React.Dispatch<React.SetStateAction<ManagerCheckinFormData>>;
   errors: Record<string, string>;
   setErrors: React.Dispatch<React.SetStateAction<Record<string, string>>>;
-  vacantBeds: unknown[];
+  vacantBeds: ManagerCheckinVacantBed[];
   compatibilityScore: number | null;
 }
 export function ManagerStudentsCheckInFormSteps1to5({ step, formData, setFormData, errors, setErrors, vacantBeds, compatibilityScore }: Props) {
@@ -94,8 +93,8 @@ export function ManagerStudentsCheckInFormSteps1to5({ step, formData, setFormDat
               </div>
             ) : (
               vacantBeds.map((bed) => (
-                <button                  key={beString((d as Record<string, unknown>).id)}                  onClick={() => setFormData({...formData, room: { bedId: beString((d as Record<string, unknown>).id) }})}
-                  className={`p-4 rounded-xl border text-left motion-safe:transition-all ${                    formData.room.bedId === beString((d as Record<string, unknown>).id) 
+                <button                  key={bed.id}                  onClick={() => setFormData({...formData, room: { bedId: bed.id, roomId: bed.roomId }})}
+                  className={`p-4 rounded-xl border text-left motion-safe:transition-all ${                    formData.room.bedId === bed.id 
                       ? 'border-primary bg-primary-subtle' 
                       : 'border hover:border-primary-hover bg-input'
                   }`}
@@ -118,7 +117,7 @@ export function ManagerStudentsCheckInFormSteps1to5({ step, formData, setFormDat
               <p className="text-xs text-secondary">Based on lifestyle preferences vs occupying roommate.</p>
             </div>
             <div className="w-14 h-14 rounded-full bg-success-bg border-2 border-success flex items-center justify-center font-bold text-lg text-success">
-              {compatibilityScore || '--'}%
+              {compatibilityScore ?? '--'}%
 
             </div>
 
